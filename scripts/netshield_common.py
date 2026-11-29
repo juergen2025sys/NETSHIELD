@@ -761,6 +761,85 @@ def is_bot_detector_feed_name(name, file=None):
     return False
 
 
+def compute_mirror_families(conn, table="temp.run_feed_hits", sample_suffix="7",
+                            containment=0.95, min_ratio=0.25, min_sample=20):
+    """FIX MIRROR-FAMILY (2026-11-29): Erkennt Feeds, die Spiegel bzw.
+    Teilmengen derselben Liste sind (z. B. ultimate_hosts_ips0 und die
+    kraloveckey-Kopie, myip_ms und kraloveckey_myip, die vier sky-poppy-
+    Dateien). Solche Feeds duerfen sich in der Aufnahme-Warteliste nicht
+    gegenseitig "kreuzbestaetigen".
+
+    Verfahren (speichersparend, ohne komplette IP-Mengen im RAM):
+      - Stichprobe: nur Einzel-IPs, deren Text auf ``sample_suffix`` endet
+        (~10 %), direkt aus der SQLite-Tagesmatrix (ip, feed).
+      - Fuer jedes Feed-Paar mit Groessenverhaeltnis >= ``min_ratio`` wird
+        gezaehlt, wie viele Stichproben-IPs beide enthalten.
+      - Liegen >= ``containment`` der Stichprobe des kleineren Feeds auch im
+        groesseren (und hat der kleinere >= ``min_sample`` Stichproben-IPs),
+        gelten beide als EINE Familie. Familien werden transitiv vereinigt.
+
+    Rueckgabe: (family_map, groups)
+      family_map: {feed_name: familien_name} nur fuer Feeds in Familien mit
+                  2+ Mitgliedern (Familienname = alphabetisch erster Feed).
+      groups:     Liste sortierter Mitgliederlisten (fuer den Report).
+    """
+    from collections import Counter
+    from itertools import groupby
+
+    sizes = dict(conn.execute(f"SELECT feed, COUNT(*) FROM {table} GROUP BY feed").fetchall())
+    s_size = Counter()
+    pairs = Counter()
+    cur = conn.execute(
+        f"SELECT ip, feed FROM {table} WHERE ip LIKE ? ORDER BY ip, feed",
+        (f"%{sample_suffix}",))
+    for _ip, grp in groupby(cur, key=lambda r: r[0]):
+        if "/" in _ip:
+            continue
+        fs = sorted({r[1] for r in grp})
+        for f in fs:
+            s_size[f] += 1
+        n = len(fs)
+        for i in range(n):
+            a = fs[i]
+            sa = sizes.get(a, 0)
+            for j in range(i + 1, n):
+                b = fs[j]
+                sb = sizes.get(b, 0)
+                if not sa or not sb or min(sa, sb) / max(sa, sb) < min_ratio:
+                    continue
+                pairs[(a, b)] += 1
+
+    parent = {}
+
+    def _find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for (a, b), shared in pairs.items():
+        small = min(s_size[a], s_size[b])
+        if small >= min_sample and shared / small >= containment:
+            ra, rb = _find(a), _find(b)
+            if ra != rb:
+                parent[max(ra, rb)] = min(ra, rb)
+
+    members = {}
+    for f in list(parent):
+        members.setdefault(_find(f), []).append(f)
+    groups = sorted(sorted(m) for m in members.values() if len(m) >= 2)
+    family_map = {f: g[0] for g in groups for f in g}
+    return family_map, groups
+
+
+def count_feed_families(feeds, family_map):
+    """Anzahl unabhaengiger Quellen: Spiegel-Feeds zaehlen als eine."""
+    if not family_map:
+        return len(feeds)
+    return len({family_map.get(f, f) for f in feeds})
+
+
 # ═══════════════════════════════════════════════════════════════
 # Feed-Parsing (Universal-Parser)
 # ═══════════════════════════════════════════════════════════════
@@ -3631,7 +3710,7 @@ class SqliteSeenDB(_MutableMapping):
             for row in rows:
                 yield row
 
-    def select_aufnahme_kandidaten(self):
+    def select_aufnahme_kandidaten(self, mirror_feeds=None):
         """FIX PERF-CLEANUP-SQL (2026-08-29): Liefert genau die Eintraege, die
         der Cleanup-Pass fuer den Aufnahme-Filter bzw. die Korrupt-Erkennung
         in Python weiterverarbeiten muss - also die, bei denen "feeds"
@@ -3673,16 +3752,35 @@ class SqliteSeenDB(_MutableMapping):
         False behandelt. _dict_to_row() schreibt zwar immer 0/1; ein
         Fremdschreiber oder ein per Hand reparierter Snapshot kann NULL
         aber sehr wohl enthalten.
+
+        FIX MIRROR-FAMILY (2026-11-29): Optional ``mirror_feeds`` (Feed-Namen,
+        die laut compute_mirror_families() Spiegel eines anderen Feeds sind).
+        Nicht-HQ-Eintraege, deren feeds einen dieser Namen enthalten, kommen
+        zusaetzlich in die Auswahl - auch mit 2+ Feed-NAMEN, denn zwei
+        Spiegel derselben Liste sind keine Kreuzbestaetigung. Die aufrufende
+        Seite zaehlt dann Familien statt Namen. Ohne mirror_feeds bleibt die
+        Auswahl exakt wie bisher.
         """
-        return self._conn.execute(
-            "SELECT ip, feeds, hq FROM seen_db "
-            "WHERE feeds IS NULL "
-            "   OR NOT json_valid(feeds) "
-            "   OR json_type(feeds) <> 'array' "
-            "   OR NOT (json_array_length(feeds) >= 2 "
-            "           OR COALESCE(hq, 0) "
-            "           OR feeds LIKE '%auto_feed_discovery%')"
-        ).fetchall()
+        sql = ("SELECT ip, feeds, hq FROM seen_db "
+               "WHERE feeds IS NULL "
+               "   OR NOT json_valid(feeds) "
+               "   OR json_type(feeds) <> 'array' "
+               "   OR NOT (json_array_length(feeds) >= 2 "
+               "           OR COALESCE(hq, 0) "
+               "           OR feeds LIKE '%auto_feed_discovery%')")
+        params = []
+        if mirror_feeds:
+            names = sorted(set(mirror_feeds))
+            ph = ",".join("?" * len(names))
+            sql += ("   OR (NOT COALESCE(hq, 0) "
+                    "       AND feeds NOT LIKE '%auto_feed_discovery%' "
+                    "       AND EXISTS (SELECT 1 FROM json_each("
+                    "           CASE WHEN json_valid(seen_db.feeds) "
+                    "                 AND json_type(seen_db.feeds) = 'array' "
+                    "                THEN seen_db.feeds ELSE '[]' END) "
+                    f"           WHERE value IN ({ph})))")
+            params = names
+        return self._conn.execute(sql, params).fetchall()
 
     def items(self, batch_size=50_000):
         """FIX MEM-SQLITE-PERF-2026-08-16: Ueberschreibt das generische
