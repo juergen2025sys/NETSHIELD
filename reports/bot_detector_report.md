@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-11-29 20:27 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-11-29 21:19 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,442,531** |
-| Neu (heute) | **+26** |
-| Entfernt | **-27** |
+| Gesamt IPs | **1,442,519** |
+| Neu (heute) | **+14** |
+| Entfernt | **-26** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 41 |
@@ -25,16 +25,16 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,438 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,824 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,497 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,587 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 625 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,248 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,980 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 485 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 956 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,570 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 778 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 562 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 485 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 274 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 983 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 553 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 520 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 451 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 273 |
 | ✅ `tuanminpay_live_proxy` | 15,666 |
 | ✅ `tuanminpay_live_proxy_http` | 7,675 |
 | ✅ `tuanminpay_live_proxy_socks4` | 5,378 |
@@ -59,11 +59,11 @@
 | ✅ `mrmarble_proxy_list` | 1,221 |
 | ✅ `mrmarble_proxy_list_http` | 517 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 747 |
-| ✅ `td_commits_botnets` | 17,219 |
+| ✅ `td_commits_botnets` | 17,218 |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 > Diese 41 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-11-29 20:27 CET (Europe/Berlin)*
+*Generiert: 2026-11-29 21:19 CET (Europe/Berlin)*
