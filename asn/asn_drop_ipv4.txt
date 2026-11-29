@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1795937204)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1795944404)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-11-23)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-11-29 07:55 UTC | ASNs: 2133 (Spamhaus 481 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1447 + ASN-Risiko 44, aktiv: 1851)
-# IPv4-Netze: 22149
+# Aktualisiert: 2026-11-29 09:49 UTC | ASNs: 2136 (Spamhaus 481 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1451 + ASN-Risiko 43, aktiv: 1854)
+# IPv4-Netze: 22162
 
 1.32.192.0/18
 2.26.0.0/21
@@ -1823,6 +1823,8 @@
 41.74.0.0/20
 41.87.64.0/19
 41.138.88.0/22
+41.138.225.0/24
+41.138.236.0/24
 41.180.137.0/24
 41.180.138.0/23
 41.180.148.0/22
@@ -1833,12 +1835,16 @@
 41.180.240.0/22
 41.180.245.0/24
 41.180.246.0/23
+41.191.72.0/22
 41.191.84.0/23
 41.203.64.0/19
 41.203.176.0/20
 41.207.248.0/22
 41.216.187.0/24
 41.216.188.0/23
+41.220.160.0/20
+41.220.192.0/21
+41.220.200.0/23
 41.223.248.0/22
 42.0.4.0/22
 42.1.64.0/20
@@ -8348,6 +8354,7 @@
 103.88.42.0/24
 103.88.48.0/22
 103.88.240.0/22
+103.89.24.0/24
 103.89.26.0/23
 103.89.56.0/22
 103.89.240.0/23
@@ -8608,6 +8615,7 @@
 103.124.136.0/22
 103.124.140.0/24
 103.124.172.0/24
+103.124.181.0/24
 103.124.236.0/22
 103.124.250.0/23
 103.125.71.0/24
@@ -9102,6 +9110,7 @@
 103.171.18.0/23
 103.171.24.0/23
 103.171.68.0/23
+103.171.82.0/23
 103.171.84.0/23
 103.171.100.0/23
 103.171.123.0/24
@@ -9220,6 +9229,7 @@
 103.178.204.0/23
 103.178.210.0/23
 103.178.216.0/23
+103.178.221.0/24
 103.178.236.0/23
 103.179.8.0/23
 103.179.16.0/23
@@ -9277,6 +9287,7 @@
 103.185.43.0/24
 103.185.134.0/23
 103.185.162.0/23
+103.185.224.0/24
 103.185.228.0/23
 103.185.246.0/23
 103.185.248.0/23
@@ -12665,7 +12676,7 @@
 151.123.232.0/23
 151.123.236.0/22
 151.158.0.0/23
-151.158.16.0/24
+151.158.16.0/23
 151.158.32.0/23
 151.158.46.0/24
 151.158.51.0/24
@@ -20093,6 +20104,7 @@
 196.17.116.0/22
 196.18.217.0/24
 196.19.227.0/24
+196.28.224.0/20
 196.48.25.0/24
 196.49.11.0/24
 196.51.0.0/16
@@ -20353,6 +20365,7 @@
 196.251.250.0/23
 197.155.192.0/20
 197.157.192.0/22
+197.158.0.0/18
 197.211.32.0/19
 197.220.128.0/19
 197.231.220.0/22
