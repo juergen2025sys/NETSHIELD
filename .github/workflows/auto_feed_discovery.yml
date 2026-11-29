@@ -3921,6 +3921,35 @@ jobs:
               # ISO-Datum sortiert lexikografisch korrekt; leere Werte ans Ende
               return meta.get("pushed", "") or "0000-00-00"
 
+          # FIX LIST-SIGNAL-PRIO (2026-11-29, Rekorder-Befund Lauf 46286103136):
+          # 315 von 360 Pruefplaetzen (88 %) gingen an Repos OHNE IP-Datei
+          # (Spiele, Lebenslauf-Apps, Pentest-Tools ...), waehrend 5.158
+          # Kandidaten gar keinen Platz bekamen. Repos mit Listen-Hinweis in
+          # Name/Beschreibung/Topics werden in jedem Pool ZUERST bedient; alle
+          # anderen nur noch mit Restplaetzen (nichts wird verworfen).
+          _LIST_SIGNAL_RE = re.compile(
+              r"(?:^|[^a-z])(?:(?:block|black|deny|ban|ip) ?lists?|ip-?sets?|"
+              r"ips?|ipv4|threat|intel|ioc|iocs|feed|feeds|honeypot|honeypots|abuse|abusive|"
+              r"malicious|attacker|attackers|attack|botnet|bots?|c2|scanner|scanners|bruteforce|"
+              r"brute-force|proxy|proxies|tor|reputation|firewall|spam|phishing|malware|"
+              r"drop|edl|ipsum|crowdsec|fail2ban|opnsense|pfsense|mikrotik|fortigate|"
+              r"suspicious|bad)(?:$|[^a-z])", re.I)
+
+          def _list_signal(meta):
+              if _is_code(meta) or any(str(s).startswith("revival:") for s in meta.get("sources", [])):
+                  return 1
+              try:
+                  if has_feed_evidence(meta):
+                      return 1
+              except Exception:
+                  pass
+              _txt = " ".join([
+                  (meta.get("full_name") or meta.get("gl_path") or "").replace("/", " ").replace("_", " ").replace("-", " "),
+                  meta.get("description") or "",
+                  " ".join(meta.get("topics") or []),
+              ])
+              return 1 if _LIST_SIGNAL_RE.search(_txt) else 0
+
           _all_items_raw = list(candidate_repos.items())
 
           # NEU v4: Tool-Filter vor der Pool-Bildung. Spart API-Calls in der
@@ -4067,7 +4096,7 @@ jobs:
               if _is_graph(v) and not _is_gitlab(v) and k not in _picked_keys
           ]
           _graph_pool.sort(
-              key=lambda x: (_rep_score(x[1]), _pushed_key(x[1])), reverse=True
+              key=lambda x: (_list_signal(x[1]), _rep_score(x[1]), _pushed_key(x[1])), reverse=True
           )
           _graph_eval_added = 0
           for k, v in _graph_pool[:QUOTA_GRAPH]:
@@ -4081,7 +4110,7 @@ jobs:
               (k, v) for k, v in _all_items
               if not _is_gitlab(v) and not _is_awesome(v)
           ]
-          _rep_pool.sort(key=lambda x: _rep_score(x[1]), reverse=True)
+          _rep_pool.sort(key=lambda x: (_list_signal(x[1]), _rep_score(x[1])), reverse=True)
           for k, v in _rep_pool[:QUOTA_REP]:
               if k not in _picked_keys:
                   _sorted_candidates.append((k, v))
@@ -4093,7 +4122,7 @@ jobs:
               (k, v) for k, v in _all_items
               if _is_awesome(v) and k not in _picked_keys
           ]
-          _aw_pool.sort(key=lambda x: _pushed_key(x[1]), reverse=True)
+          _aw_pool.sort(key=lambda x: (_list_signal(x[1]), _pushed_key(x[1])), reverse=True)
           _aw_added = 0
           for k, v in _aw_pool[:QUOTA_AWESOME]:
               _sorted_candidates.append((k, v))
@@ -4107,7 +4136,7 @@ jobs:
               if _is_gitlab(v) and k not in _picked_keys
           ]
           _gl_pool.sort(
-              key=lambda x: (_rep_score(x[1]), _pushed_key(x[1])),
+              key=lambda x: (_list_signal(x[1]), _rep_score(x[1]), _pushed_key(x[1])),
               reverse=True
           )
           _gl_added = 0
@@ -4135,7 +4164,7 @@ jobs:
               if not _is_gitlab(v) and not _is_awesome(v)
               and k not in _picked_keys
           ]
-          _fresh_pool.sort(key=lambda x: _pushed_key(x[1]), reverse=True)
+          _fresh_pool.sort(key=lambda x: (_list_signal(x[1]), _pushed_key(x[1])), reverse=True)
           _fresh_added = 0
           for k, v in _fresh_pool[:_quota_fresh_effective]:
               _sorted_candidates.append((k, v))
@@ -4194,6 +4223,8 @@ jobs:
           _tr_picked = {k for k, _v in _sorted_candidates}
           for k, v in _all_items:
               _tr_name = v.get("full_name") or v.get("gl_path") or k
+              _trace(_tr_name, _TRACE.get(_tr_name.lower(), {}).get("stage", "2-Kandidat"),
+                     _TRACE.get(_tr_name.lower(), {}).get("reason", ""), listen_hinweis=_list_signal(v))
               if k in _tr_picked:
                   _trace(_tr_name, "4-Pruefplatz", "Pruefplatz erhalten")
               else:
