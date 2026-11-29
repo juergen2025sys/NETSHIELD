@@ -1048,7 +1048,9 @@ jobs:
               # strongly_confirmed_today bleibt False -> "last" wird nie
               # gesetzt -> IPs altern trotz hq=True-Flag still nach 180 Tagen
               # aus, ohne dass es auffaellt.
-              "myip_ms", "rutgers_drop",
+              # UPDATE (2026-11-29): myip_ms wieder non-HQ (Quelle seit
+              # 10.11.2026 unveraendert, HQ hielt die IPs kuenstlich am Leben).
+              "rutgers_drop",
               # FIX BUG-DP1 (2026-08-08, workflow_health_checker.yml HIGH_QUALITY
               # ↔ SOURCES Drift): threatslist_paloalto_edl
               # hatten hq=True in SOURCES, fehlten aber hier. Exaktes BUG-DP1-
@@ -1459,7 +1461,10 @@ jobs:
               # False, "Scoring-Kriterien nicht transparent dokumentiert" -
               # bleibt als Kontext stehen). MUSS mit HIGH_QUALITY-Eintrag
               # (siehe dort) zusammenpassen, sonst BUG-DP1-Szenario.
-              "myip_ms":                    ("https://myip.ms/files/blacklist/general/latest_blacklist.txt", True),
+              # UPDATE (2026-11-29): zurueck auf non-HQ - Quelle seit 10.11.2026
+              # eingefroren (Stale-Feed-Report 19 Tage). Als HQ haette sie ihre
+              # IPs dauerhaft frisch gehalten. HIGH_QUALITY-Eintrag ebenfalls entfernt.
+              "myip_ms":                    ("https://myip.ms/files/blacklist/general/latest_blacklist.txt", False),
               # rutgers_drop: akademischer Feed (Rutgers University CS-Department). Plain
               # IP-Liste, Attacker gegen Uni-Netz.
               # UPDATE (2026-08-30, Nutzerwunsch): HQ auf True umgestellt (war
