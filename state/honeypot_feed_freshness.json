@@ -1367,8 +1367,8 @@
       "98.92.232.6",
       "98.94.44.160"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "apnic_ssh_bruteforce": {
@@ -27418,8 +27418,8 @@
       "99.79.130.59/32",
       "99.85.13.172/32"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "blocklist_de_bots": {
@@ -29161,8 +29161,8 @@
       "97.252.199.211",
       "97.46.127.244"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "blocklist_de_bruteforce": {
@@ -30018,8 +30018,8 @@
       "97.100.232.168",
       "98.80.146.10"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "carpathian_threat_intel": {
@@ -32358,8 +32358,8 @@
       "98.84.26.196",
       "98.92.143.215"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "configserverapps_365d": {
@@ -185788,8 +185788,8 @@
       "94.26.106.99",
       "95.214.53.157"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "greedybear_honeynet": {
@@ -282360,8 +282360,8 @@
       "99.93.177.84/32",
       "99.96.222.231/32"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "im_forsale_probing": {
@@ -317123,12 +317123,12 @@
       "99.92.66.175",
       "99.99.124.192"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "interserver_rbl": {
-    "hash": "1167af1d1a4f3c3b9214dffa84b572ae15789bed73f5fc05411d0ba844b404b7",
+    "hash": "50b5fea7484614258d283bcc2d8ab35f613dcf3ea3caec83bf0cb1f025837453",
     "ips": [
       "1.215.233.74",
       "1.235.183.146",
@@ -317206,7 +317206,6 @@
       "110.25.109.59",
       "110.25.110.134",
       "110.25.112.143",
-      "110.25.112.152",
       "110.25.115.52",
       "110.39.14.226",
       "110.39.181.194",
@@ -317292,7 +317291,6 @@
       "112.25.140.211",
       "112.26.99.93",
       "112.27.230.157",
-      "112.28.153.238",
       "112.28.153.240",
       "112.28.73.142",
       "112.28.89.134",
@@ -317653,7 +317651,6 @@
       "182.160.114.72",
       "182.42.113.10",
       "182.43.235.75",
-      "182.60.128.241",
       "182.66.213.59",
       "182.73.109.194",
       "182.73.164.228",
@@ -317847,7 +317844,6 @@
       "206.189.91.7",
       "207.219.221.101",
       "208.109.38.143",
-      "208.69.161.189",
       "208.96.233.67",
       "209.173.10.75",
       "210.0.90.81",
@@ -318046,7 +318042,6 @@
       "27.24.141.144",
       "27.24.141.147",
       "27.24.141.156",
-      "27.24.141.160",
       "27.24.141.217",
       "27.24.141.220",
       "27.3.52.199",
@@ -318828,12 +318823,12 @@
       "98.191.206.213",
       "98.204.134.124"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "intrusionlabs": {
-    "hash": "c84a36767114a3e5aa6bdd6a30397d54809a250b762465b5cd9743921d25a60c",
+    "hash": "6c67236921d570a30dcdc622c739371f6cf4df817da5a765425651bdabfd11df",
     "ips": [
       "1.214.214.114",
       "1.222.42.237",
@@ -319383,7 +319378,6 @@
       "139.19.117.129",
       "139.19.117.197",
       "139.198.113.29",
-      "139.59.145.98",
       "14.103.108.102",
       "14.103.114.85",
       "14.103.115.115",
@@ -321120,8 +321114,8 @@
       "99.121.112.251",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "ipblocklist_eu": {
@@ -1745505,8 +1745499,8 @@
       "99.99.203.43",
       "99.99.221.135"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "ipinsights": {
@@ -2429377,8 +2429371,8 @@
       "99.98.146.160",
       "99.98.222.70"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "ipsum_level4": {
@@ -2440724,8 +2440718,8 @@
       "99.65.76.100",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "ismalicious_critical": {
@@ -2535820,12 +2535814,12 @@
       "99.71.205.187",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "lurescope_7d": {
-    "hash": "99481903da0c72c996e1658853019b58bc6085b8e669e2a99b9aa3827b8532fd",
+    "hash": "c85278a0bc129a10c59977f4a200449f7d95de954f75f126065f8a95a2216f8a",
     "ips": [
       "1.222.42.237",
       "101.126.53.14",
@@ -2535949,7 +2535943,6 @@
       "121.227.31.13",
       "121.229.25.10",
       "121.229.9.97",
-      "122.114.12.133",
       "122.160.142.194",
       "122.168.197.138",
       "122.176.122.24",
@@ -2536045,7 +2536038,6 @@
       "179.43.139.58",
       "179.51.153.37",
       "180.100.217.164",
-      "180.163.67.45",
       "180.168.24.186",
       "180.71.9.31",
       "180.76.184.31",
@@ -2536076,7 +2536068,6 @@
       "186.209.52.216",
       "186.215.107.189",
       "186.239.41.74",
-      "186.248.197.77",
       "186.68.83.105",
       "186.96.158.180",
       "187.174.238.116",
@@ -2536130,6 +2536121,7 @@
       "20.115.209.228",
       "20.116.34.103",
       "20.2.89.114",
+      "200.183.188.10",
       "200.196.50.91",
       "200.199.32.174",
       "200.219.200.16",
@@ -2536140,6 +2536132,7 @@
       "201.28.234.10",
       "201.63.67.250",
       "201.77.124.248",
+      "202.103.55.158",
       "202.145.0.61",
       "202.165.22.173",
       "202.165.25.8",
@@ -2536151,6 +2536144,7 @@
       "210.206.24.237",
       "210.213.202.107",
       "211.251.245.88",
+      "211.253.37.225",
       "211.46.177.174",
       "211.58.176.42",
       "212.132.108.161",
@@ -2536172,6 +2536166,7 @@
       "222.117.0.253",
       "222.118.59.16",
       "222.186.50.83",
+      "222.232.176.7",
       "223.112.23.18",
       "223.197.186.7",
       "223.223.199.221",
@@ -2536277,6 +2536272,7 @@
       "67.52.95.38",
       "68.210.120.110",
       "71.6.155.70",
+      "74.94.234.151",
       "77.239.124.130",
       "77.239.124.154",
       "77.239.124.155",
@@ -2536285,7 +2536281,6 @@
       "77.90.185.29",
       "78.128.112.74",
       "78.135.111.47",
-      "78.135.111.63",
       "78.155.201.246",
       "78.44.192.210",
       "79.124.58.82",
@@ -2536328,8 +2536323,8 @@
       "95.255.158.96",
       "97.74.236.4"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "mattyroberts_threatlist": {
@@ -2611127,8 +2611122,8 @@
       "99.9.177.222/32",
       "99.92.203.162/32"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "opendbl_darknet": {
@@ -2633514,8 +2633509,8 @@
       "99.66.209.37",
       "99.88.47.60"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "reportedip": {
@@ -2643456,8 +2643451,8 @@
       "99.234.191.242",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "reportedip_bruteforce": {
@@ -2679497,8 +2679492,8 @@
       "99.92.204.98",
       "99.98.222.70"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "siberkapan_fortigate": {
@@ -2725690,8 +2725685,8 @@
       "98.94.83.67",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "stratosphere_aip": {
@@ -2796824,8 +2796819,8 @@
       "99.240.130.107",
       "99.62.104.102"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "threatcluster": {
@@ -2833164,8 +2833159,8 @@
       "99.62.243.94",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "turris_greylist": {
@@ -2848798,8 +2848793,8 @@
       "98.36.141.73",
       "98.88.17.236"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   },
   "zenmorro_scanner_list": {
@@ -2851713,8 +2851708,8 @@
       "98.94.3.237",
       "99.120.167.197"
     ],
-    "last_changed_local": "2026-11-29 06:49 CET (Berlin)",
-    "last_changed_utc": "2026-11-29 05:49 UTC",
+    "last_changed_local": "2026-11-29 06:51 CET (Berlin)",
+    "last_changed_utc": "2026-11-29 05:51 UTC",
     "unchanged_runs": 0
   }
 }
