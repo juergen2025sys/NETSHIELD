@@ -5,10 +5,16 @@ on:
     # Sonntag mit Backup-Slots gegen GitHub-Skips bei hoher Last.
     # Krumme Minuten meiden top-of-hour congestion. Idempotenz-Guard im
     # ersten Step skippt Folge-Trigger, wenn heute bereits erfolgreich gelaufen.
+    # Nutzerentscheidung 29.11.2026: bewusst nur EIN Lauf pro Woche (Sonntag).
     - cron: '37 4 * * 0'   # 04:37 UTC – primärer Slot (nach cve_to_ip_mapper um 04:00)
     - cron: '23 7 * * 0'   # 07:23 UTC – Backup #1 falls primärer Slot von GitHub übersprungen
     - cron: '47 11 * * 0'  # 11:47 UTC – Backup #2 als letzte Sicherheit
   workflow_dispatch:
+    inputs:
+      test_repos:
+        description: "Testlauf: nur diese Repos bewerten, nichts speichern (z.B. lula73/bot-detector nawabs11/terrarium). Leer = normaler Lauf."
+        required: false
+        default: ""
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -109,6 +115,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          TEST_REPOS: ${{ inputs.test_repos }}
         run: |
           # FIX UNBUFFERED: -u erzwingt ungepufferten stdout. Ohne das block-puffert
           # CPython, weil GitHub Actions kein TTY ist – bei einem Job-Cancel
@@ -190,7 +197,34 @@ jobs:
           _live_samples = {"count": 0, "cpu_sum": 0.0, "cpu_max": 0.0,
                            "rss_max": 0, "ram_used_max": 0}
 
+          # ── REKORDER (2026-11-29, Nutzerwunsch "alles aufzeichnen, damit man
+          # gezielt fixen kann"): Fuer jedes Repo wird festgehalten, wie weit es
+          # kam und warum es ausschied (Suche -> Vorfilter -> Pruefplatz ->
+          # Bewertung), dazu die Dauer jeder Phase. Ausgabe:
+          #   - reports/auto_feed_discovery_report.md: Abschnitte "Laufzeit je
+          #     Phase" und "Trichter" (committet)
+          #   - .trace/afd_trace.jsonl.gz: komplette Liste aller Repos, als
+          #     Actions-Artifact "afd-trace" (30 Tage), nicht im Repo
+          _TRACE = {}
+          _PHASES = []          # [(phase, start_epoch)]
+
+          def _trace(repo, stage, reason="", **extra):
+              if not repo:
+                  return
+              _k = repo.lower()
+              _e = _TRACE.setdefault(_k, {"repo": repo, "sources": []})
+              _e["stage"] = stage
+              _e["reason"] = reason
+              for _xk, _xv in extra.items():
+                  if _xk == "source":
+                      if _xv and _xv not in _e["sources"]:
+                          _e["sources"].append(_xv)
+                  else:
+                      _e[_xk] = _xv
+
           def _set_live(phase=None, detail=None, done=None, total=None):
+              if phase is not None and (not _PHASES or _PHASES[-1][0] != str(phase)):
+                  _PHASES.append((str(phase), time.time()))
               with _live_lock:
                   if phase is not None: _live_state["phase"] = str(phase)
                   if detail is not None: _live_state["detail"] = str(detail)
@@ -340,7 +374,22 @@ jobs:
           # Rate-Limits abbrechen. 3-4 Min Puffer bleiben trotzdem.
           _JOB_START = time.time()
           _MAX_RUNTIME_SECONDS = 35 * 60  # 35 Minuten = harter Cutoff (war 26)
+          # FIX TEST-MODE (2026-11-29): Testlauf fuer bestimmte Repos.
+          # Manuell starten (Run workflow) und im Feld "test_repos" z.B.
+          # "lula73/bot-detector nawabs11/terrarium" eintragen. Dann werden
+          # NUR diese Repos bewertet (Suche, Refresh und Speichern entfallen),
+          # das Ergebnis steht im Log - Registry und Report bleiben unveraendert.
+          TEST_REPOS = [r.strip() for r in re.split(r"[,\s]+", os.environ.get("TEST_REPOS", "")) if r.strip()]
+          TEST_MODE = bool(TEST_REPOS)
+          _TEST_SKIP_LABELS = ("Discovery-Graph", "Topic-", "Recent-Repos", "Trusted-Owner",
+                               "Code-Search", "Awesome", "GitLab", "Extra-File")
+          if TEST_MODE:
+              print(f"TESTMODUS: nur {len(TEST_REPOS)} Repo(s) werden bewertet, nichts wird gespeichert: "
+                    + ", ".join(TEST_REPOS))
+
           def _check_timeout(label=""):
+              if TEST_MODE and label.startswith(_TEST_SKIP_LABELS):
+                  return True
               elapsed = time.time() - _JOB_START
               if elapsed > _MAX_RUNTIME_SECONDS:
                   print(f"::warning file=auto_feed_discovery.yml::"
@@ -641,6 +690,48 @@ jobs:
           # (full_name behaelt die echte Schreibweise) fehlschlagen.
           # KNOWN_REPOS_LOWER wird an allen drei Pruefstellen statt KNOWN_REPOS
           # direkt verwendet (full_name.lower() in KNOWN_REPOS_LOWER).
+          # FIX KNOWN-REVIVAL (2026-11-29, Befund lula73/bot-detector):
+          # KNOWN_REPOS ist eine von Hand gepflegte Liste "schon direkt
+          # eingebunden, nie pruefen". Faellt eine Quelle spaeter aus SOURCES
+          # bzw. aus den anderen Workflows heraus (lula73 am 05.07.2026, weil
+          # sie keine IPs mehr lieferte), blieb sie hier trotzdem stehen - die
+          # Discovery hat sie danach nie wieder angesehen, auch als sie ab
+          # 27.11. wieder taeglich 230.000 IPs lieferte. Jetzt: Repos, deren
+          # URL in keinem anderen Workflow und keinem Skript mehr im CODE
+          # vorkommt (Kommentarzeilen zaehlen nicht), werden wie normale
+          # Kandidaten behandelt. Awesome-Listen bleiben Seeds.
+          import glob as _glob
+          _ref_code = []
+          for _rf in (_glob.glob(".github/workflows/*.yml") + _glob.glob("scripts/*.py")):
+              if os.path.basename(_rf) == "auto_feed_discovery.yml":
+                  continue
+              try:
+                  with open(_rf, encoding="utf-8", errors="replace") as _rfh:
+                      for _rl in _rfh:
+                          if not _rl.lstrip().startswith("#"):
+                              _ref_code.append(_rl.lower())
+              except OSError as _re_err:
+                  print(f"KNOWN-REVIVAL: {_rf} nicht lesbar ({_re_err})")
+          _ref_code_text = "".join(_ref_code)
+          _REVIVED_KNOWN = set()
+          # Nie wiederbeleben: keine Bedrohungslisten (Provider-Netze bzw.
+          # I-BlockList-Generator, der im Refresh ohnehin ausgeschlossen ist).
+          _NEVER_REVIVE = {"tushroy/bdix-isp-blocks",
+                           "actuallymentor/bluetack-ip-blacklist-generator"}
+          if _ref_code_text:
+              for _kr in KNOWN_REPOS:
+                  _krl = _kr.lower()
+                  if "awesome" in _krl or _krl in _NEVER_REVIVE:
+                      continue
+                  if not re.search(r"(?:raw\.githubusercontent\.com|github\.com|cdn\.jsdelivr\.net/gh)/"
+                                   + re.escape(_krl) + r"(?:/|\.git|[\"'\s]|$)", _ref_code_text):
+                      _REVIVED_KNOWN.add(_kr)
+          KNOWN_SEED_REPOS = set(KNOWN_REPOS)      # Owner-Seeds bleiben vollstaendig
+          KNOWN_REPOS = set(KNOWN_REPOS) - _REVIVED_KNOWN
+          if _REVIVED_KNOWN:
+              print(f"KNOWN-REVIVAL: {len(_REVIVED_KNOWN)} Repo(s) aus KNOWN_REPOS werden nirgends "
+                    f"mehr genutzt und wieder normal geprueft: {', '.join(sorted(_REVIVED_KNOWN))}")
+          _REVIVED_KNOWN_LOWER = {_r.lower() for _r in _REVIVED_KNOWN}
           KNOWN_REPOS_LOWER = {_r.lower() for _r in KNOWN_REPOS}
 
           # ── Bekannte GitLab-Projekte – NICHT erneut aufnehmen ─────────────
@@ -1392,7 +1483,11 @@ jobs:
               if not repo:
                   return
               full_name = repo.get("full_name")
-              if not full_name or full_name.lower() in KNOWN_REPOS_LOWER:
+              if not full_name:
+                  return
+              if full_name.lower() in KNOWN_REPOS_LOWER:
+                  if full_name.lower() not in _TRACE:
+                      _trace(full_name, "1-Suche", "KNOWN_REPOS (direkt eingebunden)", source=source_label)
                   return
               # FIX OWNER-BLOCKLIST: siehe BLOCKED_OWNERS weiter oben. Frühester
               # moeglicher Filterpunkt - spart Eval-Budget komplett statt den
@@ -1400,17 +1495,26 @@ jobs:
               # lassen und ihn dann doch abzulehnen.
               _owner_l = full_name.split("/", 1)[0].lower() if "/" in full_name else ""
               if _owner_l in BLOCKED_OWNERS:
+                  _trace(full_name, "1-Suche", f"Owner gesperrt ({_owner_l})", source=source_label)
                   return
               combined = " ".join([
                   full_name.lower(),
                   " ".join(repo.get("topics", [])),
                   (repo.get("description") or "").lower()
               ])
-              if any(kw in combined for kw in EXCLUDE_KEYWORDS):
+              _kw_hit = next((kw for kw in EXCLUDE_KEYWORDS if kw in combined), None)
+              if _kw_hit:
+                  if full_name.lower() not in _TRACE:
+                      _trace(full_name, "1-Suche", f"Ausschluss-Stichwort '{_kw_hit}'", source=source_label)
                   return
               # Whitelist/Allowlist-Repos direkt ausschließen
-              if any(kw in combined for kw in WHITELIST_REPO_KEYWORDS):
+              _wl_hit = next((kw for kw in WHITELIST_REPO_KEYWORDS if kw in combined), None)
+              if _wl_hit:
+                  if full_name.lower() not in _TRACE:
+                      _trace(full_name, "1-Suche", f"Whitelist-Stichwort '{_wl_hit}'", source=source_label)
                   return
+              _trace(full_name, "2-Kandidat", "", source=source_label,
+                     pushed=(repo.get("pushed_at") or "")[:10], stars=repo.get("stargazers_count", 0))
               existing = candidate_repos.get(full_name, {})
               sources = set(existing.get("sources", []))
               sources.add(source_label)
@@ -1772,7 +1876,10 @@ jobs:
                   # duerfen nicht gleichzeitig als Reject im Auto-Feed-State
                   # stehen. Das bereinigt u.a. timgerstel/suspicious_IPs, das
                   # direkt ueber honeypot_monitor.yml verarbeitet wird.
-                  _known_rejects_pruned = existing_rejected & set(KNOWN_REPOS)
+                  # FIX KNOWN-REVIVAL: wiederbelebte Repos ebenfalls aus alten
+                  # Rejects holen, sonst blieben sie ueber rejected_repos gesperrt.
+                  _known_rejects_pruned = (existing_rejected & set(KNOWN_REPOS)) | {
+                      _r for _r in existing_rejected if _r.lower() in _REVIVED_KNOWN_LOWER}
                   for _kr in _known_rejects_pruned:
                       existing_rejected.discard(_kr)
                       existing_rejected_meta.pop(_kr, None)
@@ -2432,6 +2539,29 @@ jobs:
 
           candidate_repos = {}
 
+          # FIX KNOWN-REVIVAL: wiederbelebte Repos direkt als Kandidaten
+          # aufnehmen (Tag "revival:"), statt darauf zu hoffen, dass eine
+          # Suche sie zufaellig trifft. Sie bekommen in der Eval-Auswahl
+          # einen eigenen Vorrang-Pool (siehe Pool R unten).
+          for _rv in sorted(set(TEST_REPOS) if TEST_MODE else _REVIVED_KNOWN):
+              _rv_meta = gh_api(f"/repos/{_rv}")
+              if TEST_MODE:
+                  if not (isinstance(_rv_meta, dict) and _rv_meta.get("full_name")):
+                      print(f"TESTMODUS: {_rv} – Repo nicht gefunden")
+                      continue
+                  # Frueh-Ausschluesse von add_repo_candidate() (KNOWN_REPOS,
+                  # Owner-Sperre, Stichwoerter) werden im Test sichtbar gemeldet.
+                  _before = len(candidate_repos)
+                  add_repo_candidate(candidate_repos, _rv_meta, f"revival:test")
+                  if len(candidate_repos) == _before:
+                      print(f"TESTMODUS: {_rv} – wuerde schon vor der Bewertung aussortiert "
+                            f"(KNOWN_REPOS, gesperrter Owner oder Ausschluss-Stichwort)")
+                  continue
+              if isinstance(_rv_meta, dict) and _rv_meta.get("full_name"):
+                  add_repo_candidate(candidate_repos, _rv_meta, f"revival:{_rv}")
+                  print(f"KNOWN-REVIVAL: {_rv} als Kandidat aufgenommen "
+                        f"(Push {(_rv_meta.get('pushed_at') or '')[:10]})")
+
           # ── NETSHIELD AFD v6: Discovery-Graph parallel + SQLite-Cache ──
           # Core-GitHub-API-Aufrufe (README/Repo-Metadaten) laufen mit 6 Workern.
           # Die Search-API selbst bleibt bewusst separat/rate-limit-schonend.
@@ -2620,7 +2750,11 @@ jobs:
           _TOPIC_CHUNK_COUNT = 2
           _topic_chunk_idx = _iso_week % _TOPIC_CHUNK_COUNT
           _topic_chunk = SEARCH_TOPICS[_topic_chunk_idx::_TOPIC_CHUNK_COUNT]
-          _topic_sort = "updated" if (_iso_week % 2 == 0) else "created"
+          # FIX MORE-FEEDS (2026-11-29): Sortierung von der Chunk-Paritaet
+          # entkoppelt - vorher wurde Chunk 1 immer nach "updated" und Chunk 2
+          # immer nach "created" durchsucht, d.h. jede Haelfte sah nur eine
+          # der beiden Sichtweisen.
+          _topic_sort = "updated" if ((_iso_week // _TOPIC_CHUNK_COUNT) % 2 == 0) else "created"
           print(f"Topic-Rotation: Lauf #{_iso_week}, Chunk {_topic_chunk_idx+1}/{_TOPIC_CHUNK_COUNT} "
                 f"({len(_topic_chunk)} von {len(SEARCH_TOPICS)} Topics), sort={_topic_sort}")
 
@@ -2797,7 +2931,7 @@ jobs:
           TRUSTED_OWNER_LIMIT = 45
           TRUSTED_OWNER_REPO_LIMIT = 50
           _trusted_owners = []
-          for _known_repo in sorted(KNOWN_REPOS):
+          for _known_repo in sorted(KNOWN_SEED_REPOS):
               if "/" not in _known_repo:
                   continue
               _owner = _known_repo.split("/", 1)[0]
@@ -3296,7 +3430,7 @@ jobs:
                   result["content_preview"] = result["content"][:200].replace("\n", " ").strip()
               return result
 
-          if existing_feeds:
+          if existing_feeds and not TEST_MODE:
               _set_live("Bestehende Feeds refreshen", "Download/SQLite-Cache-Pruefung", 0, len(existing_feeds))
               with _live_lock:
                   _live_state["refresh_started"] = 0
@@ -3469,9 +3603,10 @@ jobs:
           # Bestand wird alle 2 Wochen einmal komplett abgedeckt, spart aber
           # in jedem einzelnen Lauf ca. die Haelfte dieser Phase.
           _all_scan_repos = list(_repos_to_scan.items())
-          _scan_chunk_idx = _iso_week % 2
-          _repos_to_scan = dict(_all_scan_repos[_scan_chunk_idx::2])
-          print(f"Extra-File-Scan-Rotation: Lauf #{_iso_week}, Chunk {_scan_chunk_idx+1}/2 "
+          _SCAN_CHUNK_COUNT = 2
+          _scan_chunk_idx = _iso_week % _SCAN_CHUNK_COUNT
+          _repos_to_scan = dict(_all_scan_repos[_scan_chunk_idx::_SCAN_CHUNK_COUNT])
+          print(f"Extra-File-Scan-Rotation: Lauf #{_iso_week}, Chunk {_scan_chunk_idx+1}/{_SCAN_CHUNK_COUNT} "
                 f"({len(_repos_to_scan)} von {len(_all_scan_repos)} bekannten Repos)")
 
           # Alle bereits registrierten URLs sammeln (Duplikat-Schutz)
@@ -3810,11 +3945,19 @@ jobs:
           )
           _all_items = []
           for k, v in _all_items_raw:
+              # TEST-MODE: Testkandidaten an allen Vorfiltern vorbei direkt
+              # in die Bewertung - dort werden die echten Gruende geloggt.
+              if TEST_MODE:
+                  if any(s.startswith("revival:") for s in v.get("sources", [])):
+                      _all_items.append((k, v))
+                  continue
               name_lc = (v.get("full_name") or v.get("gl_path") or "").lower()
               # Hard-Reject: greift unabhaengig vom Reputation-Score
+              _tr_name = v.get("full_name") or v.get("gl_path") or k
               if any(pat in name_lc for pat in _HARD_REJECT_NAME_PATTERNS):
                   _hard_reject_count += 1
                   _tool_filtered_count += 1
+                  _trace(_tr_name, "3-Vorfilter", "Hard-Reject (Name, z.B. awesome-)")
                   continue
               # FIX EVAL-BUDGET: Bereits rejected/known/approved Repos VOR der
               # Pool-Bildung rausfiltern. Frueher belegten sie Eval-Slots und
@@ -3829,6 +3972,13 @@ jobs:
                       or _full in rejected_repos
                       or k in existing_repo_set or _full in existing_repo_set):
                   _skipped_known_pre += 1
+                  if k in existing_repo_set or _full in existing_repo_set:
+                      _trace(_tr_name, "3-Vorfilter", "schon als Feed registriert")
+                  else:
+                      _rm = rejected_meta.get(_full) or rejected_meta.get(_reject_key) or {}
+                      _trace(_tr_name, "3-Vorfilter",
+                             f"frueher abgelehnt: {_rm.get('reason', 'ohne Grund/KNOWN')}"
+                             + (f" ({_rm.get('rejected_at')})" if _rm.get('rejected_at') else ""))
                   continue
               # FIX EVAL-SLOTS (29.11.2026): Zwei Vorfilter fuer ALLE Pools.
               # Report 26.11.: 277 Eval-Slots, 0 angenommene Repos. 111 davon
@@ -3841,6 +3991,7 @@ jobs:
               if (any(kw in _desc_pre for kw in _DI_LIBRARY_KEYWORDS)
                       and not has_feed_evidence(v)):
                   _di_filtered_pre += 1
+                  _trace(_tr_name, "3-Vorfilter", "DI-/IoC-Bibliothek")
                   continue
               # 2) Alters-Vorfilter: dieselbe Regel wie Kriterium 1 in
               # _evaluate_one (Push max. 30 Tage), nur ohne API-Calls und
@@ -3855,6 +4006,7 @@ jobs:
                       _age_pre = None
                   if _age_pre is not None and _age_pre > 30:
                       _old_filtered_pre += 1
+                      _trace(_tr_name, "3-Vorfilter", f"Repo seit {_age_pre} Tagen ohne Push (max. 30)")
                       continue
               # Reputation-Pool-Kandidaten umgehen die Punkte-Heuristik
               # (aber Hard-Reject oben hat schon gegriffen, falls relevant).
@@ -3869,6 +4021,7 @@ jobs:
               # Awesome/GitLab/Fresh: Tool-Filter aktiv
               if _looks_like_tool_not_list(v):
                   _tool_filtered_count += 1
+                  _trace(_tr_name, "3-Vorfilter", "sieht aus wie Werkzeug/Bibliothek (Tool-Heuristik)")
                   continue
               _all_items.append((k, v))
           print(f"Tool-Filter: {_tool_filtered_count} mutmassliche Tools/Libraries "
@@ -3881,6 +4034,13 @@ jobs:
 
           _picked_keys = set()
           _sorted_candidates = []
+
+          # Pool R (FIX KNOWN-REVIVAL): wiederbelebte KNOWN_REPOS immer zuerst.
+          # Es sind nur wenige; sie waren schon einmal gute Quellen.
+          for k, v in _all_items:
+              if any(s.startswith("revival:") for s in v.get("sources", [])):
+                  _sorted_candidates.append((k, v))
+                  _picked_keys.add(k)
 
           # Pool 0: Code-Search-Treffer (code:-Tag). Hoechste Prioritaet, weil
           # diese Kandidaten aus filename:-Queries stammen und damit per
@@ -4030,6 +4190,17 @@ jobs:
               f"{', dynamisch gekappt wegen Zeitbudget' if _dynamic_cap_applied else ''})"
           )
 
+          # REKORDER: Pruefplatz-Vergabe festhalten.
+          _tr_picked = {k for k, _v in _sorted_candidates}
+          for k, v in _all_items:
+              _tr_name = v.get("full_name") or v.get("gl_path") or k
+              if k in _tr_picked:
+                  _trace(_tr_name, "4-Pruefplatz", "Pruefplatz erhalten")
+              else:
+                  _trace(_tr_name, "4-Pruefplatz",
+                         "kein Pruefplatz (Zeit-/Budgetgrenze)" if _dynamic_cap_applied
+                         else "kein Pruefplatz (Quote der Quelle voll)")
+
           _eval_lock = _threading.Lock()
 
           def _evaluate_one(args):
@@ -4049,12 +4220,21 @@ jobs:
 
               # Für GitLab: rejected_repos nutzt "gitlab:namespace/project"-Keys
               _reject_key = f"gitlab:{_gl_path}" if _platform == "gitlab" else full_name
-              if _reject_key in rejected_repos:
-                  return None
-              if full_name in rejected_repos:
-                  return None
-              if full_name in existing_repo_set:
-                  return None
+              # TEST-MODE: alte Rejects/Bekannt-Status im Test ignorieren und
+              # nur melden - sonst sieht man nie den heutigen Bewertungsgrund.
+              if TEST_MODE:
+                  if _reject_key in rejected_repos or full_name in rejected_repos:
+                      print(f"TESTMODUS: {full_name} steht in rejected_repos "
+                            f"(Grund: {rejected_meta.get(full_name, {}).get('reason', 'unbekannt')}) - wird trotzdem bewertet")
+                  if full_name in existing_repo_set:
+                      print(f"TESTMODUS: {full_name} ist bereits als Feed registriert - wird trotzdem bewertet")
+              else:
+                  if _reject_key in rejected_repos:
+                      return None
+                  if full_name in rejected_repos:
+                      return None
+                  if full_name in existing_repo_set:
+                      return None
 
               _log_lines = [f"\nBewerte [{_platform.upper()}]: {full_name}"]
 
@@ -4915,6 +5095,75 @@ jobs:
                       f_name_suffix=_stem, metrics=_ef,
                   )
 
+          # ── REKORDER: Bewertung eintragen, Trace-Datei + Report-Abschnitt ──
+          _tr_evaluated = set()
+          for _e in evaluation_log:
+              _r = _e.get("repo") or ""
+              if not _r:
+                  continue
+              _tr_evaluated.add(_r.lower())
+              _trace(_r, "5-Bewertung",
+                     ("ANGENOMMEN" if _e.get("result") == "APPROVED" else "abgelehnt: ")
+                     + ("" if _e.get("result") == "APPROVED" else str(_e.get("reason", ""))))
+          for k, v in _sorted_candidates:
+              _tr_name = v.get("full_name") or v.get("gl_path") or k
+              if _tr_name.lower() not in _tr_evaluated and _TRACE.get(_tr_name.lower(), {}).get("stage") == "4-Pruefplatz":
+                  _trace(_tr_name, "5-Bewertung", "nicht bewertet (Zeit abgelaufen oder bekannt)")
+
+          _TRACE_REPORT_LINES = []
+          try:
+              import gzip as _gzip
+              os.makedirs(".trace", exist_ok=True)
+              with _gzip.open(".trace/afd_trace.jsonl.gz", "wt", encoding="utf-8") as _tf:
+                  for _te in sorted(_TRACE.values(), key=lambda x: (x.get("stage", ""), x.get("repo", "").lower())):
+                      _tf.write(json.dumps(_te, ensure_ascii=False) + "\n")
+              # Laufzeit je Phase
+              _ph_end = time.time()
+              _TRACE_REPORT_LINES += ["\n---", "## ⏱️ Laufzeit je Phase\n",
+                                      "| Phase | Dauer |", "|---|---:|"]
+              for _i, (_pn, _ps) in enumerate(_PHASES):
+                  _pe = _PHASES[_i + 1][1] if _i + 1 < len(_PHASES) else _ph_end
+                  if _pe - _ps >= 5:
+                      _TRACE_REPORT_LINES.append(f"| {_pn} | {(_pe - _ps) / 60:.1f} min |")
+              # Trichter: wo bleiben die Repos haengen, und warum (Top-Gruende)
+              from collections import Counter as _Counter
+              _stage_cnt = _Counter(e.get("stage", "?") for e in _TRACE.values())
+              _TRACE_REPORT_LINES += ["\n## 🔎 Trichter (Rekorder)\n",
+                                      "Jedes gesehene Repo endet in genau einer Stufe. Komplette Liste: "
+                                      "Actions-Artifact **afd-trace** (`afd_trace.jsonl.gz`, 30 Tage).\n",
+                                      "| Stufe | Repos |", "|---|---:|"]
+              for _st in sorted(_stage_cnt):
+                  _TRACE_REPORT_LINES.append(f"| {_st} | {_stage_cnt[_st]:,} |")
+              _TRACE_REPORT_LINES += ["\n**Haeufigste Gruende je Stufe**\n",
+                                      "| Stufe | Grund | Anzahl |", "|---|---|---:|"]
+              for _st in sorted(_stage_cnt):
+                  _rc = _Counter(re.sub(r"\d+", "N", e.get("reason", "") or "-")
+                                 for e in _TRACE.values() if e.get("stage") == _st)
+                  for _rs, _rn in _rc.most_common(6):
+                      _TRACE_REPORT_LINES.append(f"| {_st} | {_rs[:90]} | {_rn:,} |")
+              print(f"REKORDER: {len(_TRACE):,} Repos aufgezeichnet -> .trace/afd_trace.jsonl.gz")
+          except Exception as _tre:
+              print(f"WARN REKORDER: {_tre}")
+
+          # TEST-MODE: Ergebnis ausgeben und OHNE Report/Registry beenden.
+          if TEST_MODE:
+              print("\n" + "=" * 70 + "\nTESTMODUS – ERGEBNIS (nichts gespeichert)\n" + "=" * 70)
+              _tested = {r.lower() for r in TEST_REPOS}
+              for _e in evaluation_log:
+                  if (_e.get("repo") or "").lower() in _tested:
+                      print(f"  {_e.get('result', '?'):10} {_e.get('repo')}: {_e.get('reason', '')}")
+              for _fd in approved_feeds.values():
+                  if ((_fd.get("repo") or "").lower() in _tested
+                          and _fd.get("name") not in existing_feeds):
+                      print(f"  ANGENOMMEN {_fd.get('repo')}: Feed {_fd.get('name')} "
+                            f"({_fd.get('ip_count', 0):,} IPs, Overlap {_fd.get('overlap_pct', '?')}%)")
+              _seen = {(_e.get('repo') or '').lower() for _e in evaluation_log} | {
+                  (_fd.get('repo') or '').lower() for _fd in approved_feeds.values()}
+              for _r in TEST_REPOS:
+                  if _r.lower() not in _seen:
+                      print(f"  NICHT BEWERTET {_r}: siehe TESTMODUS-Meldungen oben")
+              sys.exit(0)
+
           # ── Schritt 6: KEIN seen_db-Ingest mehr ─────────────────────────
           # FIX AFD-ROLE-SPLIT 02.09.2026:
           # all_new_ips/all_known_ips werden fuer Discovery-/Validierungsstatistik
@@ -5184,6 +5433,7 @@ jobs:
 
           lines.append(f"\n---\n*Generiert: {now_str}*")
 
+          lines += _TRACE_REPORT_LINES
           write_text_atomic("reports/auto_feed_discovery_report.md", "\n".join(lines))
           print("reports/auto_feed_discovery_report.md geschrieben")
 
@@ -5332,3 +5582,15 @@ jobs:
         with:
           path: .cache/auto_feed_discovery
           key: netshield-auto-feed-sqlite-v1-${{ runner.os }}-${{ github.run_id }}
+
+      # REKORDER (2026-11-29): komplette Aufzeichnung aller Repos und Gruende
+      # als Download unter Actions -> Lauf -> Artifacts "afd-trace". Nicht im
+      # Repo (Groesse), 30 Tage aufbewahrt. Auch bei Testlaeufen vorhanden.
+      - name: Rekorder-Aufzeichnung hochladen
+        if: always() && steps.idempotency.outputs.already_ran != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: afd-trace
+          path: .trace/afd_trace.jsonl.gz
+          retention-days: 30
+          if-no-files-found: ignore
