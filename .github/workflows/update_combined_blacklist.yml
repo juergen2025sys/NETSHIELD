@@ -3067,8 +3067,20 @@ jobs:
           #   - fail-open: fehlt/kaputt die Datei → leeres Set, Build laeuft normal.
           #   - selbstheilend: taut der Feed wieder auf (neue IPs → days_unchanged
           #     faellt auf 0 im Monitor), verschwindet er automatisch aus dem Set.
+          #
+          # UPDATE (2026-11-29, Nutzerwunsch "tote Feeds auch aus der Comb"):
+          # Quarantaene gilt jetzt fuer ALLE SOURCES-Feeds, nicht nur HQ.
+          # Grund: eingefrorene non-HQ-Feeds setzen "last" zwar nicht allein,
+          # halten aber today_count und damit den Confidence-Score kuenstlich
+          # hoch (Beispiel ffraud_confirmed, 25 Tage eingefroren). Zusaetzlich
+          # landen vom Monitor als tot gemeldete Feeds (dead_feeds) in der
+          # Quarantaene - wirkungsgleich, aber im Report als "bitte aus SOURCES
+          # entfernen" sichtbar. Die Workflow-Datei selbst kann ein Workflow
+          # nicht aendern (GITHUB_TOKEN darf .github/workflows nicht schreiben),
+          # das Entfernen bleibt daher ein manueller Schritt.
           QUARANTINE_THRESHOLD_DAYS = 21
           _QUARANTINE = set()
+          _QUARANTINE_REASONS = {}
           try:
               with open("state/feed_health_status.json", encoding="utf-8") as _hf:
                   _hs = json.load(_hf)
@@ -3080,11 +3092,18 @@ jobs:
                       _days = int(_sf.get("days_unchanged", 0))
                   except (TypeError, ValueError):
                       _days = 0
-                  if _name in HIGH_QUALITY and _days >= QUARANTINE_THRESHOLD_DAYS:
+                  if _name in SOURCES and _days >= QUARANTINE_THRESHOLD_DAYS:
                       _QUARANTINE.add(_name)
+                      _QUARANTINE_REASONS[_name] = f"eingefroren seit {_days} Tagen"
+              for _df in _hs.get("dead_feeds", []) or []:
+                  _name = _df.get("name") if isinstance(_df, dict) else _df
+                  if isinstance(_name, str) and _name in SOURCES:
+                      _QUARANTINE.add(_name)
+                      _QUARANTINE_REASONS.setdefault(_name, "tot (Monitor: wiederholt nicht erreichbar)")
               if _QUARANTINE:
-                  print(f"STALE-QUARANTINE: {len(_QUARANTINE)} eingefrorene(r) HQ-Feed(s) "
-                        f"zaehlen heute NICHT als frische Bestaetigung: {sorted(_QUARANTINE)}")
+                  print(f"STALE-QUARANTINE: {len(_QUARANTINE)} eingefrorene/tote Feed(s) "
+                        f"zaehlen heute NICHT als frische Bestaetigung: "
+                        + ", ".join(f"{n} ({_QUARANTINE_REASONS.get(n, '')})" for n in sorted(_QUARANTINE)))
           except (FileNotFoundError, ValueError, OSError) as _qe:
               print(f"STALE-QUARANTINE: state/feed_health_status.json nicht lesbar ({_qe}) – "
                     f"keine Quarantaene angewendet (fail-open)")
@@ -5383,6 +5402,20 @@ jobs:
           _report_parts.append(f"- Stufe 1 (combined): **{len(sorted_ips)}** IPs\n")
           _report_parts.append(f"- Stufe 2 (active, 30T + Conf≥65): **{len(active_ips)}** IPs | herausgefiltert: {active_skipped_old} zu alt, {active_skipped_score} Score<65\n")
           _report_parts.append(f"- Abgelaufen & entfernt: **{len(expired)}**\n\n")
+          # UPDATE (2026-11-29): Quarantaene-Feeds sichtbar machen. Sie zaehlen
+          # bereits automatisch nicht mehr; aus SOURCES entfernen kann sie nur
+          # ein Mensch (Workflow-Dateien sind fuer GITHUB_TOKEN schreibgeschuetzt).
+          if _QUARANTINE:
+              _report_parts.append(
+                  "## ⚠️ Quarantaene – bitte von Hand aus SOURCES entfernen\n\n"
+                  f"Diese Feeds sind eingefroren (≥{QUARANTINE_THRESHOLD_DAYS} Tage unveraendert) "
+                  "oder tot. Ihre Treffer zaehlen automatisch nicht mehr. Taut ein Feed "
+                  "wieder auf, zaehlt er von selbst wieder.\n\n"
+                  "| Feed | Grund | URL |\n|---|---|---|\n")
+              for _qn in sorted(_QUARANTINE):
+                  _qurl = SOURCES.get(_qn, ("",))[0]
+                  _report_parts.append(f"| `{_qn}` | {_QUARANTINE_REASONS.get(_qn, '')} | {_qurl} |\n")
+              _report_parts.append("\n")
           _report_parts.append("## Feed-Statistik\n\n| Feed | IPs |\n|---|---:|\n")
           for name, count in feed_stats:
               hq_mark = " ⭐" if name in HIGH_QUALITY else ""
