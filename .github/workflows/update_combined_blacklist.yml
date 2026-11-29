@@ -526,6 +526,7 @@ jobs:
               resolve_github_moved_url,
               validate_auto_feeds,
               is_bot_detector_feed_name,
+              compute_mirror_families, count_feed_families,
               SqliteSeenDB,
               IPV4_RE, CIDR_RE, TIMESTAMP_RE,
           )
@@ -3207,6 +3208,26 @@ jobs:
           print(f"  [UPD-DIAG] SQLite-Tagesmatrix: {_upd_total:,} IPs / "
                 f"{_run_hit_rows:,} IP-Feed-Treffer; grosses Python-Dict entfaellt")
 
+          # FIX MIRROR-FAMILY (2026-11-29, Nutzerwunsch): Die Aufnahme-
+          # Warteliste verlangte "2 Feeds", zaehlte aber nur Feed-NAMEN.
+          # Spiegel derselben Liste (ultimate_hosts_ips0 + kraloveckey-Kopie,
+          # myip_ms + kraloveckey_myip/myip_full, sky-poppy all/cidr_agg/
+          # stale/recent, firehol_level4-Kopien ...) bestaetigten sich so
+          # selbst: z. B. 93 % von ultimate_hosts landeten in NETSHIELD.
+          # Jetzt zaehlen Feeds mit >= 95 % gleichen IPs als EINE Quelle.
+          # Alle Feeds bleiben erhalten; nur die Selbstbestaetigung entfaellt.
+          # Fehler hier duerfen den Lauf nicht stoppen -> alte Zaehlung.
+          _mf_t0 = _time.monotonic()
+          try:
+              _MIRROR_FAMILY, _MIRROR_GROUPS = compute_mirror_families(_run_conn)
+          except Exception as _mf_ex:
+              print(f"  ⚠️ Spiegel-Erkennung fehlgeschlagen ({_mf_ex}) - zaehle Feed-Namen wie bisher")
+              _MIRROR_FAMILY, _MIRROR_GROUPS = {}, []
+          print(f"  Spiegel-Erkennung: {len(_MIRROR_GROUPS)} Familien mit "
+                f"{len(_MIRROR_FAMILY)} Feeds ({_time.monotonic() - _mf_t0:.1f}s)")
+          for _mf_g in _MIRROR_GROUPS:
+              print("    - " + " = ".join(_mf_g))
+
           _upd_loop_t0 = _time.monotonic()
           _upd_last_report = _upd_loop_t0
           _upd_processed = 0
@@ -3997,7 +4018,8 @@ jobs:
           _aufn_feed_updates = []
           _cutoff_wartend = (now - timedelta(days=AUFNAHME_WARTEN_TAGE)).strftime("%Y-%m-%d")
           _aufn_kandidaten = {}
-          for _ak_ip, _ak_feeds_json, _ak_hq_raw in db.select_aufnahme_kandidaten():
+          for _ak_ip, _ak_feeds_json, _ak_hq_raw in db.select_aufnahme_kandidaten(
+                  mirror_feeds=set(_MIRROR_FAMILY)):
               _ak_hq = coerce_bool(_ak_hq_raw)
               try:
                   _ak_feeds = json.loads(_ak_feeds_json) if _ak_feeds_json else []
@@ -4151,7 +4173,7 @@ jobs:
                   # Validierung anwendet (FP-Rate <5%, HQ-Overlap >=20% oder >=50,
                   # Format-Qualitaet >=30%, Repo-Aktualitaet <=30 Tage, Groesse
                   # 100-500k IPs).
-                      if not (len(feeds) >= 2
+                      if not (count_feed_families(feeds, _MIRROR_FAMILY) >= 2
                               or _aufnahme_hq
                               or "auto_feed_discovery" in feeds):
                           # FIX AUFNAHME-CROSS-DAY-V2: vor dem endgueltigen
@@ -4165,7 +4187,7 @@ jobs:
                           # Kreuzbestaetigung, deren Datenbank-Upload noch nicht
                           # quittiert ist. Ihr Nachweis darf beim Wiederanlauf
                           # nicht an der 7-Tage-Grenze verloren gehen.
-                          _aufn_schon_bestaetigt = len(_wartend_eintrag) >= 2
+                          _aufn_schon_bestaetigt = count_feed_families(_wartend_eintrag, _MIRROR_FAMILY) >= 2
                           for _f in feeds:
                               _wartend_eintrag[_f] = now_day
                           if not _aufn_schon_bestaetigt:
@@ -4173,7 +4195,7 @@ jobs:
                                   _f: _d for _f, _d in _wartend_eintrag.items()
                                   if _d >= _cutoff_wartend
                               }
-                          if len(_wartend_eintrag) >= 2:
+                          if count_feed_families(_wartend_eintrag, _MIRROR_FAMILY) >= 2:
                               # Kreuzbestaetigt! IP bleibt drin, mit dem vollen
                               # bekannten Feed-Verlauf (nicht nur den heutigen).
                               # Nach dem Scan speichern: auch der naechste Lauf muss
@@ -4825,7 +4847,7 @@ jobs:
               _aufn_cutoff_final = (now - timedelta(days=AUFNAHME_WARTEN_TAGE)).strftime("%Y-%m-%d")
               _aufn_before = len(_aufnahme_wartend)
               _aufnahme_wartend = {
-                  _ip: (_feeds if len(_feeds) >= 2 else {
+                  _ip: (_feeds if count_feed_families(_feeds, _MIRROR_FAMILY) >= 2 else {
                       _f: _d for _f, _d in _feeds.items() if _d >= _aufn_cutoff_final})
                   for _ip, _feeds in _aufnahme_wartend.items()
               }
@@ -5401,7 +5423,10 @@ jobs:
           _report_parts.append(f"- Feeds gesamt: **{len(SOURCES) + len(LOCAL_FEEDS)}** (davon {len(LOCAL_FEEDS)} lokale Sub-Workflow-Feeds)\n")
           _report_parts.append(f"- Stufe 1 (combined): **{len(sorted_ips)}** IPs\n")
           _report_parts.append(f"- Stufe 2 (active, 30T + Conf≥65): **{len(active_ips)}** IPs | herausgefiltert: {active_skipped_old} zu alt, {active_skipped_score} Score<65\n")
-          _report_parts.append(f"- Abgelaufen & entfernt: **{len(expired)}**\n\n")
+          _report_parts.append(f"- Abgelaufen & entfernt: **{len(expired)}**\n")
+          _report_parts.append(f"- Spiegel-Familien (zaehlen als 1 Quelle): **{len(_MIRROR_GROUPS)}**"
+                               + ("".join(f"\n  - {' = '.join(f'`{x}`' for x in _g)}" for _g in _MIRROR_GROUPS))
+                               + "\n\n")
           # UPDATE (2026-11-29): Quarantaene-Feeds sichtbar machen. Sie zaehlen
           # bereits automatisch nicht mehr; aus SOURCES entfernen kann sie nur
           # ein Mensch (Workflow-Dateien sind fuer GITHUB_TOKEN schreibgeschuetzt).
