@@ -3683,6 +3683,12 @@ jobs:
           _tool_filtered_count = 0
           _hard_reject_count   = 0
           _skipped_known_pre   = 0
+          _di_filtered_pre     = 0
+          _old_filtered_pre    = 0
+          _DI_LIBRARY_KEYWORDS = (
+              "dependency injection", "inversion of control", "ioc container",
+              "di container", "service locator",
+          )
           _all_items = []
           for k, v in _all_items_raw:
               name_lc = (v.get("full_name") or v.get("gl_path") or "").lower()
@@ -3705,6 +3711,32 @@ jobs:
                       or k in existing_repo_set or _full in existing_repo_set):
                   _skipped_known_pre += 1
                   continue
+              # FIX EVAL-SLOTS (29.11.2026): Zwei Vorfilter fuer ALLE Pools.
+              # Report 26.11.: 277 Eval-Slots, 0 angenommene Repos. 111 davon
+              # scheiterten an "Zu alt", obwohl das Push-Datum schon aus der
+              # Suche bekannt war, und hochbewertete DI-/IoC-Bibliotheken
+              # (InversifyJS, awilix, typedi, PHP-DI ...) umgingen ueber
+              # _rep_score >= 20 den Tool-Filter ("ioc"-Topic-Suche).
+              # 1) DI-/IoC-Bibliotheken: Beschreibung eindeutig, keine Feed-Spur.
+              _desc_pre = (v.get("description") or "").lower()
+              if (any(kw in _desc_pre for kw in _DI_LIBRARY_KEYWORDS)
+                      and not has_feed_evidence(v)):
+                  _di_filtered_pre += 1
+                  continue
+              # 2) Alters-Vorfilter: dieselbe Regel wie Kriterium 1 in
+              # _evaluate_one (Push max. 30 Tage), nur ohne API-Calls und
+              # ohne Eval-Slot. Fehlt das Datum (Code-Search), bleibt der
+              # Kandidat drin und wird wie bisher in _evaluate_one geprueft.
+              _pushed_pre = v.get("pushed", "") or ""
+              if _pushed_pre:
+                  try:
+                      _age_pre = (now - datetime.strptime(
+                          _pushed_pre[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
+                  except Exception:
+                      _age_pre = None
+                  if _age_pre is not None and _age_pre > 30:
+                      _old_filtered_pre += 1
+                      continue
               # Reputation-Pool-Kandidaten umgehen die Punkte-Heuristik
               # (aber Hard-Reject oben hat schon gegriffen, falls relevant).
               # NEU: Code-Search-Treffer (code:) umgehen den Tool-Filter ebenfalls
@@ -3725,6 +3757,8 @@ jobs:
                 f"von {len(_all_items_raw)} Kandidaten, Rest: {len(_all_items)}")
           print(f"Pre-Filter bekannt/rejected/approved: {_skipped_known_pre} Repos "
                 f"uebersprungen (Eval-Budget bleibt fuer frische Kandidaten frei)")
+          print(f"Vorfilter: {_old_filtered_pre} Repos mit Push > 30 Tage und "
+                f"{_di_filtered_pre} DI-/IoC-Bibliotheken ohne Eval-Slot aussortiert")
 
           _picked_keys = set()
           _sorted_candidates = []
@@ -4924,6 +4958,8 @@ jobs:
           lines.append(f"| davon Awesome-Lists | **{_awesome_found}** |")
           lines.append(f"| Tools/Libraries vor Eval gefiltert | **{_tool_filtered_count}** |")
           lines.append(f"| davon Hard-Reject (awesome-Liste etc.) | **{_hard_reject_count}** |")
+          lines.append(f"| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **{_old_filtered_pre}** |")
+          lines.append(f"| Vorfilter: DI-/IoC-Bibliotheken | **{_di_filtered_pre}** |")
           lines.append(f"| EVAL-Kandidaten (nach Stratifizierung) | **{len(_sorted_candidates)}** |")
           lines.append(f"| davon bereits rejected (übersprungen) | **{_skipped_already_rejected}** |")
           lines.append(f"| davon bereits approved (übersprungen) | **{_skipped_already_approved}** |")
