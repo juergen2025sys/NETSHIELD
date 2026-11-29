@@ -1188,11 +1188,15 @@ jobs:
           # Removed 2026-10-10: ashleykleynhans_abuseipdb, spydi_high_confidence
           # (unchanged IP sets), abuseipdb_tmiland, edanwong, fortigate_azure
           # (persistent fetch failures). Historical IPs follow normal expiry.
+          # Removed 2026-11-29: ffraud_confirmed (FFraud-com/ip-fraud-database,
+          # confirmed-abusive.csv) - Quelle seit 2026-11-03 eingefroren
+          # (Stale-Feed-Report: ~964.000 IPs, 25 Tage unveraendert). Der Feed
+          # hielt die IPs kuenstlich "heute gesehen" in der Combined-Liste.
+          # Historische IPs laufen normal ab. Der FFraud-Parser in
+          # netshield_common bleibt fuer Discovery/Tests erhalten.
           SOURCES = {
               # Zusaetzliche Feeds (2026-09-24): zunaechst non-HQ.
               "sky_poppy_recent":          ("https://raw.githubusercontent.com/sky-poppy/fwfeed/main/blocklist_honeypot_ip4_aged_less_than_90days.txt", False),
-              # Nur Score >= 90, mindestens 2 Bestaetigungen und konkrete Angriffskategorien.
-              "ffraud_confirmed":         ("https://raw.githubusercontent.com/FFraud-com/ip-fraud-database/main/threat-ips/confirmed-abusive.csv", False),
               # NEU (2026-11-27): DShield/SANS ISC Tages-Quellen. Rohdaten sind
               # ungefiltert ("THIS IS NOT A BLOCKLIST"); parse_feed_entries()
               # uebernimmt nur IPs, die von mindestens 10 verschiedenen Sensoren
