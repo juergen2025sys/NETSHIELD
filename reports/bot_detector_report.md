@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-11-29 06:49 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-11-29 06:51 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -30,11 +30,11 @@
 | ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 546 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 956 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,356 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,306 |
 | ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 785 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 619 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 638 |
 | ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 527 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 296 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 322 |
 | ✅ `ercindedeoglu_proxies` | 54,967 |
 | ✅ `ercindedeoglu_proxies_socks4` | 18,974 |
 | ✅ `ercindedeoglu_proxies_socks5` | 20,600 |
@@ -69,4 +69,4 @@
 > Diese 44 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-11-29 06:49 CET (Europe/Berlin)*
+*Generiert: 2026-11-29 06:51 CET (Europe/Berlin)*
