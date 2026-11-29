@@ -104,6 +104,7 @@ class CombinedFixTests(unittest.TestCase):
         env = dict(
             db=db, now=now, now_day=day, datetime=datetime, timedelta=timedelta,
             json=json, sys=sys, _time=time, coerce_bool=nc.coerce_bool,
+            count_feed_families=nc.count_feed_families, _MIRROR_FAMILY={},
             AUFNAHME_WARTEN_TAGE=7, WATCHLIST_DAILY_CAP=2000,
             _aufnahme_wartend=waiting, _aufnahme_wartend_dirty=waiting_dirty,
             _active_expired_last=active if active is not None else {}, _active_expired_last_dirty=False,
@@ -463,7 +464,8 @@ python3() {
                    now=datetime.strptime(day, "%Y-%m-%d").replace(tzinfo=timezone.utc),
                    now_stamp=day, timedelta=timedelta, AUFNAHME_WARTEN_TAGE=7,
                    AUFNAHME_WARTEN_SICHERHEITSGRENZE=limit,
-                   write_json_atomic=nc.write_json_atomic, aufnahme_cross_bestaetigt=0)
+                   write_json_atomic=nc.write_json_atomic, aufnahme_cross_bestaetigt=0,
+                   count_feed_families=nc.count_feed_families, _MIRROR_FAMILY={})
         code = workflow_section("if _aufnahme_wartend:", "# ── seen_db speichern")
         with contextlib.redirect_stdout(io.StringIO()):
             exec(compile(code, str(WORKFLOW), "exec"), env)
