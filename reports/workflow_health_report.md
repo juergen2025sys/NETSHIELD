@@ -1,16 +1,22 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-11-29 09:41 CET (Europe/Berlin)
+**Aktualisiert:** 2026-11-29 17:14 CET (Europe/Berlin)
 
-**Workflows:** 36 | ✅ 36 OK | ⚠️ 0 Warnung | ❌ 0 Fehler
+**Workflows:** 36 | ✅ 35 OK | ⚠️ 1 Warnung | ❌ 0 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `6b27bc4502ddefb5adcd7b2e13aa2ab51430ada0`
+✅ Commit: `17d09f4bff5ffcf55139b36ebe502c53a69e1764`
 
 500 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
 Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garantiert keine vollstaendige Fehlerfreiheit.
+
+## ⚠️ Warnungen
+
+| Datei | Check | Detail |
+|---|---|---|
+| `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(2x) – moeglicherweise Copy-Paste-Artefakt |
 
 ## 🏥 Production Health
 
@@ -23,7 +29,7 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Workflow | Status | Fehler | Warnungen | Cron |
 |---|---|---|---|---|
 | `asn_drop.yml` | ✅ OK | 0 | 0 | `15 4 * * *`, `15 6 * * *` |
-| `auto_feed_discovery.yml` | ✅ OK | 0 | 0 | `37 4 * * 0`, `23 7 * * 0`, `47 11 * * 0` |
+| `auto_feed_discovery.yml` | ⚠️ | 0 | 1 | `37 4 * * 0`, `23 7 * * 0`, `47 11 * * 0` |
 | `auto_feed_refresh.yml` | ✅ OK | 0 | 0 | `15 2 * * *` |
 | `codeql.yml` | ✅ OK | 0 | 0 | `0 3 * * 0` |
 | `cve_to_ip_mapper.yml` | ✅ OK | 0 | 0 | `0 4 * * *` |
@@ -60,4 +66,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-11-29 09:41 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
+*Generiert: 2026-11-29 17:14 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
