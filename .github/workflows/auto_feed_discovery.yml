@@ -138,7 +138,9 @@ jobs:
           # Proxy-/Bot-Listen (is_bot_detector_feed_name) veralten deutlich
           # schneller (wechselnde Heim-IPs) und haben eine eigene Grenze.
           MAX_FEED_FILE_DAYS       = 21
-          MAX_PROXY_FEED_FILE_DAYS = 10
+          # Proxy-Listen werden typischerweise taeglich/stuendlich neu gebaut;
+          # eine Woche ohne Update heisst praktisch "tot" (29.11.2026: 5 statt 10).
+          MAX_PROXY_FEED_FILE_DAYS = 5
           # Tote Feeds (Download-Fehler oder 0 IPs) nach so vielen
           # Wochenlaeufen in Folge entfernen (vorher 3 = drei Wochen).
           MAX_CONSECUTIVE_FAILS    = 2
@@ -1337,7 +1339,16 @@ jobs:
 
               profile = _content_profile(text, source_url)
               result["profile"] = profile
-              if hq_ref_ready:
+              # FIX PROXY-DISCOVERY: Extra-Dateien mit Proxy-Namen ueber
+              # _proxy_gate() statt HQ-Overlap pruefen (siehe dort).
+              if PROXY_REF_READY and _is_proxy_candidate("", path):
+                  _pg_ok, _pg_reason, _pg_ov, _pg_pct = _proxy_gate(ips)
+                  result["overlap"] = _pg_ov
+                  result["overlap_pct"] = _pg_pct
+                  if not _pg_ok:
+                      result["reason"] = _pg_reason
+                      return result
+              elif hq_ref_ready:
                   overlap = len(ips & hq_ref_ips)
                   overlap_pct = overlap / count if count else 0.0
                   result["overlap"] = overlap
@@ -1958,6 +1969,89 @@ jobs:
               print("reports/auto_feed_discovery_report.md geschrieben (Fehler-Report)")
               sys.exit(1)
 
+          # ── FIX PROXY-DISCOVERY (2026-11-29, Nutzerwunsch "auto feed soll
+          # die Proxys finden"): Offene Proxy-Listen ueberlappen strukturell
+          # kaum mit den HQ-Angreifer-Referenzen und scheiterten deshalb immer
+          # am 20%-HQ-Overlap-Gate. Fuer Proxy-Dateien gilt ein eigener
+          # Pruefmodus:
+          #   - Referenz = bereits bekannte Proxys (proxy/offene_proxies.txt +
+          #     bot_detector_blacklist_ipv4.txt aus dem Repo-Checkout).
+          #     Mind. 10 % oder 100 IPs Ueberschneidung belegen, dass es eine
+          #     echte Proxy-Liste ist; ueber 95 % = reiner Spiegel (kein Nutzen).
+          #   - CDN-Schutz: Rohe Port-Scans listen massenhaft Cloudflare-IPs
+          #     (Port 80/8080) als "Proxy". Test 29.11.: 7 grosse Listen mit je
+          #     15.000+ Google/MS/Cloudflare-IPs. Mehr als 3 % Cloudflare -> Reject.
+          #   - Angenommene Proxy-Feeds landen wie bisher ueber
+          #     is_bot_detector_feed_name() im Bot-Detector, NICHT im Combined.
+          #   - Alter max. MAX_PROXY_FEED_FILE_DAYS (siehe oben).
+          _PROXY_FILE_RE = re.compile(r"prox|socks", re.I)
+
+          def _is_proxy_candidate(name="", path=""):
+              _n, _p = name or "", path or ""
+              return (bool(_PROXY_FILE_RE.search(f"{_n} {_p}"))
+                      and is_bot_detector_feed_name(_n, _p))
+
+          proxy_ref_ips = set()
+          for _pf in ("proxy/offene_proxies.txt", "bot_detector_blacklist_ipv4.txt"):
+              try:
+                  with open(_pf, encoding="utf-8", errors="replace") as _ph:
+                      proxy_ref_ips.update(extract_ips(_ph.read(), _pf))
+              except OSError as _pe:
+                  print(f"WARN: Proxy-Referenz {_pf} nicht lesbar: {_pe}")
+          PROXY_REF_READY = len(proxy_ref_ips) >= 1000
+          PROXY_MIN_REF_OVERLAP_PCT = 0.10
+          PROXY_MIN_REF_OVERLAP_ABS = 100
+          PROXY_HARD_MIN_OVERLAP_PCT = 0.05
+          PROXY_MAX_REF_OVERLAP_PCT = 0.95
+          PROXY_MAX_CDN_SHARE       = 0.03
+          print(f"Proxy-Referenz: {len(proxy_ref_ips):,} IPs "
+                f"({'bereit' if PROXY_REF_READY else 'zu klein - Proxy-Modus aus'})")
+
+          # Offizielle Cloudflare-IPv4-Bereiche (cloudflare.com/ips-v4).
+          _CDN_GUARD_NETS = [ipaddress.ip_network(_n) for _n in (
+              "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22",
+              "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18",
+              "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22",
+              "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
+              "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
+          )]
+
+          def _cdn_share(ips, sample_size=2000):
+              import random as _random
+              _lst = list(ips)
+              if not _lst:
+                  return 0.0
+              if len(_lst) > sample_size:
+                  _lst = _random.Random(42).sample(_lst, sample_size)
+              _hits = 0
+              for _ip in _lst:
+                  try:
+                      _a = ipaddress.ip_address(_ip.split("/")[0])
+                  except ValueError:
+                      continue
+                  if any(_a in _net for _net in _CDN_GUARD_NETS):
+                      _hits += 1
+              return _hits / len(_lst)
+
+          def _proxy_gate(ips):
+              """(ok, grund, overlap, overlap_pct) fuer Proxy-Dateien."""
+              _cnt = len(ips)
+              _cdn = _cdn_share(ips)
+              if _cdn > PROXY_MAX_CDN_SHARE:
+                  return (False, f"Proxy-Rohscan: {_cdn:.1%} Cloudflare-IPs (max. 3%)", 0, 0.0)
+              _ov = len(ips & proxy_ref_ips)
+              _pct = _ov / _cnt if _cnt else 0.0
+              # Harte Untergrenze 5 %: Simulation 29.11. - afr0700 (22.871
+              # "ProxyIP"-Cloudserver, keine offenen Proxys) haette mit 0,7 %
+              # nur ueber die 100-IP-Regel bestanden.
+              if (_pct < PROXY_HARD_MIN_OVERLAP_PCT
+                      or (_pct < PROXY_MIN_REF_OVERLAP_PCT and _ov < PROXY_MIN_REF_OVERLAP_ABS)):
+                  return (False, f"Proxy-Overlap zu gering: {_pct:.1%} / {_ov} IPs "
+                                 f"(min. 10% oder 100 IPs bei mind. 5%)", _ov, _pct)
+              if _pct > PROXY_MAX_REF_OVERLAP_PCT:
+                  return (False, f"Proxy-Spiegel: {_pct:.1%} schon bekannt (max. 95%)", _ov, _pct)
+              return (True, "OK", _ov, _pct)
+
           _set_live("GitHub Discovery", "Topics und Code-Suche")
           # ── Schritt 3: GitHub-Suche nach neuen Feeds ──────────────────────
           SEARCH_TOPICS = [
@@ -2000,6 +2094,10 @@ jobs:
               "cryptominer", "xmrig", "rat", "webshell", "backdoor",
               "doh-blocklist", "proxy-list", "vpn-blocklist", "tor-blocklist",
               "anonymous-proxy", "open-proxy",
+              # FIX PROXY-DISCOVERY (2026-11-29): taeglich aktualisierte
+              # Free-Proxy-Listen. Laufen ueber den Proxy-Pruefmodus
+              # (_proxy_gate) und landen im Bot-Detector, nicht im Combined.
+              "free-proxy-list", "socks5-proxy", "http-proxy-list", "proxy-list-daily",
               # Infrastruktur / Angriffstypen
               "osint", "cti", "siem", "soc", "edr",
               "reconnaissance", "lateral-movement", "exfiltration",
@@ -4414,7 +4512,19 @@ jobs:
                           "platform": _platform}
 
               # Kriterium 4: Overlap mit HQ-Feeds (min. 20% oder 50 IPs, max. 95%)
-              if hq_ref_ready:
+              # FIX PROXY-DISCOVERY: Proxy-Dateien nutzen stattdessen _proxy_gate().
+              _proxy_mode = (PROXY_REF_READY
+                             and _is_proxy_candidate(full_name, best_file.get("path", "")))
+              if _proxy_mode:
+                  _pg_ok, _pg_reason, overlap, overlap_pct = _proxy_gate(ips)
+                  if not _pg_ok:
+                      _log_lines.append(f"  ❌ {_pg_reason}")
+                      return {"action": "reject", "repo": _reject_key,
+                              "reason": _pg_reason, "logs": _log_lines,
+                              "platform": _platform}
+                  _log_lines.append(f"  ✅ Proxy-Modus: {overlap_pct:.1%} ({overlap} IPs) "
+                                    f"mit bekannten Proxys, Cloudflare-Anteil ok")
+              elif hq_ref_ready:
                   overlap     = len(ips & hq_ref_ips)
                   overlap_pct = overlap / len(ips) if ips else 0
                   if overlap_pct < 0.20 and overlap < 50:
