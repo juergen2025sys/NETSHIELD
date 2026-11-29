@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2026-11-29 10:23 CET (Europe/Berlin)
+Lauf: 2026-11-29 13:49 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -9,7 +9,7 @@ Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WAT
 | Liste | Anzahl |
 |---|---:|
 | Watchlist (30-Tage-Pfad) | 16766 |
-| Active (180-Tage-Pfad) | 4586796 |
+| Active (180-Tage-Pfad) | 4586715 |
 
 ## Live-Fortschritt (heute + nächste Tage)
 
@@ -95,21 +95,20 @@ _61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: 📈 +46,152 (Anstieg) (jetzt 11,347,987 IPs)
-- Seit Zyklus-Start (2026-11-21): 📈 +75,777 (Anstieg)
-- Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 1,068,419 neue IPs hinzugekommen (davon 964,642 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 93 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 104,732 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 5,197,869 (Summe 5 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
+- Seit letztem Lauf: 📈 +37,061 (Anstieg) (jetzt 11,385,048 IPs)
+- Seit Zyklus-Start (2026-11-21): 📈 +112,838 (Anstieg)
+- Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 1,101,783 neue IPs hinzugekommen (davon 963,757 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 64 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 105,069 CIDR-Aggregate)
+- Neue IPs (Summe letzter Läufe): 5,259,560 (Summe 5 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
 - Entfernte IPs (abgelaufen): heute 30,027 | gestern 110,934 (Kalendertag, aus Ablauf-Ledgern)
   - davon Watchlist/30 Tage: heute 2,000 | gestern 2,000
   - davon Active/180 Tage: heute 28,027 | gestern 108,934
-- Netto-Wachstum (~24h): 📈 +49,575 (~24h)
-- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2026-11-28T08:13 bis 2026-11-29T07:54 UTC
+- Netto-Wachstum (~24h): 📈 +68,459 (~24h)
+- Erfolgsquote letzte 16 combined-Läufe: 15/15 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt) | 1 sonstige, Zeitraum 2026-11-28T12:24 bis 2026-11-29T12:38 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
 | Zeitpunkt | seen_db gesamt | Watchlist-Liste | Active-Liste | Rückfälle |
 |---|---:|---:|---:|---:|
-| 2026-11-25 20:40 CET (Europe/Berlin) | 11,292,015 | 17920 | 4394833 | 0 |
 | 2026-11-26 01:16 CET (Europe/Berlin) | 11,296,988 | 17920 | 4394771 | 0 |
 | 2026-11-26 04:51 CET (Europe/Berlin) | 11,277,998 | 17756 | 4423227 | 0 |
 | 2026-11-26 09:52 CET (Europe/Berlin) | 11,277,998 | 17756 | 4423227 | 0 |
@@ -129,3 +128,4 @@ _61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-11-29 02:15 CET (Europe/Berlin) | 11,301,835 | 16767 | 4586859 | 0 |
 | 2026-11-29 03:45 CET (Europe/Berlin) | 11,301,835 | 16767 | 4586859 | 0 |
 | 2026-11-29 10:23 CET (Europe/Berlin) | 11,347,987 | 16766 | 4586796 | 0 |
+| 2026-11-29 13:49 CET (Europe/Berlin) | 11,385,048 | 16766 | 4586715 | 0 |
