@@ -95,6 +95,14 @@ jobs:
           # muss mit dem Consumer in update_combined_blacklist.yml
           # uebereinstimmen.
           MAX_FALLBACK_AGE_SECONDS = 6 * 3600
+          # FIX STALE-AUTOFEED (2026-11-29): Inhalts-Fingerabdruck je Feed.
+          # Liefert ein Feed seit STALE_FROZEN_DAYS exakt dieselbe IP-Menge,
+          # ist er eingefroren (Quelle tot, Datei bleibt liegen). Seine
+          # Treffer gehen dann NICHT mehr in den Snapshot (status
+          # 'stale_frozen', entries=0) - Combined importiert nur status='ok'.
+          # Selbstheilend: aendert sich der Inhalt, zaehlt er sofort wieder.
+          # Die Registry selbst bleibt Aufgabe von auto_feed_discovery.yml.
+          STALE_FROZEN_DAYS = 14
 
           load_whitelist()
           load_fp_set()
@@ -136,7 +144,7 @@ jobs:
           new.execute("PRAGMA temp_store=FILE")
           new.execute("CREATE TABLE hits(entry TEXT NOT NULL, feed TEXT NOT NULL, PRIMARY KEY(entry,feed)) WITHOUT ROWID")
           new.execute("CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL) WITHOUT ROWID")
-          new.execute("CREATE TABLE feed_stats(feed TEXT PRIMARY KEY, entries INTEGER NOT NULL, status TEXT NOT NULL, last_success_epoch INTEGER) WITHOUT ROWID")
+          new.execute("CREATE TABLE feed_stats(feed TEXT PRIMARY KEY, entries INTEGER NOT NULL, status TEXT NOT NULL, last_success_epoch INTEGER, fp TEXT, fp_since_epoch INTEGER) WITHOUT ROWID")
 
           prev_attached = False
           prev_generated_epoch = 0
@@ -169,6 +177,23 @@ jobs:
               except Exception as e:
                   print(f"WARN: vorheriger Snapshot nicht nutzbar: {e}")
 
+          # Fingerabdruecke des vorherigen Snapshots (fehlt bei altem Schema
+          # -> leeres Dict, alle Feeds starten mit "seit jetzt").
+          prev_fp = {}
+          if prev_attached:
+              try:
+                  _cols = {r[1] for r in new.execute("PRAGMA prev.table_info(feed_stats)")}
+                  if {"fp", "fp_since_epoch"} <= _cols:
+                      for _f, _fp, _since in new.execute(
+                              "SELECT feed, fp, fp_since_epoch FROM prev.feed_stats"):
+                          if _fp:
+                              prev_fp[_f] = (_fp, _since)
+              except sqlite3.Error as e:
+                  print(f"WARN: Fingerabdruecke des vorherigen Snapshots nicht lesbar: {e}")
+
+          def _fingerprint(entries):
+              return hashlib.sha256("\n".join(sorted(entries)).encode()).hexdigest()[:16]
+
           def fetch_one(feed):
               name, url = feed["name"], feed["url"]
               text = fetch_url(url, timeout=22, retries=2, user_agent="NETSHIELD/3.0")
@@ -198,6 +223,7 @@ jobs:
           ok_feeds = 0
           fallback_feeds = 0
           failed_without_fallback = []
+          stale_frozen = []
           data_epochs = []
           fallback_cutoff_epoch = int(time.time()) - MAX_FALLBACK_AGE_SECONDS
           for f in selected:
@@ -205,10 +231,27 @@ jobs:
               entries, status, fetched_epoch = results.get(
                   name, (None, "missing_result", None))
               if entries is not None:
+                  _fp = _fingerprint(entries)
+                  _prev = prev_fp.get(name)
+                  try:
+                      _since = (int(_prev[1]) if (_prev and _prev[0] == _fp and _prev[1])
+                                else int(time.time()))
+                  except (TypeError, ValueError):
+                      _since = int(time.time())
+                  _frozen_days = max(0, int(time.time()) - _since) // 86400
+                  if _frozen_days >= STALE_FROZEN_DAYS:
+                      new.execute(
+                          "INSERT OR REPLACE INTO feed_stats(feed,entries,status,last_success_epoch,fp,fp_since_epoch) VALUES (?,?,?,?,?,?)",
+                          (name, 0, "stale_frozen", fetched_epoch, _fp, _since),
+                      )
+                      stale_frozen.append((name, _frozen_days, len(entries)))
+                      print(f"STALE {name}: Inhalt seit {_frozen_days} Tagen unveraendert "
+                            f"({len(entries):,} Eintraege) - nicht im Snapshot")
+                      continue
                   new.executemany("INSERT OR IGNORE INTO hits(entry,feed) VALUES (?,?)", ((e, name) for e in entries))
                   new.execute(
-                      "INSERT OR REPLACE INTO feed_stats(feed,entries,status,last_success_epoch) VALUES (?,?,?,?)",
-                      (name, len(entries), "ok", fetched_epoch),
+                      "INSERT OR REPLACE INTO feed_stats(feed,entries,status,last_success_epoch,fp,fp_since_epoch) VALUES (?,?,?,?,?,?)",
+                      (name, len(entries), "ok", fetched_epoch, _fp, _since),
                   )
                   if fetched_epoch:
                       data_epochs.append(fetched_epoch)
@@ -286,11 +329,20 @@ jobs:
                       (name, 0, status, None),
                   )
 
+          # Fingerabdruck bei Fehlern/Fallbacks weitertragen, damit ein
+          # einzelner Ausfall die "unveraendert seit"-Uhr nicht zuruecksetzt.
+          for _n, (_fp, _since) in prev_fp.items():
+              new.execute(
+                  "UPDATE feed_stats SET fp=?, fp_since_epoch=? WHERE feed=? AND fp IS NULL",
+                  (_fp, _since, _n),
+              )
           new.commit()
           hit_count = new.execute("SELECT COUNT(*) FROM hits").fetchone()[0]
           unique_count = new.execute("SELECT COUNT(DISTINCT entry) FROM hits").fetchone()[0]
           active_feed_count = new.execute("SELECT COUNT(DISTINCT feed) FROM hits").fetchone()[0]
-          success_ratio = ok_feeds / max(1, len(selected))
+          # Eingefrorene Feeds wurden erfolgreich geladen, nur bewusst nicht
+          # uebernommen - sie zaehlen fuer die Erfolgsquote als erreichbar.
+          success_ratio = (ok_feeds + len(stale_frozen)) / max(1, len(selected))
 
           if unique_count < MIN_UNIQUE:
               raise RuntimeError(f"Leerungsschutz: nur {unique_count:,} eindeutige Eintraege (<{MIN_UNIQUE:,})")
@@ -401,6 +453,7 @@ jobs:
               f"| Erfolgreich frisch geladen | {ok_feeds:,} |",
               f"| Aus vorherigem Snapshot erhalten | {fallback_feeds:,} |",
               f"| Ohne Daten/Fallback | {len(failed_without_fallback):,} |",
+              f"| Eingefroren (≥{STALE_FROZEN_DAYS} Tage unveraendert, nicht uebernommen) | {len(stale_frozen):,} |",
               f"| Proxy/Bot/Scanner ausgeschlossen | {len(proxy_excluded):,} |",
               f"| I-BlockList ausgeschlossen | {len(iblock_excluded):,} |",
               f"| Feed-Treffer (IP/CIDR × Feed) | {hit_count:,} |",
@@ -413,6 +466,16 @@ jobs:
           ]
           if failed_without_fallback:
               lines += ["## Feeds ohne aktuelle oder vorherige Daten", "", ", ".join(f"`{x}`" for x in sorted(failed_without_fallback)), ""]
+          if stale_frozen:
+              lines += [
+                  f"## ⚠️ Eingefrorene Auto-Feeds (≥{STALE_FROZEN_DAYS} Tage identischer Inhalt)", "",
+                  "Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. "
+                  "Ihre Treffer gehen nicht mehr in Combined ein; aendert sich der Inhalt, "
+                  "zaehlen sie automatisch wieder. Entfernt werden sie von Auto Feed Discovery.", "",
+                  "| Feed | Tage unveraendert | Eintraege |", "|---|---:|---:|",
+              ]
+              lines += [f"| `{n}` | {d} | {c:,} |" for n, d, c in sorted(stale_frozen, key=lambda x: -x[1])]
+              lines += [""]
           write_text_atomic(REPORT, "\n".join(lines))
           print(f"Snapshot fertig: {unique_count:,} unique / {hit_count:,} Hits / {active_feed_count} Feeds")
           PY

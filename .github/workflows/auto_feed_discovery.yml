@@ -127,7 +127,26 @@ jobs:
               write_json_atomic, write_text_atomic,
               fetch_url, safe_urlopen, check_local_feed_age,
               IPV4_RE, CIDR_RE, TIMESTAMP_RE,
+              is_bot_detector_feed_name,
           )
+
+          # FIX STALE-AUTOFEED (2026-11-29): Maximales Alter der IP-DATEI
+          # (nicht des Repo-Pushes). Vorher ueberall 30 Tage - eingefrorene
+          # Proxy-Listen (ErcinDedeoglu 23d, dinoz0rg 13d) und tote Dateien
+          # blieben dadurch wochenlang in der Registry. Gilt fuer Aufnahme
+          # UND Refresh gleich, sonst Annahme/Entfernung im Wochenwechsel.
+          # Proxy-/Bot-Listen (is_bot_detector_feed_name) veralten deutlich
+          # schneller (wechselnde Heim-IPs) und haben eine eigene Grenze.
+          MAX_FEED_FILE_DAYS       = 21
+          MAX_PROXY_FEED_FILE_DAYS = 10
+          # Tote Feeds (Download-Fehler oder 0 IPs) nach so vielen
+          # Wochenlaeufen in Folge entfernen (vorher 3 = drei Wochen).
+          MAX_CONSECUTIVE_FAILS    = 2
+
+          def _max_file_days(name="", path=""):
+              return (MAX_PROXY_FEED_FILE_DAYS
+                      if is_bot_detector_feed_name(name or "", path or "")
+                      else MAX_FEED_FILE_DAYS)
 
           # Init: Whitelist + FP-Set laden
           load_whitelist()
@@ -3207,14 +3226,15 @@ jobs:
                   approved_feeds[_name]["consecutive_fails"] = _fails
                   approved_feeds[_name]["last_checked"] = now_day
                   print(f"  REFRESH {_name}: FAIL ({_fails}. Versuch)")
-                  if _fails >= 3:
+                  if _fails >= MAX_CONSECUTIVE_FAILS:
                       del approved_feeds[_name]
                       removed_stale.append(_name)
-                      print(f"  REFRESH {_name}: 3x in Folge fehlgeschlagen – entfernt")
+                      print(f"  REFRESH {_name}: {_fails}x in Folge fehlgeschlagen – entfernt")
                   continue
 
               _file_days = _r["file_days"]
-              if _file_days is not None and _file_days > 30:
+              if (_file_days is not None
+                      and _file_days > _max_file_days(_name, _feed.get("file", ""))):
                   _repo = _feed.get("repo", "")
                   del approved_feeds[_name]
                   removed_aged.append(f"{_name} ({_file_days}d)")
@@ -3243,10 +3263,10 @@ jobs:
                         f"({_fails}. Versuch{_age_str}) – Format-Problem?")
                   if _preview:
                       print(f"    Inhalt-Vorschau: {_preview[:150]}")
-                  if _fails >= 3:
+                  if _fails >= MAX_CONSECUTIVE_FAILS:
                       del approved_feeds[_name]
                       removed_stale.append(_name)
-                      print(f"  REFRESH {_name}: 3x 0 IPs – entfernt")
+                      print(f"  REFRESH {_name}: {_fails}x 0 IPs – entfernt")
                   continue
 
               approved_feeds[_name]["consecutive_fails"] = 0
@@ -3266,7 +3286,8 @@ jobs:
           if removed_stale:
               print(f"\nAls tot entfernt: {len(removed_stale)} Feeds: {', '.join(removed_stale)}")
           if removed_aged:
-              print(f"Als stale entfernt (Datei >30d): {len(removed_aged)} Feeds: {', '.join(removed_aged)}")
+              print(f"Als stale entfernt (Datei >{MAX_FEED_FILE_DAYS}d, Proxy >{MAX_PROXY_FEED_FILE_DAYS}d): "
+                    f"{len(removed_aged)} Feeds: {', '.join(removed_aged)}")
 
           # FIX AUTO-DEDUP-EXISTING (2026-08-03, datei-genau, Positions-Fix
           # 2026-08-03b): Automatische Bereinigung bereits registrierter
@@ -3471,9 +3492,9 @@ jobs:
                               _nf_file_days = (now - _nf_dt).days
                           except Exception:
                               pass
-                  if _nf_file_days > 30:
+                  if _nf_file_days > _max_file_days("", _nf.get("path", "")):
                       print(f"    ⏭ {_nf['path']}: IP-Datei {_nf_file_days}d alt "
-                            f"(>30) – uebersprungen")
+                            f"(>{_max_file_days('', _nf.get('path', ''))}) – uebersprungen")
                       continue
 
                   _nf_size = int(_nf.get("size", 0) or 0)
@@ -4294,7 +4315,8 @@ jobs:
                           except Exception:
                               pass
 
-              if file_days_old is not None and file_days_old > 30:
+              if (file_days_old is not None
+                      and file_days_old > _max_file_days(full_name, best_file.get("path", ""))):
                   _log_lines.append(f"  ❌ IP-Datei veraltet: {file_days_old} Tage "
                                     f"(Repo-Push frisch, aber Blocklist stale)")
                   return {"action": "reject", "repo": _reject_key,
@@ -4562,7 +4584,7 @@ jobs:
                       _ef_file_days = (now - _ef_dt).days
                   except Exception:
                       pass
-                  if _ef_file_days > 30:
+                  if _ef_file_days > _max_file_days("", _ef.get("path", "")):
                       _log_lines.append(
                           f"  ⚠ Extra-Datei veraltet ({_ef_file_days}d): {_ef['path']}"
                       )
@@ -4891,7 +4913,7 @@ jobs:
               if r.startswith("Zu alt:"):
                   return "Repo zu alt (>30d)"
               if r.startswith("IP-Datei"):
-                  return "IP-Datei veraltet (>30d)"
+                  return f"IP-Datei veraltet (>{MAX_FEED_FILE_DAYS}d, Proxy >{MAX_PROXY_FEED_FILE_DAYS}d)"
               # FIX REASON-MISMATCH (2026-07-31): War exakter Vergleich
               # (r == "Keine IP-Datei"), matchte aber nie den tatsaechlichen
               # Grund "Keine IP-Datei (Name/Inhalt)" aus _evaluate_one
