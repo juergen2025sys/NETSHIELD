@@ -1197,6 +1197,15 @@ jobs:
           SOURCES = {
               # Zusaetzliche Feeds (2026-09-24): zunaechst non-HQ.
               "sky_poppy_recent":          ("https://raw.githubusercontent.com/sky-poppy/fwfeed/main/blocklist_honeypot_ip4_aged_less_than_90days.txt", False),
+              # NEU (2026-11-29, weltweite Feed-Suche): beide non-HQ.
+              # USTC-Blacklist (Uni Hefei, taeglich 00:00 UTC). Enthaelt auch
+              # Netze und IPv6 - parse_feed_entries uebernimmt nur Einzel-IPv4.
+              # Test: ~12.000 Eintraege, ~960 auf der Firewall neu, 0 Steam-Relays.
+              "ustc_blacklist":            ("https://raw.githubusercontent.com/yvesyc/USTC-ip-blacklist/main/ip_blacklist.txt", False),
+              # C2IntelFeeds 30 Tage, Ordner "unverified" (Censys-C2-Erkennung,
+              # mehrmals taeglich). Ergaenzt c2_iplist (nur verifizierte, HQ).
+              # Test: ~16.600 IPs, ~1.800 neu, 0 Freigaben/Steam-Relays.
+              "c2intel_unverified_30d":    ("https://raw.githubusercontent.com/drb-ra/C2IntelFeeds/master/feeds/unverified/IPC2s-30day.csv", False),
               # NEU (2026-11-27): DShield/SANS ISC Tages-Quellen. Rohdaten sind
               # ungefiltert ("THIS IS NOT A BLOCKLIST"); parse_feed_entries()
               # uebernimmt nur IPs, die von mindestens 10 verschiedenen Sensoren
