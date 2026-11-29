@@ -1479,6 +1479,8 @@ jobs:
               result["reason"] = "OK"
               return result
 
+          _CODE_HIT_FILES = {}  # repo (lower) -> Dateinamen der Code-Search-Treffer
+
           def add_repo_candidate(candidate_repos, repo, source_label):
               if not repo:
                   return
@@ -3096,6 +3098,11 @@ jobs:
                       for item in data.get("items", []):
                           repo = item.get("repository")
                           add_repo_candidate(candidate_repos, repo, f"code:{query}")
+                          # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
+                          # damit nur echte Feed-Dateien Vorrang bekommen.
+                          _fn = (repo or {}).get("full_name") or ""
+                          if _fn and item.get("name"):
+                              _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
                   # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
                   # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
                   # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
@@ -3888,13 +3895,17 @@ jobs:
           # AFD v5: 40 Slots fuer Discovery-Graph reserviert. Gesamtbudget bleibt
           # 500, damit die groessere Suchbreite nicht automatisch mehr Laufzeit
           # erzwingt. Reputation leicht reduziert; Code/Awesome/GitLab/Fresh bleiben.
-          EVAL_BUDGET   = 500   # 80+160+40+120+40+60
+          # FIX AWESOME-QUOTA (2026-11-29, Rekorder Lauf 46289854285): 119
+          # Awesome-Plaetze, 0 Treffer, meist ohne Listen-Hinweis - waehrend
+          # 627 Topic-Repos MIT Hinweis keinen Platz bekamen. 80 Plaetze
+          # wandern von Awesome in den Fresh-Pool (Summe bleibt 500).
+          EVAL_BUDGET   = 500   # 80+160+40+40+40+140
           QUOTA_CODE    = 80
           QUOTA_REP     = 160
           QUOTA_GRAPH   = 40
-          QUOTA_AWESOME = 120
+          QUOTA_AWESOME = 40
           QUOTA_GITLAB  = 40
-          QUOTA_FRESH   = 60
+          QUOTA_FRESH   = 140
 
           def _is_awesome(meta):
               return any(s.startswith("awesome:") for s in meta.get("sources", []))
@@ -3935,8 +3946,24 @@ jobs:
               r"drop|edl|ipsum|crowdsec|fail2ban|opnsense|pfsense|mikrotik|fortigate|"
               r"suspicious|bad)(?:$|[^a-z])", re.I)
 
+          # FIX CODE-HIT-NAME (2026-11-29, Rekorder Lauf 46289854285): Die
+          # Query '"c2" "ip" extension:csv' lieferte 74 Elektronik-Stuecklisten
+          # (Kondensator C2, Schutzart IP), die ohne Push-Datum am Alters-
+          # Vorfilter vorbeikamen und als Code-Treffer automatisch Vorrang
+          # hatten. Code-Treffer zaehlen jetzt nur noch, wenn der getroffene
+          # Dateiname selbst nach Feed aussieht.
+          def _code_file_signal(meta):
+              _fn = (meta.get("full_name") or "").lower()
+              for _f in _CODE_HIT_FILES.get(_fn, ()):
+                  _stem = re.sub(r"\.(?:txt|csv|tsv|list|lst|json|ipset|netset|gz)$", "", _f, flags=re.I)
+                  if FEED_NAME_RE.search(_f) or _LIST_SIGNAL_RE.search(_stem.replace("_", " ").replace("-", " ")):
+                      return 1
+              return 0
+
           def _list_signal(meta):
-              if _is_code(meta) or any(str(s).startswith("revival:") for s in meta.get("sources", [])):
+              if any(str(s).startswith("revival:") for s in meta.get("sources", [])):
+                  return 1
+              if _is_code(meta) and _code_file_signal(meta):
                   return 1
               try:
                   if has_feed_evidence(meta):
@@ -4077,9 +4104,13 @@ jobs:
           # mit Abstand hoechste Trefferquote fuer "IP-Datei vorhanden". Wird
           # ZUERST gezogen, sortiert nach Pushed-Datum (frischere zuerst),
           # damit sie nicht im Stars-Ranking der anderen Pools untergehen.
+          # FIX CODE-HIT-NAME: nur Treffer mit Listen-Hinweis bekommen hier einen
+          # Platz; die uebrigen konkurrieren normal in Reputation/Fresh, freie
+          # Code-Plaetze wandern wie bisher in den Fresh-Pool.
           _code_pool = [
               (k, v) for k, v in _all_items
               if _is_code(v) and not _is_gitlab(v) and not _is_awesome(v)
+              and _list_signal(v)
           ]
           _code_pool.sort(key=lambda x: _pushed_key(x[1]), reverse=True)
           _code_added = 0
