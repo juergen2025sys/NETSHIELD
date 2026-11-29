@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-11-29 02:02 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-11-29 03:26 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,233,038** |
-| Neu (heute) | **+22** |
-| Entfernt | **-28** |
+| Gesamt IPs | **1,233,251** |
+| Neu (heute) | **+472,443** |
+| Entfernt | **-472,230** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 44 |
@@ -24,17 +24,17 @@
 | ✅ `openprx_prx_sd_signatures` | 146,372 |
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,438 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
-| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,830 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,839 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,658 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 620 |
+| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,824 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,205 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,974 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 564 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 956 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,000 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 576 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 579 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 489 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 290 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 975 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 592 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 588 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 510 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 292 |
 | ✅ `ercindedeoglu_proxies` | 54,967 |
 | ✅ `ercindedeoglu_proxies_socks4` | 18,974 |
 | ✅ `ercindedeoglu_proxies_socks5` | 20,600 |
@@ -54,8 +54,8 @@
 | ✅ `dinoz0rg_proxy_list_socks5` | 94,865 |
 | ✅ `ian_lusule_proxies` | 3,103 |
 | ✅ `ian_lusule_proxies_socks5` | 1,758 |
-| ✅ `configserverapps_service_blocklists_attacks_bots` | 2,669 |
-| ✅ `configserverapps_service_blocklists_botscout_30d` | 3,037 |
+| ✅ `configserverapps_service_blocklists_attacks_bots` | 1,514 |
+| ✅ `configserverapps_service_blocklists_botscout_30d` | 3,073 |
 | ✅ `mitchellkrogza_nginx_ultimate_bad_bot_blocker` | 10,640 |
 | ✅ `hookzof_socks5_list` | 5,184 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,796 |
@@ -69,4 +69,4 @@
 > Diese 44 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-11-29 02:02 CET (Europe/Berlin)*
+*Generiert: 2026-11-29 03:26 CET (Europe/Berlin)*
