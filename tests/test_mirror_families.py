@@ -39,12 +39,20 @@ class MirrorFamilyTests(unittest.TestCase):
 
     def test_teilmenge_mit_genug_groesse_zaehlt_mit(self):
         alle = _ips(0, 8000)
-        conn = _matrix({"all": alle, "stale": alle[:5000], "recent": alle[5000:]})
+        conn = _matrix({"anb_all": alle, "anb_stale": alle[:5000], "anb_recent": alle[5000:]})
         fam, _ = compute_mirror_families(conn, table="hits")
-        self.assertEqual(fam["stale"], fam["all"])
-        self.assertEqual(fam["recent"], fam["all"])
+        self.assertEqual(fam["anb_stale"], fam["anb_all"])
+        self.assertEqual(fam["anb_recent"], fam["anb_all"])
         # recent und stale sind disjunkt, aber ueber "all" transitiv eine Quelle
-        self.assertEqual(count_feed_families(["recent", "stale", "all"], fam), 1)
+        self.assertEqual(count_feed_families(["anb_recent", "anb_stale", "anb_all"], fam), 1)
+
+    def test_fremde_teillisten_einer_sammelliste_bleiben_getrennt(self):
+        sammel = _ips(0, 10000)
+        conn = _matrix({"sammel_liste": sammel, "blocklist_de": sammel[:4000],
+                        "abuseipdb_7d": sammel[4000:8000]})
+        fam, groups = compute_mirror_families(conn, table="hits")
+        self.assertEqual(groups, [])
+        self.assertEqual(count_feed_families(["blocklist_de", "abuseipdb_7d", "sammel_liste"], fam), 3)
 
     def test_kleiner_feed_im_riesen_aggregator_bleibt_eigenstaendig(self):
         gross = _ips(0, 40000)
