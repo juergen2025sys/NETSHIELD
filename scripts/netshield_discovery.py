@@ -5,7 +5,10 @@ from urllib.parse import unquote, urlsplit
 
 BOTNET_QUERIES = (
     'botnet blocklist extension:txt',
-    '"c2" "ip" extension:csv',
+    # 29.11.2026: '"c2" "ip" extension:csv' traf Elektronik-Stuecklisten
+    # (Kondensator C2, Schutzart IP). botnet_cc + ip:port ist das
+    # ThreatFox-CSV-Format und damit eindeutig.
+    '"botnet_cc" "ip:port" extension:csv',
     '"mirai" "blocklist" extension:txt',
     '"infected" "ips" extension:txt',
     '"command-and-control" "feed" filename:README.md',
