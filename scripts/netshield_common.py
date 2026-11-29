@@ -818,8 +818,21 @@ def compute_mirror_families(conn, table="temp.run_feed_hits", sample_suffix="7",
             x = parent[x]
         return x
 
+    # FIX MIRROR-FAMILY-ENG (29.11.2026 abends): Teilmengen nur noch beim
+    # selben Anbieter (gleiches erstes Namens-Token) zusammenlegen. Sonst
+    # wurden unabhaengige Quellen (blocklist.de, AbuseIPDB ...) ueber eine
+    # gemeinsame Sammelliste transitiv zu EINER Familie (36 Feeds).
+    # Fremde Feeds zaehlen nur als Kopie, wenn sie fast gleich gross sind.
+    def _owner(name):
+        tok = name.split("_", 1)[0].lower()
+        return tok if len(tok) >= 3 else name
+
     for (a, b), shared in pairs.items():
         small = min(s_size[a], s_size[b])
+        sa, sb = sizes.get(a, 0), sizes.get(b, 0)
+        copy_like = min(sa, sb) / max(sa, sb) >= 0.8
+        if not copy_like and _owner(a) != _owner(b):
+            continue
         if small >= min_sample and shared / small >= containment:
             ra, rb = _find(a), _find(b)
             if ra != rb:
