@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-29 13:21 CET (Europe/Berlin)",
-  "total_feeds": 193,
+  "total_feeds": 181,
   "new_this_run": 0,
   "rejected_repos": [
     "001SPARTaN/aggressor_scripts",
@@ -244,6 +244,7 @@
     "EntySec/Shreder",
     "ErcinDedeoglu/WhisperDock",
     "ErcinDedeoglu/crypto-market-data",
+    "ErcinDedeoglu/proxies",
     "Esri/geoportal-server-harvester",
     "EthanChen5291/internship-alerts",
     "EvilFreelancer/docker-routeros",
@@ -1050,6 +1051,7 @@
     "dgtlmoon/changedetection.io",
     "dhananjaypai08/cloaked",
     "di-ninja/di-ninja",
+    "dinoz0rg/proxy-list",
     "diogo-fernan/domfind",
     "diogo-fernan/ir-rescue",
     "diogo-fernan/malsub",
@@ -12141,6 +12143,14 @@
     "Antiz96/aps": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-11-29"
+    },
+    "ErcinDedeoglu/proxies": {
+      "reason": "IP-Datei 23d alt (manuell entfernt 29.11.2026: Proxy-Liste eingefroren)",
+      "rejected_at": "2026-11-29"
+    },
+    "dinoz0rg/proxy-list": {
+      "reason": "IP-Datei 13d alt (manuell entfernt 29.11.2026: Proxy-Liste eingefroren)",
+      "rejected_at": "2026-11-29"
     }
   },
   "content_sniff_state_version": 3,
@@ -12518,28 +12528,6 @@
       "hq": false,
       "consecutive_fails": 0,
       "file_days_old": 4
-    },
-    {
-      "name": "kraloveckey_ipsets_blocklist_myip_full",
-      "url": "https://raw.githubusercontent.com/kraloveckey/ipsets-blocklist/HEAD/myip_full.ipset",
-      "repo": "kraloveckey/ipsets-blocklist",
-      "file": "myip_full.ipset",
-      "platform": "github",
-      "added": "2026-06-28",
-      "last_checked": "2026-11-29",
-      "ip_count": 198010,
-      "ip_fingerprint": "017c3010613c85e6",
-      "overlap_pct": 13.1,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "stars": 0,
-      "days_old": 1,
-      "search_sources": [
-        "extra_file_scan"
-      ],
-      "hq": false,
-      "consecutive_fails": 0,
-      "file_days_old": 19
     },
     {
       "name": "kraloveckey_ipsets_blocklist_ipsum",
@@ -13599,28 +13587,6 @@
       "file_days_old": 0
     },
     {
-      "name": "kraloveckey_ipsets_blocklist_myip",
-      "url": "https://raw.githubusercontent.com/kraloveckey/ipsets-blocklist/HEAD/myip.ipset",
-      "repo": "kraloveckey/ipsets-blocklist",
-      "file": "myip.ipset",
-      "platform": "github",
-      "added": "2026-07-04",
-      "last_checked": "2026-11-29",
-      "ip_count": 1099,
-      "ip_fingerprint": "bec9b945a70aa195",
-      "overlap_pct": 65.5,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "stars": 0,
-      "days_old": 1,
-      "search_sources": [
-        "extra_file_scan"
-      ],
-      "hq": false,
-      "consecutive_fails": 0,
-      "file_days_old": 19
-    },
-    {
       "name": "kraloveckey_ipsets_blocklist_sslproxies_30d",
       "url": "https://raw.githubusercontent.com/kraloveckey/ipsets-blocklist/HEAD/sslproxies_30d.ipset",
       "repo": "kraloveckey/ipsets-blocklist",
@@ -14044,72 +14010,6 @@
       "file_days_old": 0
     },
     {
-      "name": "ercindedeoglu_proxies",
-      "url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/HEAD/proxies/http.txt",
-      "repo": "ErcinDedeoglu/proxies",
-      "file": "proxies/http.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 54974,
-      "ip_fingerprint": "59bfa1b23278faf3",
-      "overlap_pct": 0.6,
-      "fp_rate": 0.5,
-      "rep_score": 100,
-      "stars": 375,
-      "days_old": 0,
-      "file_days_old": 23,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "ercindedeoglu_proxies_socks4",
-      "url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/HEAD/proxies/socks4.txt",
-      "repo": "ErcinDedeoglu/proxies",
-      "file": "proxies/socks4.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 18974,
-      "ip_fingerprint": "94b8601d254ba760",
-      "overlap_pct": 1.9,
-      "fp_rate": 0.0,
-      "rep_score": 100,
-      "stars": 375,
-      "days_old": 0,
-      "file_days_old": 23,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "ercindedeoglu_proxies_socks5",
-      "url": "https://raw.githubusercontent.com/ErcinDedeoglu/proxies/HEAD/proxies/socks5.txt",
-      "repo": "ErcinDedeoglu/proxies",
-      "file": "proxies/socks5.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 20600,
-      "ip_fingerprint": "ebf6fef5fa9c3ac6",
-      "overlap_pct": 2.6,
-      "fp_rate": 0.0,
-      "rep_score": 100,
-      "stars": 375,
-      "days_old": 0,
-      "file_days_old": 23,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
       "name": "tuanminpay_live_proxy",
       "url": "https://raw.githubusercontent.com/TuanMinPay/live-proxy/HEAD/all.txt",
       "repo": "TuanMinPay/live-proxy",
@@ -14394,72 +14294,6 @@
       "hq": false,
       "consecutive_fails": 0,
       "file_days_old": 0
-    },
-    {
-      "name": "dinoz0rg_proxy_list",
-      "url": "https://raw.githubusercontent.com/dinoz0rg/proxy-list/HEAD/scraped_proxies/socks4.txt",
-      "repo": "dinoz0rg/proxy-list",
-      "file": "scraped_proxies/socks4.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 91819,
-      "ip_fingerprint": "d413d9657f1dc85e",
-      "overlap_pct": 0.2,
-      "fp_rate": 1.5,
-      "rep_score": 44,
-      "stars": 22,
-      "days_old": 0,
-      "file_days_old": 13,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "dinoz0rg_proxy_list_http",
-      "url": "https://raw.githubusercontent.com/dinoz0rg/proxy-list/HEAD/checked_proxies/http.txt",
-      "repo": "dinoz0rg/proxy-list",
-      "file": "checked_proxies/http.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 1890,
-      "ip_fingerprint": "d122c957937abf75",
-      "overlap_pct": 2.6,
-      "fp_rate": 0.0,
-      "rep_score": 44,
-      "stars": 22,
-      "days_old": 0,
-      "file_days_old": 13,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "dinoz0rg_proxy_list_socks5",
-      "url": "https://raw.githubusercontent.com/dinoz0rg/proxy-list/HEAD/scraped_proxies/socks5.txt",
-      "repo": "dinoz0rg/proxy-list",
-      "file": "scraped_proxies/socks5.txt",
-      "platform": "github",
-      "added": "2026-07-05",
-      "last_checked": "2026-11-29",
-      "ip_count": 94877,
-      "ip_fingerprint": "789354821c6ba124",
-      "overlap_pct": 0.2,
-      "fp_rate": 0.0,
-      "rep_score": 44,
-      "stars": 22,
-      "days_old": 0,
-      "file_days_old": 13,
-      "search_sources": [
-        "topic:proxy-list"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
     },
     {
       "name": "ian_lusule_proxies",
@@ -15617,32 +15451,6 @@
       "consecutive_fails": 0
     },
     {
-      "name": "bert_janp_open_source_threat_intel_feeds",
-      "url": "https://lists.blocklist.de/lists/ssh.txt",
-      "repo": "Bert-JanP/Open-Source-Threat-Intel-Feeds",
-      "file": "ssh.txt",
-      "platform": "github",
-      "added": "2026-09-04",
-      "last_checked": "2026-11-29",
-      "ip_count": 4193,
-      "ip_fingerprint": "08318038f43643f7",
-      "overlap_pct": 64.3,
-      "fp_rate": 0.0,
-      "rep_score": 100,
-      "novelty_count": 14,
-      "novelty_pct": 0.1,
-      "quality_score": 70.0,
-      "stars": 938,
-      "days_old": 1,
-      "file_days_old": null,
-      "search_sources": [
-        "topic:c2",
-        "topic:threat-hunting"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
       "name": "infosec_tr_usom_ioc_sync",
       "url": "https://raw.githubusercontent.com/InfoSEC-TR/usom-ioc-sync/HEAD/output/usom_ip.txt",
       "repo": "InfoSEC-TR/usom-ioc-sync",
@@ -15907,33 +15715,6 @@
       "file_days_old": 1,
       "search_sources": [
         "awesome:master"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "feezony_feezony_ip_blocklist_split",
-      "url": "https://raw.githubusercontent.com/feezony/feezony-ip-blocklist-split/HEAD/output/ipblocklist_part_42",
-      "repo": "feezony/feezony-ip-blocklist-split",
-      "file": "output/ipblocklist_part_42",
-      "detected_by": "content",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-09-24",
-      "last_checked": "2026-11-29",
-      "ip_count": 95012,
-      "ip_fingerprint": "7bc17a5b2879b98d",
-      "overlap_pct": 0.2,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 96449,
-      "novelty_pct": 97.8,
-      "quality_score": 85.0,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 19,
-      "search_sources": [
-        "trusted-owner:feezony"
       ],
       "hq": false,
       "consecutive_fails": 0
@@ -16299,33 +16080,6 @@
       "consecutive_fails": 0
     },
     {
-      "name": "telekom_security_listbot",
-      "url": "https://iplists.firehol.org/files/firehol_webclient.netset",
-      "repo": "telekom-security/listbot",
-      "file": "firehol_webclient.netset",
-      "detected_by": "external_url",
-      "external_source_file": "README.md",
-      "platform": "github",
-      "added": "2026-10-18",
-      "last_checked": "2026-11-29",
-      "ip_count": 539,
-      "ip_fingerprint": "8c4e9bbca2a5ebdc",
-      "overlap_pct": 10.4,
-      "fp_rate": 0.0,
-      "rep_score": 92,
-      "novelty_count": 0,
-      "novelty_pct": 0.0,
-      "quality_score": 61.7,
-      "stars": 22,
-      "days_old": 24,
-      "file_days_old": null,
-      "search_sources": [
-        "code:\"botnet\" \"feed\" filename:README.md"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
       "name": "helio4k_bad_ip",
       "url": "https://raw.githubusercontent.com/helio4k/Bad-IP/HEAD/IP/ips.txt",
       "repo": "helio4k/Bad-IP",
@@ -16564,33 +16318,6 @@
       "search_sources": [
         "graph:kraloveckey/ipsets-blocklist",
         "trusted-owner:stamparm"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "criticalpathsecurity_zeek_intelligence_feeds",
-      "url": "https://www.binarydefense.com/banlist.txt",
-      "repo": "CriticalPathSecurity/Zeek-Intelligence-Feeds",
-      "file": "banlist.txt",
-      "detected_by": "external_url",
-      "external_source_file": "README.md",
-      "platform": "github",
-      "added": "2026-11-22",
-      "last_checked": "2026-11-29",
-      "ip_count": 509,
-      "ip_fingerprint": "766aaa5bc4beb4f6",
-      "overlap_pct": 42.0,
-      "fp_rate": 0.0,
-      "rep_score": 100,
-      "novelty_count": 0,
-      "novelty_pct": 0.0,
-      "quality_score": 70.0,
-      "stars": 407,
-      "days_old": 0,
-      "file_days_old": null,
-      "search_sources": [
-        "topic:threat-intelligence"
       ],
       "hq": false,
       "consecutive_fails": 0
