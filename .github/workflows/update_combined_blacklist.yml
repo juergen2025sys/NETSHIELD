@@ -13,6 +13,17 @@ on:
     - cron: '27 */3 * * *'  # 00:27, 03:27, 06:27 ... UTC – Backup #1 (+20min)
     - cron: '47 */3 * * *'  # 00:47, 03:47, 06:47 ... UTC – Backup #2 (+40min)
   workflow_dispatch:
+    # RUNNER-TEST (2026-11-30, Nutzerwunsch "schnellster Rechner"): Beim
+    # manuellen Start kann der Rechner gewaehlt werden. Geplante Laeufe,
+    # Watchdog- und API-Dispatches ohne Eingabe bleiben auf ubuntu-26.04.
+    inputs:
+      runner:
+        description: "Rechner: ubuntu-26.04 = normal, ubuntu-24.04-arm = ARM-Test"
+        type: choice
+        default: ubuntu-26.04
+        options:
+          - ubuntu-26.04
+          - ubuntu-24.04-arm
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -193,7 +204,11 @@ jobs:
   update:
     needs: gate
     if: needs.gate.outputs.already_ran != 'true'
-    runs-on: ubuntu-26.04
+    # RUNNER-TEST: Ohne manuelle Auswahl immer ubuntu-26.04. Hinweis: Diese
+    # Zeile ist ein Ausdruck, runner_image_watch.yml aktualisiert sie bei
+    # einem Ubuntu-Wechsel NICHT automatisch - Standardwert dann von Hand
+    # mitziehen.
+    runs-on: ${{ inputs.runner || 'ubuntu-26.04' }}
     timeout-minutes: 90
     concurrency:
       group: netshield-seen-db-writers
@@ -214,6 +229,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
+
+      # RUNNER-TEST: Hardware ins Log schreiben, damit schnelle und langsame
+      # Laeufe dem Rechnertyp zugeordnet werden koennen.
+      - name: Rechner-Info
+        run: |
+          echo "Architektur: $(uname -m) | Kerne: $(nproc) | Python: $(python3 --version 2>&1)"
+          lscpu | grep -E 'Model name|Vendor ID|CPU MHz|BogoMIPS' || true
+          free -g | head -2 || true
 
       # FIX RACE-STALE-CHECKOUT (2026-08-01): Beobachtet im Log vom 01.08.:
       # Dieser Job startete 9s NACH einem erfolgreichen Push von
