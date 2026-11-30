@@ -580,7 +580,9 @@ jobs:
           # bereits ueberfaellige Rueckstau. Nur diese gedeckelten Zahlen
           # gehen in die Forecast-Historie (siehe unten) - die rohe Tabelle
           # bleibt als "Brutto-Faelligkeit" zur Einordnung bestehen.
-          WATCHLIST_DAILY_CAP = 2000
+          # SYNC: muss identisch zu update_combined_blacklist.yml sein
+          # (seit 2026-11-30: 100.000/Tag).
+          WATCHLIST_DAILY_CAP = 100000
           _wl_rueckstau_start = buckets_watch.get("bereits ueberfaellig", 0)
           per_expiry_date_watch_capped = {}
           _wl_backlog = _wl_rueckstau_start

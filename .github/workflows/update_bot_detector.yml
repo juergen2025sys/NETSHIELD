@@ -148,6 +148,26 @@ jobs:
           PROXY_SOURCES["td_commits_botnets"] = (
               "https://raw.githubusercontent.com/td-commits/threat-intel-ips/main/feeds/botnets.txt")
 
+          # ── FIX BOT-STALE-FROZEN (2026-11-30): eingefrorene Proxy-Feeds ─────
+          # auto_feed_refresh.yml schliesst Proxy-/Bot-/Scanner-Feeds aus und
+          # prueft sie deshalb nicht auf eingefrorene Daten. Hier dieselbe
+          # Regel: liefert ein Feed seit STALE_FROZEN_DAYS exakt dieselbe
+          # IP-Menge (Fingerabdruck), zaehlt er nicht mehr mit. Sobald er sich
+          # wieder aendert, ist er automatisch wieder dabei.
+          import hashlib
+          STALE_FROZEN_DAYS = 14
+          FP_STATE_FILE = "state/bot_detector_feed_state.json"
+          today_str = now.strftime("%Y-%m-%d")
+          try:
+              with open(FP_STATE_FILE) as _fsf:
+                  fp_state = json.load(_fsf)
+              if not isinstance(fp_state, dict):
+                  fp_state = {}
+          except Exception:
+              fp_state = {}
+          new_fp_state = {}
+          stale_frozen = []
+
           # ── Fetch mit Retry (fetch_url: SSRF-Schutz, DNS-Pin, Backoff) ─────
           all_ips      = set()
           stats        = {}
@@ -166,6 +186,20 @@ jobs:
               # Parsen heraus. parse_entries() extrahiert die IP unabhaengig
               # vom Format (ip:port, plain, CSV-Spalte etc.) ueber IPV4_RE.
               ips = parse_entries(text, use_protected_check=True)
+              if ips:
+                  _fp = hashlib.sha1("\n".join(sorted(ips)).encode()).hexdigest()
+                  _prev = fp_state.get(name) if isinstance(fp_state.get(name), dict) else {}
+                  _since = _prev.get("since", today_str) if _prev.get("fp") == _fp else today_str
+                  new_fp_state[name] = {"fp": _fp, "since": _since}
+                  try:
+                      _frozen_days = (now.date() - datetime.strptime(_since, "%Y-%m-%d").date()).days
+                  except (ValueError, TypeError):
+                      _frozen_days = 0
+                  if _frozen_days >= STALE_FROZEN_DAYS:
+                      stale_frozen.append((name, _frozen_days, len(ips)))
+                      stats[name] = 0
+                      print(f"  {name}: EINGEFROREN seit {_frozen_days} Tagen ({len(ips)} IPs) – nicht uebernommen")
+                      continue
               all_ips.update(ips)
               stats[name] = len(ips)
               print(f"  {name}: {len(ips)} IPs ({len(text)} bytes geladen)")
@@ -232,7 +266,15 @@ jobs:
           lines.append(f"| Whitelist-Filter entfernt | {wl_removed_count:,} |")
           lines.append(f"| Quellen gesamt | {len(PROXY_SOURCES)} |")
           lines.append(f"| Quellen nicht erreichbar | {len(fetch_failed)} |")
+          lines.append(f"| Eingefroren (≥{STALE_FROZEN_DAYS} Tage unveraendert, nicht uebernommen) | {len(stale_frozen)} |")
           lines.append("")
+          if stale_frozen:
+              lines.append(f"### 🧊 Eingefrorene Quellen (≥{STALE_FROZEN_DAYS} Tage identischer Inhalt)\n")
+              lines.append("| Quelle | Tage unveraendert | IPs |")
+              lines.append("|---|---:|---:|")
+              for _n, _d, _c in sorted(stale_frozen, key=lambda x: -x[1]):
+                  lines.append(f"| `{_n}` | {_d} | {_c:,} |")
+              lines.append("")
           lines.append("### Pro Quelle\n")
           lines.append("| Quelle | IPs |")
           lines.append("|---|---|")
@@ -247,6 +289,16 @@ jobs:
 
           write_text_atomic(REPORT_FILE, "\n".join(lines))
           print(f"  {REPORT_FILE} geschrieben")
+
+          # Fingerabdruecke sichern. Nicht erreichbare Feeds behalten ihren
+          # alten Eintrag, damit ein Ausfall die Einfrier-Uhr nicht zuruecksetzt.
+          for _n, _v in fp_state.items():
+              if _n not in new_fp_state and _n in PROXY_SOURCES:
+                  new_fp_state[_n] = _v
+          try:
+              write_text_atomic(FP_STATE_FILE, json.dumps(new_fp_state, indent=1, sort_keys=True))
+          except Exception as _e:
+              print(f"  WARNUNG: {FP_STATE_FILE} nicht geschrieben: {_e}")
 
           # ── Leerungsschutz ────────────────────────────────────────────────
           if len(unique_ips) < MIN_ENTRIES:
@@ -278,6 +330,7 @@ jobs:
           # selben Commit). Idempotent: --ignore-unmatch nach 1. Lauf.
           git rm -q --ignore-unmatch bot_detector_report.md 2>/dev/null || true
           git add bot_detector_blacklist_ipv4.txt reports/bot_detector_report.md
+          git add state/bot_detector_feed_state.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Keine Änderungen"
           else
@@ -300,9 +353,9 @@ jobs:
               else
                 git stash pop 2>/dev/null || true
                 git checkout --theirs bot_detector_blacklist_ipv4.txt \
-                  reports/bot_detector_report.md 2>/dev/null || true
+                  reports/bot_detector_report.md state/bot_detector_feed_state.json 2>/dev/null || true
                 git add bot_detector_blacklist_ipv4.txt \
-                  reports/bot_detector_report.md 2>/dev/null || true
+                  reports/bot_detector_report.md state/bot_detector_feed_state.json 2>/dev/null || true
                 GIT_EDITOR=true git rebase --continue 2>/dev/null || git rebase --skip
               fi
               sleep $((attempt * 3))

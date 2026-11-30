@@ -3846,7 +3846,12 @@ jobs:
           # (hq_feeds == 0 - das schwaechste moegliche Signal), darunter
           # die mit den wenigsten Feeds insgesamt, darunter die am
           # laengsten ueberfaelligen (aeltestes "first" zuerst).
-          WATCHLIST_DAILY_CAP = 2000
+          # FIX WL-CAP-STAU (2026-11-30, Nutzerwunsch "dann machen wir
+          # 100.000"): Bei 2.000/Tag lagen 3.122.122 ueberfaellige Kandidaten
+          # an, der Abbau haette >4 Jahre gedauert und die Parts naeherten sich
+          # dem 100-MiB-Limit. 100.000/Tag baut den Rueckstau in ~1 Monat ab;
+          # "Muell zuerst" und Ledger bleiben unveraendert.
+          WATCHLIST_DAILY_CAP = 100000
           WATCHLIST_CAP_STATE_FILE = "state/watchlist_daily_cap_state.json"
           # FIX WL-CAP-TZ-DRIFT (2026-09-12): _wl_cap_day lief auf Europe/Berlin,
           # waehrend now_day (Zeile ~369: now.strftime) und damit JEDER
