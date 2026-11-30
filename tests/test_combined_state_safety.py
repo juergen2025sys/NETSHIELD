@@ -331,7 +331,7 @@ class CombinedRecoveryTests(unittest.TestCase):
                 env = dict(now=datetime(2026, 9, 13, tzinfo=timezone.utc), os=os, json=json,
                            write_json_atomic=t.nc.write_json_atomic)
                 with patch.dict(os.environ, RUNNER_TEMP=str(self.directory)):
-                    exec(t.workflow_section('WATCHLIST_DAILY_CAP = 2000', '_wl_kandidaten = []'), env)
+                    exec(t.workflow_section('WATCHLIST_DAILY_CAP = 100000', '_wl_kandidaten = []'), env)
                 self.assertEqual(env['_wl_cap_heute_bereits_gelaufen'], expected)
                 self.assertEqual(json.loads(cap.read_text())['letzter_lauf'], max(git_day, cache_day))
 
@@ -347,7 +347,7 @@ class CombinedRecoveryTests(unittest.TestCase):
             env = dict(now=datetime(2026, 9, 13, tzinfo=timezone.utc), os=os, json=json,
                        write_json_atomic=t.nc.write_json_atomic)
             with patch.dict(os.environ, RUNNER_TEMP=str(self.directory)):
-                exec(t.workflow_section('WATCHLIST_DAILY_CAP = 2000', '_wl_kandidaten = []'), env)
+                exec(t.workflow_section('WATCHLIST_DAILY_CAP = 100000', '_wl_kandidaten = []'), env)
             self.assertTrue(env['_wl_cap_heute_bereits_gelaufen'])
 
 

@@ -132,7 +132,7 @@ class TestAfdLoeschtNichtMehr(unittest.TestCase):
 
     def test_combined_hat_cap_und_ledger_weiterhin(self):
         t = _wf("update_combined_blacklist.yml")
-        self.assertIn("WATCHLIST_DAILY_CAP = 2000", t)
+        self.assertIn("WATCHLIST_DAILY_CAP = 100000", t)
         self.assertIn("state/watchlist_expired_history.json", t)
         self.assertIn("state/active_expired_history.json", t)
 
