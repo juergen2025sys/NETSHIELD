@@ -1059,6 +1059,19 @@ jobs:
               # False -> "last" wurde nie gesetzt -> IPs alterten trotz hq=True
               # still nach 180 Tagen aus. Beide hier ergaenzt.
               "threatslist_paloalto_edl",
+              # UPDATE (2026-11-30, Nutzerwunsch): 5 Honigtopf-/SSH-Feeds mit
+              # hq=True in SOURCES - zwingend auch hier (sonst BUG-DP1).
+              "nawabs11_terrarium",
+              "nawabs11_terrarium_ssh_bruteforce",
+              "emth361h_honeypot_iocs_blocklist_high",
+              "1birdo_lyrebird_intel",
+              "jotaqc_fail2ban_ip_observations",
+              "kotivahdit_blocklist",
+              "tn3w_opendata",
+              "trontech_inc_cyberspf_blocklists",
+              "zikmadol_trapline_ioc",
+              "toxyl_ossh_swarm_wordlists",
+              "hezhidong_scanguard",
           }
 
           # ══════════════════════════════════════════════════════════════════
@@ -1172,6 +1185,10 @@ jobs:
               "fadouse_ransomware": "fadouse",
               "fadouse_loader":     "fadouse",
               "fadouse_worm":       "fadouse",
+              # terrarium (nawabs11) – top-attackers und ssh-bruteforce stammen
+              # aus denselben Honigtoepfen desselben Betreibers.
+              "nawabs11_terrarium":                "terrarium",
+              "nawabs11_terrarium_ssh_bruteforce": "terrarium",
           }
 
           def _hq_families_of(hq_feed_names):
@@ -1229,6 +1246,31 @@ jobs:
               # und die Aufnahme-Warteliste verlangt eine zweite Quelle.
               # Bei Fehlsperren grosser Anbieter zuerst diese Quelle pruefen.
               "nerd_bl_scan":             ("https://nerd.cesnet.cz/nerd/data/bl_scan.txt", False),
+              # NEU (2026-11-30, Nutzerwunsch "Honigtoepfe/SSH aufwerten"): 5 von
+              # auto_feed_discovery gefundene Honigtopf-/SSH-Feeds als HQ.
+              # Auswahl: taeglich frisch, echte Sensoren, 66-84 % Overlap mit den
+              # HQ-Referenzfeeds, 0 % FP-Rate. GLEICHE Namen wie in der Auto-
+              # Registry, damit dieselbe IP nicht doppelt (auto + HQ) zaehlt;
+              # run_feed_hits haelt per MAX(is_hq) die HQ-Markierung.
+              # terrarium top + ssh = ein Betreiber -> eine Familie (siehe
+              # HQ_FEED_FAMILIES), sonst kuenstliche "2 HQ-Familien".
+              "nawabs11_terrarium":                    ("https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/top-attackers.txt", True),
+              "nawabs11_terrarium_ssh_bruteforce":     ("https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/ssh-bruteforce.txt", True),
+              "emth361h_honeypot_iocs_blocklist_high": ("https://raw.githubusercontent.com/emth361h/honeypot-iocs/HEAD/feeds/blocklist-high.txt", True),
+              "1birdo_lyrebird_intel":                 ("https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD/iocs/source-ips.csv", True),
+              "jotaqc_fail2ban_ip_observations":       ("https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observations/HEAD/lists/ipv4.txt", True),
+              # Nachtrag (2026-11-30, Nutzerwunsch "alle 3 dazu"): drei weitere
+              # Sensor-Feeds, 63-89 % Overlap, 0 % FP, taeglich frisch.
+              "kotivahdit_blocklist":                  ("https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/ipv4-all-7d.csv", True),
+              "tn3w_opendata":                         ("https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.tsv", True),
+              "trontech_inc_cyberspf_blocklists":      ("https://raw.githubusercontent.com/Trontech-Inc/cyberspf-blocklists/HEAD/decoy-ips.txt", True),
+              # Nachtrag 2 (2026-11-30, Nutzerwunsch "alle 3"): eigene Sensoren,
+              # keine Spiegel bestehender HQ-Quellen. toxyl = SSH-Honigtopf-
+              # Schwarm (Fenster 3 Monate), trapline = Honigtopf-Netz,
+              # scanguard = Scanner-Erkennung (klein, 91 % Overlap).
+              "zikmadol_trapline_ioc":                 ("https://raw.githubusercontent.com/Zikmadol/trapline-ioc/HEAD/feeds/all-observed.csv", True),
+              "toxyl_ossh_swarm_wordlists":            ("https://raw.githubusercontent.com/toxyl/ossh-swarm-wordlists/HEAD/hosts-3m.txt", True),
+              "hezhidong_scanguard":                   ("https://raw.githubusercontent.com/hezhidong/scanguard/HEAD/blocklist.iptables", True),
               # ── Kern-Feeds ────────────────────────────────────────────────
               "cinsscore":                  ("https://cinsscore.com/list/ci-badguys.txt", True),
               "cinsarmy":                   ("https://cinsarmy.com/list/ci-badguys.txt", True),
