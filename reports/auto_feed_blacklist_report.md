@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-11-30 14:53 CET (Europe/Berlin)
+**Aktualisiert:** 2026-11-30 17:06 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 0 |
 | Proxy/Bot/Scanner ausgeschlossen | 40 |
 | I-BlockList ausgeschlossen | 8 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,867,331 |
-| Eindeutige IP/CIDR-Eintraege | 4,454,580 |
-| Neu ggü. vorherigem Snapshot | 1,619 |
-| Entfernt ggü. vorherigem Snapshot | 0 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,889,785 |
+| Eindeutige IP/CIDR-Eintraege | 4,456,389 |
+| Neu ggü. vorherigem Snapshot | 10,573 |
+| Entfernt ggü. vorherigem Snapshot | 8,764 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
