@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-11-30 10:49 CET (Europe/Berlin)
+**Aktualisiert:** 2026-11-30 21:12 CET (Europe/Berlin)
 
-**Workflows:** 36 | ✅ 35 OK | ⚠️ 0 Warnung | ❌ 1 Fehler
+**Workflows:** 36 | ✅ 34 OK | ⚠️ 1 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `596940a7ab184edf28a181d9c0c433e04135d5b6`
+✅ Commit: `fd52138f3d0bd0b28b3b7536cfe0bf7dd23cfa3c`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -23,6 +23,7 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Datei | Check | Detail |
 |---|---|---|
 | `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(2x), Counter as _Counter(2x) – moeglicherweise Copy-Paste-Artefakt |
+| `update_combined_blacklist.yml` | Untrusted Feed hq=True | 9 Feed(s) mit hq=True ohne bekannten Betreiber – IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: "nawabs11_terrarium" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); "1birdo_lyrebird_intel" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); "jotaqc_fail2ban_ip_observations" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); "kotivahdit_blocklist" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); "tn3w_opendata" (https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.t); "trontech_inc_cyberspf_blocklists" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc) |
 
 ## 🏥 Production Health
 
@@ -72,4 +73,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-11-30 10:49 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
+*Generiert: 2026-11-30 21:12 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
