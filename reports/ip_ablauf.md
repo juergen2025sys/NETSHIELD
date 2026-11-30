@@ -1,7 +1,7 @@
 # Seen-DB Expiry Forecast
 
-Lauf: 2026-11-30 20:39 CET (Europe/Berlin)
-Gesamt: 11,455,486 IPs in seen_db.json (7,838,276 aktiv/180-Tage-Pfad, 3,617,210 Watchlist/30-Tage-Pfad)
+Lauf: 2026-12-01 00:17 CET (Europe/Berlin)
+Gesamt: 11,457,842 IPs in seen_db.json (7,840,236 aktiv/180-Tage-Pfad, 3,617,606 Watchlist/30-Tage-Pfad)
 
 ## Aktive IPs (180-Tage-Fenster) – wann faellt die Bestaetigung aus?
 
@@ -9,21 +9,21 @@ Gesamt: 11,455,486 IPs in seen_db.json (7,838,276 aktiv/180-Tage-Pfad, 3,617,210
 |---|---:|
 | bereits ueberfaellig (Cleanup-Pass sollte das entfernen) | 0 |
 | 0-7 Tage | 185,425 |
-| 8-14 Tage | 217,555 |
-| 15-30 Tage | 356,162 |
-| 31-60 Tage | 866,956 |
-| 61-90 Tage | 1,490,041 |
-| 91-180 Tage | 4,722,137 |
+| 8-14 Tage | 217,553 |
+| 15-30 Tage | 356,154 |
+| 31-60 Tage | 866,939 |
+| 61-90 Tage | 1,490,011 |
+| 91-180 Tage | 4,724,154 |
 
 ## Watchlist-IPs (30-Tage-Fenster) – wann faellt die Erstsichtung aus?
 
 | Zeitfenster | Anzahl IPs |
 |---|---:|
-| bereits ueberfaellig | 3,120,828 |
-| 0-3 Tage | 26,841 |
+| bereits ueberfaellig | 3,120,793 |
+| 0-3 Tage | 26,840 |
 | 4-7 Tage | 21,651 |
-| 8-14 Tage | 36,416 |
-| 15-30 Tage | 411,474 |
+| 8-14 Tage | 36,415 |
+| 15-30 Tage | 411,907 |
 
 ## Konkrete Ablauftermine, Watchlist-IPs, naechste 30 Tage
 
@@ -33,7 +33,7 @@ Tagesgenau, im Gegensatz zu den groben Zeitfenstern oben - damit sich der Anti-C
 |---|---:|
 | 2026-11-30 | 7,075 |
 | 2026-12-01 | 7,825 |
-| 2026-12-02 | 4,543 |
+| 2026-12-02 | 4,542 |
 | 2026-12-03 | 7,398 |
 | 2026-12-04 | 5,719 |
 | 2026-12-05 | 5,359 |
@@ -42,7 +42,7 @@ Tagesgenau, im Gegensatz zu den groben Zeitfenstern oben - damit sich der Anti-C
 | 2026-12-08 | 4,237 |
 | 2026-12-09 | 8,980 |
 | 2026-12-10 | 5,723 |
-| 2026-12-11 | 4,613 |
+| 2026-12-11 | 4,612 |
 | 2026-12-12 | 2,567 |
 | 2026-12-13 | 2,968 |
 | 2026-12-14 | 7,328 |
@@ -52,28 +52,28 @@ Tagesgenau, im Gegensatz zu den groben Zeitfenstern oben - damit sich der Anti-C
 | 2026-12-18 | 9,043 |
 | 2026-12-19 | 1,615 |
 | 2026-12-20 | 10,043 |
-| 2026-12-21 | 8,967 |
-| 2026-12-22 | 29,747 |
-| 2026-12-23 | 14,678 |
-| 2026-12-24 | 19,074 |
-| 2026-12-25 | 15,134 |
-| 2026-12-26 | 18,104 |
-| 2026-12-27 | 28,611 |
-| 2026-12-28 | 81,169 |
-| 2026-12-29 | 32,070 |
-| 2026-12-30 | 67,647 |
+| 2026-12-21 | 8,966 |
+| 2026-12-22 | 29,745 |
+| 2026-12-23 | 14,677 |
+| 2026-12-24 | 19,073 |
+| 2026-12-25 | 15,131 |
+| 2026-12-26 | 18,100 |
+| 2026-12-27 | 28,609 |
+| 2026-12-28 | 81,166 |
+| 2026-12-29 | 32,067 |
+| 2026-12-30 | 67,634 |
 
 ## Erwartete tatsaechliche Watchlist-Entfernungen (mit Tagesdeckel)
 
 update_combined_blacklist.yml entfernt ueber die 30-Tage-Regel hoechstens **100,000 IPs pro Kalendertag** (FIX WATCHLIST-DAILY-CAP, 31.08.2026). Ueberzaehlige Kandidaten bleiben in seen_db und ruecken nach hinten - es geht nichts verloren, der Abbau wird nur gestreckt. Die rechte Spalte ist deshalb die realistische Erwartung, gegen die der Job "verifikation" prueft.
 
-Bereits ueberfaelliger Rueckstau zu Beginn: **3,120,828** IPs. Brutto faellig in den naechsten 30 Tagen: **443,417**, davon im selben Fenster tatsaechlich entfernbar: **3,100,000**. Verbleibender Rueckstau am Fensterende: **464,245**.
+Bereits ueberfaelliger Rueckstau zu Beginn: **3,120,793** IPs. Brutto faellig in den naechsten 30 Tagen: **443,382**, davon im selben Fenster tatsaechlich entfernbar: **3,100,000**. Verbleibender Rueckstau am Fensterende: **464,175**.
 
 | Datum | Brutto faellig | Erwartet entfernt (mit Deckel) |
 |---|---:|---:|
 | 2026-11-30 | 7,075 | 100,000 |
 | 2026-12-01 | 7,825 | 100,000 |
-| 2026-12-02 | 4,543 | 100,000 |
+| 2026-12-02 | 4,542 | 100,000 |
 | 2026-12-03 | 7,398 | 100,000 |
 | 2026-12-04 | 5,719 | 100,000 |
 | 2026-12-05 | 5,359 | 100,000 |
@@ -82,7 +82,7 @@ Bereits ueberfaelliger Rueckstau zu Beginn: **3,120,828** IPs. Brutto faellig in
 | 2026-12-08 | 4,237 | 100,000 |
 | 2026-12-09 | 8,980 | 100,000 |
 | 2026-12-10 | 5,723 | 100,000 |
-| 2026-12-11 | 4,613 | 100,000 |
+| 2026-12-11 | 4,612 | 100,000 |
 | 2026-12-12 | 2,567 | 100,000 |
 | 2026-12-13 | 2,968 | 100,000 |
 | 2026-12-14 | 7,328 | 100,000 |
@@ -92,18 +92,18 @@ Bereits ueberfaelliger Rueckstau zu Beginn: **3,120,828** IPs. Brutto faellig in
 | 2026-12-18 | 9,043 | 100,000 |
 | 2026-12-19 | 1,615 | 100,000 |
 | 2026-12-20 | 10,043 | 100,000 |
-| 2026-12-21 | 8,967 | 100,000 |
-| 2026-12-22 | 29,747 | 100,000 |
-| 2026-12-23 | 14,678 | 100,000 |
-| 2026-12-24 | 19,074 | 100,000 |
-| 2026-12-25 | 15,134 | 100,000 |
-| 2026-12-26 | 18,104 | 100,000 |
-| 2026-12-27 | 28,611 | 100,000 |
-| 2026-12-28 | 81,169 | 100,000 |
-| 2026-12-29 | 32,070 | 100,000 |
-| 2026-12-30 | 67,647 | 100,000 |
+| 2026-12-21 | 8,966 | 100,000 |
+| 2026-12-22 | 29,745 | 100,000 |
+| 2026-12-23 | 14,677 | 100,000 |
+| 2026-12-24 | 19,073 | 100,000 |
+| 2026-12-25 | 15,131 | 100,000 |
+| 2026-12-26 | 18,100 | 100,000 |
+| 2026-12-27 | 28,609 | 100,000 |
+| 2026-12-28 | 81,166 | 100,000 |
+| 2026-12-29 | 32,067 | 100,000 |
+| 2026-12-30 | 67,634 | 100,000 |
 
-> Hinweis: Der Rueckstau von 464,245 IPs waechst schneller, als der Tagesdeckel ihn abbauen kann. Bei dauerhaftem Trend WATCHLIST_DAILY_CAP in update_combined_blacklist.yml anheben.
+> Hinweis: Der Rueckstau von 464,175 IPs waechst schneller, als der Tagesdeckel ihn abbauen kann. Bei dauerhaftem Trend WATCHLIST_DAILY_CAP in update_combined_blacklist.yml anheben.
 
 ## Konkrete Ablauftermine, aktive IPs, naechste 60 Tage
 
@@ -119,43 +119,43 @@ Zeigt einzelne Tage mit ueberdurchschnittlich vielen gleichzeitig ablaufenden IP
 | 2026-12-06 | 29,963 |
 | 2026-12-07 | 23,617 |
 | 2026-12-08 | 39,199 |
-| 2026-12-09 | 54,545 |
+| 2026-12-09 | 54,544 |
 | 2026-12-10 | 24,953 |
 | 2026-12-11 | 27,614 |
 | 2026-12-12 | 24,243 |
 | 2026-12-13 | 23,685 |
-| 2026-12-14 | 23,316 |
+| 2026-12-14 | 23,315 |
 | 2026-12-15 | 26,083 |
-| 2026-12-16 | 16,506 |
+| 2026-12-16 | 16,505 |
 | 2026-12-17 | 24,861 |
 | 2026-12-18 | 22,383 |
-| 2026-12-19 | 25,430 |
+| 2026-12-19 | 25,429 |
 | 2026-12-20 | 14,210 |
 | 2026-12-21 | 27,189 |
-| 2026-12-22 | 23,952 |
+| 2026-12-22 | 23,950 |
 | 2026-12-23 | 20,992 |
-| 2026-12-24 | 20,301 |
+| 2026-12-24 | 20,300 |
 | 2026-12-25 | 21,517 |
-| 2026-12-26 | 17,702 |
+| 2026-12-26 | 17,701 |
 | 2026-12-27 | 24,526 |
-| 2026-12-28 | 21,627 |
-| 2026-12-29 | 22,472 |
+| 2026-12-28 | 21,626 |
+| 2026-12-29 | 22,471 |
 | 2026-12-30 | 26,411 |
-| 2026-12-31 | 20,072 |
+| 2026-12-31 | 20,071 |
 | 2027-01-01 | 18,423 |
 | 2027-01-02 | 26,019 |
 | 2027-01-03 | 14,742 |
 | 2027-01-04 | 28,363 |
 | 2027-01-05 | 22,289 |
-| 2027-01-06 | 35,465 |
-| 2027-01-07 | 23,871 |
+| 2027-01-06 | 35,464 |
+| 2027-01-07 | 23,869 |
 | 2027-01-08 | 25,765 |
 | 2027-01-09 | 21,524 |
-| 2027-01-10 | 24,643 |
-| 2027-01-11 | 24,052 |
-| 2027-01-12 | 22,930 |
+| 2027-01-10 | 24,642 |
+| 2027-01-11 | 24,051 |
+| 2027-01-12 | 22,929 |
 | 2027-01-13 | 23,214 |
-| 2027-01-14 | 21,821 |
+| 2027-01-14 | 21,819 |
 | 2027-01-15 | 22,655 |
 | 2027-01-16 | 26,712 |
 | 2027-01-17 | 20,489 |
@@ -166,11 +166,11 @@ Zeigt einzelne Tage mit ueberdurchschnittlich vielen gleichzeitig ablaufenden IP
 | 2027-01-22 | 28,504 |
 | 2027-01-23 | 25,799 |
 | 2027-01-24 | 25,099 |
-| 2027-01-25 | 41,834 |
+| 2027-01-25 | 41,831 |
 | 2027-01-26 | 63,368 |
-| 2027-01-27 | 46,856 |
-| 2027-01-28 | 49,159 |
-| 2027-01-29 | 47,450 |
+| 2027-01-27 | 46,853 |
+| 2027-01-28 | 49,158 |
+| 2027-01-29 | 47,449 |
 
 ## Ledger-Konsistenz (gegen aktuelle seen_db geprüft)
 
