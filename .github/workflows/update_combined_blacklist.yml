@@ -5320,11 +5320,15 @@ jobs:
                   print(f"::warning file=update_combined_blacklist.yml::{_wmsg}")
                   print(f"WARNUNG: {_wmsg}")
 
-          # ── Stufe 2: active_blacklist_ipv4.txt (30 Tage + Confidence >= 65) ──
+          # ── Stufe 2: active_blacklist_ipv4.txt (30 Tage + Confidence >= ACTIVE_MIN_CONF) ──
           # Kriterien kombiniert:
           #   1. last_seen <= 30 Tage  (nur HQ-Feeds setzen last → echte Aktualität)
-          #   2. Confidence-Score >= 65 (gleiche Schwelle wie active_blacklist-Header)
+          #   2. Confidence-Score >= ACTIVE_MIN_CONF (gleiche Schwelle wie active_blacklist-Header)
           # Ziel: kleine, qualitativ hochwertige OPNsense-Liste ohne statischen Ballast.
+          # UPDATE (2026-11-30, Nutzerwunsch "60 Punkte"): Schwelle 65 -> 60.
+          # Nur die Groesse der active-Liste aendert sich; die Firewall nutzt
+          # combined (Stufe 1). active bleibt Teilmenge von confidence40 (>=40).
+          ACTIVE_MIN_CONF = 60
           cutoff_30 = now - timedelta(days=30)
           # FIX PERF-ACTIVE: ISO-Datum als String für lexikographischen Compare
           # statt strptime pro IP. "YYYY-MM-DD" ist string-vergleichbar – das
@@ -5439,7 +5443,7 @@ jobs:
                       days_known=days_known,
                   )
 
-                  if conf >= 65:
+                  if conf >= ACTIVE_MIN_CONF:
                       active_ips.append(ip)
                   else:
                       active_skipped_score += 1
@@ -5480,9 +5484,9 @@ jobs:
                   header_lines=[
                       "NETSHIELD Active Blacklist (IPv4) – Stufe 2",
                       f"Aktualisiert: {output_stamp_de}",
-                      "Kriterien: last_seen <= 30 Tage UND Confidence-Score >= 65/100",
+                      f"Kriterien: last_seen <= 30 Tage UND Confidence-Score >= {ACTIVE_MIN_CONF}/100",
                       f"Eintraege: {len(active_ips)}",
-                      f"Herausgefiltert (zu alt >30T): {active_skipped_old} | (Score <65): {active_skipped_score}",
+                      f"Herausgefiltert (zu alt >30T): {active_skipped_old} | (Score <{ACTIVE_MIN_CONF}): {active_skipped_score}",
                   ],
               )
           _phase_mark("active_blacklist_ipv4.txt geschrieben")
@@ -5492,7 +5496,7 @@ jobs:
           _report_parts.append(f"- Aktualisiert: **{output_stamp_de}**\n")
           _report_parts.append(f"- Feeds gesamt: **{len(SOURCES) + len(LOCAL_FEEDS)}** (davon {len(LOCAL_FEEDS)} lokale Sub-Workflow-Feeds)\n")
           _report_parts.append(f"- Stufe 1 (combined): **{len(sorted_ips)}** IPs\n")
-          _report_parts.append(f"- Stufe 2 (active, 30T + Conf≥65): **{len(active_ips)}** IPs | herausgefiltert: {active_skipped_old} zu alt, {active_skipped_score} Score<65\n")
+          _report_parts.append(f"- Stufe 2 (active, 30T + Conf≥{ACTIVE_MIN_CONF}): **{len(active_ips)}** IPs | herausgefiltert: {active_skipped_old} zu alt, {active_skipped_score} Score<{ACTIVE_MIN_CONF}\n")
           _report_parts.append(f"- Abgelaufen & entfernt: **{len(expired)}**\n")
           _report_parts.append(f"- Spiegel-Familien (zaehlen als 1 Quelle): **{len(_MIRROR_GROUPS)}**"
                                + ("".join(f"\n  - {' = '.join(f'`{x}`' for x in _g)}" for _g in _MIRROR_GROUPS))
@@ -5643,7 +5647,7 @@ jobs:
           except (OSError, AttributeError) as _diag7_e:
               print(f"DIAG-7: nicht verfuegbar ({_diag7_e})")
 
-          print(f"\nFertig! combined: {len(sorted_ips)} IPs | active: {len(active_ips)} IPs | zu alt: {active_skipped_old} | Score<65: {active_skipped_score} | Feeds: {len(SOURCES) + len(LOCAL_FEEDS)}")
+          print(f"\nFertig! combined: {len(sorted_ips)} IPs | active: {len(active_ips)} IPs | zu alt: {active_skipped_old} | Score<{ACTIVE_MIN_CONF}: {active_skipped_score} | Feeds: {len(SOURCES) + len(LOCAL_FEEDS)}")
           _phase_mark("Diagnose-Block (DIAG-1 bis DIAG-5)")
 
           # FIX DIAG-BOTTLENECK-CRASHGUARD-2026-08-15: Live beobachtet am
