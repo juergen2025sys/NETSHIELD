@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-11-30 03:59 CET (Berlin)  
+**Aktualisiert:** 2026-11-30 05:46 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,48 +17,48 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-11-30 03:59 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-11-30 05:46 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **19,554** |
-| Bad Hosts – SSH | **5,003** |
+| Bad Hosts (24h, alle Dienste) | **19,643** |
+| Bad Hosts – SSH | **4,983** |
 | Bad Hosts – SIP | **615** |
-| Bad Hosts – MSSQL | **691** |
-| Bad Hosts – SNMP | **244** |
-| Bad Hosts – RDP | **670** |
-| Bad Hosts – VNC | **353** |
-| Bad Hosts – HTTP | **4,053** |
+| Bad Hosts – MSSQL | **696** |
+| Bad Hosts – SNMP | **297** |
+| Bad Hosts – RDP | **678** |
+| Bad Hosts – VNC | **332** |
+| Bad Hosts – HTTP | **4,092** |
 | Bad Hosts – BitcoinP2P | **767** |
-| Bad Hosts – ProConOs | **62** |
-| Bad Hosts – Docker | **89** |
-| Bad Hosts – Telnet | **2,958** |
-| Bad Hosts – FTP | **245** |
-| Bad Hosts – CouchDB | **3,147** |
-| Bad Hosts – Redis | **984** |
-| Bad Hosts – MySQL | **328** |
-| Bad Hosts – PostgreSQL | **288** |
-| Bad Hosts – TFTP | **63** |
+| Bad Hosts – ProConOs | **75** |
+| Bad Hosts – Telnet | **2,988** |
+| Bad Hosts – Docker | **88** |
+| Bad Hosts – CouchDB | **3,155** |
+| Bad Hosts – FTP | **256** |
+| Bad Hosts – Redis | **963** |
+| Bad Hosts – PostgreSQL | **308** |
+| Bad Hosts – MySQL | **349** |
 | Bad Hosts – Kubernetes | **396** |
-| Bad Hosts – Elasticsearch | **397** |
-| Bad Hosts – ClickhouseHTTP | **154** |
-| Bad Hosts – Oracle | **90** |
-| Bad Hosts – Modbus | **91** |
-| Bad Hosts – Memcached | **125** |
-| Bad Hosts – MQTT | **131** |
-| Bad Hosts – HashCountRandom | **162** |
-| Bad Hosts – RAW | **79** |
-| Bad Hosts – LDAP | **86** |
-| Bad Hosts – IPP | **57** |
-| Bad Hosts – LPD | **42** |
+| Bad Hosts – TFTP | **77** |
+| Bad Hosts – Elasticsearch | **402** |
+| Bad Hosts – ClickhouseHTTP | **153** |
+| Bad Hosts – Oracle | **92** |
+| Bad Hosts – Modbus | **97** |
+| Bad Hosts – Memcached | **123** |
+| Bad Hosts – MQTT | **144** |
+| Bad Hosts – HashCountRandom | **165** |
+| Bad Hosts – RAW | **83** |
+| Bad Hosts – LDAP | **96** |
+| Bad Hosts – IPP | **64** |
+| Bad Hosts – LPD | **35** |
 | Bad Hosts – Electrum | **8** |
+| Bad Hosts – BitcoinRPC | **8** |
 | Bad Hosts – BeaconAPI.web3signer | **14** |
-| Bad Hosts – BitcoinRPC | **9** |
+| Bad Hosts – ClaymoreAPI | **15** |
 | Bad Hosts – MOTD | **8** |
-| Bad Hosts – ClaymoreAPI | **13** |
 | Bad Hosts – BitcoinRPC.dash | **8** |
 | Bad Hosts – MoneroRPC | **3** |
 | Bad Hosts – SubstrateRPC | **1** |
@@ -66,35 +66,35 @@
 | Bad Hosts – BeaconAPI.engine | **2** |
 | Bad Hosts – BitcoinRPC.dogecoin | **2** |
 | Bad Hosts – XMRigAPI | **7** |
-| Bad Hosts – BitcoinP2P.litecoin | **2** |
 | Bad Hosts – BeaconAPI.keymanager | **1** |
-| Bad Hosts – Echo | **1** |
+| Bad Hosts – BitcoinP2P.litecoin | **2** |
 | Bad Hosts – BitcoinRPC.litecoin | **0** |
+| Bad Hosts – Echo | **1** |
 | Bad Hosts – CgminerAPI | **1** |
-| Bad Hosts – WebLogic | **1** |
 | Bad Hosts – SubstrateRPC.legacy | **0** |
+| Bad Hosts – WebLogic | **1** |
 
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-11-30)**: **4,451** IPs
+Davon **heute (2026-11-30)**: **6,420** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-11-30 | **4,451** |
-| 2026-11-29 | **15,103** |
+| 2026-11-30 | **6,420** |
+| 2026-11-29 | **13,223** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **19,715** |
-| Kandidaten dieses Abrufs | **19,715** |
+| Gesamt Honigtopf-IPs | **19,660** |
+| Kandidaten dieses Abrufs | **19,660** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+859** |
-| Entfernt | **-679** |
+| Neu | **+875** |
+| Entfernt | **-930** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-11-30 03:59 CET (Berlin)*
+*Generiert: 2026-11-30 05:46 CET (Berlin)*
