@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-01 13:08 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-01 13:39 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,467,768** |
-| Neu (heute) | **+93** |
-| Entfernt | **-39** |
+| Gesamt IPs | **1,467,780** |
+| Neu (heute) | **+45** |
+| Entfernt | **-33** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 41 |
@@ -26,16 +26,16 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,153 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,799 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,936 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,561 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 440 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,762 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,408 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_http_anonymous` | 410 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 791 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 942 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 573 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 569 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 497 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 304 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 952 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 498 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_elite` | 484 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl_elite` | 418 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 270 |
 | ✅ `tuanminpay_live_proxy` | 16,305 |
 | ✅ `tuanminpay_live_proxy_http` | 6,637 |
 | ✅ `tuanminpay_live_proxy_socks4` | 7,164 |
@@ -57,8 +57,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 579 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,114 |
 | ✅ `lula73_bot_detector` | 230,915 |
-| ✅ `mrmarble_proxy_list` | 1,256 |
-| ✅ `mrmarble_proxy_list_http` | 545 |
+| ✅ `mrmarble_proxy_list` | 1,255 |
+| ✅ `mrmarble_proxy_list_http` | 438 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 754 |
 | ✅ `td_commits_botnets` | 17,218 |
 
@@ -67,4 +67,4 @@
 > Diese 41 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-01 13:08 CET (Europe/Berlin)*
+*Generiert: 2026-12-01 13:39 CET (Europe/Berlin)*
