@@ -15,6 +15,14 @@ on:
         description: "Testlauf: nur diese Repos bewerten, nichts speichern (z.B. lula73/bot-detector nawabs11/terrarium). Leer = normaler Lauf."
         required: false
         default: ""
+      suchmodus:
+        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds"
+        required: false
+        type: choice
+        options:
+          - alles
+          - nur Honigtöpfe
+        default: alles
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -116,6 +124,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_RUN_NUMBER: ${{ github.run_number }}
           TEST_REPOS: ${{ inputs.test_repos }}
+          SUCHMODUS: ${{ inputs.suchmodus }}
         run: |
           # FIX UNBUFFERED: -u erzwingt ungepufferten stdout. Ohne das block-puffert
           # CPython, weil GitHub Actions kein TTY ist – bei einem Job-Cancel
@@ -387,8 +396,56 @@ jobs:
               print(f"TESTMODUS: nur {len(TEST_REPOS)} Repo(s) werden bewertet, nichts wird gespeichert: "
                     + ", ".join(TEST_REPOS))
 
+          # NEU (2026-12-01): Suchmodus "nur Honigtöpfe" fuer manuelle Laeufe.
+          # Topic-, Recent-, Code- und GitLab-Suche nutzen dann nur Begriffe
+          # rund um Honigtoepfe, SSH/Telnet/Brute-Force, Sensor-Netze und
+          # Darknet/Telescope (komplett, ohne Wochen-Rotation). Breite Wege
+          # ohne Themenbezug (Discovery-Graph, Trusted-Owner, Extra-File-Scan,
+          # KNOWN-Wiederbelebung, allgemeine Awesome-Listen) entfallen.
+          # Refresh, Pruefung und Speichern laufen unveraendert. Geplante
+          # Laeufe (schedule) haben kein Input -> immer "alles".
+          HONEYPOT_MODE = (os.environ.get("SUCHMODUS") or "alles").strip().lower().startswith("nur") and not TEST_MODE
+          _HONEYPOT_SKIP_LABELS = ("Discovery-Graph", "Trusted-Owner", "Extra-File")
+          _HONEYPOT_TERM_RE = re.compile(
+              r"(?i)honey|cowrie|dionaea|glastopf|conpot|opencanary|tpot|t-pot|hpfeed|"
+              r"heralding|kippo|elastichoney|canary|"
+              r"ssh|telnet|brute.?force|bruteforc|rdp-(?:attack|brute|scan)|vnc-(?:attack|scan)|"
+              r"sip-scan|ftp-brute|sensor|darknet|telescope|attack-telemetry|attacker|"
+              r"fail2ban|dshield|bruteforceblocker|sshblacklist|blocklist-de"
+          )
+          HONEYPOT_EXTRA_TOPICS = [
+              "honeypots", "honeynet", "ssh-honeypot", "cowrie-honeypot",
+              "honeypot-data", "honeypot-logs", "honeypot-ips", "tpot-honeypot",
+              "t-pot", "telnet-honeypot", "web-honeypot", "honeypot-blocklist",
+              "network-telescope", "internet-background-radiation", "attack-data",
+          ]
+          HONEYPOT_EXTRA_CODE_QUERIES = [
+              "filename:honeypot_ips.txt ip",
+              "filename:attackers.txt honeypot",
+              "filename:blocklist.txt honeypot",
+              "filename:ips.txt honeypot attackers",
+              "honeypot attacker ip list daily",
+              "cowrie attacker ips blocklist",
+              "ssh honeypot ip list",
+          ]
+          HONEYPOT_EXTRA_GITLAB_KEYWORDS = [
+              "honeypot attackers", "cowrie ip list", "ssh honeypot blocklist",
+          ]
+          if HONEYPOT_MODE:
+              print("SUCHMODUS: nur Honigtöpfe (Honigtopf/SSH/Brute-Force/Sensor) - "
+                    "Graph, Trusted-Owner, Extra-File-Scan und Wiederbelebung entfallen")
+
+          def _honeypot_filter(terms, extra=()):
+              """Im Honigtopf-Modus nur passende Begriffe (+ Extras), sonst unveraendert."""
+              if not HONEYPOT_MODE:
+                  return list(terms)
+              return list(dict.fromkeys(
+                  [t for t in terms if _HONEYPOT_TERM_RE.search(t)] + list(extra)))
+
           def _check_timeout(label=""):
               if TEST_MODE and label.startswith(_TEST_SKIP_LABELS):
+                  return True
+              if HONEYPOT_MODE and label.startswith(_HONEYPOT_SKIP_LABELS):
                   return True
               elapsed = time.time() - _JOB_START
               if elapsed > _MAX_RUNTIME_SECONDS:
@@ -2545,7 +2602,7 @@ jobs:
           # aufnehmen (Tag "revival:"), statt darauf zu hoffen, dass eine
           # Suche sie zufaellig trifft. Sie bekommen in der Eval-Auswahl
           # einen eigenen Vorrang-Pool (siehe Pool R unten).
-          for _rv in sorted(set(TEST_REPOS) if TEST_MODE else _REVIVED_KNOWN):
+          for _rv in sorted(set(TEST_REPOS) if TEST_MODE else (set() if HONEYPOT_MODE else _REVIVED_KNOWN)):
               _rv_meta = gh_api(f"/repos/{_rv}")
               if TEST_MODE:
                   if not (isinstance(_rv_meta, dict) and _rv_meta.get("full_name")):
@@ -2752,6 +2809,9 @@ jobs:
           _TOPIC_CHUNK_COUNT = 2
           _topic_chunk_idx = _iso_week % _TOPIC_CHUNK_COUNT
           _topic_chunk = SEARCH_TOPICS[_topic_chunk_idx::_TOPIC_CHUNK_COUNT]
+          if HONEYPOT_MODE:
+              # Honigtopf-Modus: alle passenden Topics auf einmal, keine Rotation.
+              _topic_chunk = _honeypot_filter(SEARCH_TOPICS, HONEYPOT_EXTRA_TOPICS)
           # FIX MORE-FEEDS (2026-11-29): Sortierung von der Chunk-Paritaet
           # entkoppelt - vorher wurde Chunk 1 immer nach "updated" und Chunk 2
           # immer nach "created" durchsucht, d.h. jede Haelfte sah nur eine
@@ -2829,7 +2889,7 @@ jobs:
           _recent_cutoff = (now - timedelta(days=RECENT_REPOS_DAYS)).strftime("%Y-%m-%d")
           _recent_found = 0
           print(f"\n── Schritt 2b: Kuerzlich erstellte Repos (seit {_recent_cutoff}) ──")
-          for _rterm in dict.fromkeys(RECENT_SEARCH_TERMS):
+          for _rterm in dict.fromkeys(_honeypot_filter(RECENT_SEARCH_TERMS, HONEYPOT_EXTRA_TOPICS)):
               if _check_timeout("Recent-Repos-Suche"):
                   break
               _rdata = gh_api(
@@ -3023,6 +3083,9 @@ jobs:
           _code_chunk_idx = _iso_week % _CODE_CHUNK_COUNT
           # Pro Lauf reservierte Botnet-/Scanner-/Format-Suchen, gleiches Request-Budget.
           _code_chunk = prioritized_code_queries(SEARCH_CODE_QUERIES, _iso_week, _CODE_CHUNK_COUNT)
+          if HONEYPOT_MODE:
+              # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
+              _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
 
           if _check_timeout("Code-Search-Start"):
               print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
@@ -3160,6 +3223,9 @@ jobs:
               r'(?:/[^\s\)\"]*)?'
           )
 
+          if HONEYPOT_MODE:
+              AWESOME_LISTS = [u for u in AWESOME_LISTS if "honeypot" in u.lower()]
+
           _awesome_found = 0
           for _aw_url in AWESOME_LISTS:
               if _check_timeout("Awesome-List"):
@@ -3258,7 +3324,7 @@ jobs:
 
           # Nur Topics-Suche – GitLab-Code-Search ist ohne Auth sehr limitiert
           _gitlab_found = 0
-          for _gl_term in GITLAB_SEARCH_TERMS:
+          for _gl_term in _honeypot_filter(GITLAB_SEARCH_TERMS, HONEYPOT_EXTRA_TOPICS):
               if _check_timeout("GitLab-Suche"):
                   break
               print(f"  Suche GitLab-Topic: {_gl_term}...")
@@ -3287,7 +3353,7 @@ jobs:
               "bruteforce blacklist",
               "phishing ip list",
           ]
-          for _gl_kw in GITLAB_KEYWORDS:
+          for _gl_kw in _honeypot_filter(GITLAB_KEYWORDS, HONEYPOT_EXTRA_GITLAB_KEYWORDS):
               if _check_timeout("GitLab-Keyword"):
                   break
               print(f"  Suche GitLab-Keyword: {_gl_kw}...")
@@ -5389,6 +5455,8 @@ jobs:
           lines = []
           lines.append("# Auto Feed Discovery – Report")
           lines.append(f"**Aktualisiert:** {now_str}\n")
+          if HONEYPOT_MODE:
+              lines.append("**Suchmodus:** nur Honigtöpfe (manueller Lauf)\n")
           lines.append("---")
           lines.append("## Zusammenfassung\n")
           lines.append("| Metrik | Wert |")
