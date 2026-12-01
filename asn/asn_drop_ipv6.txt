@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796138804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796146004)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-11-30)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-01 16:13 UTC | ASNs: 2235 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1551 + ASN-Risiko 41, aktiv: 1940)
-# IPv6-Netze: 5429
+# Aktualisiert: 2026-12-01 18:14 UTC | ASNs: 2239 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1556 + ASN-Risiko 40, aktiv: 1944)
+# IPv6-Netze: 5436
 
 2001:470:139::/48
 2001:470:491::/48
@@ -184,6 +184,7 @@
 2001:df6:8d00::/48
 2001:df6:8f80::/48
 2001:df6:9b40::/48
+2001:df6:a800::/48
 2001:df6:a940::/48
 2001:df6:aa40::/48
 2001:df6:b980::/48
@@ -816,6 +817,7 @@
 2401:9640:8000::/36
 2401:9640:9800::/37
 2401:9640:a000::/37
+2401:9d40::/32
 2401:a100:2::/47
 2401:a460::/32
 2401:a4a0:1::/48
@@ -1011,6 +1013,7 @@
 2402:4620::/32
 2402:49c0::/32
 2402:4cc0::/32
+2402:5400::/48
 2402:54c0::/32
 2402:5520:100::/40
 2402:5520:200::/39
@@ -1328,6 +1331,8 @@
 2404:b9c0:4400::/44
 2404:cb40::/32
 2404:d9c0::/32
+2404:e801:101f::/48
+2404:e801:201f::/48
 2404:f240::/32
 2404:f780::/47
 2404:f780:2::/48
@@ -5429,7 +5434,9 @@
 2c0f:ed18::/32
 2c0f:eda0::/32
 2c0f:eed0::/32
+2c0f:f300::/48
 2c0f:f388::/32
+2c0f:f598:2::/48
 2c0f:f930::/32
 2c0f:f9e0::/32
 2c0f:fac0:1::/48
