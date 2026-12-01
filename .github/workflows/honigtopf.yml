@@ -1,0 +1,1215 @@
+name: Honigtopf
+
+on:
+  schedule:
+    # HoneyDB-Kontingente gelten pro Account. Honigtopf nutzt die
+    # Credential-Paare in numerischer Reihenfolge und merkt sich
+    # ausgeschoepfte Kontingente bis zum naechsten UTC-Kontingentfenster.
+    # FIX REPORT-TAKT (2026-11-15, Nutzerwunsch): Hauptausloeser ist jetzt der
+    # NETSHIELD Report Generator (stuendlich, Step "Trigger Honigtopf" mit
+    # von_report=true). Der Gate unten laesst dann nur durch, wenn der letzte
+    # Erfolg >= 50 min her ist -> max. 1 Voll-Lauf pro Stunde
+    # (~24 x 58 = ~1.400 HoneyDB-Requests/Tag, passt mit 2 Credentials).
+    # Der Cron hier ist nur noch Fallback (alle 2 h, abseits der vollen
+    # Stunde, weil GitHub dort die meisten Slots verwirft).
+    - cron: '17 */2 * * *'      # Fallback: 00:17, 02:17, 04:17 ... UTC
+  workflow_dispatch:
+    inputs:
+      force_light:
+        description: "Light-Lauf erzwingen (nur /bad-hosts, merged mit existing), unabhaengig vom verbleibenden Budget. Vom Watchdog genutzt, damit ein dispatch-Trigger die Liste NICHT auf den 24h-Snapshot schrumpft. Ohne diesen Input startet ein Voll-Lauf."
+        type: boolean
+        default: false
+      von_report:
+        description: "Vom Report Generator angestossen: nur laufen, wenn der letzte Erfolg >= 50 min her ist (stuendlicher Takt)."
+        type: boolean
+        default: false
+  # FIX REPORT-TAKT (2026-11-15): workflow_run-Piggyback entfernt. Er feuerte
+  # nicht, wenn der Report per workflow_dispatch (GITHUB_TOKEN) lief, und haette
+  # als Light-Lauf den 50-min-Gate des expliziten Report-Triggers ausgehebelt.
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  GITHUB_SCHEDULE: ${{ github.event.schedule }}
+  FORCE_LIGHT: ${{ github.event.inputs.force_light || 'false' }}
+  GITHUB_EVENT_NAME: ${{ github.event_name }}
+
+permissions:
+  contents: write
+  actions: read
+  issues: write   # FIX KEY-ALARM (2026-08-29, Nutzeranfrage): Issue bei ungueltigen Credentials
+  packages: none
+  pull-requests: none
+  security-events: none
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  honigtopf-monitor:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: true
+
+      - name: Skip if Honigtopf ran recently
+        # Zwei Aufgaben in einem Step:
+        #
+        # 1) Report-Piggyback (workflow_run), UNVERAENDERT: verhindert
+        #    doppelte Laeufe/Requests, wenn der eigene Cron eh gerade lief.
+        #    Fenster: 45 Minuten. Daempft zusaetzlich die Trigger-Kette
+        #    Report->Honigtopf->Watchdog.
+        #
+        # 2) FIX CRON-REDUNDANZ (2026-08-30): Idempotenz-Gate fuer die neuen
+        #    Backup-Cron-Slots (+5/+10min, siehe Kommentar am schedule-Block
+        #    oben). Fenster: 12 Minuten. Damit feuern die Backups NUR, wenn
+        #    der primaere Slot tatsaechlich von GitHub verworfen wurde -
+        #    lief er normal, werden +5 und +10 uebersprungen, ohne einen
+        #    einzigen API-Request zu verbrauchen (der Skip greift VOR dem
+        #    Fetch-Step).
+        #    Warum genau 12 Minuten: kleiner als der 20-Minuten-Slot-Abstand
+        #    (sonst wuerde ein regulaerer Folge-Slot faelschlich geskippt)
+        #    und kleiner-gleich der Watchdog-Grace von 12min aus
+        #    watchdog_combined.yml (ZIELE-Zeile "honigtopf.yml|20|0|12|90"),
+        #    damit ein berechtigter Watchdog-Nachhol-Trigger nicht von
+        #    diesem Gate blockiert wird.
+        id: recent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VON_REPORT: ${{ github.event.inputs.von_report }}
+        run: |
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_run" ]; then
+            FENSTER_MIN=45
+          elif [ "${VON_REPORT}" = "true" ]; then
+            # FIX REPORT-TAKT: stuendlicher Takt ueber den Report-Trigger
+            FENSTER_MIN=50
+          else
+            FENSTER_MIN=12
+          fi
+          cutoff=$(date -u -d "${FENSTER_MIN} min ago" +%s)
+          recent=$(gh run list \
+            --repo "${{ github.repository }}" \
+            --workflow=honigtopf.yml \
+            --status=success \
+            --limit=15 \
+            --json databaseId,startedAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select((.startedAt|fromdateiso8601) > $cutoff)] | length" 2>/dev/null || echo 0)
+          if [ "$recent" -gt 0 ]; then
+            echo "Honigtopf lief in den letzten ${FENSTER_MIN}min schon ($recent Lauf/Laeufe) - skip, kein Request"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Kein Honigtopf-Lauf in den letzten ${FENSTER_MIN}min - fuehre aus"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+
+      - name: WireGuard fuer HoneyDB starten
+        id: wireguard
+        if: steps.recent.outputs.skip != 'true'
+        env:
+          WG_CONF: ${{ secrets.WG_CONF }}
+        run: |
+          set -euo pipefail
+          if [ -z "$WG_CONF" ]; then
+            echo "::error::GitHub-Secret WG_CONF fehlt oder ist leer."
+            exit 1
+          fi
+
+          if ! command -v wg-quick >/dev/null || ! command -v nft >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq wireguard-tools nftables
+          fi
+
+          config=/etc/wireguard/wg0.conf
+          umask 077
+          temp_config=$(mktemp "$RUNNER_TEMP/honigtopf-wg-conf.XXXXXX")
+          trap 'rm -f "$temp_config"' EXIT
+          # Dem vorhandenen WireGuard-Test folgen: Runner-DNS beibehalten
+          # und auf dem GitHub-Runner nur IPv4-Adressen und -Routen nutzen.
+          printf '%s\n' "$WG_CONF" | tr -d '\r' | awk '
+            {
+              key = $0
+              sub(/=.*/, "", key)
+              gsub(/[[:space:]]/, "", key)
+              key = tolower(key)
+              if (key == "dns" || key == "saveconfig") next
+              if (key == "address" || key == "allowedips") {
+                values = $0
+                sub(/^[^=]*=/, "", values)
+                sub(/#.*/, "", values)
+                count = split(values, entries, ",")
+                ipv4 = ""
+                for (i = 1; i <= count; i++) {
+                  gsub(/[[:space:]]/, "", entries[i])
+                  if (entries[i] != "" && entries[i] !~ /:/)
+                    ipv4 = ipv4 (ipv4 == "" ? "" : ", ") entries[i]
+                }
+                if (ipv4 != "") print (key == "address" ? "Address" : "AllowedIPs") " = " ipv4
+                next
+              }
+              print
+            }
+          ' > "$temp_config"
+          unset WG_CONF
+
+          if ! grep -q '^\[Interface\][[:space:]]*$' "$temp_config" ||
+             ! grep -q '^Address = ' "$temp_config" ||
+             ! grep -q '^AllowedIPs = ' "$temp_config"; then
+            echo "::error::WG_CONF muss eine WireGuard-Konfiguration mit IPv4-Adresse und IPv4-AllowedIPs enthalten."
+            exit 1
+          fi
+
+          sudo install -d -m 0700 /etc/wireguard
+          sudo install -m 0600 "$temp_config" "$config"
+          rm -f "$temp_config"
+
+          # wg-quick-Fehler koennen Teile der Konfiguration enthalten.
+          # Nur feste Fehlermeldungen ausgeben und Rohdaten sofort entfernen.
+          diagnostic=$(mktemp "$RUNNER_TEMP/honigtopf-wg.XXXXXX")
+          trap 'rm -f "$diagnostic"' EXIT
+          if ! sudo wg-quick up wg0 >"$diagnostic" 2>&1; then
+            if grep -Eqi 'key is not the correct length|key is not the correct format|configuration parsing error|line unrecognized' "$diagnostic"; then
+              reason="WireGuard hat Schluessel oder Konfigurationsformat abgelehnt."
+            elif grep -Eqi 'temporary failure in name resolution|name or service not known|unable to resolve' "$diagnostic"; then
+              reason="Der Servername des WireGuard-Endpoints konnte nicht aufgeloest werden."
+            elif grep -Eqi 'RTNETLINK answers|operation not supported|operation not permitted|network is unreachable' "$diagnostic"; then
+              reason="Der Runner konnte WireGuard-Interface oder Routen nicht einrichten."
+            else
+              reason="wg-quick ist beim Einrichten des Tunnels fehlgeschlagen."
+            fi
+            # Nur bekannte Kommandonamen, keine Argumente oder Secrets.
+            stage=$(awk '
+              /^\[#\] ip link add / { stage = "Interface anlegen" }
+              /^\[#\] wg setconf / { stage = "Peer-Konfiguration laden" }
+              /^\[#\] ip -4 address add / { stage = "IPv4-Adresse setzen" }
+              /^\[#\] ip link set / { stage = "Interface aktivieren" }
+              /^\[#\] ip -4 (rule|route) add / { stage = "IPv4-Routing einrichten" }
+              /^\[#\] sysctl / { stage = "Kernel-Routingoption setzen" }
+              /^\[#\] (nft|iptables-restore) / { stage = "Firewall einrichten" }
+              END { if (stage != "") print stage; else print "vor dem Interface-Aufbau" }
+            ' "$diagnostic")
+            echo "::error::$reason Letzter Setup-Schritt: $stage."
+            exit 1
+          fi
+          rm -f "$diagnostic"
+          trap - EXIT
+
+          # Verhindert direkten HTTPS-Verkehr, falls die Tunnelroute wegfaellt.
+          sudo nft -f - <<'NFT'
+          table inet honigtopf_vpn {
+            chain output {
+              type filter hook output priority filter; policy accept;
+              oifname != "wg0" tcp dport 443 reject
+            }
+          }
+          NFT
+          # Dieselbe IPv4-/HTTP-1.1-Strecke wie beim eigentlichen API-Abruf
+          # pruefen. Eine HTTP-Antwort ohne Credentials reicht als TLS-Nachweis.
+          if ! curl -4 --http1.1 --noproxy '*' --interface 'if!wg0' -sS \
+              --connect-timeout 8 --max-time 15 --retry 2 --retry-all-errors \
+              --retry-max-time 35 -o /dev/null https://honeydb.io/api/bad-hosts; then
+            if sudo wg show wg0 latest-handshakes | awk '$2 > 0 { seen = 1 } END { exit !seen }'; then
+              echo "::error::WireGuard-Handshake vorhanden, aber keine HTTPS-Verbindung zur HoneyDB-API ueber diesen VPN-Ausgang."
+            else
+              echo "::error::Kein WireGuard-Handshake und keine HTTPS-Verbindung zur HoneyDB-API."
+            fi
+            exit 1
+          fi
+          echo "HoneyDB ist ueber WireGuard erreichbar."
+
+      - name: Fetch Honigtopf Threat Data
+        if: steps.recent.outputs.skip != 'true'
+        id: fetch
+        env:
+          # Least-Privilege: Nur die von diesem Step benoetigten HoneyDB-Credentials.
+          HONEYDB_API_ID: ${{ secrets.HONEYDB_API_ID }}
+          HONEYDB_API_KEY: ${{ secrets.HONEYDB_API_KEY }}
+          HONEYDB_API_ID_2: ${{ secrets.HONEYDB_API_ID_2 }}
+          HONEYDB_API_KEY_2: ${{ secrets.HONEYDB_API_KEY_2 }}
+          HONEYDB_API_ID_3: ${{ secrets.HONEYDB_API_ID_3 }}
+          HONEYDB_API_KEY_3: ${{ secrets.HONEYDB_API_KEY_3 }}
+          HONEYDB_API_ID_4: ${{ secrets.HONEYDB_API_ID_4 }}
+          HONEYDB_API_KEY_4: ${{ secrets.HONEYDB_API_KEY_4 }}
+          HONEYDB_API_ID_5: ${{ secrets.HONEYDB_API_ID_5 }}
+          HONEYDB_API_KEY_5: ${{ secrets.HONEYDB_API_KEY_5 }}
+          HONEYDB_API_ID_6: ${{ secrets.HONEYDB_API_ID_6 }}
+          HONEYDB_API_KEY_6: ${{ secrets.HONEYDB_API_KEY_6 }}
+          HONEYDB_API_ID_7: ${{ secrets.HONEYDB_API_ID_7 }}
+          HONEYDB_API_KEY_7: ${{ secrets.HONEYDB_API_KEY_7 }}
+          HONEYDB_API_ID_8: ${{ secrets.HONEYDB_API_ID_8 }}
+          HONEYDB_API_KEY_8: ${{ secrets.HONEYDB_API_KEY_8 }}
+          HONEYDB_API_ID_9: ${{ secrets.HONEYDB_API_ID_9 }}
+          HONEYDB_API_KEY_9: ${{ secrets.HONEYDB_API_KEY_9 }}
+        run: |
+          # FIX KEY-ALARM (2026-08-29): 'set +e' rund um den Python-Block,
+          # damit auch bei sys.exit(1) (z.B. "keine gueltige Credential
+          # mehr") noch der GITHUB_OUTPUT fuer den Issue-Alarm-Step gesetzt
+          # wird, BEVOR der urspruengliche Exit-Code weitergereicht wird.
+          # Standardmaessig laeuft dieser Step mit 'bash -e' (GitHub-Actions-
+          # Default) - ohne 'set +e' wuerde er bei python3-Fehlschlag SOFORT
+          # abbrechen, die Zeilen danach wuerden nie erreicht.
+          # Proxy-Umgebungsvariablen fuer den direkten HoneyDB-Abruf umgehen.
+          export NO_PROXY='*' no_proxy='*'
+          set +e
+          python3 << 'EOF'
+          import sys as _sys; _sys.path.insert(0, "scripts")
+          from netshield_common import (
+              load_whitelist, load_fp_set, is_in_fp_set,
+              is_valid_public_ipv4, is_valid_public_cidr,
+              is_protected_entry, is_whitelisted,
+              parse_entries as _parse_entries, calculate_confidence,
+              safe_get_date, parse_date, sort_ips, write_ip_list,
+
+              write_text_atomic,
+              fetch_url, safe_urlopen, check_local_feed_age,
+              IPV4_RE, CIDR_RE, TIMESTAMP_RE,
+          )
+
+          # Init: Whitelist + FP-Set laden
+          load_whitelist()
+          load_fp_set()
+
+          import urllib.request
+          import urllib.error
+          import json
+          import os
+          import sys
+          import time
+          import base64
+          from datetime import datetime, timezone, timedelta
+          from zoneinfo import ZoneInfo
+
+          # Least-Privilege: Der Step sieht nur die oben explizit uebergebenen
+          # HoneyDB-Credentials, nicht mehr den gesamten Repository-Secrets-Kontext.
+          def _dec(b):
+              return base64.b64decode(b).decode()
+          def _sec(name):
+              return str(os.environ.get(name, "") or "").strip()
+
+          # API-Datumswerte und Kontingentfenster sind UTC-basiert.
+          now     = datetime.now(timezone.utc)
+          today   = now.strftime("%Y-%m-%d")
+
+          # now_str: deutsche Zeit (Europe/Berlin, CET/CEST inkl. DST) – NUR
+          # fuer die Anzeige in Report-Header und honigtopf_ips.txt-Header.
+          now_local = now.astimezone(ZoneInfo("Europe/Berlin"))
+          now_str   = now_local.strftime("%Y-%m-%d %H:%M %Z (Berlin)")
+
+          # ── Voll- vs. Light-Lauf ────────────────────────────────────────────
+          # FIX ALWAYS-FULL (2026-08-29, Nutzeranfrage): Kein Budget-Check
+          # mehr. Jeder normale Lauf ist VOLL. Nur zwei Ausnahmen bleiben
+          # Light (siehe Entscheidung nach Schritt 1 weiter unten):
+          #   1) HARD_LIGHT (Watchdog-Dispatch force_light=true, oder
+          #      Report-Piggyback workflow_run) - bewusst minimaler
+          #      Footprint, nicht maximale Daten.
+          #   2) Der /bad-hosts-Call selbst schlaegt fehl (z.B. alle
+          #      Credentials 401/402/429) - Sicherheitsnetz, damit ein
+          #      Voll-Sweep nicht auf ohnehin schon kaputten Credentials
+          #      aufbaut.
+          FORCE_LIGHT       = os.environ.get("FORCE_LIGHT", "false").lower() == "true"
+          # EVENT == 'workflow_run' (Report-Piggyback) -> LIGHT erzwingen.
+          EVENT             = os.environ.get("GITHUB_EVENT_NAME", "")
+          HARD_LIGHT        = FORCE_LIGHT or EVENT == "workflow_run"
+          # LIGHT_RUN wird NACH dem bad-hosts-Call (Schritt 1) final gesetzt.
+          # Platzhalter hier, damit spaeterer Code (Schritt 2 Bedingung) sich
+          # nicht aendern muss.
+          LIGHT_RUN         = True  # wird unten ueberschrieben
+          run_mode_label    = "wird nach Schritt 1 bestimmt"
+
+          # ── Credential-Pool dynamisch aufbauen ────────────────────────────
+          # Basis-Credential (unsuffigiert) = Index 1, danach _2, _3, ... bis
+          # MAX_CREDS. Jede Credential braucht ID UND Key; unvollstaendige
+          # Paare werden uebersprungen. So lassen sich neue Accounts allein
+          # ueber neue Secrets (kodierter Praefix + _3/_4 ...) hinzufuegen, ohne
+          # dass dieser Workflow geaendert werden muss.
+          MAX_CREDS = 9
+          _K_ID  = _dec("SE9ORVlEQl9BUElfSUQ=")   # ID-Schluesselname
+          _K_KEY = _dec("SE9ORVlEQl9BUElfS0VZ")   # Key-Schluesselname
+          CREDENTIALS = []  # Liste von (api_id, api_key, label)
+          for i in range(1, MAX_CREDS + 1):
+              suffix = "" if i == 1 else f"_{i}"
+              cid = _sec(f"{_K_ID}{suffix}")
+              key = _sec(f"{_K_KEY}{suffix}")
+              if cid and key:
+                  CREDENTIALS.append((cid, key, f"cred{i}"))
+              elif cid or key:
+                  print(f"  WARNUNG: Credential{suffix} unvollstaendig – uebersprungen")
+
+          if not CREDENTIALS:
+              print("FEHLER: Keine vollstaendige API-Credential gefunden!")
+              print("Mindestens das Basis-Credential-Paar noetig.")
+              print("GitHub Secret anlegen: Settings → Secrets and variables → Actions")
+              sys.exit(1)
+
+          print(f"Credential-Pool: {', '.join(label for _, _, label in CREDENTIALS)}")
+
+          QUOTA_FILE = "state/honigtopf_quota.json"
+          try:
+              with open(QUOTA_FILE, encoding="utf-8") as quota_file:
+                  quota_state = json.load(quota_file)
+              if not isinstance(quota_state, dict):
+                  raise ValueError("Kontingentstatus muss ein Objekt sein")
+          except FileNotFoundError:
+              quota_state = {}
+          except (OSError, ValueError) as error:
+              print(f"  ::warning::Kontingentstatus konnte nicht gelesen werden: {error}")
+              quota_state = {}
+
+          def quota_window_key(window):
+              pattern = "%Y-%m" if window == "monthly" else "%Y-%m-%d"
+              return datetime.now(timezone.utc).strftime(pattern)
+
+          def quota_exhausted(label):
+              window = quota_state.get(label)
+              return window == quota_window_key("daily") or window == quota_window_key("monthly")
+
+          def mark_quota_exhausted(label, headers):
+              window = headers.get("honeydb-quota-window") or quota_windows.get(label, "daily")
+              quota_state[label] = quota_window_key(window)
+              write_text_atomic(QUOTA_FILE, json.dumps(quota_state, indent=2, sort_keys=True) + "\n")
+
+          quota_windows = {}
+          forbidden = {}
+          payment_required = set()
+          verified = {}
+          import atexit
+
+          def credential_status(label):
+              if label in forbidden:
+                  return f"Ungueltig (HTTP {forbidden[label]})"
+              if quota_exhausted(label):
+                  return "Kontingent ausgeschoepft"
+              if label in payment_required:
+                  return "Tarif/Berechtigung (HTTP 402), fuer diesen Lauf uebersprungen"
+              if label in verified:
+                  return f"OK (HTTP {verified[label]})"
+              return "Reserve, in diesem Lauf nicht abgefragt"
+
+          @atexit.register
+          def write_credential_status():
+              labels = [label for _, _, label in CREDENTIALS]
+              rows = [f"{label}|{credential_status(label)}" for label in labels]
+              write_text_atomic("/tmp/honigtopf_key_status.txt", "\n".join(rows) + "\n")
+              write_text_atomic("/tmp/honigtopf_invalid_creds.txt", ",".join(forbidden))
+              if all(label in verified and label not in forbidden for label in labels):
+                  write_text_atomic("/tmp/honigtopf_all_keys_verified.txt", "true")
+
+          BASE_URL = _dec("aHR0cHM6Ly9ob25leWRiLmlvL2FwaQ==")
+          HDR_ID   = _dec("WC1Ib25leURiLUFwaUlk")
+          HDR_KEY  = _dec("WC1Ib25leURiLUFwaUtleQ==")
+
+          # Zentrale Public-IPv4-Policy aus netshield_common verwenden.
+          # Damit bleiben RFC1918, Loopback, Link-Local, Multicast, Reserved
+          # und CGNAT (100.64.0.0/10) workflowweit konsistent ausgeschlossen.
+
+          # FP-Set wird oben via load_fp_set() geladen – is_in_fp_set() greift
+          # auf die globalen Strukturen in netshield_common zu. Frühere lokale
+          # Re-Implementierung entfernt (war ungenutzt, _fp_ips/_fp_networks
+          # wurden nirgends gelesen).
+
+          # is_in_fp_set() → importiert aus netshield_common
+          # ── API-Helper ────────────────────────────────────────────────────
+          requests_used = 0
+          failed_endpoints = set()
+          def api_get(endpoint, label="", retries=3):
+              global requests_used
+              url = f"{BASE_URL}{endpoint}"
+              for cred_id, cred_key, cred_label in CREDENTIALS:
+                  if cred_label in forbidden or cred_label in payment_required or quota_exhausted(cred_label):
+                      continue
+                  for attempt in range(1, retries + 1):
+                      try:
+                          with safe_urlopen(url, headers={
+                              HDR_ID:        cred_id,
+                              HDR_KEY:       cred_key,
+                              "User-Agent":  "NETSHIELD-Honigtopf/1.0",
+                          }, timeout=30) as r:
+                              remaining = consumed = "?"
+                              for _hk, _hv in r.headers.items():
+                                  _l = _hk.lower()
+                                  if _l.endswith("qpm-remaining"):
+                                      remaining = _hv
+                                  elif _l.endswith("qpm-consumed"):
+                                      consumed = _hv
+                              requests_used += 1
+                              quota_window = r.headers.get("honeydb-quota-window")
+                              if quota_window in ("daily", "monthly"):
+                                  quota_windows[cred_label] = quota_window
+                              verified[cred_label] = r.status
+                              if remaining.strip() == "0":
+                                  mark_quota_exhausted(cred_label, r.headers)
+                              print(f"  [{label or endpoint}] HTTP {r.status} ({cred_label}) | verbraucht: {consumed} | verbleibend: {remaining}")
+                              payload = json.loads(r.read().decode("utf-8"))
+                              if endpoint.startswith("/sensor-data/"):
+                                  valid = isinstance(payload, dict)
+                                  if endpoint.endswith("/count"):
+                                      valid = valid and type(payload.get("count")) is int and payload["count"] >= 0
+                                  else:
+                                      valid = valid and isinstance(payload.get("data"), list)
+                              elif endpoint == "/services":
+                                  valid = isinstance(payload, list) and all(
+                                      (isinstance(item, str) and bool(item))
+                                      or (isinstance(item, dict) and any(
+                                          isinstance(item.get(key), str) and bool(item[key])
+                                          for key in ("service", "name", "service_name")))
+                                      for item in payload)
+                              else:
+                                  valid = isinstance(payload, list) and all(
+                                      isinstance(item, dict) and isinstance(item.get("remote_host"), str)
+                                      for item in payload)
+                              if not valid:
+                                  raise ValueError(f"Unexpected response schema: {endpoint}")
+                              return payload
+                      except urllib.error.HTTPError as e:
+                          if e.code == 429:
+                              mark_quota_exhausted(cred_label, e.headers)
+                              print(f"  KONTINGENT ERSCHOEPFT [{label or endpoint}] ({cred_label}, HTTP 429) – naechste Credential")
+                              break
+                          if e.code in (401, 403):
+                              forbidden[cred_label] = e.code
+                              print(f"  ::warning::AUTHENTIFIZIERUNG FEHLGESCHLAGEN [{label or endpoint}] ({cred_label}, HTTP {e.code}) – naechste Credential")
+                              break
+                          if e.code == 402:
+                              payment_required.add(cred_label)
+                              print(f"  HTTP 402 [{label or endpoint}] ({cred_label}) – fuer diesen Lauf uebersprungen")
+                              break
+                          if e.code in (500, 502, 503, 504) and attempt < retries:
+                              wait_s = 2 ** attempt
+                              print(f"  HTTP {e.code} [{label or endpoint}] – Retry in {wait_s}s ({attempt}/{retries})")
+                              time.sleep(wait_s)
+                              continue
+                          print(f"  HTTP {e.code} [{label or endpoint}]: {e.reason}")
+                          failed_endpoints.add(endpoint)
+                          return None
+                      except Exception as e:
+                          if attempt < retries:
+                              wait_s = 2 ** attempt
+                              print(f"  FEHLER [{label or endpoint}]: {e} – Retry in {wait_s}s ({attempt}/{retries})")
+                              time.sleep(wait_s)
+                              continue
+                          print(f"  FEHLER [{label or endpoint}]: {e}")
+                          failed_endpoints.add(endpoint)
+                          return None
+
+              print(f"  KEINE VERFUEGBARE CREDENTIAL [{label or endpoint}]")
+              failed_endpoints.add(endpoint)
+              return None
+
+          def extract_ips_from_list(data):
+              ips = set()
+              if isinstance(data, list):
+                  for entry in data:
+                      ip = entry.get("remote_host", "") if isinstance(entry, dict) else ""
+                      if ip and is_valid_public_ipv4(ip):
+                          ips.add(ip)
+              return ips
+
+          all_ips = set()
+          stats   = {}
+          # last_seen-Verteilung des /bad-hosts-Feeds → macht im Report sichtbar,
+          # wie frisch die gelieferten Daten sind (heute/gestern/aelter). Rein
+          # informativ; aendert NICHTS an der Filterung (alle remote_host gehen
+          # weiterhin in die Liste, unabhaengig von last_seen).
+          last_seen_dist = {}
+
+          # ── 1) Bad Hosts – alle (letzte 24h) ─────────────────────────────
+          print("\n[1/5] Bad Hosts (alle, letzte 24h)...")
+          data = api_get("/bad-hosts", "bad-hosts")
+          if data:
+              ips = extract_ips_from_list(data)
+              all_ips.update(ips)
+              stats["Bad Hosts (24h, alle Dienste)"] = len(ips)
+              # last_seen pro Eintrag zaehlen (defensiv: Feld kann fehlen)
+              if isinstance(data, list):
+                  for _e in data:
+                      if isinstance(_e, dict):
+                          _ls = _e.get("last_seen") or "unbekannt"
+                          last_seen_dist[_ls] = last_seen_dist.get(_ls, 0) + 1
+              print(f"  → {len(ips)} IPs")
+              if last_seen_dist:
+                  _heute = now.strftime("%Y-%m-%d")
+                  print(f"  last_seen heute ({_heute}): {last_seen_dist.get(_heute, 0)} | "
+                        f"Verteilung: {dict(sorted(last_seen_dist.items(), reverse=True))}")
+          else:
+              stats["Bad Hosts (24h, alle Dienste)"] = 0
+
+          # ── Voll-vs-Light final entscheiden (nach dem Pflicht-bad-hosts-Call) ──
+          if HARD_LIGHT:
+              LIGHT_RUN = True
+              _decision_reason = "Watchdog-Dispatch/Report-Piggyback erzwingt Light"
+          elif data is None:
+              # bad-hosts selbst ist schon fehlgeschlagen (z.B. alle
+              # Credentials erschoepft/429/402/401) - dann keinen Voll-Sweep
+              # hinterherschicken, der auf denselben kaputten Credentials
+              # nur weiter scheitern wuerde. Sicher: Light erzwingen.
+              LIGHT_RUN = True
+              _decision_reason = "bad-hosts-Call fehlgeschlagen (Credential/API-Problem) - erzwinge Light"
+          else:
+              # FIX ALWAYS-FULL (2026-08-29, Nutzeranfrage): kein Budget-Check
+              # mehr - jeder erfolgreiche, nicht-HARD_LIGHT-Lauf ist VOLL.
+              # Kontingent-Deckung siehe Kommentar am Cron-Schedule oben
+              # (>= 3 Credentials empfohlen fuer Dauer-Voll-Betrieb bei */20).
+              LIGHT_RUN = False
+              _decision_reason = "FIX ALWAYS-FULL: immer Voll-Sweep (Budget-Check entfernt)"
+          run_mode_label = "LIGHT" if LIGHT_RUN else "VOLL"
+          print(f"\nRun-Modus: {run_mode_label} ({_decision_reason})")
+
+          # ── 2) Bad Hosts nach Dienst ──────────────────────────────────────
+          # Request-Budget:
+          #   Geplant (stündlich Light): 1 (bad-hosts) je Lauf × 24 = ~720/Monat.
+          #   Voll-Lauf (nur via dispatch): 1 (services) + 1 (bad-hosts)
+          #     + N (Service-Endpunkte) ≈ 34 Req – fällt nur bei manuellem Trigger an.
+          #
+          # Service-Liste wird DYNAMISCH aus /services gezogen, damit wir keine
+          # Namen raten (404-Risiko) und nur Honigtopf-aktive Dienste abfragen.
+          #
+          # FP-Block-Liste (case-insensitive): Diese Dienste werden BEWUSST
+          # ausgeschlossen, weil legitimer Traffic gegen unbekannte Hosts
+          # auf diesen Ports nennenswert vorkommt:
+          #   SMTP → Mailserver-zu-Mailserver-Probes (SPF/DKIM, Spam-Filter,
+          #          Backscatter, Mailing-List-Software)
+          #   DNS  → legitime Recursion-Probes von DNS-Resolvern
+          #   NTP  → legitime Time-Pollers (pool.ntp.org-Teilnehmer pollen
+          #          weltweit gegen unbekannte Hosts)
+          #   IMAP/POP3/HTTPS → ähnliche Mail-/Web-Client-Risiken
+          FP_BLOCK_SERVICES = {"SMTP", "DNS", "NTP", "IMAP", "POP3", "HTTPS"}
+          FALLBACK_SERVICES = ["SSH", "HTTP", "TELNET", "FTP"]
+
+          # /services + alle Service-spezifischen Endpunkte – nur im Voll-Lauf
+          # Bei LIGHT_RUN: skip → spart ~33 Requests, hält Tageslimit ein
+          if LIGHT_RUN:
+              svc_data      = None
+              SERVICES      = []
+              service_stats = {}
+              print(f"\n[2a/5] Services-Liste – LIGHT_RUN, übersprungen")
+              print(f"[2/5]  Bad Hosts nach Dienst – LIGHT_RUN, übersprungen")
+          else:
+              # /services zuerst holen → liefert aktuell aktive Services
+              print(f"\n[2a/5] Services-Liste abrufen...")
+              svc_data = api_get("/services", "services")
+
+              def _extract_service_name(entry):
+                  """Defensiv: Service-Name aus Eintrag extrahieren."""
+                  if isinstance(entry, str):
+                      return entry
+                  if isinstance(entry, dict):
+                      for key in ("service", "name", "service_name"):
+                          v = entry.get(key)
+                          if isinstance(v, str) and v:
+                              return v
+                  return None
+
+              SERVICES = []
+              if svc_data and isinstance(svc_data, list):
+                  for entry in svc_data:
+                      name = _extract_service_name(entry)
+                      if name and name.upper() not in {s.upper() for s in FP_BLOCK_SERVICES}:
+                          SERVICES.append(name)
+                  print(f"  → {len(svc_data)} Services gemeldet, {len(SERVICES)} nach FP-Filter")
+              if not SERVICES:
+                  print(f"  WARNUNG: /services lieferte nichts Brauchbares – Fallback-Liste")
+                  SERVICES = FALLBACK_SERVICES[:]
+              print(f"\n[2/5] Bad Hosts nach Dienst ({', '.join(SERVICES)})...")
+              service_stats = {}
+              # FIX SVC-BREAKER (2026-11-14): Liefert HoneyDB fuer mehrere
+              # Dienst-Endpunkte HINTEREINANDER Fehler (z.B. 503 Service
+              # Unavailable fuer ALLE 54 Dienste am 14.11.2026), werden die
+              # restlichen Dienste uebersprungen statt jeden einzeln mit
+              # 3 Retries (2s+4s) abzuarbeiten - spart ~5 Minuten Laufzeit.
+              SVC_FAIL_BREAKER = 3
+              _consec_svc_fail = 0
+              _svc_skipped = 0
+              for svc in SERVICES:
+                  _svc_ep = f"/bad-hosts/{svc}"
+                  if _consec_svc_fail >= SVC_FAIL_BREAKER:
+                      failed_endpoints.add(_svc_ep)
+                      service_stats[svc] = 0
+                      stats[f"Bad Hosts – {svc}"] = 0
+                      _svc_skipped += 1
+                      continue
+                  data = api_get(_svc_ep, f"bad-hosts/{svc}")
+                  if data:
+                      _consec_svc_fail = 0
+                      ips = extract_ips_from_list(data)
+                      all_ips.update(ips)
+                      service_stats[svc] = len(ips)
+                      stats[f"Bad Hosts – {svc}"] = len(ips)
+                      print(f"  → {svc}: {len(ips)} IPs")
+                  else:
+                      service_stats[svc] = 0
+                      stats[f"Bad Hosts – {svc}"] = 0
+                      if _svc_ep in failed_endpoints:
+                          _consec_svc_fail += 1
+                          if _consec_svc_fail == SVC_FAIL_BREAKER:
+                              print(f"  ::warning::{SVC_FAIL_BREAKER} Dienst-Abrufe in Folge fehlgeschlagen – restliche Dienste werden uebersprungen")
+                      else:
+                          _consec_svc_fail = 0  # leere, aber gueltige Antwort
+              if _svc_skipped:
+                  print(f"  → {_svc_skipped} Dienste uebersprungen (Circuit-Breaker)")
+
+              # FIX SVC-DEGRADE (2026-11-14): Fehlgeschlagene Dienst-Abrufe
+              # duerfen den Lauf NICHT mehr komplett blockieren, solange der
+              # Haupt-Abruf /bad-hosts (alle Dienste, 24h) geklappt hat.
+              # Vorher: ein einziger 503 auf irgendeinem Dienst -> "Incomplete
+              # HoneyDB response" -> Exit 1 -> Liste friert ein, obwohl 40.000+
+              # frische IPs vorlagen. Jetzt: Lauf wird zum LIGHT-Lauf herab-
+              # gestuft -> bestehende IPs werden per LIGHT_RUN-Merge behalten
+              # (Liste schrumpft nicht), die frischen /bad-hosts-IPs kommen dazu.
+              _svc_failed = {e for e in failed_endpoints if e.startswith("/bad-hosts/")}
+              if _svc_failed and "/bad-hosts" not in failed_endpoints:
+                  failed_endpoints -= _svc_failed
+                  LIGHT_RUN = True
+                  run_mode_label = "LIGHT"
+                  _decision_reason = (f"{len(_svc_failed)}/{len(SERVICES)} Dienst-Abrufe fehlgeschlagen - "
+                                      f"herabgestuft auf Light (Haupt-Abruf + Merge mit bestehender Liste)")
+                  print(f"  ::warning::{_decision_reason}")
+
+          # ── 3) Sensor Event Data – gestern (letzter vollständiger Tag) ────
+          # WICHTIG: /sensor-data/{date} liefert NUR Events deiner eigenen
+          # Agent-Sensoren zurück (laut API-Doku: "all of YOUR
+          # sensor event data"). Ohne eigene Sensoren ist count immer 0.
+          # Default: skip → spart 1 Request/Tag (count-Call).
+          # Wer eigene Sensoren betreibt: HONIGTOPF_OWN_SENSORS=true setzen.
+          OWN_SENSORS    = os.environ.get("HONIGTOPF_OWN_SENSORS", "false").lower() == "true"
+          yesterday      = (now - timedelta(days=1)).strftime("%Y-%m-%d")
+          sensor_ips     = set()
+          sensor_total   = 0   # Gesamt-Events (inkl. Duplikate) für Report-Transparenz
+          sensor_skipped = not OWN_SENSORS
+
+          if sensor_skipped:
+              print(f"\n[3/5] Sensor Event Data – übersprungen (HONIGTOPF_OWN_SENSORS != true)")
+              print(f"  Endpunkt liefert nur eigene Sensor-Events; ohne eigene Agents immer 0.")
+          else:
+              print(f"\n[3/5] Sensor Event Data – {yesterday} (mit Paging)...")
+
+          # Zuerst Count abrufen (1 Request) – nur wenn eigene Sensoren konfiguriert
+          count_data = api_get(f"/sensor-data/{yesterday}/count", f"sensor-data/{yesterday}/count") if not sensor_skipped else None
+          if count_data and isinstance(count_data, dict):
+              total_events = count_data.get("count", 0)
+              print(f"  Gesamt Events am {yesterday}: {total_events}")
+
+              # Paging: max. 5 Pages (5000 Events) um Request-Limit zu schonen
+              MAX_PAGES = 5
+              from_id   = 0
+              page      = 0
+              while page < MAX_PAGES:
+                  endpoint = f"/sensor-data/{yesterday}"
+                  if from_id > 0:
+                      endpoint += f"?from_id={from_id}"
+                  data = api_get(endpoint, f"sensor-data page {page+1}")
+                  if not data or not isinstance(data, dict):
+                      break
+                  events  = data.get("data", [])
+                  # API liefert "from_id" als next-page-Cursor; fehlt er → keine weiteren Seiten.
+                  # Fallback: wenn "next_from_id" statt "from_id" geliefert wird, beide prüfen.
+                  # FIX CURSOR1: Cursor-Extraktion mit expliziter None-Prüfung.
+                  # "from_id" hat Vorrang vor "next_from_id"; fehlt beides → None.
+                  if "from_id" in data:
+                      next_from_id = data["from_id"]
+                  elif "next_from_id" in data:
+                      next_from_id = data["next_from_id"]
+                  else:
+                      next_from_id = None
+                  for event in events:
+                      ip = event.get("remote_host", "")
+                      if ip and is_valid_public_ipv4(ip):
+                          sensor_ips.add(ip)
+                  sensor_total += len(events)
+                  print(f"  Page {page+1}: {len(events)} Events, from_id={next_from_id}")
+                  page += 1
+                  # FIX CURSOR1: Abbruchbedingungen VOR from_id-Zuweisung prüfen.
+                  # Vorher stand `from_id = next_from_id` nach dem break → bei
+                  # next_from_id=0 wurde 0 zugewiesen und die nächste Iteration
+                  # rief ?from_id=0 auf (= erster Request) → Duplikat-Seiten.
+                  # Jetzt: erst prüfen, dann nur bei Fortschritt zuweisen.
+                  if next_from_id is None:
+                      break   # Kein Cursor → letzte Seite
+                  if not events:
+                      break   # Leere Seite → keine weiteren Daten
+                  if not isinstance(next_from_id, int):
+                      break   # Unerwarteter Typ → sicher abbrechen
+                  from_id = next_from_id
+          elif not sensor_skipped:
+              print(f"  Sensor-Count für {yesterday} nicht verfügbar")
+
+          all_ips.update(sensor_ips)
+          if not sensor_skipped:
+              stats[f"Sensor Events – {yesterday} (bis 5000)"] = len(sensor_ips)
+              stats[f"Sensor Events – {yesterday} (gesamt, m. Duplikaten)"] = sensor_total
+              print(f"  → {len(sensor_ips)} einzigartige Sensor-IPs ({sensor_total} Events gesamt)")
+
+          # ── 4) Services (aktive Dienste, letzte 24h) ──────────────────────
+          # Liefert Übersicht welche Dienste aktiv angegriffen werden.
+          # Wiederverwendung von svc_data aus Schritt [2a/5] – kein neuer Request.
+          print(f"\n[4/5] Services (aktive Dienste, letzte 24h)...")
+          top_services = []
+          if svc_data and isinstance(svc_data, list):
+              top_services = sorted(svc_data, key=lambda x: x.get("count", 0) if isinstance(x, dict) else 0, reverse=True)[:10]
+              print(f"  → {len(svc_data)} aktive Dienste (aus Schritt [2a/5] übernommen)")
+          else:
+              print("  → Keine Dienst-Daten verfügbar")
+
+          # ── 5) Zusammenfassung ────────────────────────────────────────────
+          print(f"\n[5/5] Zusammenfassung...")
+          print(f"  Gesamt einzigartige IPs: {len(all_ips)}")
+          print(f"  API Requests verbraucht: {requests_used}")
+
+          # A partial API sweep must not replace the list or refresh its state.
+          if failed_endpoints:
+              print("::error::Incomplete HoneyDB response; preserving previous files: "
+                    + ", ".join(sorted(failed_endpoints)))
+              raise SystemExit(1)
+
+          # ── Ausgabedatei schreiben ────────────────────────────────────────
+          HONIGTOPF_FILE = "honigtopf_ips.txt"
+          existing = set()
+          if os.path.exists(HONIGTOPF_FILE):
+              with open(HONIGTOPF_FILE) as f:
+                  existing = {l.strip() for l in f if l.strip() and not l.startswith("#")}
+
+          # FIX BUG#3: FP- und Whitelist-Filter VOR der Delta-Berechnung anwenden.
+          # Vorher wurden new_ips/removed_ips vor dem Filtern berechnet → Report
+          # zeigte überhöhte +neu/-entfernt-Zahlen (gefilterte IPs zählten als "neu").
+          # Blacklist-Inhalt war korrekt; nur Statistik war falsch.
+          # FP-Filter: IPs aus state/false_positives_set.json entfernen
+          fp_removed = {ip for ip in all_ips if is_in_fp_set(ip)}
+          if fp_removed:
+              all_ips -= fp_removed
+              print(f"FP-Filter: {len(fp_removed)} IPs entfernt")
+          # FIX BUG-WL-HONIGTOPF (2026-04-19): Whitelist-Filter fehlte komplett.
+          # Ohne diesen Filter landeten IPs aus whitelist.json (Google 172.217/16,
+          # 74.125/16, 173.194/16, Cloudflare 141.101.64/18, 103.22.200/22 etc.)
+          # in honigtopf_ips.txt. Downstream (combined) filtert zwar via
+          # parse_entries(use_protected_check=True), aber die Zwischendatei selbst
+          # ist dann verunreinigt – wer honigtopf_ips.txt direkt als Firewall-
+          # Blocklist nutzt, sperrt damit Google/Cloudflare.
+          # Analog zu honeypot_monitor.yml und update_bot_detector.yml.
+          wl_removed = {ip for ip in all_ips if is_whitelisted(ip)}
+          if wl_removed:
+              all_ips -= wl_removed
+              print(f"Whitelist-Filter: {len(wl_removed)} IPs entfernt")
+
+          # FIX FRESHNESS (2026-08-29, Nutzeranfrage): rohen, UNGEMERGTEN
+          # IP-Satz dieses API-Abrufs sichern - Basis fuer den Freshness-
+          # Check weiter unten. Muss VOR dem LIGHT_RUN-Merge (naechster
+          # Block) erfasst werden, sonst wuerde bei Light-Laeufen staendig
+          # die alte 'existing'-Menge mit reingezaehlt und der Hash wuerde
+          # sich nie/kaum aendern - das waere kein echtes Freshness-Signal
+          # mehr, sondern nur ein Abbild der Merge-Logik.
+          fetched_ips_raw = set(all_ips)
+
+          # LIGHT_RUN: existing dazu mergen, damit die Datei zwischen den Läufen nicht
+          # schrumpft. Die kumulierte Sammlung (inkl. Service-IPs aus einem etwaigen
+          # dispatch-Voll-Lauf) bleibt erhalten,
+          # die /bad-hosts-IPs aus diesem Light-Lauf werden ergänzt.
+          # WICHTIG: existing nochmal durch FP/WL-Filter, falls sich die Listen
+          # zwischenzeitlich geändert haben (sonst bleiben FPs hängen).
+          if LIGHT_RUN and existing:
+              existing_clean = {
+                  ip for ip in existing
+                  if is_valid_public_ipv4(ip)
+                  and not is_in_fp_set(ip)
+                  and not is_whitelisted(ip)
+              }
+              before_merge = len(all_ips)
+              all_ips |= existing_clean
+              dropped = len(existing) - len(existing_clean)
+              print(f"LIGHT_RUN-Merge: +{len(all_ips) - before_merge} IPs aus existing übernommen "
+                    f"({dropped} aus existing gefiltert)")
+
+          # Delta NACH allen Filtern berechnen → korrekte Report-Statistik
+          new_ips     = all_ips - existing
+          removed_ips = existing - all_ips
+          final_ips   = sorted(all_ips, key=lambda ip: (tuple(int(o) for o in ip.split('/')[0].split('.')), ip))
+
+          # ── Freshness-Check (Nutzeranfrage, 2026-08-29) ────────────────────
+          # FIX FRESHNESS: erkennt, ob die HoneyDB-API ueber mehrere Laeufe
+          # hinweg WIRKLICH neue Daten liefert, oder ob der Feed "einfriert"
+          # (z.B. gecachte/veraltete Antworten, API-seitiges Problem). Basis
+          # ist ein sha256-Hash von fetched_ips_raw (der rohe API-Abruf
+          # DIESES Laufs, VOR Light-Run-Merge mit der alten Datei - siehe
+          # Kommentar oben). Bleibt der Hash ueber mehrere aufeinanderfolgende
+          # Laeufe identisch, zaehlt unchanged_runs hoch; bei jeder Aenderung
+          # wird er zurueckgesetzt. Analog zum bestehenden Muster in
+          # honeypot_monitor.yml (state/honeypot_feed_freshness.json),
+          # aber als eigene Datei, da Honigtopf nur EINE Quelle (HoneyDB)
+          # hat statt vieler einzelner Feeds.
+          import hashlib
+          FRESHNESS_FILE = "state/honigtopf_freshness.json"
+          _freshness = {}
+          if os.path.exists(FRESHNESS_FILE):
+              try:
+                  with open(FRESHNESS_FILE) as f:
+                      _freshness = json.load(f)
+              except (json.JSONDecodeError, OSError) as e:
+                  print(f"WARNUNG: {FRESHNESS_FILE} nicht lesbar ({e}) – starte leer")
+                  _freshness = {}
+
+          _fresh_hash = hashlib.sha256(
+              "\n".join(sorted(fetched_ips_raw)).encode("utf-8")
+          ).hexdigest()
+          _old_fresh = _freshness.get("honeydb", {})
+          if _old_fresh.get("hash") == _fresh_hash:
+              _unchanged_runs     = _old_fresh.get("unchanged_runs", 0) + 1
+              _last_changed_utc   = _old_fresh.get("last_changed_utc", now.isoformat())
+              _last_changed_local = _old_fresh.get("last_changed_local", now_str)
+          else:
+              _unchanged_runs     = 0
+              _last_changed_utc   = now.isoformat()
+              _last_changed_local = now_str
+          _freshness["honeydb"] = {
+              "hash": _fresh_hash,
+              "unchanged_runs": _unchanged_runs,
+              "last_changed_utc": _last_changed_utc,
+              "last_changed_local": _last_changed_local,
+              "raw_fetch_count": len(fetched_ips_raw),
+              "run_mode": run_mode_label,
+          }
+          write_text_atomic(FRESHNESS_FILE, json.dumps(_freshness, indent=2, sort_keys=True))
+          print(f"{FRESHNESS_FILE} aktualisiert (unchanged_runs={_unchanged_runs})")
+
+          # Schwelle: 6 aufeinanderfolgende Laeufe mit identischem Roh-Hash.
+          # Bei */20-Cron (alle Laeufe jetzt VOLL, siehe FIX ALWAYS-FULL) sind
+          # das 2 Stunden ohne jede Aenderung im API-Rohabruf - bei einem
+          # aktiven Honeypot-Netzwerk ein starkes Stale-Signal, aber lang
+          # genug, um normale ruhige Phasen nicht faelschlich zu meckern.
+          FRESHNESS_STALE_THRESHOLD = 6
+          _feed_is_stale = _unchanged_runs >= FRESHNESS_STALE_THRESHOLD
+          if _feed_is_stale:
+              _msg = (f"HoneyDB liefert seit {_unchanged_runs} aufeinanderfolgenden Laeufen "
+                      f"IDENTISCHE Roh-Daten (letzte Aenderung: {_last_changed_local}) - "
+                      f"moeglicherweise gecachte/veraltete API-Antworten oder Feed-Problem.")
+              print(f"::warning file=honigtopf.yml::{_msg}")
+              print(f"WARNUNG: {_msg}")
+
+          # Report-Zahlen beziehen sich auf den tatsaechlich veroeffentlichten Stand.
+          MIN_ENTRIES = 500
+          _rejected_small = len(final_ips) < MIN_ENTRIES
+          _published_count = len(existing) if _rejected_small else len(final_ips)
+          if not _rejected_small:
+              # FIX ATOMIC: write_ip_list statt open("w") – Crash-sicher.
+              write_ip_list(
+                  HONIGTOPF_FILE,
+                  final_ips,
+                  header_lines=[
+                      "NETSHIELD Honigtopf IP Blocklist",
+                      f"Aktualisiert: {now_str}",
+                      f"Gesamt: {len(final_ips)} | +{len(new_ips)} neu | -{len(removed_ips)} entfernt",
+                  ],
+              )
+
+          lines = []
+          lines.append("# Honigtopf – Report")
+          lines.append(f"**Aktualisiert:** {now_str}  ")
+          lines.append(f"**Modus:** `{run_mode_label}` "
+                       f"({'nur /bad-hosts, merged mit existing' if LIGHT_RUN else 'voll: /services + /bad-hosts + alle Service-Endpunkte'})\n")
+          lines.append("---")
+          lines.append("## API-Key-Status\n")
+          lines.append("| Credential | Status |")
+          lines.append("|---|---|")
+          for _, _, label in CREDENTIALS:
+              lines.append(f"| {label} | {credential_status(label)} |")
+          lines.append("")
+          lines.append("---")
+          lines.append("## Freshness (liefert die API wirklich neue Daten?)\n")
+          if _feed_is_stale:
+              lines.append(f"🔴 **EINGEFROREN** – seit **{_unchanged_runs}** Läufen identische Roh-Daten "
+                            f"(letzte Änderung: {_last_changed_local}).")
+          else:
+              lines.append(f"🟢 Aktiv – letzte Änderung im Roh-Abruf: {_last_changed_local} "
+                            f"({_unchanged_runs} unveränderte Läufe seither).")
+          lines.append("")
+          lines.append("---")
+          lines.append("## Endpunkte & Ergebnisse\n")
+          lines.append("| Endpunkt | Treffer |")
+          lines.append("|---|---:|")
+          for key, value in stats.items():
+              lines.append(f"| {key} | **{value:,}** |")
+          lines.append("")
+          # Feed-Frische: zeigt, wie aktuell die /bad-hosts-Daten sind. HoneyDB
+          # liefert ein rollierendes Fenster; heutige IPs laufen ueber den Tag
+          # auf. last_seen=heute ist der frischeste Anteil.
+          if last_seen_dist:
+              _heute = now.strftime("%Y-%m-%d")
+              lines.append("---")
+              lines.append("## Feed-Frische – /bad-hosts (last_seen)\n")
+              lines.append(f"Davon **heute ({_heute})**: **{last_seen_dist.get(_heute, 0):,}** IPs\n")
+              lines.append("| last_seen | IPs |")
+              lines.append("|---|---:|")
+              for _ls in sorted(last_seen_dist, reverse=True):
+                  lines.append(f"| {_ls} | **{last_seen_dist[_ls]:,}** |")
+              lines.append("")
+          lines.append("---")
+          lines.append("| Metrik | Wert |")
+          lines.append("|---|---|")
+          lines.append(f"| Gesamt Honigtopf-IPs | **{_published_count:,}** |")
+          lines.append(f"| Kandidaten dieses Abrufs | **{len(final_ips):,}** |")
+          lines.append("| Veroeffentlichung | " + ("Abgelehnt durch Leerungsschutz; bestehende Liste behalten" if _rejected_small else "Veröffentlicht") + " |")
+          lines.append(f"| Neu | **+{0 if _rejected_small else len(new_ips):,}** |")
+          lines.append(f"| Entfernt | **-{0 if _rejected_small else len(removed_ips):,}** |")
+          lines.append("")
+          lines.append("---")
+          lines.append("> ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.")
+          lines.append(f"\n---\n*Generiert: {now_str}*")
+
+          write_text_atomic("reports/honigtopf_report.md", "\n".join(lines))
+          print("  reports/honigtopf_report.md geschrieben")
+
+          # ── Leerungsschutz ────────────────────────────────────────────────
+          # FIX #11 / FIX LS2: MIN_ENTRIES auf 500 erhöht (entspricht unterer Normalwert
+          # 500–5000 IPs). sys.exit(1) statt sys.exit(0) damit GitHub Actions den
+          # Step als fehlgeschlagen markiert und im UI sichtbar wird.
+          if _rejected_small:
+              msg = f"Nur {len(final_ips)} Honigtopf-IPs (< {MIN_ENTRIES}) – behalte bestehende Datei"
+              print(f"::warning file=honigtopf.yml::{msg}")
+              print(f"WARNUNG: {msg}")
+              sys.exit(1)
+
+          print(f"  {HONIGTOPF_FILE}: {len(final_ips)} IPs geschrieben")
+
+          print(f"\nFERTIG: {len(final_ips)} IPs | {requests_used} API Requests")
+          EOF
+          PY_EXIT=$?
+          set -e
+
+          # FIX KEY-ALARM: invalid_creds-Marker (von Python geschrieben,
+          # siehe Key-Health-Check oben) als Step-Output durchreichen -
+          # leer, wenn die Datei fehlt oder keine Credential ungueltig war.
+          if [ -f /tmp/honigtopf_invalid_creds.txt ]; then
+            INVALID_CREDS="$(cat /tmp/honigtopf_invalid_creds.txt)"
+          else
+            INVALID_CREDS=""
+          fi
+          echo "invalid_creds=${INVALID_CREDS}" >> "$GITHUB_OUTPUT"
+          rm -f /tmp/honigtopf_invalid_creds.txt
+
+          if [ -f /tmp/honigtopf_key_status.txt ]; then
+            echo "=================== HONEYDB-KEY-STATUS ==================="
+            while IFS='|' read -r label status; do
+              printf '  %s: %s\n' "$label" "$status"
+            done < /tmp/honigtopf_key_status.txt
+            rm -f /tmp/honigtopf_key_status.txt
+          fi
+          if [ -f /tmp/honigtopf_all_keys_verified.txt ]; then
+            echo 'all_keys_verified=true' >> "$GITHUB_OUTPUT"
+            rm -f /tmp/honigtopf_all_keys_verified.txt
+          fi
+
+          exit "$PY_EXIT"
+
+      # 2026-11-18 (Nutzerwunsch): monatliche ASN-Risiko-Bewertung (Top 250)
+      # holen, solange WireGuard noch steht. Nur ASN-Nummern, keine Namen.
+      # Hoechstens einmal je 20 h (Bericht erscheint monatlich). Fehler hier
+      # duerfen den Honigtopf-Lauf nie stoeren -> continue-on-error.
+      - name: ASN-Risiko holen
+        if: always() && steps.recent.outputs.skip != 'true' && steps.wireguard.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HONEYDB_API_ID: ${{ secrets.HONEYDB_API_ID }}
+          HONEYDB_API_KEY: ${{ secrets.HONEYDB_API_KEY }}
+          HONEYDB_API_ID_2: ${{ secrets.HONEYDB_API_ID_2 }}
+          HONEYDB_API_KEY_2: ${{ secrets.HONEYDB_API_KEY_2 }}
+          HONEYDB_API_ID_3: ${{ secrets.HONEYDB_API_ID_3 }}
+          HONEYDB_API_KEY_3: ${{ secrets.HONEYDB_API_KEY_3 }}
+          HONEYDB_API_ID_4: ${{ secrets.HONEYDB_API_ID_4 }}
+          HONEYDB_API_KEY_4: ${{ secrets.HONEYDB_API_KEY_4 }}
+          HONEYDB_API_ID_5: ${{ secrets.HONEYDB_API_ID_5 }}
+          HONEYDB_API_KEY_5: ${{ secrets.HONEYDB_API_KEY_5 }}
+          HONEYDB_API_ID_6: ${{ secrets.HONEYDB_API_ID_6 }}
+          HONEYDB_API_KEY_6: ${{ secrets.HONEYDB_API_KEY_6 }}
+          HONEYDB_API_ID_7: ${{ secrets.HONEYDB_API_ID_7 }}
+          HONEYDB_API_KEY_7: ${{ secrets.HONEYDB_API_KEY_7 }}
+          HONEYDB_API_ID_8: ${{ secrets.HONEYDB_API_ID_8 }}
+          HONEYDB_API_KEY_8: ${{ secrets.HONEYDB_API_KEY_8 }}
+          HONEYDB_API_ID_9: ${{ secrets.HONEYDB_API_ID_9 }}
+          HONEYDB_API_KEY_9: ${{ secrets.HONEYDB_API_KEY_9 }}
+        run: |
+          export NO_PROXY='*' no_proxy='*'
+          mkdir -p asn
+          python3 -I << 'EOF'
+          import json, os, re, time, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          OUT = 'asn/asn_risiko.txt'
+          TOP = 250
+          if os.path.exists(OUT):
+              m = re.search(r'^# Abgerufen: (\d+)', open(OUT).read(), re.M)
+              if m and time.time() - int(m.group(1)) < 20 * 3600:
+                  print('ASN-Risiko: letzter Abruf juenger als 20 h - uebersprungen')
+                  raise SystemExit(0)
+          creds = []
+          for i in range(1, 10):
+              s = '' if i == 1 else '_%d' % i
+              cid = os.environ.get('HONEYDB_API_ID' + s, '').strip()
+              key = os.environ.get('HONEYDB_API_KEY' + s, '').strip()
+              if cid and key:
+                  creds.append((cid, key, i))
+          data = None
+          for cid, key, i in creds:
+              req = urllib.request.Request('https://honeydb.io/api/asn-risk?limit=%d' % TOP, headers={
+                  'X-HoneyDb-ApiId': cid, 'X-HoneyDb-ApiKey': key, 'User-Agent': 'NETSHIELD'})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      data = json.load(r)
+                  print('ASN-Risiko: Abruf mit Credential %d ok' % i)
+                  break
+              except urllib.error.HTTPError as e:
+                  print('ASN-Risiko: Credential %d -> HTTP %s' % (i, e.code))
+              except Exception as e:
+                  print('ASN-Risiko: Credential %d -> %s' % (i, type(e).__name__))
+          if not isinstance(data, dict) or not data.get('asns'):
+              print('::warning::ASN-Risiko: keine Daten - alte Datei bleibt')
+              raise SystemExit(0)
+          asns = []
+          for row in data['asns']:
+              v = row.get('asn') if isinstance(row, dict) else row
+              if v is None and isinstance(row, dict):
+                  v = row.get('as_number')
+              m = re.search(r'\d+', str(v or ''))
+              if m and int(m.group()) not in asns:
+                  asns.append(int(m.group()))
+          asns = asns[:TOP]
+          if len(asns) < 50:
+              print('::warning::ASN-Risiko: nur %d ASNs - alte Datei bleibt (Felder: %s)'
+                    % (len(asns), list(data['asns'][0])[:10] if isinstance(data['asns'][0], dict) else '?'))
+              raise SystemExit(0)
+          period = ''
+          for k in ('period', 'latest_month', 'month', 'report_month', 'report_period'):
+              if data.get(k):
+                  period = str(data[k]); break
+          if not period and isinstance(data.get('available_months'), list) and data['available_months']:
+              period = str(sorted(map(str, data['available_months']))[-1])
+          if not period:
+              w = data.get('methodology', {}).get('window') if isinstance(data.get('methodology'), dict) else None
+              m = re.search(r'\d{4}-\d{2}', json.dumps(w or ''))
+              period = m.group() if m else ''
+          print('ASN-Risiko: Felder der Antwort: %s' % sorted(data)[:15])
+          now = datetime.now(timezone.utc)
+          # 2026-11-25: atomar ueber die gemeinsame Hilfsfunktion (check_security_hygiene).
+          import sys as _sys; _sys.path.insert(0, 'scripts')
+          from netshield_common import write_text_atomic
+          write_text_atomic(OUT,
+              '# NETSHIELD - ASN-Risiko (monatliche Bewertung, Top %d, nur Nummern)\n' % TOP
+              + '# Monat: %s | Stand: %s\n' % (period, now.strftime('%Y-%m-%d %H:%M UTC'))
+              + '# Abgerufen: %d\n\n' % int(now.timestamp())
+              + '\n'.join(map(str, asns)) + '\n')
+          print('ASN-Risiko: %d ASNs (Monat %s) -> %s' % (len(asns), period, OUT))
+          EOF
+
+
+      - name: WireGuard abbauen
+        if: always() && steps.wireguard.outcome != 'skipped'
+        run: |
+          sudo nft delete table inet honigtopf_vpn >/dev/null 2>&1 || true
+          config=/etc/wireguard/wg0.conf
+          if ip link show dev wg0 >/dev/null 2>&1; then
+            if ! sudo wg-quick down wg0 >/dev/null 2>&1; then
+              echo "::error::WireGuard konnte nicht sauber abgebaut werden."
+              exit 1
+            fi
+          fi
+          sudo rm -f "$config"
+
+      - name: Commit
+        if: always()  # FIX: auch bei Leerungsschutz-Exit den Report committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          # FIX SUBDIR-MIGRATION: alte Root-Version entfernen, sobald dieser
+          # Workflow die neue reports///logs/-Version committet (atomar im
+          # selben Commit). Idempotent: --ignore-unmatch nach 1. Lauf.
+          git rm -q --ignore-unmatch honigtopf_report.md 2>/dev/null || true
+          files=(honigtopf_ips.txt reports/honigtopf_report.md state/honigtopf_freshness.json)
+          if [ -f state/honigtopf_quota.json ]; then
+            files+=(state/honigtopf_quota.json)
+          fi
+          if [ -f asn/asn_risiko.txt ]; then
+            files+=(asn/asn_risiko.txt)
+          fi
+          git add -- "${files[@]}"
+          if git diff --staged --quiet; then
+            echo "Keine Änderungen"
+          else
+            git commit -m "Honigtopf: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M %Z')"
+            for attempt in 1 2 3 4 5; do
+              echo "Push-Versuch $attempt..."
+              if ! git fetch origin "${GITHUB_REF_NAME}"; then
+                echo "Fetch fehlgeschlagen (Versuch $attempt/5)"
+                if [ "$attempt" -eq 5 ]; then exit 1; fi
+                sleep $((attempt * 2))
+                continue
+              fi
+              git stash --include-untracked 2>/dev/null || true
+              if git rebase -X theirs origin/${GITHUB_REF_NAME}; then
+                git stash pop 2>/dev/null || true
+                if git push origin HEAD:${GITHUB_REF_NAME}; then
+                  echo "Push erfolgreich (Versuch $attempt)"
+                  exit 0
+                fi
+              else
+                git stash pop 2>/dev/null || true
+                git checkout --theirs "${files[@]}" 2>/dev/null || true
+                git add "${files[@]}" 2>/dev/null || true
+                GIT_EDITOR=true git rebase --continue 2>/dev/null || git rebase --skip
+              fi
+              sleep $((attempt * 3))
+            done
+            echo "FEHLER: Push nach 5 Versuchen fehlgeschlagen"
+            exit 1
+          fi
+
+
+      - name: Key-Alarm (GitHub Issue) öffnen/aktualisieren
+        if: >-
+          always() &&
+          steps.fetch.outcome != 'skipped' &&
+          steps.fetch.outputs.invalid_creds != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="🔴 Honigtopf: HoneyDB-API-Key(s) werden nicht mehr angenommen"
+          BODY="HoneyDB hat beim Abruf mindestens eine Credential mit HTTP 401/403 abgelehnt.
+
+          Betroffene Credential(s): \`${{ steps.fetch.outputs.invalid_creds }}\`
+
+          Diese Credential(s) wurden fuer den aktuellen Lauf uebersprungen. Bitte pruefen/erneuern unter honeydb.io und das zugehoerige GitHub Secret (HONEYDB_API_ID[_N] / HONEYDB_API_KEY[_N]) aktualisieren.
+
+          Lauf: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M %Z')
+          Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open \
+            --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            echo "Bestehendes Key-Alarm-Issue #$EXISTING gefunden - kommentiere statt neu zu erstellen."
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" --body "$BODY"
+          else
+            echo "Kein offenes Key-Alarm-Issue gefunden - erstelle neues."
+            gh issue create --repo "${{ github.repository }}" --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Key-Alarm schließen, falls behoben
+        # Gegenrichtung: sobald ein Lauf wieder ALLE Credentials als gueltig
+        # meldet, wird ein offenes Key-Alarm-Issue automatisch kommentiert
+        # und geschlossen - kein manuelles Aufraeumen noetig.
+        if: >-
+          always() &&
+          steps.fetch.outcome != 'skipped' &&
+          steps.fetch.outputs.all_keys_verified == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="🔴 Honigtopf: HoneyDB-API-Key(s) werden nicht mehr angenommen"
+          EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open \
+            --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
+          if [ -n "$EXISTING" ]; then
+            echo "Offenes Key-Alarm-Issue #$EXISTING gefunden - aktueller Lauf meldet alle Credentials gueltig, schließe."
+            gh issue comment "$EXISTING" --repo "${{ github.repository }}" \
+              --body "✅ Behoben: Lauf vom $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M %Z') meldet alle Credentials wieder gueltig. Issue wird automatisch geschlossen."
+            gh issue close "$EXISTING" --repo "${{ github.repository }}"
+          else
+            echo "Kein offenes Key-Alarm-Issue vorhanden - nichts zu tun."
+          fi

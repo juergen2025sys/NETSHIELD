@@ -1,0 +1,63 @@
+{
+  "updated": "2026-12-01 18:21 CET (Europe/Berlin)",
+  "total": 36,
+  "ok": 34,
+  "warn": 1,
+  "error": 1,
+  "errors": [
+    {
+      "file": "auto_feed_discovery.yml",
+      "check": "Dict-Mutation in Schleife",
+      "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    }
+  ],
+  "warnings": [
+    {
+      "file": "auto_feed_discovery.yml",
+      "check": "Doppelter Import",
+      "detail": "Block 0: Doppelte Imports: random as _random(2x), Counter as _Counter(2x) \u2013 moeglicherweise Copy-Paste-Artefakt"
+    },
+    {
+      "file": "update_combined_blacklist.yml",
+      "check": "Untrusted Feed hq=True",
+      "detail": "9 Feed(s) mit hq=True ohne bekannten Betreiber \u2013 IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: \"nawabs11_terrarium\" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); \"1birdo_lyrebird_intel\" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); \"jotaqc_fail2ban_ip_observations\" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); \"kotivahdit_blocklist\" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); \"tn3w_opendata\" (https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.t); \"trontech_inc_cyberspf_blocklists\" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc)"
+    }
+  ],
+  "regression_tests": {
+    "schema": 1,
+    "sha": "66458db7bb7a447e777d798fa149b99cd3c5c88f",
+    "status": "passed",
+    "tests_run": 507,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "unexpected_successes": [],
+    "missing_required": [],
+    "required_not_passed": [],
+    "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
+  },
+  "ip_counts": {
+    "combined_threat_blacklist_ipv4_part1.txt": 5880037,
+    "active_blacklist_ipv4.txt": 482446,
+    "blacklist_confidence40_ipv4_part1.txt": 3918496,
+    "cve_exploit_ips.txt": 38569,
+    "honeypot_ips.txt": 2113619,
+    "bot_detector_blacklist_ipv4.txt": 1467834
+  },
+  "production_health": {
+    "critical": 0,
+    "warn": 0,
+    "checks": []
+  },
+  "parts_history": {
+    "combined_threat_blacklist_ipv4.txt": [
+      "combined_threat_blacklist_ipv4_part1.txt",
+      "combined_threat_blacklist_ipv4_part2.txt"
+    ],
+    "blacklist_confidence40_ipv4.txt": [
+      "blacklist_confidence40_ipv4_part1.txt",
+      "blacklist_confidence40_ipv4_part2.txt"
+    ],
+    "geo_enriched/blacklist_geo_enriched.json": []
+  }
+}

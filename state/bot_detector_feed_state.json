@@ -1,0 +1,134 @@
+{
+ "alsyundawy_mikrotik_blacklist": {
+  "fp": "4ac8778725335e8225a8065c2280e21f0a75b745",
+  "since": "2026-11-30"
+ },
+ "antoinevastel_avastel_bot_ips_lists": {
+  "fp": "c334f9ac802a9edf2926d5ccb388bf9948255ff6",
+  "since": "2026-12-01"
+ },
+ "claudiusdecimius_ioc_ipsets_botscout_30d": {
+  "fp": "5b389d3de71232ab30bf68dafe111a96cefb8424",
+  "since": "2026-12-01"
+ },
+ "claudiusdecimius_ioc_ipsets_bruteforceblocker": {
+  "fp": "2ab4fed432f524b7ea9851e0a136de55f094558e",
+  "since": "2026-12-01"
+ },
+ "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
+  "fp": "d090f51c3ef2a9be990b8b90e3a88eaa0992c1c7",
+  "since": "2026-12-01"
+ },
+ "configserverapps_service_blocklists_blocklist_webcrawlers": {
+  "fp": "eb00be22c4c730a099da893fcf942a7214e42cd6",
+  "since": "2026-11-30"
+ },
+ "configserverapps_service_blocklists_botscout_30d": {
+  "fp": "4fb48cabb5154f613196edefd4e6b7242c55e4e8",
+  "since": "2026-11-30"
+ },
+ "gitrecon1455_fresh_proxy_list": {
+  "fp": "7664f8881f0352d1f1d5ac47cda871c73a374ea5",
+  "since": "2026-12-01"
+ },
+ "hookzof_socks5_list": {
+  "fp": "31190b8b674614f92e2bc86780efeecace13a866",
+  "since": "2026-12-01"
+ },
+ "ian_lusule_proxies": {
+  "fp": "c7aee953e06ef144b7b6baf2d3b6fd7b5ec36821",
+  "since": "2026-12-01"
+ },
+ "kraloveckey_ipsets_blocklist_r2_drop2_scanners": {
+  "fp": "bb091ca8e9dcace5fa6362570f2034f0b552b86d",
+  "since": "2026-12-01"
+ },
+ "kraloveckey_ipsets_blocklist_socks_proxy_30d": {
+  "fp": "57e5861775860b4167080a8ca43415a045d5795e",
+  "since": "2026-12-01"
+ },
+ "kraloveckey_ipsets_blocklist_sslproxies_30d": {
+  "fp": "ad71a20edffa33b7ff17a9eb2fb495869c00b90f",
+  "since": "2026-12-01"
+ },
+ "lula73_bot_detector": {
+  "fp": "1fdb8bac9aa920e5cf152c6ab2c6f6e52ebaf02c",
+  "since": "2026-12-01"
+ },
+ "mitchellkrogza_nginx_ultimate_bad_bot_blocker": {
+  "fp": "94a9e21015c620d73b7fc56035ec1a92cc8e0bcc",
+  "since": "2026-12-01"
+ },
+ "mohammedcha_proxripper": {
+  "fp": "457c5700227e55f90b4b01b8d4e408a3ea7f0a03",
+  "since": "2026-12-01"
+ },
+ "mohammedcha_proxripper_http": {
+  "fp": "a9f732bca4fbff737b808a4521b66fa6034f3d19",
+  "since": "2026-12-01"
+ },
+ "mohammedcha_proxripper_socks4": {
+  "fp": "4479698909987dfbeeff4e2cb81882cb3528f5e0",
+  "since": "2026-12-01"
+ },
+ "mohammedcha_proxripper_socks5": {
+  "fp": "d085a5b00241b3a8d013526ba7b2d6bf8a47e993",
+  "since": "2026-12-01"
+ },
+ "mrmarble_proxy_list": {
+  "fp": "886bfedfde3b5c30d5274763aa9dae6bdb438520",
+  "since": "2026-12-01"
+ },
+ "mrmarble_proxy_list_http": {
+  "fp": "97573f8e78958a1bf190ffc70eb9aa0a4e1aa87b",
+  "since": "2026-12-01"
+ },
+ "noctiro_getproxy": {
+  "fp": "a30174d1562e968c839b3ce9958a9304d2115280",
+  "since": "2026-12-01"
+ },
+ "noctiro_getproxy_socks5": {
+  "fp": "5065218e4454f22368105ed8374ac684c4815edf",
+  "since": "2026-12-01"
+ },
+ "openprx_prx_sd_signatures": {
+  "fp": "c79ae3d179f0f05b6658c5d3af8df4bd519782fa",
+  "since": "2026-12-01"
+ },
+ "sky_poppy_fwfeed_hosts_vulnerability_scanners_list": {
+  "fp": "8a6b50c1392c9b540dc17720f615c0a54d8ead8b",
+  "since": "2026-11-30"
+ },
+ "td_commits_botnets": {
+  "fp": "a6f49375d5f4085d759aeb16c581d6d2d1104a62",
+  "since": "2026-11-30"
+ },
+ "tuanminpay_live_proxy": {
+  "fp": "e12144c81a6f8337b23299fc746e7affe2f4b10f",
+  "since": "2026-12-01"
+ },
+ "turntuptechnologies_iocs_scanner": {
+  "fp": "59627a40aac76030b5a86fe12dd2108da92321c0",
+  "since": "2026-12-01"
+ },
+ "vmheaven_vmheaven_io_free_proxy_list": {
+  "fp": "5d77ad54c1ddc7ed4c807f31442e8c098c443695",
+  "since": "2026-12-01"
+ },
+ "vmheaven_vmheaven_io_free_proxy_list_https": {
+  "fp": "220c2ed6a526ec5128c276d7e50906f4b0ee0366",
+  "since": "2026-12-01"
+ },
+ "vpslabcloud_vpslab_free_proxy_list": {
+  "fp": "86fa0d98367201aeaa6fdcee52c9e2f78ff53d30",
+  "since": "2026-12-01"
+ },
+ "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
+  "fp": "6f59f3a5fe9f23a082f90540f54f9aa6204a26b7",
+  "since": "2026-12-01"
+ },
+ "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
+  "fp": "f790f090f945c808e7a63c1e064339c90b77c30f",
+  "since": "2026-12-01"
+ }
+}
