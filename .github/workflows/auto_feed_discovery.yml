@@ -5068,6 +5068,17 @@ jobs:
           with ThreadPoolExecutor(max_workers=6) as _eval_ex:
               _eval_results = list(_eval_ex.map(_evaluate_one, _sorted_candidates))
 
+          # FIX DOPPEL-NAME (2026-12-01): Ein Repo kann dieselbe Liste in
+          # mehreren Formaten liefern (z.B. feeds/blocklist-7d.txt und
+          # feeds/firewall/blocklist-7d.ipset). Beide ergeben denselben
+          # Feed-Namen; die Fingerprint-Pruefung schliesst den eigenen Namen
+          # aus, daher wurde der Feed doppelt registriert und im Report
+          # doppelt gelistet (beartester34_bearbuilds_honeynet_blocklist_7d).
+          # Pro Lauf darf ein Feed-Name nur einmal angenommen werden. Bei
+          # Namensgleichheit gewinnt die schlichte .txt-Datei (bisheriges
+          # Verhalten, Registry-URL bleibt stabil), sonst die erste Datei.
+          _names_registered_this_run = {}   # Feed-Name -> Dateipfad
+
           # Serielle Anwendung der Ergebnisse (kein Race)
           for _res in _eval_results:
               if _res is None:
@@ -5121,6 +5132,21 @@ jobs:
                          approved_feeds[_fname].get("repo") != reject_key):
                       _fname = f"{_base}_v{_sfx}"
                       _sfx += 1
+                  _replacing = False
+                  if _fname in _names_registered_this_run:
+                      _prev_path = _names_registered_this_run[_fname]
+                      if not (f_path.lower().endswith(".txt")
+                              and not _prev_path.lower().endswith(".txt")):
+                          print(f"  ⏭ {_fname}: in diesem Lauf bereits als {_prev_path} "
+                                f"angenommen ({f_path} = andere Datei, gleicher Name) – uebersprungen")
+                          return False
+                      # .txt ersetzt die zuvor angenommene Fassung; alten
+                      # Report-Eintrag entfernen, damit der Feed nur einmal erscheint.
+                      evaluation_log[:] = [
+                          _e for _e in evaluation_log
+                          if not (_e.get("result") == "APPROVED" and _e.get("feed_name") == _fname)]
+                      print(f"  🔁 {_fname}: {f_path} ersetzt {_prev_path} (schlichtes .txt bevorzugt)")
+                      _replacing = True
                   _entry_fingerprint = _ip_fingerprint(f_ips)
                   _existing_clone = _existing_feed_for_fingerprint(_entry_fingerprint, _fname)
                   if _existing_clone:
@@ -5171,6 +5197,7 @@ jobs:
                       _entry["gl_id"]            = _res["gl_id"]
                       _entry["gl_default_branch"] = _res["gl_branch"]
                   approved_feeds[_fname] = _entry
+                  _names_registered_this_run[_fname] = f_path
                   if _is_new:
                       all_new_ips.update(f_ips)
                   else:
@@ -5192,7 +5219,7 @@ jobs:
                   print(f"  ✅ ANGENOMMEN als '{_fname}' ({len(f_ips)} IPs, "
                         f"{'NEU' if _is_new else 'bekannt'}, {_platform_res.upper()}, "
                         f"Neuheit {_entry_novelty_pct:.1%}, Qualität {_entry_quality:.1f}/100)")
-                  if _is_new:
+                  if _is_new and not _replacing:
                       _announce_new_feed(_fname, f_url, full_name, len(f_ips), _platform_res)
                   return True
 
