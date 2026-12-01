@@ -16,12 +16,13 @@ on:
         required: false
         default: ""
       suchmodus:
-        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds"
+        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report"
         required: false
         type: choice
         options:
           - alles
           - nur Honigtöpfe
+          - HQ-Kandidaten
         default: alles
 
 env:
@@ -404,7 +405,19 @@ jobs:
           # KNOWN-Wiederbelebung, allgemeine Awesome-Listen) entfallen.
           # Refresh, Pruefung und Speichern laufen unveraendert. Geplante
           # Laeufe (schedule) haben kein Input -> immer "alles".
-          HONEYPOT_MODE = (os.environ.get("SUCHMODUS") or "alles").strip().lower().startswith("nur") and not TEST_MODE
+          # NEU (2026-12-01): Suchmodus "HQ-Kandidaten" = Honigtopf-Suche plus
+          # aktive Angreifer-/Scanner-Begriffe, aber nur Repos mit Push in den
+          # letzten 3 Tagen und ohne statische Awesome-Listen. Jeder Lauf (alle
+          # Modi) bekommt zusaetzlich den Report-Abschnitt "HQ-Pruefung".
+          # HQ wird NIE automatisch gesetzt - nur vorgeschlagen.
+          _SUCHMODUS = (os.environ.get("SUCHMODUS") or "alles").strip().lower()
+          HQ_SEARCH_MODE = _SUCHMODUS.startswith("hq") and not TEST_MODE
+          HONEYPOT_MODE = (_SUCHMODUS.startswith("nur") or HQ_SEARCH_MODE) and not TEST_MODE
+          HQ_FRESH_DAYS = 3
+          _HQ_EXTRA_TERM_RE = re.compile(
+              r"(?i)scanner|scanning|mass-scan|attack|abuse|bad-?ips?|cinsscore|ci-army|"
+              r"greensnow|ipsum|threat-feed|ip-reputation|compromised|botnet-ip|iot-botnet"
+          )
           _HONEYPOT_SKIP_LABELS = ("Discovery-Graph", "Trusted-Owner", "Extra-File")
           _HONEYPOT_TERM_RE = re.compile(
               r"(?i)honey|cowrie|dionaea|glastopf|conpot|opencanary|tpot|t-pot|hpfeed|"
@@ -431,16 +444,22 @@ jobs:
           HONEYPOT_EXTRA_GITLAB_KEYWORDS = [
               "honeypot attackers", "cowrie ip list", "ssh honeypot blocklist",
           ]
-          if HONEYPOT_MODE:
+          if HQ_SEARCH_MODE:
+              print(f"SUCHMODUS: HQ-Kandidaten (Honigtopf + Angreifer/Scanner, nur Push "
+                    f"<= {HQ_FRESH_DAYS} Tage) - Graph, Trusted-Owner, Extra-File-Scan, "
+                    f"Wiederbelebung und Awesome-Listen entfallen")
+          elif HONEYPOT_MODE:
               print("SUCHMODUS: nur Honigtöpfe (Honigtopf/SSH/Brute-Force/Sensor) - "
                     "Graph, Trusted-Owner, Extra-File-Scan und Wiederbelebung entfallen")
 
           def _honeypot_filter(terms, extra=()):
-              """Im Honigtopf-Modus nur passende Begriffe (+ Extras), sonst unveraendert."""
+              """Im Honigtopf-/HQ-Modus nur passende Begriffe (+ Extras), sonst unveraendert."""
               if not HONEYPOT_MODE:
                   return list(terms)
               return list(dict.fromkeys(
-                  [t for t in terms if _HONEYPOT_TERM_RE.search(t)] + list(extra)))
+                  [t for t in terms
+                   if _HONEYPOT_TERM_RE.search(t)
+                   or (HQ_SEARCH_MODE and _HQ_EXTRA_TERM_RE.search(t))] + list(extra)))
 
           def _check_timeout(label=""):
               if TEST_MODE and label.startswith(_TEST_SKIP_LABELS):
@@ -1572,6 +1591,19 @@ jobs:
                   if full_name.lower() not in _TRACE:
                       _trace(full_name, "1-Suche", f"Whitelist-Stichwort '{_wl_hit}'", source=source_label)
                   return
+              # HQ-Kandidaten-Modus: nur Repos, die in den letzten Tagen
+              # gepusht wurden (taeglich gepflegte Feeds). Fehlt pushed_at,
+              # entscheidet spaeter die normale Dateialter-Pruefung.
+              _pushed_day = (repo.get("pushed_at") or "")[:10]
+              if HQ_SEARCH_MODE and _pushed_day:
+                  _hq_cut = (datetime.now(timezone.utc)
+                             - timedelta(days=HQ_FRESH_DAYS)).strftime("%Y-%m-%d")
+                  if _pushed_day < _hq_cut:
+                      if full_name.lower() not in _TRACE:
+                          _trace(full_name, "1-Suche",
+                                 f"HQ-Modus: letzter Push {_pushed_day} aelter als {HQ_FRESH_DAYS} Tage",
+                                 source=source_label)
+                      return
               _trace(full_name, "2-Kandidat", "", source=source_label,
                      pushed=(repo.get("pushed_at") or "")[:10], stars=repo.get("stargazers_count", 0))
               existing = candidate_repos.get(full_name, {})
@@ -2817,6 +2849,8 @@ jobs:
           # immer nach "created" durchsucht, d.h. jede Haelfte sah nur eine
           # der beiden Sichtweisen.
           _topic_sort = "updated" if ((_iso_week // _TOPIC_CHUNK_COUNT) % 2 == 0) else "created"
+          if HQ_SEARCH_MODE:
+              _topic_sort = "updated"   # frisch gepflegte Repos zuerst
           print(f"Topic-Rotation: Lauf #{_iso_week}, Chunk {_topic_chunk_idx+1}/{_TOPIC_CHUNK_COUNT} "
                 f"({len(_topic_chunk)} von {len(SEARCH_TOPICS)} Topics), sort={_topic_sort}")
 
@@ -3223,7 +3257,9 @@ jobs:
               r'(?:/[^\s\)\"]*)?'
           )
 
-          if HONEYPOT_MODE:
+          if HQ_SEARCH_MODE:
+              AWESOME_LISTS = []   # statische Linksammlungen, keine taeglichen Feeds
+          elif HONEYPOT_MODE:
               AWESOME_LISTS = [u for u in AWESOME_LISTS if "honeypot" in u.lower()]
 
           _awesome_found = 0
@@ -5482,7 +5518,9 @@ jobs:
           lines = []
           lines.append("# Auto Feed Discovery – Report")
           lines.append(f"**Aktualisiert:** {now_str}\n")
-          if HONEYPOT_MODE:
+          if HQ_SEARCH_MODE:
+              lines.append("**Suchmodus:** HQ-Kandidaten (manueller Lauf, nur frisch gepflegte Repos)\n")
+          elif HONEYPOT_MODE:
               lines.append("**Suchmodus:** nur Honigtöpfe (manueller Lauf)\n")
           lines.append("---")
           lines.append("## Zusammenfassung\n")
@@ -5548,6 +5586,92 @@ jobs:
               lines.append("|---|---|")
               for _reason, _count in _reject_reasons.most_common():
                   lines.append(f"| {_reason} | **{_count}** |")
+
+          # ── HQ-Pruefung (NEU 2026-12-01, alle Suchmodi) ──────────────────
+          # Prueft jeden in diesem Lauf angenommenen Feed gegen die HQ-
+          # Kriterien des Nutzers: Overlap >= 55 %, FP 0 %, Datei <= 2 Tage,
+          # >= 500 IPs, keine Kopie (Overlap < 97 % und >= 100 eigene IPs),
+          # kein Proxy-/Bot-Feed, und die Datei wurde in den letzten 14 Tagen
+          # an mindestens 7 Tagen geaendert (taeglich gepflegt). Nur Vorschlag -
+          # eingetragen wird HQ weiterhin von Hand in update_combined_blacklist.yml.
+          _HQ_MIN_OVERLAP = 55.0
+          _HQ_MAX_FILE_DAYS = 2
+          _HQ_MIN_IPS = 500
+          _HQ_MIN_COMMIT_DAYS = 7
+          _HQ_COMMIT_WINDOW = 14
+          _HQ_MAX_API = 30
+          try:
+              with open(".github/workflows/update_combined_blacklist.yml", encoding="utf-8") as _cf:
+                  _combined_src = _cf.read()
+          except Exception:
+              _combined_src = ""
+          _hq_rows = []
+          _hq_api_used = 0
+          _hq_seen = set()
+          for _e in new_approved:
+              _n = _e.get("feed_name") or ""
+              if not _n or _n in _hq_seen:
+                  continue
+              _hq_seen.add(_n)
+              _f = approved_feeds.get(_n, {})
+              _why = []
+              if _combined_src and f'"{_n}"' in _combined_src:
+                  _why.append("schon in Combined eingetragen")
+              _ov = float(_e.get("overlap_pct", 0) or 0)
+              _fp = float(_e.get("fp_rate", 0) or 0)
+              _ipc = int(_e.get("ips", 0) or 0)
+              _fdo = _f.get("file_days_old")
+              _nov = int(_e.get("novelty_count", 0) or 0)
+              if _ov < _HQ_MIN_OVERLAP:
+                  _why.append(f"Overlap {_ov:.0f} % < {_HQ_MIN_OVERLAP:.0f} %")
+              if _ov >= 97.0 or _nov < 100:
+                  _why.append("wirkt wie Kopie (kaum eigene IPs)")
+              if _fp > 0:
+                  _why.append(f"FP {_fp} %")
+              if _ipc < _HQ_MIN_IPS:
+                  _why.append(f"nur {_ipc} IPs")
+              if _fdo is None or int(_fdo) > _HQ_MAX_FILE_DAYS:
+                  _why.append(f"Datei {_fdo} Tage alt")
+              if _is_proxy_candidate(_n, _f.get("file", "")):
+                  _why.append("Proxy-/Bot-Feed")
+              _commit_days = None
+              if not _why and _e.get("platform", "github") == "github" and _hq_api_used < _HQ_MAX_API:
+                  _since = (datetime.now(timezone.utc)
+                            - timedelta(days=_HQ_COMMIT_WINDOW)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                  _cm = gh_api(f"/repos/{_f.get('repo') or _e.get('repo')}/commits"
+                               f"?path={urllib.parse.quote(_f.get('file', ''))}"
+                               f"&since={_since}&per_page=100")
+                  _hq_api_used += 1
+                  if isinstance(_cm, list):
+                      _commit_days = len({(c.get("commit", {}).get("committer", {}) or {}).get("date", "")[:10]
+                                          for c in _cm} - {""})
+                      if _commit_days < _HQ_MIN_COMMIT_DAYS:
+                          _why.append(f"nur an {_commit_days} von {_HQ_COMMIT_WINDOW} Tagen geaendert")
+                  else:
+                      _why.append("Aenderungsverlauf nicht abrufbar")
+              elif not _why and _e.get("platform", "github") != "github":
+                  _why.append("GitLab: Aenderungsverlauf nicht geprueft")
+              _hq_rows.append((_n, _e.get("repo", ""), _ipc, _ov, _fp, _fdo, _nov,
+                               _commit_days, _why))
+          _hq_ok = [r for r in _hq_rows if not r[8]]
+          print(f"HQ-Pruefung: {len(_hq_ok)} von {len(_hq_rows)} angenommenen Feeds erfuellen "
+                f"alle HQ-Kriterien ({_hq_api_used} Commit-Abfragen)")
+          for _r in _hq_ok:
+              print(f"  🏅 HQ-KANDIDAT: {_r[0]} ({_r[2]:,} IPs, Overlap {_r[3]:.0f} %, "
+                    f"an {_r[7]}/{_HQ_COMMIT_WINDOW} Tagen geaendert)")
+          if _hq_rows:
+              lines.append("\n---")
+              lines.append("## 🏅 HQ-Prüfung (nur Vorschlag, wird nicht automatisch gesetzt)\n")
+              lines.append(f"Kriterien: Overlap ≥ {_HQ_MIN_OVERLAP:.0f} %, FP 0 %, Datei ≤ {_HQ_MAX_FILE_DAYS} Tage, "
+                           f"≥ {_HQ_MIN_IPS} IPs, eigene IPs (keine Kopie), kein Proxy-/Bot-Feed, "
+                           f"in {_HQ_COMMIT_WINDOW} Tagen an ≥ {_HQ_MIN_COMMIT_DAYS} Tagen geändert.\n")
+              lines.append("| Feed | IPs | Overlap | FP | Dateialter | Eigene IPs | Änderungstage | Ergebnis |")
+              lines.append("|---|---|---|---|---|---|---|---|")
+              for _r in sorted(_hq_rows, key=lambda r: (bool(r[8]), -r[2])):
+                  _res_txt = "🏅 **HQ-Kandidat**" if not _r[8] else "❌ " + "; ".join(_r[8])
+                  _cd = "–" if _r[7] is None else f"{_r[7]}/{_HQ_COMMIT_WINDOW}"
+                  lines.append(f"| `{_r[0]}` | {_r[2]:,} | {_r[3]:.0f} % | {_r[4]} % | "
+                               f"{_r[5]} T | {_r[6]:,} | {_cd} | {_res_txt} |")
 
           if new_approved:
               lines.append("\n---")
