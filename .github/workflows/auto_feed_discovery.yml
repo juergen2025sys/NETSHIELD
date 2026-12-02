@@ -1591,17 +1591,17 @@ jobs:
                   if full_name.lower() not in _TRACE:
                       _trace(full_name, "1-Suche", f"Whitelist-Stichwort '{_wl_hit}'", source=source_label)
                   return
-              # HQ-Kandidaten-Modus: nur Repos, die in den letzten Tagen
-              # gepusht wurden (taeglich gepflegte Feeds). Fehlt pushed_at,
-              # entscheidet spaeter die normale Dateialter-Pruefung.
+              # HQ-Kandidaten-Modus: ein fehlendes pushed_at ist kein Beleg
+              # fuer einen frischen Push und wird daher ausgeschlossen.
               _pushed_day = (repo.get("pushed_at") or "")[:10]
-              if HQ_SEARCH_MODE and _pushed_day:
+              if HQ_SEARCH_MODE:
                   _hq_cut = (datetime.now(timezone.utc)
                              - timedelta(days=HQ_FRESH_DAYS)).strftime("%Y-%m-%d")
-                  if _pushed_day < _hq_cut:
+                  if not _pushed_day or _pushed_day < _hq_cut:
                       if full_name.lower() not in _TRACE:
                           _trace(full_name, "1-Suche",
-                                 f"HQ-Modus: letzter Push {_pushed_day} aelter als {HQ_FRESH_DAYS} Tage",
+                                 (f"HQ-Modus: letzter Push {_pushed_day or 'unbekannt'} "
+                                  f"nicht innerhalb von {HQ_FRESH_DAYS} Tagen"),
                                  source=source_label)
                       return
               _trace(full_name, "2-Kandidat", "", source=source_label,
@@ -1631,6 +1631,11 @@ jobs:
 
           def add_gitlab_candidate(candidate_repos, project, source_label):
               """GitLab-Projekt als Kandidat hinzufügen (analog zu add_repo_candidate)."""
+              # Die HQ-Pruefung wertet Datei-Commits auf GitHub aus. GitLab
+              # hat hier keine gleichwertige Push-/Datei-Historienpruefung;
+              # deshalb im strikten HQ-Suchmodus keine GitLab-Kandidaten.
+              if HQ_SEARCH_MODE:
+                  return
               if not project:
                   return
               path = project.get("path_with_namespace", "")
@@ -3760,9 +3765,10 @@ jobs:
 
           def _feed_age(name):
               try:
-                  return int(approved_feeds.get(name, {}).get("file_days_old", 0) or 0)
+                  _age = approved_feeds.get(name, {}).get("file_days_old")
+                  return int(_age) if _age is not None else None
               except Exception:
-                  return 0
+                  return None
 
           def _near_duplicate_in_repo(repo, ips, exclude_name=""):
               """Name eines Feeds DESSELBEN Repos, in dem diese IP-Liste schon
@@ -3773,7 +3779,8 @@ jobs:
               for _n, _s in _REPO_FEED_IPS.get((repo or "").lower(), {}).items():
                   if _n == exclude_name or _n not in approved_feeds or not _s:
                       continue
-                  if _feed_age(_n) > NEAR_DUP_MAX_KEEP_AGE:
+                  _age = _feed_age(_n)
+                  if _age is None or _age > NEAR_DUP_MAX_KEEP_AGE:
                       continue   # veraltete Liste ist kein gueltiges "Original"
                   _inter = len(_new & _s)
                   if (_inter / len(_new) >= NEAR_DUP_CONTAINMENT
@@ -3795,18 +3802,22 @@ jobs:
               for _n, _s in _order:
                   _drop_for = ""
                   for _i, (_kn, _ks) in enumerate(_kept):
-                      # veraltete Liste nie gegen eine deutlich frischere ausspielen
-                      if (_feed_age(_kn) > NEAR_DUP_MAX_KEEP_AGE
-                              and _feed_age(_kn) > _feed_age(_n) + 3):
+                      # Nur eine nachweislich frische Liste darf eine andere
+                      # Liste als Duplikat verdrängen. Unbekanntes Alter zählt
+                      # ausdrücklich nicht als frisch.
+                      _kn_age = _feed_age(_kn)
+                      if _kn_age is None or _kn_age > NEAR_DUP_MAX_KEEP_AGE:
                           continue
                       _inter = len(_s & _ks)
                       if _inter / max(1, len(_s)) >= NEAR_DUP_CONTAINMENT or \
                          _inter / max(1, len(_s | _ks)) >= NEAR_DUP_JACCARD:
                           _jac = _inter / max(1, len(_s | _ks))
+                          _n_age = _feed_age(_n)
                           if (_jac >= NEAR_DUP_JACCARD
                                   and _format_rank(approved_feeds[_n].get("file", ""))
                                   < _format_rank(approved_feeds[_kn].get("file", ""))
-                                  and _feed_age(_n) <= _feed_age(_kn) + 3):
+                                  and _n_age is not None
+                                  and _n_age <= _kn_age + 3):
                               # fast gleich, aber schlichteres Format -> tauschen
                               _kept[_i] = (_n, _s)
                               _drop_for, _n = _n, _kn
@@ -3875,8 +3886,8 @@ jobs:
               # (Fall myip.ms am 02.12.2026).
               for _rp, _grp in _REPO_FEED_IPS.items():
                   for _n, _s in _grp.items():
-                      if (_n in approved_feeds
-                              and int(approved_feeds[_n].get("file_days_old", 0) or 0) <= 7):
+                      _age = _feed_age(_n)
+                      if (_n in approved_feeds and _age is not None and _age <= 7):
                           _srcs[_n] = (_clone_owner(approved_feeds[_n].get("repo", ""),
                                                     approved_feeds[_n].get("url", "")), _s)
               # 2) Combined-SOURCES (URL aus update_combined_blacklist.yml)
@@ -3980,6 +3991,9 @@ jobs:
               Kopien derselben Liste, die im selben Lauf gefunden werden,
               beide durchrutschen."""
               if not _CLONE_BASE["loaded"] or not ips:
+                  return
+              _age = _feed_age(name)
+              if _age is None or _age > 7:
                   return
               _o = _clone_owner(repo, url)
               _s = set(ips)
@@ -4242,6 +4256,7 @@ jobs:
                       "rep_score":     _rmeta["rep_score"],
                       "stars":         _rmeta["stars"],
                       "days_old":      _rmeta["days_old"],
+                      "file_days_old": _nf_file_days,
                       "search_sources": ["extra_file_scan"],
                       "hq":            False,
                   }
