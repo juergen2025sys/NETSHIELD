@@ -1,6 +1,6 @@
 # NETSHIELD Honeypot IP Blocklist
-# Aktualisiert: 2026-12-02 09:19 CET (Berlin)
-# Quellen: 38 | Gesamt: 2114120 | +3399 neu | -3806 entfernt
+# Aktualisiert: 2026-12-02 09:22 CET (Berlin)
+# Quellen: 38 | Gesamt: 2114121 | +1 neu | -0 entfernt
 
 1.0.78.72
 1.0.103.91/32
@@ -944727,6 +944727,7 @@
 102.23.142.54
 102.23.142.57
 102.23.142.180
+102.23.143.145
 102.23.143.175
 102.23.144.25
 102.23.144.55
