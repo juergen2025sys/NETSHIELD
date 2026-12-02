@@ -1887,11 +1887,58 @@ jobs:
               "configserverapps_service_blocklists",
               "configserverapps_service_blocklists_anonymous",
               "configserverapps_service_blocklists_proxies",
+              # KLON-TEST 2026-12-02 (Nutzerfreigabe "ja loeschen"): reine Kopien
+              # bestehender Quellen, per Seltene-IPs-Test ueber 252 Quellen
+              # bestaetigt (Ergebnis: D:\Downloads\NETSHIELD Klon-Test).
+              "configserverapps_service_blocklists_abusers_1d",      # = firehol_abusers_1d
+              "claudiusdecimius_ioc_ipsets_firehol_level4",          # = firehol_level4
+              "kraloveckey_ipsets_blocklist_blocklist_net_ua",       # = blocklist_net_ua
+              "kraloveckey_ipsets_blocklist_ultimate_hosts_ips0",    # = ultimate_hosts_ips0
+              "kraloveckey_ipsets_blocklist_c2intel_unverified",     # in c2intel_unverified_30d
+              "bilsectr_sgb_api_bridge",                             # in usom_ips
+              "taylored_itmail_blacklists",                          # = voipbl
+              "zgzyh_malicious_website_detection",                   # in fadouse_malware
+              "helio4k_bad_ip",                                      # in tweetfeed
+              "configserverapps_service_blocklists_blocklist_full",  # = myip.ms (kraloveckey myip_full)
+              "configserverapps_service_blocklists_forums",          # in ankaboot email-open-data
+              "feezony_feezony_ip_blocklist_split_ipblocklist_part_22",   # bitwire-Teile
+              "feezony_feezony_ip_blocklist_split_ipblocklist_part_31",
+              "feezony_feezony_ip_inbound_blocklist_split",
+              "feezony_feezony_ip_inbound_blocklist_split_ipinboundblocklist_part_19",
+              "feezony_feezony_ip_inbound_blocklist_split_ipinboundblocklist_part_20",
+              "feezony_feezony_ip_inbound_blocklist_split_ipinboundblocklist_part_28",
+              "feezony_feezony_ip_inbound_blocklist_split_ipinboundblocklist_part_30",
+              "feezony_feezony_ip_inbound_blocklist_split_ipinboundblocklist_part_35",
+          }
+          # Zusaetzlich datei-genau (Repo, Datei) - greift auch, wenn sich der
+          # Feed-Name durch Suffixe (_v2, Datei-Stem) aendert.
+          BLOCKED_CLONE_FILES = {
+              ("configserverapps/service-blocklists", "blocklists/3rdparty/firehol/abusers_1d.ipset"),
+              ("claudiusdecimius/ioc-ipsets", "level/firehol_level4.netset"),
+              ("kraloveckey/ipsets-blocklist", "blocklist_net_ua.ipset"),
+              ("kraloveckey/ipsets-blocklist", "ultimate_hosts_ips0.ipset"),
+              ("kraloveckey/ipsets-blocklist", "c2intel_unverified.ipset"),
+              ("bilsectr/sgb-api-bridge", "docs/ip-list.txt"),
+              ("taylored-itmail/blacklists", "voipblfixed.txt"),
+              ("zgzyh/malicious-website-detection", "data/blocklist.json"),
+              ("helio4k/bad-ip", "ip/ips.txt"),
+              ("configserverapps/service-blocklists", "blocklists/3rdparty/myip.ms/blocklist_full.ipset"),
+              ("configserverapps/service-blocklists", "blocklists/spam/forums.ipset"),
+              ("feezony/feezony-ip-blocklist-split", "output/ipblocklist_part_22"),
+              ("feezony/feezony-ip-blocklist-split", "output/ipblocklist_part_31"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_33"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_19"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_20"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_28"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_30"),
+              ("feezony/feezony-ip-inbound-blocklist-split", "output/ipinboundblocklist_part_35"),
           }
 
           def _is_blocked_clone_feed(name="", repo="", file_path="", url=""):
               name_l = (name or "").strip().lower()
-              return name_l in BLOCKED_CLONE_FEED_NAMES
+              if name_l in BLOCKED_CLONE_FEED_NAMES:
+                  return True
+              return ((repo or "").strip().lower(), (file_path or "").strip().lower()) in BLOCKED_CLONE_FILES
 
           def _existing_feed_for_fingerprint(ip_fp, current_name=""):
               """Findet bereits registrierte Feeds mit exakt gleicher IP-Menge.
@@ -3759,6 +3806,141 @@ jobs:
               for _n, _f, _k, _kf in _near_dup_removed:
                   print(f"  - {_n} ({_f}) -> steckt in {_k} ({_kf})")
 
+          # FIX KLON-TEST (2026-12-02, Nutzerwunsch): Neue Feeds, die nur eine
+          # Kopie einer bereits vorhandenen Quelle eines ANDEREN Betreibers
+          # sind, werden nicht mehr aufgenommen. Test (wie Klon-Test vom
+          # 02.12. ueber 252 Quellen):
+          #   1. >= 98 % der IPs des neuen Feeds stecken in einer Quelle B.
+          #   2. Seltene IPs = IPs des neuen Feeds, die ausser ihm hoechstens
+          #      noch B kennt. Stehen >= 90 % davon in B (bei >= 30 seltenen
+          #      IPs), hat einer vom anderen kopiert -> Klon.
+          # Echte Sensoren sehen eigene Einzelgaenger, die B nicht hat
+          # (z.B. dataplane sshclient: 0 % in B) und bestehen den Test.
+          # Honigtopf-/Sensor-Feeds werden NIE automatisch abgelehnt, nur
+          # im Log vermerkt. Vergleichsbasis: alle Auto-Feeds + alle
+          # Combined-SOURCES + lokale Dateien (einmal pro Lauf, nur bei Bedarf).
+          CLONE_MIN_IPS = 500
+          CLONE_CONTAINMENT = 0.98
+          CLONE_RARE_MIN = 30
+          CLONE_RARE_IN_B = 0.90
+          _HONEY_PROTECT_RE = re.compile(
+              r"(?i)honey|cowrie|trap|sensor|tpot|dionaea|hpfeed|ssh|brute|fail2ban|"
+              r"dshield|lelab|terrarium|sky.?poppy|honeynet|siberkapan|kotivahdit|"
+              r"lyrebird|scanguard|swarm|decoy|honigtopf|telnet|canary")
+          _CLONE_BASE = {"loaded": False, "owner_sets": {}, "source_owner": {}, "source_sets": {}}
+
+          def _clone_owner(repo="", url=""):
+              _m = re.match(r"https://raw\.githubusercontent\.com/([^/]+)/", url or "")
+              if _m:
+                  return "gh:" + _m.group(1).lower()
+              if repo and "/" in repo:
+                  return "gh:" + repo.split("/", 1)[0].lower()
+              _m = re.match(r"https://([^/.]+)\.github\.io/", url or "")
+              if _m:
+                  return "gh:" + _m.group(1).lower()
+              _host = re.sub(r"^https?://", "", url or "").split("/")[0].lower()
+              return "host:" + ".".join(_host.split(".")[-2:])
+
+          def _clone_base():
+              """Vergleichsbasis einmal pro Lauf aufbauen (lazy)."""
+              if _CLONE_BASE["loaded"]:
+                  return _CLONE_BASE
+              _CLONE_BASE["loaded"] = True
+              _t0 = time.time()
+              _srcs = {}
+              # 1) Auto-Feeds (IP-Mengen aus der REFRESH-Phase)
+              for _rp, _grp in _REPO_FEED_IPS.items():
+                  for _n, _s in _grp.items():
+                      if _n in approved_feeds:
+                          _srcs[_n] = (_clone_owner(approved_feeds[_n].get("repo", ""),
+                                                    approved_feeds[_n].get("url", "")), _s)
+              # 2) Combined-SOURCES (URL aus update_combined_blacklist.yml)
+              _man = []
+              try:
+                  with open(".github/workflows/update_combined_blacklist.yml", encoding="utf-8") as _cf:
+                      _ctext = _cf.read()
+                  for _m in re.finditer(
+                          r'^\s+"([^"]+)":\s*\("(https?://[^"]+)",\s*(?:True|False)\)', _ctext, re.M):
+                      if _m.group(1) not in _srcs:
+                          _man.append((_m.group(1), _m.group(2)))
+              except Exception as _e:
+                  print(f"KLON-TEST: Combined-Quellen nicht lesbar ({_e})")
+
+              def _load_src(item):
+                  _n, _u = item
+                  try:
+                      _t = fetch_raw(_u, limit=MAX_FEED_DOWNLOAD_BYTES, timeout=40, allow_partial=True)
+                      return _n, _u, (set(extract_ips(_t, _u)) if _t else set())
+                  except Exception:
+                      return _n, _u, set()
+              with ThreadPoolExecutor(max_workers=8) as _ex:
+                  for _n, _u, _s in _ex.map(_load_src, _man):
+                      if _s:
+                          _srcs[_n] = (_clone_owner("", _u), _s)
+              # 3) lokale Quelldateien aus dem Checkout (unabhaengige APIs)
+              for _lf in ("honigtopf_ips.txt", "reputation_blacklist.txt", "tweetfeed_ips.txt"):
+                  try:
+                      with open(_lf, encoding="utf-8", errors="replace") as _fh:
+                          _s = set(extract_ips(_fh.read(), _lf))
+                      if _s:
+                          _srcs[_lf] = ("lokal:" + _lf, _s)
+                  except Exception:
+                      pass
+              for _n, (_o, _s) in _srcs.items():
+                  _CLONE_BASE["owner_sets"].setdefault(_o, set()).update(_s)
+                  _CLONE_BASE["source_owner"][_n] = _o
+                  _CLONE_BASE["source_sets"][_n] = _s
+              print(f"KLON-TEST: Vergleichsbasis {len(_srcs)} Quellen / "
+                    f"{len(_CLONE_BASE['owner_sets'])} Betreiber in {time.time()-_t0:.0f}s geladen")
+              return _CLONE_BASE
+
+          def _cross_source_clone(name, repo, url, ips):
+              """(Quelle, Enthaltensein, Anteil seltener IPs) wenn der neue Feed
+              eine Kopie einer Quelle eines anderen Betreibers ist, sonst None."""
+              _a = set(ips or ())
+              if len(_a) < CLONE_MIN_IPS:
+                  return None
+              _base = _clone_base()
+              _oa = _clone_owner(repo, url)
+              _best = None
+              for _n, _s in _base["source_sets"].items():
+                  _ob = _base["source_owner"][_n]
+                  if _ob == _oa or len(_s) < len(_a) * CLONE_CONTAINMENT:
+                      continue
+                  _cont = len(_a & _s) / len(_a)
+                  if _cont < CLONE_CONTAINMENT:
+                      continue
+                  # seltene IPs: ausser dem neuen Feed kennt sie hoechstens B
+                  _others = [_os for _o, _os in _base["owner_sets"].items() if _o not in (_oa, _ob)]
+                  _only_a = _only_ab = 0
+                  _bset = _base["owner_sets"].get(_ob, _s)
+                  for _ip in _a:
+                      if any(_ip in _os for _os in _others):
+                          continue
+                      if _ip in _bset:
+                          _only_ab += 1
+                      else:
+                          _only_a += 1
+                  _rare = _only_a + _only_ab
+                  if _rare >= CLONE_RARE_MIN and _only_ab / _rare >= CLONE_RARE_IN_B:
+                      if _best is None or _cont > _best[1]:
+                          _best = (_n, _cont, _only_ab / _rare)
+              return _best
+
+          def _clone_reject(name, repo, url, file_path, ips, log=print):
+              """True = als Kopie ablehnen (Honigtoepfe nie)."""
+              _hit = _cross_source_clone(name, repo, url, ips)
+              if not _hit:
+                  return False
+              _b, _cont, _ratio = _hit
+              if _HONEY_PROTECT_RE.search(f"{name} {repo} {file_path} {url}"):
+                  log(f"  🍯 {name}: sieht wie Kopie von {_b} aus ({_cont:.1%} enthalten, "
+                      f"{_ratio:.0%} der seltenen IPs) – Honigtopf/Sensor, bleibt trotzdem")
+                  return False
+              log(f"  ⏭ {name}: Kopie von {_b} ({_cont:.1%} enthalten, {_ratio:.0%} der "
+                  f"seltenen IPs auch dort) – nicht aufgenommen")
+              return True
+
           existing_repo_set = {v.get("repo") for v in approved_feeds.values() if v.get("repo")}
 
           # ── Schritt 5a.5: Extra-Dateien in bestehenden Repos entdecken ──────
@@ -3977,6 +4159,13 @@ jobs:
                   if _nf_near:
                       print(f"    ⏭ {_nf['path']}: steckt schon in {_nf_near} "
                             f"(gleiche Liste in anderem Format/Zeitfenster) – uebersprungen")
+                      continue
+                  # FIX KLON-TEST: gesperrte Klon-Dateien und Kopien fremder Quellen
+                  if _is_blocked_clone_feed(repo=_repo, file_path=_nf["path"], url=_nf_url):
+                      print(f"    ⏭ {_nf['path']}: bekannte Kopie (Klon-Sperrliste) – uebersprungen")
+                      continue
+                  if _clone_reject(f"{_repo}:{_nf['path']}", _repo, _nf_url, _nf["path"], _nf_ips,
+                                   log=lambda _m: print("  " + _m)):
                       continue
 
                   # Feed-Name: repo_base + Dateiname-Stem
@@ -5253,6 +5442,7 @@ jobs:
           # Namensgleichheit gewinnt die schlichte .txt-Datei (bisheriges
           # Verhalten, Registry-URL bleibt stabil), sonst die erste Datei.
           _names_registered_this_run = {}   # Feed-Name -> Dateipfad
+          _clone_rejected_repos = set()      # Repos, deren Datei(en) als Kopie abgelehnt wurden
 
           # Serielle Anwendung der Ergebnisse (kein Race)
           for _res in _eval_results:
@@ -5343,6 +5533,20 @@ jobs:
                       print(f"  ⏭ {_fname}: steckt schon in {_near} "
                             f"({f_path} = gleiche Liste in anderem Format/Zeitfenster) – uebersprungen")
                       return False
+                  # FIX KLON-TEST: Klon-Sperrliste + Kopie einer fremden Quelle
+                  if _is_blocked_clone_feed(name=_fname, repo=full_name, file_path=f_path, url=f_url):
+                      print(f"  ⏭ {_fname}: bekannte Kopie (Klon-Sperrliste) – nicht aufgenommen")
+                      evaluation_log.append({"repo": full_name, "result": "REJECTED",
+                                             "feed_name": _fname, "platform": _platform_res,
+                                             "reason": "Bekannte Kopie (Klon-Sperrliste)"})
+                      return False
+                  if _fname not in existing_feeds and not _replacing and _clone_reject(
+                          _fname, full_name, f_url, f_path, f_ips):
+                      _clone_rejected_repos.add(reject_key)
+                      evaluation_log.append({"repo": full_name, "result": "REJECTED",
+                                             "feed_name": _fname, "platform": _platform_res,
+                                             "reason": "Kopie einer vorhandenen Quelle (Klon-Test)"})
+                      return False
                   _is_new = _fname not in existing_feeds
                   _metrics = metrics or {}
                   _entry_overlap_pct = _metrics.get("overlap_pct", overlap_pct)
@@ -5432,6 +5636,18 @@ jobs:
                       _ef["url"], _ef["file"], _ef["ips"],
                       f_name_suffix=_stem, metrics=_ef,
                   )
+
+              # FIX KLON-TEST: Wurde aus diesem Repo nur eine Kopie gefunden
+              # (kein einziger Feed angenommen), das Repo als abgelehnt merken
+              # (90 Tage, dann neue Pruefung) - sonst wuerde es in jedem Lauf
+              # erneut einen Pruefplatz belegen.
+              if (reject_key in _clone_rejected_repos
+                      and not any(_v.get("repo") == full_name for _v in approved_feeds.values())):
+                  rejected_repos.add(reject_key)
+                  rejected_meta[reject_key] = {
+                      "reason": "Kopie einer vorhandenen Quelle (Klon-Test)",
+                      "rejected_at": now_day,
+                  }
 
           # ── REKORDER: Bewertung eintragen, Trace-Datei + Report-Abschnitt ──
           _tr_evaluated = set()
