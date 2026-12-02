@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796180204)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796198204)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-11-30)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-02 03:35 UTC | ASNs: 2258 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1575 + ASN-Risiko 40, aktiv: 1962)
-# IPv6-Netze: 5445
+# Aktualisiert: 2026-12-02 08:25 UTC | ASNs: 2266 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1583 + ASN-Risiko 40, aktiv: 1970)
+# IPv6-Netze: 5453
 
 2001:470:139::/48
 2001:470:491::/48
@@ -163,6 +163,7 @@
 2001:df5:2380::/48
 2001:df5:2f00::/48
 2001:df5:3940::/48
+2001:df5:4f80::/48
 2001:df5:5280::/48
 2001:df5:5680::/48
 2001:df5:7e00::/48
@@ -834,6 +835,9 @@
 2401:abe0:800::/39
 2401:abe0:f00::/40
 2401:b1a0::/32
+2401:b640::/46
+2401:b640:6::/48
+2401:b640:17::/48
 2401:bac0::/32
 2401:c680:e::/48
 2401:c7a0::/32
@@ -2465,6 +2469,7 @@
 2804:52c8::/32
 2804:53c4::/32
 2804:53e0::/32
+2804:5490::/32
 2804:54b4::/32
 2804:5500::/34
 2804:5500:8000::/34
@@ -2552,6 +2557,7 @@
 2804:7b54::/32
 2804:7bd0::/32
 2804:7d18::/32
+2804:7d44::/32
 2804:7dd8::/32
 2804:7e04::/33
 2804:7e04:c000::/34
@@ -2564,6 +2570,7 @@
 2804:84f8::/32
 2804:85e8::/32
 2804:8c30::/32
+2804:8df0::/32
 2804:8ec0::/32
 2804:8fd0::/32
 2804:9338::/32
@@ -4505,6 +4512,7 @@
 2a0e:4940:6::/48
 2a0e:4f00::/29
 2a0e:5000::/29
+2a0e:5180::/29
 2a0e:5d00::/29
 2a0e:6500::/29
 2a0e:68c0:5::/48
