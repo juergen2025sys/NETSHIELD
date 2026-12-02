@@ -54,6 +54,12 @@ on:
     # Frueher: '15 1-23/3 * * *' (8x/Tag) - zu duenn, mehrere Skips in
     # Folge konnten 6h+ Lucken erzeugen.
     - cron: '*/15 * * * *'
+  # Zusätzlicher Taktgeber: jeder Push auf main prüft verpasste Combined-Slots.
+  # Der Watchdog startet Combined dadurch nicht direkt bei jedem Push, sondern
+  # nur wenn der 3h-Slot samt Grace-Zeit wirklich überfällig ist.
+  push:
+    branches:
+      - main
   workflow_dispatch:
   # Piggyback gegen geschluckte GitHub-Cron-Slots OHNE externen Dienst.
   # Belegt (Luecke 2026-06-01 00:27->02:00): GitHub verwirft scheduled Slots
