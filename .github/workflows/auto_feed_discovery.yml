@@ -1899,7 +1899,10 @@ jobs:
               "taylored_itmail_blacklists",                          # = voipbl
               "zgzyh_malicious_website_detection",                   # in fadouse_malware
               "helio4k_bad_ip",                                      # in tweetfeed
-              "configserverapps_service_blocklists_blocklist_full",  # = myip.ms (kraloveckey myip_full)
+              # 2026-12-02: configserverapps_..._blocklist_full wieder freigegeben -
+              # ihr "Original" kraloveckey myip_full war seit 10.11. eingefroren
+              # und flog als veraltet raus; die configserverapps-Kopie ist die
+              # einzige aktuelle myip.ms-Vollliste.
               "configserverapps_service_blocklists_forums",          # in ankaboot email-open-data
               "feezony_feezony_ip_blocklist_split_ipblocklist_part_22",   # bitwire-Teile
               "feezony_feezony_ip_blocklist_split_ipblocklist_part_31",
@@ -1922,7 +1925,6 @@ jobs:
               ("taylored-itmail/blacklists", "voipblfixed.txt"),
               ("zgzyh/malicious-website-detection", "data/blocklist.json"),
               ("helio4k/bad-ip", "ip/ips.txt"),
-              ("configserverapps/service-blocklists", "blocklists/3rdparty/myip.ms/blocklist_full.ipset"),
               ("configserverapps/service-blocklists", "blocklists/spam/forums.ipset"),
               ("feezony/feezony-ip-blocklist-split", "output/ipblocklist_part_22"),
               ("feezony/feezony-ip-blocklist-split", "output/ipblocklist_part_31"),
@@ -3848,10 +3850,14 @@ jobs:
               _CLONE_BASE["loaded"] = True
               _t0 = time.time()
               _srcs = {}
-              # 1) Auto-Feeds (IP-Mengen aus der REFRESH-Phase)
+              # 1) Auto-Feeds (IP-Mengen aus der REFRESH-Phase). Nur aktuelle
+              # Feeds (Datei <= 7 Tage) zaehlen als "Original" - sonst wuerde
+              # eine frische Kopie wegen eines eingefrorenen Originals abgelehnt
+              # (Fall myip.ms am 02.12.2026).
               for _rp, _grp in _REPO_FEED_IPS.items():
                   for _n, _s in _grp.items():
-                      if _n in approved_feeds:
+                      if (_n in approved_feeds
+                              and int(approved_feeds[_n].get("file_days_old", 0) or 0) <= 7):
                           _srcs[_n] = (_clone_owner(approved_feeds[_n].get("repo", ""),
                                                     approved_feeds[_n].get("url", "")), _s)
               # 2) Combined-SOURCES (URL aus update_combined_blacklist.yml)
