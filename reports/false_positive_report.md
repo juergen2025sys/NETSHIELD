@@ -1,12 +1,12 @@
 # False Positive Checker – Report
-**Aktualisiert:** 2026-12-02 00:18 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-02 12:43 CET (Europe/Berlin)
 
 ---
 ## Ergebnis
 
 | Metrik | Wert |
 |---|---|
-| Geprüfte IPs (gesamt) | 11505155 |
+| Geprüfte IPs (gesamt) | 11448141 |
 | Whitelist-Treffer (dieser Run) | **0** |
 | FP-Set gesamt (kumuliert) | **9** |
 
@@ -14,4 +14,4 @@
 > `state/false_positives_set.json` wird beim nächsten `update_combined_blacklist`-Lauf über `is_in_fp_set()` angewendet.
 
 ---
-*Generiert: 2026-12-02 00:18 CET (Europe/Berlin)*
+*Generiert: 2026-12-02 12:43 CET (Europe/Berlin)*
