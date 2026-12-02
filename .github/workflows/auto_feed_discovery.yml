@@ -3752,6 +3752,18 @@ jobs:
               if _rp:
                   _REPO_FEED_IPS.setdefault(_rp, {})[_rn] = set(_r["ips"])
 
+          # FIX DENKFEHLER 2026-12-02: Eine eingefrorene Liste darf nie der
+          # Grund sein, eine aktuelle Liste wegzuwerfen (Fall myip.ms). Als
+          # "Behalten-Kandidat" zaehlt nur eine Datei <= 7 Tage alt bzw. nicht
+          # deutlich aelter als die verglichene Datei.
+          NEAR_DUP_MAX_KEEP_AGE = 7
+
+          def _feed_age(name):
+              try:
+                  return int(approved_feeds.get(name, {}).get("file_days_old", 0) or 0)
+              except Exception:
+                  return 0
+
           def _near_duplicate_in_repo(repo, ips, exclude_name=""):
               """Name eines Feeds DESSELBEN Repos, in dem diese IP-Liste schon
               (fast) vollstaendig steckt - sonst ''."""
@@ -3761,6 +3773,8 @@ jobs:
               for _n, _s in _REPO_FEED_IPS.get((repo or "").lower(), {}).items():
                   if _n == exclude_name or _n not in approved_feeds or not _s:
                       continue
+                  if _feed_age(_n) > NEAR_DUP_MAX_KEEP_AGE:
+                      continue   # veraltete Liste ist kein gueltiges "Original"
                   _inter = len(_new & _s)
                   if (_inter / len(_new) >= NEAR_DUP_CONTAINMENT
                           or _inter / len(_new | _s) >= NEAR_DUP_JACCARD):
@@ -3781,13 +3795,18 @@ jobs:
               for _n, _s in _order:
                   _drop_for = ""
                   for _i, (_kn, _ks) in enumerate(_kept):
+                      # veraltete Liste nie gegen eine deutlich frischere ausspielen
+                      if (_feed_age(_kn) > NEAR_DUP_MAX_KEEP_AGE
+                              and _feed_age(_kn) > _feed_age(_n) + 3):
+                          continue
                       _inter = len(_s & _ks)
                       if _inter / max(1, len(_s)) >= NEAR_DUP_CONTAINMENT or \
                          _inter / max(1, len(_s | _ks)) >= NEAR_DUP_JACCARD:
                           _jac = _inter / max(1, len(_s | _ks))
                           if (_jac >= NEAR_DUP_JACCARD
                                   and _format_rank(approved_feeds[_n].get("file", ""))
-                                  < _format_rank(approved_feeds[_kn].get("file", ""))):
+                                  < _format_rank(approved_feeds[_kn].get("file", ""))
+                                  and _feed_age(_n) <= _feed_age(_kn) + 3):
                               # fast gleich, aber schlichteres Format -> tauschen
                               _kept[_i] = (_n, _s)
                               _drop_for, _n = _n, _kn
@@ -3913,6 +3932,14 @@ jobs:
                   _ob = _base["source_owner"][_n]
                   if _ob == _oa or len(_s) < len(_a) * CLONE_CONTAINMENT:
                       continue
+                  # FIX DENKFEHLER 2026-12-02: Steckt der neue Feed in einer
+                  # VIEL groesseren Liste (> 3x), ist B vermutlich eine Sammel-
+                  # Liste, die A uebernommen hat - dann ist A das ORIGINAL
+                  # (z.B. ein Honigtopf, den bitwire mit einsammelt) und darf
+                  # nicht als Kopie abgelehnt werden. Echte Spiegel sind etwa
+                  # gleich gross.
+                  if len(_s) > 3 * len(_a):
+                      continue
                   _cont = len(_a & _s) / len(_a)
                   if _cont < CLONE_CONTAINMENT:
                       continue
@@ -3946,6 +3973,19 @@ jobs:
               log(f"  ⏭ {name}: Kopie von {_b} ({_cont:.1%} enthalten, {_ratio:.0%} der "
                   f"seltenen IPs auch dort) – nicht aufgenommen")
               return True
+
+          def _clone_base_add(name, repo, url, ips):
+              """FIX DENKFEHLER 2026-12-02: In diesem Lauf neu angenommene Feeds
+              sofort in die Vergleichsbasis aufnehmen - sonst koennten zwei
+              Kopien derselben Liste, die im selben Lauf gefunden werden,
+              beide durchrutschen."""
+              if not _CLONE_BASE["loaded"] or not ips:
+                  return
+              _o = _clone_owner(repo, url)
+              _s = set(ips)
+              _CLONE_BASE["source_sets"][name] = _s
+              _CLONE_BASE["source_owner"][name] = _o
+              _CLONE_BASE["owner_sets"].setdefault(_o, set()).update(_s)
 
           existing_repo_set = {v.get("repo") for v in approved_feeds.values() if v.get("repo")}
 
@@ -4212,6 +4252,7 @@ jobs:
                   _registered_urls.add(_nf_url)
                   _registered_files.add((_repo, _nf["path"]))
                   _REPO_FEED_IPS.setdefault(_repo.lower(), {})[_nf_name] = set(_nf_ips)
+                  _clone_base_add(_nf_name, _repo, _nf_url, _nf_ips)
 
                   if _is_new:
                       all_new_ips.update(_nf_ips)
@@ -5591,6 +5632,7 @@ jobs:
                   approved_feeds[_fname] = _entry
                   _names_registered_this_run[_fname] = f_path
                   _REPO_FEED_IPS.setdefault((full_name or "").lower(), {})[_fname] = set(f_ips)
+                  _clone_base_add(_fname, full_name, f_url, f_ips)
                   if _is_new:
                       all_new_ips.update(f_ips)
                   else:
