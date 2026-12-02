@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01 18:21 CET (Europe/Berlin)",
+  "updated": "2026-12-02 05:25 CET (Europe/Berlin)",
   "total": 36,
   "ok": 34,
   "warn": 1,
@@ -20,12 +20,12 @@
     {
       "file": "update_combined_blacklist.yml",
       "check": "Untrusted Feed hq=True",
-      "detail": "9 Feed(s) mit hq=True ohne bekannten Betreiber \u2013 IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: \"nawabs11_terrarium\" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); \"1birdo_lyrebird_intel\" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); \"jotaqc_fail2ban_ip_observations\" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); \"kotivahdit_blocklist\" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); \"tn3w_opendata\" (https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.t); \"trontech_inc_cyberspf_blocklists\" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc)"
+      "detail": "10 Feed(s) mit hq=True ohne bekannten Betreiber \u2013 IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: \"nawabs11_terrarium\" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); \"1birdo_lyrebird_intel\" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); \"jotaqc_fail2ban_ip_observations\" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); \"kotivahdit_blocklist\" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); \"tn3w_opendata\" (https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.t); \"trontech_inc_cyberspf_blocklists\" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc)"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "66458db7bb7a447e777d798fa149b99cd3c5c88f",
+    "sha": "ef576d6c94653acb509fd91c8c1c9a6a52c70fb8",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -37,12 +37,12 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5880037,
-    "active_blacklist_ipv4.txt": 482446,
-    "blacklist_confidence40_ipv4_part1.txt": 3918496,
-    "cve_exploit_ips.txt": 38569,
-    "honeypot_ips.txt": 2113619,
-    "bot_detector_blacklist_ipv4.txt": 1467834
+    "combined_threat_blacklist_ipv4_part1.txt": 5875651,
+    "active_blacklist_ipv4.txt": 467619,
+    "blacklist_confidence40_ipv4_part1.txt": 3909534,
+    "cve_exploit_ips.txt": 38560,
+    "honeypot_ips.txt": 2123944,
+    "bot_detector_blacklist_ipv4.txt": 1466892
   },
   "production_health": {
     "critical": 0,
