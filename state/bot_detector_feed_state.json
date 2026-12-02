@@ -4,8 +4,8 @@
   "since": "2026-11-30"
  },
  "antoinevastel_avastel_bot_ips_lists": {
-  "fp": "c334f9ac802a9edf2926d5ccb388bf9948255ff6",
-  "since": "2026-12-01"
+  "fp": "52f7010ffbfc8eaf5b1f95db9894deea475a8d35",
+  "since": "2026-12-02"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
   "fp": "5b389d3de71232ab30bf68dafe111a96cefb8424",
@@ -76,11 +76,11 @@
   "since": "2026-12-02"
  },
  "mrmarble_proxy_list": {
-  "fp": "86ed4297ad919c094c4b635769759a52874359dc",
+  "fp": "b5ec79512a8607a18d1a3bdeae2f2e6f05f96b85",
   "since": "2026-12-02"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "365b027f5876a5eb7756b76c1d7374f450cf6e2d",
+  "fp": "99f4a0d2dbb309080904f4bfb015426b2ccc5970",
   "since": "2026-12-02"
  },
  "noctiro_getproxy": {
@@ -92,8 +92,8 @@
   "since": "2026-12-01"
  },
  "openprx_prx_sd_signatures": {
-  "fp": "c79ae3d179f0f05b6658c5d3af8df4bd519782fa",
-  "since": "2026-12-01"
+  "fp": "f18c847e7090844dd21e41b9c9a51b1c72083629",
+  "since": "2026-12-02"
  },
  "sky_poppy_fwfeed_hosts_vulnerability_scanners_list": {
   "fp": "65d0416eebcc3fd394d151493bc8858870f191a7",
@@ -112,23 +112,23 @@
   "since": "2026-12-02"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "74c007bf72681168d9d0b0b18cd87b6570a43b94",
+  "fp": "2c8c2bdbbfa8c35af9b207226cd02478aa263b1a",
   "since": "2026-12-02"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "2e771e6a3f7fb58a91bd0f7ecbd978888610b38d",
+  "fp": "14a4e889b5cba8d8753fc4c20f7e469919a594c9",
   "since": "2026-12-02"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "793b20cae01160f735a5fc8b7f54ad86a674d28a",
+  "fp": "454977f254830988c7a262300693e34ebf72d6ab",
   "since": "2026-12-02"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "85fc427776eefbcb4f1a2eee1ce4d5b1855e3c7c",
+  "fp": "568b7d140362770fbe0c4e8500b8c7becf3d35ef",
   "since": "2026-12-02"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "cf8d1144bc75c55141ce113bfaa1ac7f6133f8d6",
+  "fp": "bb7b085a21cf1a18752607dfd31329f83cc99505",
   "since": "2026-12-02"
  }
 }
