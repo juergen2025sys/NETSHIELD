@@ -4,8 +4,8 @@
   "since": "2026-11-30"
  },
  "antoinevastel_avastel_bot_ips_lists": {
-  "fp": "52f7010ffbfc8eaf5b1f95db9894deea475a8d35",
-  "since": "2026-12-02"
+  "fp": "f31c89c3282afc239303ee88a9ab08b3c588af45",
+  "since": "2026-12-03"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
   "fp": "16a714e388a2cf9e43f2e0ae7852de8a5de5ab0f",
@@ -76,12 +76,12 @@
   "since": "2026-12-02"
  },
  "mrmarble_proxy_list": {
-  "fp": "575fe62012c5cfb68a5ea96b08129389a9f0e01e",
-  "since": "2026-12-02"
+  "fp": "0ab10a64d438d305df0635753d7ae618e5fc5aa4",
+  "since": "2026-12-03"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "7b0b64c709f4131e5b0884b1e624a762d39beec0",
-  "since": "2026-12-02"
+  "fp": "3433c20ea8f9c1c1c74c226ca884e0ab7e1a20f8",
+  "since": "2026-12-03"
  },
  "noctiro_getproxy": {
   "fp": "55659f9930087a88cbbc66e1d5702899b243cdac",
@@ -96,8 +96,8 @@
   "since": "2026-12-02"
  },
  "sky_poppy_fwfeed_hosts_vulnerability_scanners_list": {
-  "fp": "65d0416eebcc3fd394d151493bc8858870f191a7",
-  "since": "2026-12-02"
+  "fp": "ce28d1d1cc8478dbc0f0f103b66cbb8b7273c194",
+  "since": "2026-12-03"
  },
  "td_commits_botnets": {
   "fp": "a6f49375d5f4085d759aeb16c581d6d2d1104a62",
@@ -108,27 +108,27 @@
   "since": "2026-12-01"
  },
  "turntuptechnologies_iocs_scanner": {
-  "fp": "6ccc59caea9bbaa790d941fdb4a6ad25c8099242",
-  "since": "2026-12-02"
+  "fp": "50af637aecf0a8b2563dca3f68f29a770c1587c4",
+  "since": "2026-12-03"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "bdefe35e255ecf2c0fb7486f7784cacfc9b495d2",
-  "since": "2026-12-02"
+  "fp": "c08d281eebec2d9a26fd34986242de820406067e",
+  "since": "2026-12-03"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "ab3f344942b83e3bde77060a5881225a2ed1196d",
-  "since": "2026-12-02"
+  "fp": "8da227c16a16147a2a6a5217cda5ae6fc72e6d1b",
+  "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "5f790fa03935a073d61b8f24e3a968de63b7712a",
-  "since": "2026-12-02"
+  "fp": "03c7866a4d55f5f01a071dbf5a78d1ba8e88fed5",
+  "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "9dcc3cd033d01d73d2e42371789b3c568ce5ff42",
-  "since": "2026-12-02"
+  "fp": "4372bc6abcec33c570acf87e443ccd7a4b880612",
+  "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "ee52b15e3171f74ad4af480cdd730a8b8f22a808",
-  "since": "2026-12-02"
+  "fp": "c92fa1c493e36ca043045c1f81e6999a92693687",
+  "since": "2026-12-03"
  }
 }
