@@ -1,16 +1,16 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796281004)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796282804)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-11-30)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-03 07:33 UTC | ASNs: 2344 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1630 + ASN-Risiko 71, aktiv: 2047)
+# Aktualisiert: 2026-12-03 07:58 UTC | ASNs: 2344 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1630 + ASN-Risiko 71, aktiv: 2047)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS967		VMISS Inc.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-02)
 AS979			ASN-Risiko 2026-11 (Hoster, 179968 Adressen)
 AS1054		Zont LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-02)
-AS1931		HP Inc.	Honeypot-Feeds-Dichte 1.95%
+AS1931		HP Inc.	ThreatFox C2-Dichte 1.95%
 AS2601	UA	RADIOLINK-AS	pitline.net
 AS2702	US	INTERSERVE	novx-systems
 AS3255			ASN-Risiko 2026-11 (Hoster, 86528 Adressen)
@@ -61,7 +61,7 @@ AS13332		Hype Enterprises	FireHOL-Abusers-Dichte 0.42%
 AS13357		Ampernet Telecomunicacoes Ltda	FireHOL-Abusers-Dichte 0.34%
 AS13875	HK	AS13875-MX-FIBER	mxfiber.com
 AS14576	US	HOSTING-SOLUTIONS	king-servers.com
-AS14789		Cloudflare, Inc.	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-02)
+AS14789		Cloudflare, Inc.	Honigtopf-Dichte 0.35%
 AS14956	IR	ROUTERHOSTING	cloudzy.com
 AS14987		Rethem Hosting LLC	Dataplane-Dichte 13.09%
 AS15378			ASN-Risiko 2026-11
@@ -722,7 +722,7 @@ AS133450		University Of Chittagong	Dataplane-Dichte 3.22%
 AS133488	HK	SERVICE-AS-AP	servicehk.net
 AS133502		Linkdotnet Telecom Limited	FireHOL-Abusers-Dichte 0.27%
 AS133605		Bright Technologies Limited	FireHOL-Abusers-Dichte 0.39%
-AS133619		SRIYAAN TECHNOLOGIES	Honeypot-Feeds-Dichte 0.56%
+AS133619		SRIYAAN TECHNOLOGIES	Honeypot-Feeds-Dichte 0.61%
 AS133648		MNR Broadband Services Pvt. Ltd.	FireHOL-Abusers-Dichte 0.27%
 AS133652		Zapbytes Technologies Pvt. Ltd.	FireHOL-Abusers-Dichte 0.48%
 AS133668	IN	INFOBB-AS-IN	eikontech.net
@@ -830,7 +830,7 @@ AS136030		Redtone Telecommunications Pakistan (Private) Limited	Dataplane-Dichte
 AS136052		PT Cloud Hosting Indonesia	Dataplane-Dichte 0.28%
 AS136141		SK Traders	FireHOL-Abusers-Dichte 0.56%
 AS136165		X4B	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-11-28)
-AS136180		Beijing Tiantexin Tech. Co., Ltd.	AbuseIPDB-Dichte 0.29%
+AS136180		Beijing Tiantexin Tech. Co., Ltd.	AbuseIPDB-Dichte (Haltezeit, zuletzt auffaellig 2026-12-03)
 AS136210		IT Spectrum Company Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-01)
 AS136224		City Online Ltd.	FireHOL-Abusers-Dichte 0.27%
 AS136250	CN	ZQHWL-AS-AP	zqhwl-cn
@@ -997,7 +997,7 @@ AS141031		Connect Communication	FireHOL-Abusers-Dichte 1.05%
 AS141039		PacketHub S.A.	FireHOL-Abusers-Dichte 1.75%
 AS141071		PT Jembatan Data Pangrango	NERD-Dichte 0.86%
 AS141077		RSTNET	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-03)
-AS141120		PT Warna Data Multimedia	Honeypot-Feeds-Dichte 0.62%
+AS141120		PT Warna Data Multimedia	AbuseIPDB-Dichte 0.94%
 AS141127		PT Anugerah Cimanuk Raya	Honeypot-Feeds-Dichte 0.33%
 AS141167		AgotoZ HK Limited	NERD-Dichte 0.70%
 AS141209		Skynet Broadband Service	FireHOL-Abusers-Dichte 1.17%
@@ -1110,7 +1110,7 @@ AS150324		DOTSIS NETWORK	FireHOL-Abusers-Dichte 1.56%
 AS150371		Pace Telecom and Brodcasting Private Limited	FireHOL-Abusers-Dichte 0.48%
 AS150423		Server Galactic Private Limited	FireHOL-Abusers-Dichte 0.30%
 AS150445		Getechbrothers	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-11-26)
-AS150493		PT Gunung Sedayu Sentosa	Honeypot-Feeds-Dichte 1.95%
+AS150493		PT Gunung Sedayu Sentosa	AbuseIPDB-Dichte 3.71%
 AS150552		PT Link Data Sumber Barokah	FireHOL-Abusers-Dichte 0.98%
 AS150589		NM PARIBAS PRIVATE LIMITED	FireHOL-Abusers-Dichte 0.88%
 AS150604	IN	GLOBALSOL-AS-IN	globalsol.co.in
@@ -1393,7 +1393,7 @@ AS204986		Sparktel LLC	NERD-Dichte 0.39%
 AS204997		First Server Limited	BPH_Research T2-High Risk / flagged
 AS205016		HERN Labs AB	FireHOL-Abusers-Dichte 2.83%
 AS205051		Connetta Srl	threat.live-Dichte 0.30%
-AS205089		Alfahost LLC	Honeypot-Feeds-Dichte 23.24%
+AS205089		Alfahost LLC	NERD-Dichte 23.05%
 AS205090		First Server Limited	BPH_Research T2-High Risk / flagged
 AS205100		F3 Netze e.V.	NERD-Dichte 6.25%
 AS205119		TELEKS DOOEL Skopje	FireHOL-Abusers-Dichte 1.27%
@@ -1523,7 +1523,7 @@ AS209274	RS	Kraken-Network-ISP	mortalsoft.online
 AS209290			Maltrail worst_asns
 AS209334		Modat B.V.	NERD-Dichte 22.66%
 AS209353		Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI	NERD-Dichte 5.47%
-AS209366		SEMrush CY LTD	NERD-Dichte 0.78%
+AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 0.78%
 AS209373	IR	SWISSNET-AS	swissnetwork.io
 AS209375	MD	Contrust-Solutions	kontrast.md
 AS209380		Arat Telekominikasyon Tek. Bil.Hiz.San. ve Tic. Ltd.Sti	NERD-Dichte 0.62%
@@ -1566,7 +1566,7 @@ AS210315		Arpinet LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-02)
 AS210316	UA	ELEKOMS-AS	elekoms.net.ua
 AS210328			ASN-Risiko 2026-11
 AS210356		KAUA REIS DA SILVA trading as BattleHost	Bitwire-Outbound-Dichte 0.35%
-AS210402		Hala Al Rafidain Company for Communications and Internet LTD.	Honeypot-Feeds-Dichte 0.25%
+AS210402		Hala Al Rafidain Company for Communications and Internet LTD.	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-03)
 AS210457	RU	KYONIX	kyonix.com
 AS210530	SC	ip2con	ipconnect.services
 AS210546	UA	CHSL-ONE	chosting.solutions

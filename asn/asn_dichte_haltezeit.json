@@ -288,7 +288,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "133619": {
-"density": 0.56,
+"density": 0.61,
 "last_seen": "2026-12-03",
 "name": "SRIYAAN TECHNOLOGIES",
 "why": "Honeypot-Feeds-Dichte"
@@ -1722,10 +1722,10 @@
 "why": "NERD-Dichte"
 },
 "141120": {
-"density": 0.62,
+"density": 0.94,
 "last_seen": "2026-12-03",
 "name": "PT Warna Data Multimedia",
-"why": "Honeypot-Feeds-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "141127": {
 "density": 0.33,
@@ -2065,7 +2065,7 @@
 },
 "14789": {
 "density": 0.35,
-"last_seen": "2026-12-02",
+"last_seen": "2026-12-03",
 "name": "Cloudflare, Inc.",
 "why": "Honigtopf-Dichte"
 },
@@ -2214,10 +2214,10 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "150493": {
-"density": 1.95,
+"density": 3.71,
 "last_seen": "2026-12-03",
 "name": "PT Gunung Sedayu Sentosa",
-"why": "Honeypot-Feeds-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "150552": {
 "density": 0.98,
@@ -2655,7 +2655,7 @@
 "density": 1.95,
 "last_seen": "2026-12-03",
 "name": "HP Inc.",
-"why": "Honeypot-Feeds-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "196705": {
 "density": 0.27,
@@ -3063,7 +3063,7 @@
 "density": 0.89,
 "last_seen": "2026-12-03",
 "name": "MHost LLC",
-"why": "Bitwire-Outbound-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "200918": {
 "density": 0.54,
@@ -3462,10 +3462,10 @@
 "why": "threat.live-Dichte"
 },
 "205089": {
-"density": 23.24,
+"density": 23.05,
 "last_seen": "2026-12-03",
 "name": "Alfahost LLC",
-"why": "Honeypot-Feeds-Dichte"
+"why": "NERD-Dichte"
 },
 "205100": {
 "density": 6.25,
@@ -3981,7 +3981,7 @@
 "density": 0.78,
 "last_seen": "2026-12-03",
 "name": "SEMrush CY LTD",
-"why": "NERD-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "209373": {
 "density": 18.75,
@@ -9987,7 +9987,7 @@
 "density": 1.95,
 "last_seen": "2026-12-03",
 "name": "L&L Investment Ltd.",
-"why": "Honeypot-Feeds-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "57523": {
 "density": 1.82,
