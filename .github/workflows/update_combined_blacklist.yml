@@ -24,6 +24,10 @@ on:
         options:
           - ubuntu-26.04
           - ubuntu-24.04-arm
+      from_honigtopf:
+        description: "Vom Honigtopf ausgelöst (Combined begrenzt diese Trigger auf etwa einen Lauf je 3h)"
+        type: boolean
+        default: false
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -65,11 +69,11 @@ jobs:
       # Bei 3 Slots pro 3h-Fenster (7/27/47 min nach voller Stunde) wuerde
       # ohne Guard jeder Backup-Trigger einen vollen Run starten, auch wenn
       # der primaere Slot regulaer durchlief. Der Check via gh run list
-      # ermittelt erfolgreiche Runs in den letzten 2h - existiert ein
-      # solcher, skippt dieser Trigger. Bei workflow_dispatch wird der
-      # Guard uebersprungen (immer durchlassen). Pattern adaptiert von
-      # auto_feed_discovery.yml (dort "schon heute gelaufen?" - hier
-      # "in den letzten 2h gelaufen?" wegen 3h-Cron-Intervall).
+      # ermittelt erfolgreiche Runs im Zeitfenster - existiert ein
+      # solcher, skippt dieser Trigger. Honigtopf-Dispatches durchlaufen
+      # denselben Guard mit 170min; manuelle/Watchdog-Dispatches umgehen
+      # ihn. Pattern adaptiert von auto_feed_discovery.yml ("schon heute?"
+      # statt "in den letzten 2h?" wegen des 3h-Cron-Intervalls).
       #
       # FIX BUG-SKIP-CASCADE (2026-05-21): MIN_REAL_RUN_SECONDS-Filter
       # ergaenzt. Vorher zaehlten die eigenen 7-9s-Skip-Runs sich selbst
@@ -108,7 +112,10 @@ jobs:
       # faelschlich sich selbst als "aktiven Lauf" zaehlen wuerde.
       - name: Skip if recent successful run exists
         id: idempotency
-        if: github.event_name == 'schedule'
+        if: >-
+          github.event_name == 'schedule' ||
+          (github.event_name == 'workflow_dispatch' &&
+           inputs.from_honigtopf == true)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Mindest-Laufzeit in Sekunden, ab der ein Run als "echt" zaehlt.
@@ -123,6 +130,9 @@ jobs:
           # gegenlaeufig entscheiden (einer cancelt/triggert, der andere
           # haelt den Run noch fuer "normal").
           STUCK_ACTIVE_THRESHOLD_MINUTES: "180"
+          # Honigtopf kommt stuendlich. Bei 170min wird Combined weiterhin
+          # ungefaehr alle 3h aktualisiert; Manual/Watchdog bleiben sofortig.
+          RUN_WINDOW_MINUTES: "170"
         run: |
           # ── FIX BUG-GATE-INFLIGHT: Aktiven Lauf zuerst pruefen ──────────
           # Wenn bereits ein anderer Run (in_progress oder queued) dieses
@@ -175,16 +185,21 @@ jobs:
             fi
           fi
 
-          # 2h-Fenster: Bei 3h-Cron ein erfolgreicher Run innerhalb von 2h
-          # bedeutet "der aktuelle Slot wurde bereits bedient". Die 2h-
-          # Schwelle laesst Raum fuer Run-Laufzeit (typ. ~25min) plus
-          # GitHub-Verzoegerung, ohne in den naechsten 3h-Slot zu reichen.
+          # Schedule nutzt ein 2h-Fenster; Honigtopf-Dispatches 170min.
+          # So bleibt die bestehende Backup-Logik erhalten und der
+          # stuendliche Honigtopf erzeugt keinen stuendlichen Combined-Lauf.
+
           #
           # WICHTIG: Nur Runs mit Laufzeit > MIN_REAL_RUN_SECONDS zaehlen.
           # Sonst zaehlen Skip-Runs (eigene 7-10s-Laeufe dieses Steps) sich
           # gegenseitig als "success" und blockieren echte Trigger - siehe
           # FIX BUG-SKIP-CASCADE im Step-Kommentar oben.
-          cutoff_iso=$(date -u -d '2 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            window_minutes=120
+          else
+            window_minutes=${RUN_WINDOW_MINUTES}
+          fi
+          cutoff_iso=$(date -u -d "${window_minutes} minutes ago" +%Y-%m-%dT%H:%M:%SZ)
           success_count=$(gh run list \
             --repo "${{ github.repository }}" \
             --workflow=update_combined_blacklist.yml \
@@ -195,10 +210,10 @@ jobs:
             --jq "[.[] | select(((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601)) > ${MIN_REAL_RUN_SECONDS})] | length")
           if [ "$success_count" -gt 0 ]; then
             echo "already_ran=true" >> "$GITHUB_OUTPUT"
-            echo "In den letzten 2h bereits $success_count echte(r) Run(s) (>${MIN_REAL_RUN_SECONDS}s) – Skip dieses Backup-Triggers"
+            echo "In den letzten ${window_minutes}min bereits $success_count echte(r) Run(s) (>${MIN_REAL_RUN_SECONDS}s) – Skip dieses Triggers"
           else
             echo "already_ran=false" >> "$GITHUB_OUTPUT"
-            echo "Kein echter Run (>${MIN_REAL_RUN_SECONDS}s) in den letzten 2h – fortfahren"
+            echo "Kein echter Run (>${MIN_REAL_RUN_SECONDS}s) in den letzten ${window_minutes}min – fortfahren"
           fi
 
   update:

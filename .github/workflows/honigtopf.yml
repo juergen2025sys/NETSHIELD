@@ -49,6 +49,8 @@ jobs:
   honigtopf-monitor:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    outputs:
+      did_run: ${{ steps.recent.outputs.skip == 'false' }}
 
     steps:
       - name: Checkout Repository
@@ -1213,3 +1215,25 @@ jobs:
           else
             echo "Kein offenes Key-Alarm-Issue vorhanden - nichts zu tun."
           fi
+
+  trigger-combined:
+    # Combined erst nach einem erfolgreichen Honigtopf-Lauf anstossen,
+    # damit der neue Snapshot bereits auf main liegt.
+    needs: honigtopf-monitor
+    if: >-
+      needs.honigtopf-monitor.result == 'success' &&
+      needs.honigtopf-monitor.outputs.did_run == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    permissions:
+      actions: write
+      contents: none
+    steps:
+      - name: Update Combined anstossen
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run update_combined_blacklist.yml \
+            --repo "${{ github.repository }}" \
+            --ref main \
+            --field from_honigtopf=true
