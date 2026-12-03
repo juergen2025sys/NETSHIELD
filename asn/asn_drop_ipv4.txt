@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796282804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796300804)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-11-30)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-03 07:58 UTC | ASNs: 2344 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1630 + ASN-Risiko 71, aktiv: 2047)
-# IPv4-Netze: 22691
+# Aktualisiert: 2026-12-03 13:05 UTC | ASNs: 2348 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1634 + ASN-Risiko 71, aktiv: 2051)
+# IPv4-Netze: 22697
 
 1.32.192.0/18
 1.247.4.0/24
@@ -2155,6 +2155,7 @@
 45.9.16.0/23
 45.9.29.0/24
 45.9.31.0/24
+45.9.44.0/22
 45.9.72.0/23
 45.9.75.0/24
 45.9.117.0/24
@@ -3358,11 +3359,13 @@
 45.181.44.0/22
 45.181.84.0/22
 45.181.100.0/22
+45.181.120.0/22
 45.181.228.0/22
 45.182.28.0/22
 45.182.124.0/22
 45.182.189.0/24
 45.182.190.0/23
+45.182.240.0/22
 45.183.40.0/24
 45.183.92.0/22
 45.183.240.0/22
@@ -6836,6 +6839,7 @@
 89.223.3.0/24
 89.223.64.0/21
 89.223.120.0/21
+89.232.4.0/22
 89.248.66.0/24
 89.248.160.0/21
 89.248.168.0/22
@@ -17396,6 +17400,7 @@
 185.149.232.0/22
 185.150.0.0/24
 185.152.64.0/22
+185.153.0.0/22
 185.153.182.0/24
 185.153.196.0/22
 185.154.20.0/22
@@ -21055,6 +21060,7 @@
 200.181.82.0/24
 200.189.44.0/22
 200.192.96.0/21
+200.196.44.0/22
 200.225.116.0/22
 200.225.166.0/24
 200.225.171.0/24
