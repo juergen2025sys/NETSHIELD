@@ -24,8 +24,8 @@
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "05828817055b139eb0d1de5f1fc96e7b34fc839f",
-  "since": "2026-12-02"
+  "fp": "593f76a6dcdd641f22d9c9a83ac8d8bce1255d1a",
+  "since": "2026-12-03"
  },
  "gitrecon1455_fresh_proxy_list": {
   "fp": "17daa8df9c88582b0a5425b4a6d47888a3dd17be",
@@ -36,8 +36,8 @@
   "since": "2026-12-02"
  },
  "ian_lusule_proxies": {
-  "fp": "9857a0845d0387807e4b3038879d9025354ed1d6",
-  "since": "2026-12-02"
+  "fp": "f1ff80a4c6ede4cb73f9914fce871673767cb95f",
+  "since": "2026-12-03"
  },
  "kraloveckey_ipsets_blocklist_r2_drop2_scanners": {
   "fp": "fc6e94f3e7dba2a4a4817de792690db85ef8e2d8",
@@ -76,11 +76,11 @@
   "since": "2026-12-02"
  },
  "mrmarble_proxy_list": {
-  "fp": "a5919623d9e9fcf4d29315500d9e2276bf0b10d4",
+  "fp": "fd5e09ceb2164de09f217ff4c975b4e0f252a39a",
   "since": "2026-12-03"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "4f64a2fbb036d7c4ddb57209cf3aace9ea18aced",
+  "fp": "64468f7ca0b9362adba177459447b319584ba43e",
   "since": "2026-12-03"
  },
  "noctiro_getproxy": {
@@ -112,23 +112,23 @@
   "since": "2026-12-03"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "0a67708c36c64a0638b632a7fc599bd4555f8757",
+  "fp": "cbca7aa8a53e1e1cd62b4bc323a3c8503c3e1e5a",
   "since": "2026-12-03"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "baa2acc1369bc7aa677710240a6276c62cdf2cf9",
+  "fp": "93379a4a11fbff17e1ddcea451796570379e7aab",
   "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "7f0c297f3cb3e9a05d27b9a2defd9c7ad196e3f7",
+  "fp": "e807d42434c7239888c722137f566de87a292bd0",
   "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "b3bf0dbb993148742686ba42b991c6ce3e1a3219",
+  "fp": "76cd11d1d6e9dfa46bf80bdc38bfe4a800e0a706",
   "since": "2026-12-03"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "f209b1388066d1e2570e21587d4df811ea309ed9",
+  "fp": "039b24c62659edf216f2d1661681a77ddd5e149f",
   "since": "2026-12-03"
  }
 }
