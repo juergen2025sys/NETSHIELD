@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-03 04:15 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-03 05:30 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,468,227** |
-| Neu (heute) | **+470,945** |
-| Entfernt | **-470,615** |
+| Gesamt IPs | **1,468,237** |
+| Neu (heute) | **+54** |
+| Entfernt | **-44** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 33 |
@@ -26,13 +26,13 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,224 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,837 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,838 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,247 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,844 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,607 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 818 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 981 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 565 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 282 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,061 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 600 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 293 |
 | ✅ `tuanminpay_live_proxy` | 15,745 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,447 |
 | ✅ `noctiro_getproxy` | 4,610 |
@@ -49,8 +49,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 619 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,126 |
 | ✅ `lula73_bot_detector` | 231,417 |
-| ✅ `mrmarble_proxy_list` | 1,242 |
-| ✅ `mrmarble_proxy_list_http` | 291 |
+| ✅ `mrmarble_proxy_list` | 1,246 |
+| ✅ `mrmarble_proxy_list_http` | 347 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 756 |
 | ✅ `td_commits_botnets` | 17,218 |
 
@@ -59,4 +59,4 @@
 > Diese 33 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-03 04:15 CET (Europe/Berlin)*
+*Generiert: 2026-12-03 05:30 CET (Europe/Berlin)*
