@@ -1,10 +1,11 @@
 {
-  "updated": "2026-12-04 16:10 CET (Europe/Berlin)",
+  "updated": "2026-12-04 20:07 CET (Europe/Berlin)",
   "total_feeds": 147,
   "new_this_run": 0,
   "rejected_repos": [
     "01rabbit/Azazel",
     "0Sh4d0w0/Honeypot",
+    "0magicinside/browserPP",
     "0v3rgod/medusa-bruteforce-lab",
     "0x3EB/gcpaudit",
     "0x4D31/galah",
@@ -18,15 +19,20 @@
     "0xmfbk/ShieldCTL",
     "0xmp3/soc-lab",
     "1579486875/GNH-LocalFixes",
+    "1740443398/hnbsdlovewall",
     "17yyamada-tech/dealwire_dailyupdate",
+    "1800bobrossdotcom-byte/50CharlotteSquare",
     "19melek19/aws-cloud-security-hardening",
     "1Birdo/lyrebird-intel",
+    "1Woody/Seax",
     "245866xiaolan/honeypot-lab",
+    "25ug1byai170/final_chaturanga",
     "2TimesMeta/koolcenter_loginshield",
     "3589009-alt/RDPDefender",
     "455-dIAO/claude-code-skills-zh-marketplace",
     "4IP-Solutions/threat-feeds",
     "4r6ie/class_pay",
+    "4sails/mcp-guard",
     "503vincent24-spec/Rest-Assured",
     "555Russich/phones_range",
     "72msreal-pixel/NaNTube",
@@ -35,21 +41,28 @@
     "ABnextC/mist-isle",
     "ACL-Cloud/script-securisation-vps",
     "AJTheTechDr/dshield-hunt",
+    "AK-Thakwani/Fraud.ai",
     "AMRISHKUMARDWIVEDI08/NaiKiDukaan",
     "AadithyanRaju/Aadithyan_Minor_Project_QSAC",
     "Aamiruem/AI-Copilot",
     "Aaronjacobs000/sophos-fusion-skills",
     "Abakus2k/AbaKit",
     "Abdoul54/rampart",
+    "AbdulMAbdi/PrismDAW",
     "AbdulRasheed03/tripline",
     "Abhrankan-Chakrabarti/ec2-host-config",
     "Abolfazlrwm/live-attack-map",
     "Add-Interactive/Nexus-Gearworks",
     "Add3r/Proxy_Bypass",
+    "Adriano-Amato/gamedev-site",
+    "AdverserialAI/cyberseek-transparency",
+    "AfifuddinM/Caudtitor",
     "Ahmad-SDev/linux-server-hardening",
     "AhmadRaza-Khan/ecom_store",
+    "Ahmed-Maatoug/honeypot-security-lab",
     "Airat71/monitoring-stack",
     "Ajinkya49/apexinternship-cybersecrity",
+    "Ajjya/mug-agents",
     "Akashsah2007/aadarshsah",
     "AkoTaco-student/Hackathon2026",
     "Aldaviva/Fail2Ban4Win",
@@ -64,42 +77,57 @@
     "Am0rphous/Bash",
     "Amankumarx1/Amankumarx1",
     "AmmarBasha2011/apl-zxcvbn",
+    "Amour9/SIEM-Threat-Detection-",
     "AnIdiotMods/hearthsheet",
     "AnPaKo/bb-mail",
     "AndersonAndrad/notify",
     "Andiministrator/schnapp",
     "Andrei-exe/Honeypot-System",
+    "Aniket-Das-2006/Attendily",
+    "Ankitraj-17/DSA-2D-map-",
     "AnnaBamsey/honeypot-incident-response",
+    "AnthonyX4/ting-mvp",
     "AnuragDarji/tmkoc-web-app",
     "Anushree06004/Lab-6-VA-Week-7-L01-B01",
+    "AqibTayyab/dependency-guard",
     "Ar4bnet-MK/attack-inbox",
     "Ar4bnet-MK/interworx-secureworx",
     "ArIonMark1/IrenBeauty",
+    "Araxeus/vendorfiles-rs",
     "ArdaDuba/scada-honeypot-ids",
     "Argus583/logsentinel",
     "ArjunaFransesco/cyber-threat-nids-detector",
+    "ArkhamKnightGPC/AHA_Challenge_2026",
     "Armidge/Wx0rdlists",
     "Aroojzahra566/Tools-website",
     "ArsIS-02/zaslon",
+    "Arsalan-Shamsi/Transformer-game",
     "Arshadiqball/atwebtech.us",
+    "ArthurS357/LuaTools_Amethyst",
     "Arunprakash2212/SSH-Honeypot-Attack-Detection",
+    "Aryan4lx/Ophira",
     "Asayed36/trading-bot",
+    "Ashin90480/eventwebsite",
     "AsjadOooO/Zero-attacker",
     "Astaa25/GenBI-PNL",
+    "Atabisx/atabis-online",
     "Atharvedake/soc-operations-home-lab",
     "Austine247-droid/End-to-End-Security-Monitoring.",
     "Auyante/LumoHQ",
     "AxlK78/AxlK78",
     "AyeshaChughtaiIsMe/PasswordCracker",
     "BJomo001/Python-Brute-Force-Password-Cracker",
+    "BaPark-FHSU-ASE/Group_1_Advanced_Software_Engineering_Proj",
     "Bader-Idris/nuxt4-fullstack-portfolio",
     "Badr-Ed/wordlist-finder",
     "Badutitem/bsc-token-safety-scout",
+    "BaoulyNelson/Le-Meridien-Magazine-d-actualites",
     "Ben-Cranley/tpot-honeypot-network-analysis",
     "Benoni-tech/Steward-Eye-Marketing",
     "Bernabas-Tesema/arbaminch_tourism",
     "Bezoon5/JimsBarDartsScoringApp",
     "Bibek1604/cerebellumeducation-",
+    "Bigsnack7/AegisForge",
     "BinaryDefense/artillery",
     "Biomar-digital/bond007",
     "BjarturBlaer99/hearthvale",
@@ -110,6 +138,7 @@
     "Branly-Net/linux_sentinel",
     "Bud668/vps-mgr",
     "Bunenjan/darkweb-guide-darkweb-anleitung-guide-darkweb",
+    "Burakhan7/ocak_cbu",
     "BxOne1/React2Shell-Post-Exploitation-Shenanigans",
     "CCDM-Transentience/CCDM-Transentience-Archive",
     "CCKrish10/kingdom-of-ember",
@@ -118,13 +147,16 @@
     "CERT-Polska/hsn2-bundle",
     "CESNET/URL_Evaluator",
     "CHH/stack-honeypot",
+    "CLorat/Infra-Viewer",
     "CMD126/roost",
     "COPPERANDBLUENEWS/copperandbluenews-site",
     "CRYPY7/crypy",
     "Cahyooo69/Auto-Scaling-Load-Balancing",
     "Caleb-Guyer/sundown-bay",
+    "CaltechOpticalObservatories/sight",
     "CanadianJeff/honeywrt",
     "CaptinAdventure/BeamIt",
+    "Carter54git/Greates-Games-Decompilations-List",
     "CatEacc/vps-linux-tuning",
     "CentEyee/CentEyee",
     "Chadjective/avoid-sentinel",
@@ -137,12 +169,14 @@
     "ChaseCoble/FinalProjectChaseCoble",
     "ChicAfricanCulture/fufu-for-mama",
     "Choffolo/spikes402",
+    "Chou2021/training-free-fsod",
     "Christian8799/that-is-a-ban",
     "CipherNexus-sh/nexus-ctf-workstation",
     "Cipherx7/reconflow",
     "CircleAround/arata",
     "CleanTalk/local-antispam",
     "CleanTalk/security-malware-firewall",
+    "ClementeMera/lol-skill-arena",
     "Clevis22/cowrie-honeypot-research",
     "Closegamer/btcpuzzle_snake_gpu",
     "CoC-MS/CoC-MS-ALSO-Microsoft-Security-AttackPrevention",
@@ -154,6 +188,7 @@
     "Correia-jpv/fucking-awesome-threat-intelligence",
     "CptNope/JAT-Site-Shield",
     "Cran7ax/opaque-deception-system",
+    "Crokily/pi-durable-bot",
     "Cryptix720/HUDINX",
     "CryptoDilis/Climboria",
     "CyberKiska/lxmf-vanity-address-generator",
@@ -173,18 +208,25 @@
     "Daddyg88/Starling",
     "DaemoxCP/DaemoxCP-mail",
     "DagdaDonnDev/prometheus",
+    "DakotaJ17/threat-hunt-console",
+    "Daksh-create349/DSA-2-Final-Project",
+    "DanielAndrade53/MSc-Cybersecurity-LC1",
     "DanielBandarica02/Honeypot-AI-Analysis",
     "DannyRuizB/debian-hardening",
+    "Dansam97/news-image-20261204",
+    "Dante-t0/pair-implementation",
     "Danyalsk/bhelpuri",
     "DataDog/HASH",
     "DataSoft/Honeyd",
     "DataSoft/Nova",
     "Davebee123/Blackbox",
+    "David-f6/attack-defense-lab",
     "David9551/soc-splunk-cti-homelab",
     "DavidJKTofan/cf-honeypot-html-identifier",
     "Daweidie/OpenMaver",
     "DeNic0la/Agents",
     "Deathvanos/vpseal",
+    "DeepSourceCorp/benchmarks",
     "DefiAudit0x/sentinel-guard",
     "Delkatonne/Academie-Diplomatie",
     "DengShunChen/AI-Agent-Defender",
@@ -192,6 +234,7 @@
     "DerekTurtleRoe/Turtle64",
     "Destroyer-official/Destroyer-wordlist-generator",
     "Dev-Gyinae/GitLab_SecOps",
+    "DeveloperPuneet/Crowdwide",
     "Devesh6996/f1-energy-strategy",
     "Dhananjay0719/akbadoni",
     "Dhwarkesh4545/PhantomTrap-SOC-Engine",
@@ -202,8 +245,12 @@
     "Doker367/Deception-Dystopia",
     "Dolagobindamohanty/india-explorer",
     "Dollson-me/Cyber_Infrastructure_Technology",
+    "DonDavis123/LMS_BACK",
     "DorianChn/shanchuanzhi-agent-canary",
+    "Double-IQ/Transfer-IQ",
     "Dukes0O/the-duel-remake",
+    "DurishettyAnirudh/AI-Code-Remediation-Microservice",
+    "Dylanist/hegemon-front",
     "E-An-143/TermFolio",
     "EFI-Demo/Endpoint-Forecasting-and-Interpreting",
     "ENIACore/server-configs",
@@ -211,8 +258,10 @@
     "Ebiroll/nsk",
     "Ehtasham-Arif01/cryptoswarm-attack-lab",
     "ElBulbol/purple-team-cyber-range-DEPI_project",
+    "Elghandour77/NetGuard",
     "Eliel-Emmanuel/mail-server-lab",
     "ElkanMining/NOLA-RC-plane-W-espnow",
+    "Emanuel-Shealy/Splunk-SIEM-Threat-Detection-Lab",
     "EmirAlpKocak/LoginRateLimit",
     "EnableUser-Suryanshu/fe-securities-website",
     "ErayKulkizaga/TriageLedger",
@@ -226,27 +275,39 @@
     "Euronymou5/xmlrpcbrute",
     "Evan01460/emberfall",
     "EvgeniyKrishtopa/Poetry-Hub",
+    "Evil-Project/gymbag",
     "FABIAN-GEORGE-SAJI/SIH26153-Network-Attack-Forecasting",
     "FABRICADO08/secguard",
     "FAXZD123451/threat-globe",
     "FWassim/Self-Hosted-n8n-Infrastructure-for-YouTube-Notion-Automation",
     "FaisalMT3/honeypot-attack-analysis",
+    "Faizanmal/GhostRelay",
+    "Faketisha/Secretdi",
     "Fallen-leaves089/evidencewall",
+    "Falupi22/falupi-portfolio",
+    "FanetteSaury/dailycti",
     "Fattah-S/PQC-Compass",
+    "Fayza42/AtomicRedTeamOrchestrator",
     "Febia-01/honeypot-to-detection",
+    "FerumXL/minecraft",
+    "Field-and-Vine/website",
     "Filip-01S/claude-test",
     "Fizzl13/presign-guard",
     "Flavien-Audinet/Password-generator-and-brute-force",
     "ForexRobotics/kevward",
+    "FormedilPadovaCPT/segreteria",
+    "FranekJemiolo/nibgrid",
     "Frank-Igbokwe/cybersecurity-portfolio",
     "FreakuencyFive/Public-IP-ThreatFeed",
     "FreieGestalterischeRepublik/fgr-antispam",
     "Frost-bit-star/stackedge",
+    "G340G/egt2",
     "GH05T-HUNTER5/ziplips",
     "GabrielBrandCast31/TrackWhatsapp",
     "GabrielCamargocoder/dio-brute-force-medusa",
     "GabrielSoares144/Simulando-um-BruteForce",
     "Gajdziaa/python-mariadb-honeypot",
+    "Gaurav560/labbox",
     "Ge0rgino/RustyCracker",
     "GeQian233/ssh-hardening",
     "Gesugao-san/scoop-bucket",
@@ -269,10 +330,12 @@
     "GustavoBaranda/Portfolio",
     "GustavoChiochetta/laravel-500-debugging",
     "GyuTae-Kim/opencad-nc",
+    "HCDestroyer/horus-flow",
     "HTTPS-GitHub-n/Communication-Protocol",
     "HTTPS-GitHub-n/Creating-Crafting-Recipes-",
     "HTTPS-GitHub-n/TRANSWIKI",
     "Habibakhan77/University-of-swat",
+    "Hackershala-Github/RubyWebPot",
     "HackingLZ/AgentProvocateur",
     "HakanURAL06/alumni",
     "Hamam-Albag/cloud-honeypot-campaign",
@@ -283,12 +346,15 @@
     "Hassan-Ghaznavi/hassan-portfolio",
     "Hassy-gif/linux-server-hardening",
     "Hayckes/landing-page-enllaces",
+    "HeH-1a/KU_NationalDay",
     "Hemiscope/Hemiscope",
+    "HeywoodGeblomi/fbs-gyro-pipeline",
     "HiyokoSauna37/honeypot-report",
     "HoneyChasey/atHome",
     "HoneySat/honeysat-deploy",
     "HostBungalow/honeypot-detector",
     "Hstokes-coder/NetworkSecurityMonitor",
+    "HughXuechen/paper-repo-BlockchainGameOverviewLDA",
     "HukumDon/Suman-Bhandari-CV",
     "HukumDon/suman-Bhandari-",
     "HyperionFae/tpot-honeypot-lab",
@@ -297,8 +363,11 @@
     "Ibrahim404-cyber/WiFuX",
     "IhleMa/ashenvale-idle",
     "Ikmal1270/packetlens",
+    "IllusiveNetworks-Labs/WebTrap",
     "Indr1d-C0ld/Aether",
     "InnerWarden/innerwarden",
+    "IntoTheOblivion/gestorante",
+    "Irora-dev/trailer-stage",
     "IsDerky/cowrie-honeypot",
     "J9ZB/trapdoor",
     "JKershaw/lighthouse",
@@ -316,13 +385,17 @@
     "JakkawarRajesh/bloom-bounce",
     "JakubMalisz/Simple_SSH_Brute_Force_Detector",
     "Jamescorino8/closest-pair",
+    "Janja76/mobaweb",
     "Jaskaranbandral-07/mirage-junior",
     "Jasurbek2208/Rust-password-brute-force",
     "JatinMangla/growDhandha",
+    "Jayrr-Dev/Reddit-s-Game-of-the-Day-Hackathon",
     "Jeipidevs/anti-rea",
     "Jeremiah-D/webhook-relay-ts",
     "JerryS230/cowrie-honeypot",
     "Jisu0917/spear-and-shield",
+    "JoaoGabriel1601/Security-Coding-trabalho-main",
+    "JoasASantos/DECOYNTRA",
     "JoonasFI/OpenHolter",
     "Jorg3L3on/plania",
     "JoskoLatin/ulEditor",
@@ -333,9 +406,12 @@
     "JulianDavelaar/ticket-website",
     "Jun-kyu-LEE/coding_test",
     "JunLin615/os-optics",
+    "JustSendIt/JustSendIt",
     "JustinZQH974/ai-ops-bastion",
+    "KERNlang/agon",
     "KNT048/vedette",
     "KR1-Publishing/kr1publishing",
+    "KTRiles55/RATTLE",
     "Kajjan7610/Gods-view-sweden",
     "Kalidas806/ssh-log-analyzer",
     "KalinTodorov/the-deliberation",
@@ -356,6 +432,7 @@
     "Kokonut-dev/Vault-V2",
     "Kol-ri/modernuo-shardfolk",
     "KreesM7/QuantumScan",
+    "KshitijD-24/Portfolio",
     "Ksnrz/Home-SIEM-lab",
     "Kur1sulab/ukiyo",
     "Kush308/Honeypot-Threat-Intelligence-System",
@@ -367,6 +444,7 @@
     "LM1337/Mail-in-a-box-26",
     "LaikenNaidoo/brute-force-log-analyser",
     "Lainnie-Torres/tpot-honeypot-lab",
+    "LanceYing2004/WebScraper",
     "LautaroOrellano/cyber-ai-daily",
     "Lazarte3002/Boba-Bliss-Milk-Tea-Shop",
     "LdDl/rust-road-traffic",
@@ -382,6 +460,8 @@
     "LogoiLab/honeyup",
     "Lokatyyy/homelab",
     "LookoutAkatsuki27/Norton-Password-2026",
+    "Lorsieab2/Virtual-Families-1-Fun-Patcher",
+    "Louisa-Lois/lift",
     "Loyd001/loyd-overlay",
     "Luca-css/soc-automation-scripts",
     "Luccet/diagrams",
@@ -395,13 +475,22 @@
     "Luzdoluar-br/SITEANUBIS",
     "Lydion-mcp/lydion",
     "M0RCEGG0/cybersecurity-authentication-auditing-lab",
+    "MANIKANTA-G8/agentic-ai-data-analyst",
+    "MDGrey33/crypto-readiness-kit",
     "MHSanaei/3x-ui",
     "MHaziqIdrus/Lab-6",
+    "MJavadHzr/netban-task",
     "MPlanetarian/MPMixManager_v0.5-x64",
     "MVladislav/ansible-security",
     "MX1234-c/fnos-tiny-yolov2-cuda8",
     "MacNite/HiveHub",
     "MagicTeaMC/bad-ips",
+    "Mahalakshmi0112/BEARTRAP_",
+    "Mahalakshmi0112/bearTrap",
+    "Mahendranath-Porandla/ehcd",
+    "MaiAditya/MaiAditya",
+    "MalTarDesigns/ridedesk",
+    "Malone-Global-University/MU",
     "MalwareTech/CitrixHoneypot",
     "ManuelSqp/nexus",
     "MarcoTonutto/H4CK",
@@ -414,6 +503,7 @@
     "MartinIngesen/HonnyPotter",
     "MasonDarcy/bg3-wow",
     "Masood-M/yalih",
+    "MathTauAthogen/autoTOS",
     "MattCarothers/mhn-core-docker",
     "Mattmorris-dev/netwatch-sec",
     "MaxSidePj/CrptRadar",
@@ -432,7 +522,9 @@
     "MinTike/ZhiDunWAF",
     "Miomio989/queens-battleground",
     "MlungisiMahlangu/PhazimaProject",
+    "MoAlborati/AIC-X-Crowdstrike-Hackathon-Track-3",
     "MoYusuf1/server-bootstrap-ansible",
+    "Mohamed-dhia-saadi/inteligent-honeypot-",
     "MohtashimAli85/solar-hub",
     "Mojachieee/go-HoneyPot",
     "MojiWasp/WordgenMoji",
@@ -442,7 +534,10 @@
     "Mr-IR0k-oo1/Blackspider",
     "MrLuigi938/hivornet",
     "MrNINE-Bot/TheGodScalper",
+    "MrParticle02/MrParticle02",
+    "MrTech59/Prism",
     "Mu2e/analysis-mcp",
+    "Muhammad-Ibraheem-kamboh/ibrahim-abdaal-portfolio",
     "MuqaddamAaqilSheriff/Decision_Making_Cyber_Deception_Project",
     "MuradxPulsar/TraceGraph",
     "MustafaS14/SOC_Automation_Bot",
@@ -453,8 +548,11 @@
     "NahidDavoudi/famoapi_ai",
     "NamhyeonKo/haetae",
     "Nanopaniago/npeh-music",
+    "Naragorn/OblivionWalkers",
     "Naseer-Abbas/Bash-IDS",
     "Nassami1/tracedd",
+    "Naveen-1003/bearTrap",
+    "Network-Detection-and-Response/backend",
     "NghiaBT71/asn-shield-policy",
     "Nikesh123-afk/Safecall",
     "NirNova98/Portswigger_Academy",
@@ -463,6 +561,7 @@
     "Noidea1001/SolarSystem",
     "Norantio/BetterBallotsNebraska",
     "NotLoBi/NotLoBi",
+    "NotUSEC/CyberDefHelperBot",
     "Novetta/delilah",
     "Nr1414-dev/word-game-letter-thief",
     "NuhaAedh15/Cashback-Rewards-Optimizer",
@@ -472,10 +571,16 @@
     "OblivionDH/oblivion-hash-cracker",
     "OblivionDH/oblivion-zip-cracker",
     "OdubiyiM/DBD",
+    "Ojas1004/portfolio-ojasos",
     "Ojasvi-Poonia/Tracebait",
+    "OlguD/bot-proxy",
     "OlivedOlive/olived-backend",
     "OmenTwwnmfm/vaultwarden-hardening-manager",
+    "OneDR/kali-web-hacks",
+    "OneForAllHub/trending-ai-mcp-radar",
+    "Onoiro/sportmemo",
     "Oscarmadd/pool-game",
+    "Parimal-Patel-25/sentinel-ai-honeypot",
     "Parsa-Emami/Miragemesh",
     "PatrickIsong/WK2-PM-FINAL-PENETRATION-TESTING-REPORT",
     "Patyx/sc1sim",
@@ -489,6 +594,7 @@
     "Pilgrimage123/Flannel-storm3",
     "Pintikoff/T-Pot-Writeup",
     "Planetbiru/GUS",
+    "Playback71/homelab-dashboard-starter-kit",
     "Plazmaz/MongoDB-HoneyProxy",
     "PlumedeParis/KiwiOS",
     "Pochochi01/nodologistico",
@@ -499,28 +605,39 @@
     "Prabhath-de/cowrie-analysis",
     "Prashant-Kumar001/Portfolio",
     "Priyanshh1407/MailMind",
+    "Priyanshu123228/Enrich",
     "Project-NIC/NIC-Heimdall",
+    "PtoDari/Toonville",
     "PyAutoLabs/autoreduce_workspace",
     "QabasAK/AWS-HaaS",
     "Quasimondo/mock-theta-census",
+    "Quasynvo/Quasnooze",
     "Qyleron/EchidraOSS",
     "R-GerVex/R-GerVex",
     "RAKSHITH808/wazuh-soc-home-lab",
     "RONI-GHOSH/polinrider-server-scan",
+    "RacineDeA/isomesh",
     "RaeFormerlyRay/EvoModSyn",
     "Rafael-TOZATO/lab-brute-force-medusa-kali-dio",
+    "RahulModak74/working_agents",
     "RahulPant1/clipforge",
+    "RajleeGames/school-link-website",
+    "RakTikoo/skillscan",
     "Ramazan-Mohaqeq/windows-security-log-analysis",
+    "Randec123/smart-money-terminal",
     "RaresBares/johnson-metric-dimension",
     "RaveloMevaSoavina/api-themiros",
     "Ravexium/linus-ssh-safeswitch",
+    "RayHelix/longtail-receipts",
     "Reddappareddy3694/College-Website-Authentication-Security-Assessment",
     "Reheight/Umbra",
     "Rem01Gaming/OneShot-Termux",
     "RendellRich/grant-matcher",
     "RevengeComing/DemonHunter",
+    "Rhodawk-AI/rhodawk-bounty-hunter",
     "Rickkendall/ha-login-analyser",
     "RiskyMH/honeypot",
+    "Rizbartg13/solsleuth",
     "RoQuKftas/kaithorne",
     "Robotking007/Explainable-Multi-Class-Malicious-URL-Detection-Using-Hybrid-Features-and-Ensemble-Machine-Learning",
     "RonahDev/Kietfolio",
@@ -540,13 +657,18 @@
     "Sabor-Pinguim/astro-romana-release",
     "Sadrasa833/RoadLine",
     "SagarBiswas-MultiHAT/PassGuard",
+    "Sahil3785/malware-behaviour-analysis-macos",
     "Sakibpedia/Sakibpedia",
     "SaltyCarl/socdesk",
     "Samarth0606/megabar-website",
     "Samosamo200/tpot-azure-sentinel",
     "SandiaScalpel/WS4Free",
     "Sang-HCMUT/stm32-autosar-multi_ecu-can",
+    "Sanjith1236/Sanjith1236",
     "Satish-R01/Cybersecurity-Projects",
+    "Saurabh701/Leakky",
+    "Sayantani9/Shine-s_Portfolio",
+    "Sectumsempra-1/YearlyReportAgent",
     "SecurityTW/delilah",
     "Segurium/segurium-plugin",
     "SentryPeer/SentryPeer",
@@ -560,24 +682,32 @@
     "ShantanuKyada/VsCodesLabs-portfolio-website",
     "Shardfall-Dev/Shardfall",
     "ShareMyWebStuff/peppypress",
+    "Sheep-Hunter/prowler-viewer",
     "Shmakov/Honeypot",
+    "Shourya-Sinha/shourya-sinha-gallery",
     "SilentMesh-Systems/Lure",
     "Simpag/Search-Engines-Course",
+    "SkillzBench/skills",
     "SneakersInc/HoneyMalt",
     "SnehaN99/PORTFOLIO",
     "SniffCatDB/T-Pot-To-SniffCat",
     "SofiaLoukisa/house",
+    "SolFlare-V/bearTrap",
     "SolutionsAsService/terraria-khemet",
     "SophIren/bayes-project",
     "Souvik-Mukherjee58/exoplant-project",
     "Sporium/veyra-orbital",
     "SrResult/erp",
     "Stolls32/quant-lab",
+    "Stormth/algo-topk-search",
     "Studio-Goud/KidsVaultv2",
     "Subhan1794/agent-hunter",
     "SubleXBle/Fail2Ban-Report",
+    "Sugablade/honeypot-cowrie",
     "Sundramkr0112/G130-Network-Intrusion-Detection",
+    "Surabhisaste22/home-services-portfolio",
     "Suraj151/pdi-framework",
+    "Sviraj/skymirror",
     "SwitchmanPlay/logkompass",
     "SyanCode/Mas",
     "SyedRashid-YH/cowrie-ssh-honeypot",
@@ -587,30 +717,37 @@
     "TSK2/HoneyGuard",
     "TahirMars/OrioleStrike",
     "Tahns/hemicycle-france",
+    "TailoredAgents/Tailoredagentssite",
     "Talha-Cyber7/deception-gateway",
     "Tangzer5635/tlprice",
     "Tcotl/AgentCapture",
     "Techdeus88/cinch.nvim",
+    "TeeLaReina/Cloud-Native-Detection-and-Response-Pipeline-Jirrix",
+    "TejaShiv/Basic-Honeypot-Tutorial",
     "Tejascodz/pramana",
     "TenTelescopes/skyward-pushto",
     "Tencent/ncnn",
     "Tenrion618/agent-tarpit",
+    "Teraxored/Architecture-secu",
     "TerraLyra/ha-terralyra-ignis",
     "Teslicek/TxOptimizations",
     "TeurisDev/TeurisDev",
     "TeurisDev/honeypot",
+    "Tharindu-Dilshan-Ekanayake/minecraft",
     "Tharungowdapr/Click-fraud-detection-with-AI",
     "TheHelmsman/cloudflare-honeypot",
     "TheJollyLaMa/DecentCanopy",
     "TheSamLePirate/black-hole-gpu",
     "TheShield0172/the-shield-website",
     "ThomasOtt314/resdlem-force",
+    "ThunderySpoon7/COMP-5700",
     "Timerk/Dorbit",
     "Timikana/rootwarden",
     "Trace2Bac/dfir-mcp-bench",
     "Trontech-Inc/cyberspf-blocklists",
     "TryHackX/ZitroStats-Core",
     "TsoupeisEleftherios/QSCAN",
+    "TsvetomirMihaylov/fav-sp-game",
     "Tuhinshubhra/CMSeeK",
     "TurboRx/evo-learn",
     "TveitTheGhost/TveitTheGhost",
@@ -624,14 +761,18 @@
     "UnderHost/csf",
     "UnknownDev2018/Kov-Sec",
     "Unskilled0ne/Unskilled0ne",
+    "UtshaBasak/Prohori",
+    "VaughnValle/manual-override",
     "VauntlekV/vkit",
     "VerifiedJoseph/intruder-alert",
     "Vesuri/comanche",
     "VictorLiwentao/solved-problems",
     "ViditaArolkar/ViditaArolkar",
     "Vidnewgen/simtele-risk-proyecto-inf-373",
+    "Vinayak-Sutar/game-test",
     "Vis6473/Comptia-Study-game",
     "Vitorius-Crazy-Alchemy/Crazy-Alchemy-AV",
+    "Vivek-7542/Secure_instrusion_detection_system",
     "W4lterSec/T-Pot",
     "WPPlugins/pingaura-telemetry",
     "WaarlandIT/cve-agent",
@@ -640,11 +781,14 @@
     "Wartets/Relativity-Simulator",
     "WebDecoy/FCaptcha",
     "WebDecoy/wordpress-plugin",
+    "WelcomeToYourGalaxy/invasion-feed",
+    "WelcomeToYourGalaxy/space-life-news",
     "William-De71/gladys-fail2ban",
     "Wiltonarcelino/BruteForceEstimulator",
     "Wiltzsu/platform",
     "Wobo-ai/Remote-Tech-Jobs",
     "WolfdeerNerd/ensign-scan",
+    "WrazyAI/launchloom",
     "Wvfly/honeypot-go",
     "XTM-One-Platform/xtm-one",
     "Xaleh/gumgumfight",
@@ -653,6 +797,7 @@
     "Xusan-077/maktab365-app",
     "Y3ll0w/CrowdSec-CAPI-Decisions",
     "Yargf0/people-graph-mcp",
+    "Yashvi29-power/VulnWatch",
     "YassinoMed/TPEmploye",
     "YauheniPo/popot-bot-2.0",
     "Yeagerist0/Yeagerist0",
@@ -666,28 +811,34 @@
     "Your-Web-Page/your-seamstress",
     "Z1AD-Z/Cloud-Honeypot-Digital-Forensics",
     "ZEROF/ipextractor",
+    "Zawarrudo/ssh_bruteforce_detector",
     "Zeerg/helix-honeypot",
     "Ziemeck/bifrozt-ansible",
     "ZoeyJF555/BTCMobile",
     "ZsomborHajzer/ShipHoneynet",
     "a32116150-ctrl/verify402",
+    "aaadarsh1337/aaadarsh1337",
     "aaadarsh1337/threat-harbour",
     "aalsheikh1/aalsheikh1",
     "abamakbar07/vcp-leaf-ckr",
     "abdulghaffarcode/Portfolio",
     "abdulwadood-001/final-year-project",
     "abhirup1707/FootballGame",
+    "abrudtkuhl/tokenpot",
     "abualtaee1-rgb/linux-homelab",
     "acepanel/panel",
     "actuallymentor/bluetack-ip-blacklist-generator",
     "adambarber/crawlutron",
     "adanalvarez/HoneyTrail",
+    "adelsherif8/claude-bridge",
     "adnanbdm555-wq/softnexa-website",
     "adribor/honeypot",
     "adrielted/honeypot-siem-detections",
     "aegoroff/hc",
     "aelth/ddospot",
     "aethernetio/aether-gateway",
+    "afoolish-droid/thefuturemrsblue",
+    "agarwalpranay02/pranay-agarwal",
     "agent-memory-atlas-archive/darshan-gowdaa--MeetMaxxing",
     "agenticslabs-xyz/lurensic",
     "agentsvc/agentsvc",
@@ -696,13 +847,18 @@
     "agusfar45/hardening-ubuntu",
     "ahlex2/PASSWORD-CRACKING-WITH-NETWORKWALKS-TOOLS-WK3-PM2",
     "ahlex2/WK2-PM-FINAL-PENETRATION-TESTING-REPORT",
+    "ahmedwaled10/blueshield-ids",
+    "ahmedwaled10/soc-insider-threat-investigation",
     "ahoernecke/ensnare",
     "ai-ecoverse/slicc-browsers",
     "aimansyed033-wq/Dastarkhawan",
     "airplanestar888/Coincast",
+    "aisecnomad/Nexus-TatarusGate",
     "ajackal/arctic-swallow",
     "ajcyberdefense/cowrie-honeypot",
+    "akcept24/handyman",
     "akuvvet/wwok",
+    "alanshlam/Pentest",
     "alaub81/fail2ban-dockerized",
     "aldofebrian-af/digimasi-research",
     "alex-llm-infra/llm-stream-benchmark",
@@ -711,7 +867,9 @@
     "alexbredo/honeypot-ftp",
     "alexgirollet-blip/type-pdf",
     "alexharper24/blessyourpaws-website-repo",
+    "alexirk97-ship-it/al3x38-intent-guard",
     "alextitonis/fly.ai",
+    "alexweiser/MTP-code",
     "alexwest1981/GameShelf",
     "aliaydemir/nfa-src",
     "alieismy/vps-hardening",
@@ -724,6 +882,8 @@
     "amalrn98/PathGuard",
     "amangxc/bruteforce-lab-medusa-python",
     "aminelli/OVED756-Kubernetes",
+    "amitvijayan/kql-threat-hunting",
+    "amrutaiti10-coder/promptshield",
     "amv42/sshd-honeypot",
     "ancientswede/RavenTrap",
     "andre15silva/LMEIC-A",
@@ -743,7 +903,9 @@
     "ankit-kumar-khandelwal/tracernest-logger",
     "ankush-nandagouli/dierp",
     "anonymous-ai-researcher/seqcert",
+    "ansh-sm/phishguard",
     "antonsatt/ssh-radar",
+    "anttiluode/Genealogy",
     "anubis-098/HDC-Ticket",
     "anvaka/isect",
     "apimgr/shortner",
@@ -753,17 +915,24 @@
     "arc-depth/arc-depth",
     "architecpoint/plesk-scripts",
     "arfnsan/Warung-Banjar",
+    "arifbillahcse/personal-portfolio-website-for-doctor",
     "arm21n/ssh-hardening-lab",
+    "arm2arm/openmhd-rs-",
     "arnstein99/tinypot",
+    "arshmicrosoft-boop/dshap",
     "artegraestudio-beep/nexora-media",
+    "artguru-tech-team/factory-oss",
     "artstudiouzb-gif/asdr_v3",
+    "aryangyro/deception-technology-cloud-security",
     "aryansvt/hacktx2026",
     "asaslaw/stackvend",
     "ashleycog88/crypto-war-room",
+    "ashmckenzie/go-sshoney",
     "astraquantlabs/Mail_Mod",
     "astrophile73/H-I-Auto-Hunt",
     "au7520384-cell/Ajal-yog-dusi",
     "augenthere/Rea-Android",
+    "auroris/AurorisNet.Umbraco.AppBlocks",
     "aussierulesdynasties/Afl-auto-battler",
     "austinhttps/ndrcapstone",
     "austinhttps/sshhoneypot",
@@ -774,12 +943,16 @@
     "ayrus/afterglow-cloud",
     "ayzeta/csf-autogroup",
     "azmawee/myhoneypot",
+    "bakery/archer",
     "balte/TelnetHoney",
     "bamchoh/tsukuraku",
     "bartnv/portlurker",
+    "bashirmouri/adv-patch-traffic-signs",
     "basim900/The-Hash-and-Revoke-Trap",
     "batchmcnulty/Malbait",
+    "bayufedra/Research-NAIST-SE-2024",
     "bceverly/restate",
+    "beamreach-ai/compass",
     "beartester34/beartester34",
     "beartester34/new-vps-do-this",
     "beelzebub-labs/beelzebub",
@@ -792,6 +965,7 @@
     "benoitmonnin/linux-server-security-hardening",
     "benscha/ClickFixObserver",
     "benyyeks/Stellun-explorer",
+    "berk-kucuk/Maze-Security",
     "bermudd95/blackridge-siem-lab",
     "bernardladenthin/BitcoinAddressFinder",
     "bertranMiquel/experiment-explorer",
@@ -803,12 +977,14 @@
     "bigwalkdoe/spectre-k8s",
     "billcccp/Manager",
     "biolend83/tubehaus",
+    "bisso92700-star/testporte",
     "bitwire-it/ipblocklist",
     "bjeborn/basic-auth-pot",
     "blaverick62/SIREN",
     "blockstraveler/randygoat",
     "bluantinoo/wp-login-hardening",
     "bobisme/playpen",
+    "bocajspear1/honeyhttpd",
     "bocajspear1/honeypoke-go",
     "bomarko/kurzy.medovnikysona.sk",
     "bombebreaks/bombe",
@@ -817,44 +993,56 @@
     "boredchilada/cyfar-detections",
     "borestad/blocklist-abuseipdb",
     "born2feel/born2feel",
+    "bpbpublications/Mastering-Honeypots",
+    "brandon-lai/magnus",
     "brandontroidl/Propolis",
     "branneman/money",
     "braveneworg/braveneworg.com",
     "braynedigi/brayne-testimonials",
     "brigghouse/soc-homelab",
     "brokensmile2103/initops",
+    "brownnetuk/PawfectPetsSherborne",
     "bsbachhav06-creator/foodbridge",
     "buffer/libemu",
     "buffer/pylibemu",
     "buffer/thug",
     "bugdxtexe/obsidra",
     "bulatme/WinIPBan",
+    "burakbasal/burakbasal.github.io",
     "burhan93/saifee-burhani-sbmaa",
     "burnersen/xrdp-xfce-installer",
     "bzd/thost",
     "c8501024/Hertzon",
     "cahya-wirawan/CiteGuard-private",
+    "califio/publications",
     "camster91/ashbi-testimonials",
+    "caretak3r/attack-box",
     "caretak3r/x-ai-development-tips",
+    "carolina-labculture/tuts-lp",
     "castle/castle-flutter",
     "castle/castle-react-native",
     "catachresis-colloquium/Safe-Brute-Force",
     "cauliflowermossgrape/idrive7-apps",
+    "cbeeswax/software-factory",
     "cbotrtx/intrusion-detection-auto-blocking",
+    "ccaiccie/azure-new-features",
     "cdragotta/cyber-attack-tracker",
     "cestercian/automation-oss-findings",
     "chaitin/SafeLine",
     "chaitin/mimicry",
     "chamalkalakshan/desk-widgets-niri",
     "charlesmdp/magicmillfair",
+    "chasebuilds/chasebuilds",
     "chasseurmic/cybersec_pf",
     "chinaneedM/stoneage-pet",
     "chinchiang/MultiAgentGama",
     "chinedunkem1/tpot-honeynet-regional-analysis",
     "chkndrp/OneShot-Extended",
+    "christergronvold-cmd/Sorlandet",
     "christinesimbolon/project-sewa-jas",
     "christophe77/express-honeypot",
     "christophe77/node-ftp-honeypot",
+    "chuansuodiqiu/watch_repos",
     "ciscocsirt/dhp",
     "citronneur/rdpy",
     "cl3m4x1l/IPbandit",
@@ -864,16 +1052,23 @@
     "codingnoobno1/attacktracker",
     "codingseeker/ravelin",
     "conbobi/lan-active-response-platform",
+    "contractAnalysis/smartExecutor",
+    "coolinger2019-wq/AI-SafeGuard",
     "corestacktechnologies9/QueryForm",
     "corruptions752-creator/memecoin-trading-bot",
+    "corydave/FLCC-CourseContent",
     "cossacklabs/acra",
     "cowrie/cowrie",
     "cphkami/fillox.dk",
     "crazy-max/docker-fail2ban",
     "crazyworlds/vindex",
+    "criercomm/acessrank-combined",
     "crisnc100/firstcall",
+    "cristian08leal/Aprendizaje_Federado",
+    "cristiangirlea/jobpilot-core",
     "crumbs-fish/crumbs-cracker",
     "cryptostrapon/crypto-scam-glossary",
+    "csandoval63/BO2-Raw-files",
     "csirtgadgets/csirtg-honeypot",
     "ctkqiang/PwnCamera",
     "ctkqiang/huo_jian_qiang",
@@ -889,7 +1084,9 @@
     "cymmetria/ciscoasa_honeypot",
     "cypwnpwnsocute/RedisHoneyPot",
     "czardoz/hornet",
+    "czinabu/Verge",
     "d-even/Dulcius",
+    "d0w/supplychainattack-research",
     "d1str0/drupot",
     "d41sys/penta",
     "damnalee/CloudTrap",
@@ -899,6 +1096,7 @@
     "daq-tools/kotori",
     "dararahussein/honeypot",
     "darjarihla-prog/darja-rihla-shield",
+    "darkarnium/kako",
     "darkibrahim193-tech/wifi-homeguard",
     "darknessvio/honeypot-project",
     "darzanebor/mikroblack",
@@ -915,13 +1113,16 @@
     "deepseek-acg/Erebus-Client",
     "deeptouchit/deeptouchit-isp-erp",
     "defensia/agent",
+    "derekz7/DukeTheBot",
     "derouicheoussama/loginfennec",
     "deroux/longitudinal-analysis-cowrie",
     "desaster/kippo",
     "destillero-wz/big-bang-games",
     "dev-Chris06/dev-Chris06.github.io",
     "dev-lonewolf/auditoria-seguranca-instalacao",
+    "dev-ro/capstone",
     "dev-xero/advent-of-code",
+    "dev4210/search",
     "devonflap/RYNOSCAN",
     "devttyac/llm-keygate",
     "deyoungjohn/shear",
@@ -934,6 +1135,7 @@
     "didigassner/alpenexpress",
     "diegosrp/tf-azure-honeypot",
     "dihesi8/wattbudget",
+    "dikshya-pahari/spire-fault-injection",
     "dincertekin/passdict",
     "diogorbg/gdMana-Glade",
     "dionyziuz/proof_harness",
@@ -947,16 +1149,21 @@
     "dmitri-daranuta/qelvo",
     "dmpayton/django-admin-honeypot",
     "dns-king/adaptive_reinforcement_learning_for_sensor_networks",
+    "dogum/procedural-art",
+    "dolisyyurni/n-queen_P1_16",
     "dolphlabs/slang",
     "dolphlabs/zokor",
     "donorek11/SOC-home-lab-",
     "doppelcode/doppelcode",
+    "dovvnloading/grand-theft-voxel",
     "doydrop/gerak",
     "drahmadaliweb/drahmadaliweb.github.io",
     "drakeo338/drakeo338",
     "draqo2337-cmd/faultflow",
     "drb-ra/C2IntelFeeds",
+    "drgunn1/dm-agentic-ai-network-management",
     "dribeiro0/honeypot",
+    "drjeong/cyse501",
     "droberson/ssh-honeypot",
     "drtranceypants/hypnomix",
     "dtag-dev-sec/tpotce",
@@ -972,7 +1179,10 @@
     "e888ie/open-source-sensitive-info-sanitizer",
     "easyecommercemarketing/leadgen-cms",
     "edipermadi/esp32p4_sudoku",
+    "efe-gucluturk/sec-learning-30days",
+    "efeberk21/tughra",
     "efeorman/Slot17",
+    "eff3ct0/assay",
     "eka0789/alltools",
     "elisabhty/nidoo",
     "eliwoodward/honey-artex",
@@ -982,6 +1192,7 @@
     "emmataylor3020/dev",
     "enderPeer/decay-protocol",
     "endriu7777/WP-Hard-Guard",
+    "engenhariainversa/termhub",
     "engranaabubakar/ftg-net-e",
     "enhansome/enhansome-embedded-security",
     "enhansome/enhansome-honeypots",
@@ -990,6 +1201,7 @@
     "enhansome/enhansome-security",
     "enhansome/enhansome-useful-websites",
     "enricofrigoli/MillibarApp",
+    "epicstudiohelpdesk-arch/GYMDECK",
     "era-oss/broomie",
     "erdem-unal0/MeshForest",
     "erendemirel/password-security-analyzer",
@@ -997,9 +1209,13 @@
     "erikvanberkel/solar-system",
     "estul-lachin/honeypot",
     "etchitchinadze-coder/Ares-New-Updated-website-",
+    "ethduke/settled-conjectures",
+    "etozheprime-jpg/moroza-site",
     "etran8/willowbrook-push",
+    "evantampa129/HIPPARCHUS-SpaceApps2026",
     "exceev-consulting/server-prep",
     "exe-cut3/gcp-permissions-checker",
+    "exoteric33/ps2-native-recomp",
     "extencil/postinstall",
     "extreme-russian-dsh-fandom/dsh-ssh-mcp",
     "eyalmazuz/ThreatIntelligenceCorpus",
@@ -1010,16 +1226,21 @@
     "faaatopoa-byte/long-tail-agent",
     "fabiomrqs/encerramento",
     "fabulousteaching/Raetsellabor",
+    "faizandevx/personal-portfolio",
     "farazali-24/route-planning-optimisation",
     "farisareziq/masjid-bandar-labis",
     "farmmer938-lgtm/autonomous-zero-baht",
+    "fatihsenel/crypt-skirmish",
     "felixhollitzer/aws-dt-cf-deployment",
     "femifleming/neurosonde",
     "femogo/mcp-senuelo",
+    "fermat-hkrc/Fermat-Review-Board",
     "fernandesrocky165-boop/ai-malware-research-intern-2407",
     "fernandojlodeiro/laucen",
     "ferreralfredo-web/ethereum-mainnet-mcp",
     "fg29cw8knf-wq/covenant-war",
+    "filplas018/launchpad-web-template",
+    "flaveh/project-hive",
     "flibustier/jwt-online-cracker",
     "fnzv/YAFH",
     "fofapro/fapro",
@@ -1032,6 +1253,7 @@
     "free5ty1e/honeypotpi",
     "freelighttakahashi/ECsite",
     "frgfm/holocron",
+    "fullsend-ai/strat-creator-evals",
     "furqat0892-cmd/XakerOvchisi",
     "fw42/honeymap",
     "fygrave/honeyntp",
@@ -1043,9 +1265,11 @@
     "gabrielftxraa/ssh-bruteforce-detector",
     "garb-pinker590/avatar-legends-the-fighting-game-diagnostics",
     "gaur-avvv/XGPT-WormGPT",
+    "gauravquest00-create/FolioCraft-Creative-design",
     "gbrindisi/wordpot",
     "gcorreale/bizplan",
     "geeks-accelerator/agent-security-pranks",
+    "geftimov/hadoop-map-reduce-patterns",
     "geisera/map-maker",
     "genaropass/Gen-OS",
     "generoi/gds-llms",
@@ -1053,6 +1277,7 @@
     "getermayi/geter",
     "gfoss/phpmyadmin_honeypot",
     "gfuid/CRM",
+    "ghazyachmed/cekbao",
     "ghostlagado/TBGScript",
     "gi8lino/keycloak-warden",
     "gianlawrencelauro-lang/MedReminder",
@@ -1070,8 +1295,11 @@
     "glaslos/honeyprint",
     "gmaggess/dotfiles",
     "gmanldn/smoothcast",
+    "goehringcory-lang/Yosemite-Game",
+    "goldcitybricks/memphys-mane",
     "gonzalo-araoz/SV3DS-releases",
     "googlesky/CVE-2026-135260",
+    "gopica-muthukumar/SENTRA",
     "gosecure/pyrdp",
     "gouthamlal666/gitex_lp",
     "graneed/bwpot",
@@ -1079,6 +1307,7 @@
     "gregcmartin/Kippo_JunOS",
     "gregorwolf1973/ha-guardian",
     "grimh3xx/cr4ckreap",
+    "growthoraaravind-cell/aero-tech",
     "gsdu8g9/NTP_DDoS_Python",
     "gufran-ansari/mn-shah",
     "guim31/gladys-teleray",
@@ -1089,6 +1318,7 @@
     "hajeklu/rodinny-dum",
     "hamidmatiny/JANUS",
     "hamma-dev/mjolnir-hamma",
+    "hamster513/stools",
     "hamzaelchen/NetStrike",
     "hamzakayici/solana-token-check",
     "hank-ai/darknet",
@@ -1106,6 +1336,7 @@
     "hassannaeem453256-ctrl/csf-regex-engine",
     "hatan4ik/simdream-website",
     "hatching/vmcloak",
+    "hazmmhmdalshadhly12-ui/X",
     "hbhzwj/imalse",
     "hdwjnky/linux-security-labs",
     "hedgerow-dev/coldframe",
@@ -1113,11 +1344,13 @@
     "heitorhenriquefioco2-oss/desafio-medusa-dio",
     "helospark/tomcat-manager-honeypot",
     "hengouipui03/macroRepo",
+    "henryvds166-commits/stapeliad-collector",
     "hett-patell/ShardLure",
     "hexagonecyber/honeypot-cowrie-wazuh",
     "hexgolems/pint",
     "hexgolems/schem",
     "heyhaiden/firewall-scout-iot-system",
+    "heyvian/poly-nation",
     "hezhidong/scanguard",
     "hgascon/acapulco",
     "hind-ismailialaoui/projetFideliteDigitale",
@@ -1134,6 +1367,7 @@
     "honeynet/phoneyc",
     "honeytrap/honeytrap",
     "hossam2405639-ctrl/ssh-security-monitoring-lab",
+    "hplogin69-crypto/AI-Soc-Incident-Triage",
     "hrabanazviking/RuneForgeAI-Samverk",
     "hrinkar01/axion",
     "hrupam/aqi-forecasting",
@@ -1141,14 +1375,17 @@
     "huanghuangdaquan-beep/Unhollowed-Windows",
     "hugefiver/fakessh",
     "hurelhuyag/hostroute",
+    "husain-barot-786/Honeypot-Server-to-Detect-Attack-Patterns",
     "huuck/ADBHoney",
     "hvalero2001-commits/ARE",
+    "hyenayena/yenadoer",
     "hypervel/components-backup",
     "iamxorum/cyberFolio",
     "ibrahim-khan12/uav-cybersecurity-soc-px4-wazuh-ml",
     "icem0/StoerDesk",
     "igbaskin/cmf-qsar",
     "igor-batrakov/new-vps-setup",
+    "igor-kostenevich/nuxt-cms-core",
     "ihavenoram/rdp-toolkit",
     "ihsypher/project-launcher",
     "ilakkiyasuresh/Off-The-Map",
@@ -1157,14 +1394,18 @@
     "imhasin/mail-enum",
     "imran1846bd/honeyprint-general-honeypot",
     "imwyvern/agent-guard",
+    "incrediblecrab/armchair-mathematics",
     "indocanadian416/CyberDetect",
     "infOpen/ansible-role-fail2ban",
+    "infoaicyro/Aicyro-pro-closedesk",
     "infrafence/infrafence-agent",
     "inguardians/toms_honeypot",
     "injmam089/injmam089",
+    "inoculum-sec/CySA-CS0-004-home-soc-lab",
     "irvan-putra/kaji",
     "is-hp-is-mad/fucloudflare",
     "isaacof/dio-medusa-bruteforce-lab",
+    "isamu-isozaki/AI-Pentest-Benchmark",
     "ishaan1234/fedtry",
     "ishy1n/server-hardening-toolkit",
     "ismailaydemiriu/lomp",
@@ -1191,6 +1432,7 @@
     "javixeneize/kova",
     "jawaadalah/canaryseal",
     "jayeshpatil9/splunk-rdp-bruteforce-detection",
+    "jce0042/COMP-5700-Project",
     "jedie/django-kippo",
     "jeet42-byte/senital-BD",
     "jeffchavez-dev/magical-pets",
@@ -1200,14 +1442,22 @@
     "jeremiahandrew033/Honeynet",
     "jeremiahandrew033/jeremiahandrew033",
     "jeremyfritzen/Ethereum-honey-pot",
+    "jerry-vrabel-development/unhoused-help",
     "jerryjuche/padi",
     "jesparza/peepdf",
     "jessegonzalez/small-box-blocklist",
+    "jffantinidesign/jffantinidesign",
     "jhaytomlinson1-alt/Pottasium.gg-v6-test-1",
     "jhaytomlinson1-alt/Pottasium.gg-v6-test-10",
     "jhaytomlinson1-alt/Pottasium.gg-v6-test-2",
+    "jhonprima/RAG-FINETUNING_LLM-WEB-CYBER",
+    "jiahaoc040-ai/veriflow",
     "jihaabhar/LAB-WEEK-6-7",
+    "jinllllll/ask-peter",
+    "jinxyo8/rust-soc",
+    "jkft007/VeilVia",
     "jmaczan/yolov3-tiny-openvino",
+    "jmhorcas/smoke-research",
     "jmmreckman/opdracht",
     "joaohenrique11/medusa-bruteforce-lab",
     "jobithlal/jobithlal-website",
@@ -1217,28 +1467,38 @@
     "johestephan/VerySimpleHoneypot",
     "johnnykv/heralding",
     "johnstonjesse329/slay-my-stats",
+    "jonashomelab/homelab",
     "jooaoleonardi/Forca-Bruta-Hash",
+    "joojoohappy/TARA_Slow-Poison",
     "joomo-enterprises/suricata-cve-2026-57227",
     "jordan-wright/elastichoney",
     "josejavish1/intentlock",
     "joshrendek/hnypots-agent",
     "joshspeagle/brutus",
+    "joshuanwankwo82-web/proxiforge",
     "jourlez/plangraph",
+    "jprejsnar/security-mcp-fixer",
     "jpyorre/IntelligentHoneyNet",
     "jrafa1607/Cryptography_In_Python",
     "jroug/ulysses-nextjs",
+    "jsadg/CSCE240",
     "jsonmac96/gamatechsystems",
     "jsrijith/pocketplay",
     "jtsai1120/flag-protocol-verifier",
+    "juaanmgg/AI-SOC-log-analyzer",
+    "juanignaciodelage-commits/wood-origen",
     "juliedavila/seamline",
     "jupyterj0nes/faramir",
     "jurekopac26-beep/dirkaska-igra",
     "jusafing/pnaf",
+    "justbiar/kalibra",
+    "justincode435/st",
     "jvS0uzx/dockkeeper_collector",
     "jvch0512/auth-log-hunter",
     "k0eeee/dumplingpassport",
     "k8gege/K8tools",
     "kabeerul-ali/kabeerul-s-Team",
+    "kacperka1906/kkcoaching",
     "kaishui/dynasty-atlas",
     "kakrat-bio/Website",
     "kakshaykumar/wireshark-network-threat-investigation",
@@ -1254,6 +1514,8 @@
     "katkad/Glastopf-Analytics",
     "kedube/ha-satellite-spotter",
     "keithknott26/nexal-connector",
+    "kerimdziho/honeylure",
+    "keromagedpress/cyberguard-ai-ontology",
     "kevinelong/local-llm-lab",
     "kevinharbin/DFLTool",
     "kevinmathew47/trap",
@@ -1271,26 +1533,35 @@
     "knalli/honeypot-for-tcp-32764",
     "kodabrdev/autodesk-cfd-premium",
     "kodie4004-coder/grok-desk-paper",
+    "kofdarc/PaperRanker",
     "konark-17/NetSentinel-AI",
+    "kostaskiousis/alice-malouhi",
     "kotivahdit/blocklist",
     "kotivahdit/kotivahdit.github.io",
     "kotivahdit/sessionkind",
     "kotivahdit/toolkit",
     "kraynux/omega-jail",
+    "krilar1/ForeverTools",
     "krishnachaubey0097-afk/leadNivash",
+    "krishnagokul8778-debug/offensive-security-writeups",
     "krishnagokul8778-debug/soc-detection-lab",
     "krishnpatel0/baz",
     "krot3232/honeypot",
+    "kryptoslogic/rdppot",
+    "krzlew/YurOTS-Reforged",
     "kskr2571-cell/Elden-Ring-Live-Editor-Overlay",
     "kukrejaagirish/jarvis-soc-sentinel",
     "kumardkdeepak196-create/ranjith-r-portfolio",
     "kummahiih/python-lattice-filtration-equations",
     "kungfuguapo/HoneyPress",
+    "kureha-yamaguchi/reasoning-manipulation",
+    "kwy404/valkyr",
     "kyou0x/decoy",
     "kyvo-app/kyvo-app.github.io",
     "laaielichter/Gulliver",
     "laaielichter/Threesmith",
     "lahdlahd/taxpot",
+    "lana-pu/rapid-medical",
     "lanjelot/patator",
     "lanjelot/twisted-honeypots",
     "laugiov/scambuster",
@@ -1301,32 +1572,41 @@
     "legendtoss/kings-tracker",
     "leoruinikita-beep/wayofadragon",
     "lewisjohnvillamor/hyperoptimized-honeypot",
+    "lgulliver/tome-of-vengeance",
     "liamesika21-sudo/mia-robotics",
     "lieslovelys/bytes-by-aly",
     "lilyreed1638/pics-2020",
     "linksysadmin/ansible-linux-baseline",
     "linusluef/2isar2heat",
+    "liveMonment/aevum-guard",
     "ljmerza/zwave-multicast-group",
     "lkgbaguidi/airwatcher",
     "lloydsmart/aruba-cert-renewer",
     "llpujadas/medieval.gavpc.cat",
     "lluiseriksson/frontier-knowledge-hub",
+    "lmacken/lewk.org",
     "lno-Mier/mierco-site",
     "lnslbrty/potd",
     "loeschirodrigues/netforce-wardialer",
+    "loganhaack/casino",
     "lohan-ribeiro/lab-force-brute-kali-medusa",
+    "lorenzomorselli2009-sudo/reel2skill",
+    "losdelfuego/deadly.team",
     "lotlinehomes/MHS_Pros",
     "louisbelot/cfr-solver",
     "louisbelot/mm-sim",
+    "lpopovic008/BUFF",
     "lprm-ufes/Holoscope-Analysis",
     "ls1911/GenAIPot",
     "lselinger/asterielle",
     "lucemia/game-dna",
     "luminaforgeph/lumina-forge",
     "lumiocraft/brutescout",
+    "lunrongchen/Setrend",
     "luuvasara/unraid-cve-lens",
     "lvkio7/lockout",
     "lxzxr00/pi-security-homelab",
+    "lynhmochi/context-gateway",
     "m4rco-/dorothy2",
     "madalinpopa/ubuntu-server-automation",
     "made-foryou/made-cms-package",
@@ -1339,9 +1619,15 @@
     "mahadevrdalvi20-coder/RKDalvi",
     "makov-dev/Repository-x",
     "makushingu/harness-maxxing",
+    "mammuth/hoerbert",
+    "mamont0v/appsec-lowcode-platform",
     "mamorune-com/sanadamaru",
+    "manasishivarkar/AetherWarden",
+    "manchimsettianand/skycloud",
     "mandoof1/mandoof1",
     "mangaltepe/2DSpriteMaker",
+    "manishengi/WordFrequencyProblem",
+    "manodhithyaa-dev/GraphCode",
     "mansi0xc/otter",
     "manvithofficial2007/Hackstorm",
     "maorsarusi/python_pycharm",
@@ -1350,19 +1636,27 @@
     "marketscanner247/crypto-grabber",
     "martidu4/honey-ai",
     "marvin-lampe/opensuse-leap-hardened",
+    "masboyalexandria/setpay",
+    "massmola/sim",
     "mathieuocp/simulateur-chariot-elevateur",
     "matthewdgreen/fridges",
     "matthijsgg/maplestory-classic-tracker",
     "mattlaish/mini_siem",
+    "maxDepa/YGOllama",
+    "maxiikk/tabazing",
+    "maxroberts/roboscope",
+    "maxxexee/pulse-markets",
     "mayaritchie95/busy-boys-roofing",
     "mcore1976/ollama-honeypot",
     "md99999/wp-event-list",
     "mdimranabid-eng/madebyimran.org",
     "mdp/honeypot.go",
+    "meSingh/polinrider-scanner",
     "medkerimjbeli-hue/portfolio",
     "mehimanshuNegi/Polar-grid",
     "mehmethirkali/simple-c-classifier",
     "meinside/balog",
+    "meintervuai/MeIntervUAI",
     "melikealts/Endpoint-Authentication-Security",
     "menj/bestofislam",
     "meozlepetitdev/MixMic",
@@ -1370,7 +1664,9 @@
     "messagefromwudan/giftme",
     "mferland/libzc",
     "mfontani/kippo-stats",
+    "mgkvibez/mgkvibez",
     "mgrofsky/winnie-the-agent",
+    "micahrye/alm",
     "michal-bowanko/container-security-soc-lab",
     "mignaciolopez/WaterPumpController",
     "miguel150815/hidraulica-pastors",
@@ -1379,14 +1675,21 @@
     "milletcode/milletcode",
     "minahichan/news-image-20261204",
     "mindkind1337/tessel-rust",
+    "minotaurstokertalk48/honeypot-detector",
+    "mischa-thisness/warpkm",
     "misecx/mazetrix",
+    "misha17-27/alizadehgroup.net",
+    "mist941/dclean",
     "miteshpant/rewrap",
     "mithukosuri-star/websitecode",
     "mkishere/sshsyrup",
     "mlikespizza/tpot-honeypot-threat-intel-report",
     "mmegasuporte/roblox-experience-pulse",
+    "mmesenasco/duppel",
     "mnowfalcyberxtron-cmyk/THREATLEDGER1",
+    "moh30ly/techadastra",
     "mohammad-faqusa/java-remastered",
+    "mohazab2006/SentinelOps",
     "mohrpw/cowrie-ti-feeds",
     "momenemadd/niletech-breach-recovery",
     "monero-love/monerod-scanner-research-github",
@@ -1396,6 +1699,7 @@
     "moreauremi/dashu",
     "morian/blacknet",
     "mountain-beaver/vps-forge",
+    "move6729/operational-stack",
     "moyaicloud/sneechbot",
     "mozartfish/search-engine",
     "mr-addams/arxsentinel",
@@ -1404,35 +1708,51 @@
     "msbatal/PHP-Authentication-Class",
     "msurguy/Honeypot",
     "mtabedi1390-design/GALFOLD",
+    "muammeryldrm42/Talons-Compass",
     "muhammedsara/eew-system",
+    "mundkes-tech/Mundke-Jewels",
+    "munisp/openhealthOS",
+    "muscleshubfit-cpu/alkemos-aws",
     "mushfiqur47/test",
     "mushorg/conpot",
     "mushorg/glastopf",
     "mushorg/glutton",
     "mushorg/imhoneypot",
+    "mushorg/snare",
     "mushorg/tanner",
     "mxr-software/marso-skills",
     "mycert/ESPot",
+    "mykholy/mavvix-egypt-hidden-wonders",
+    "mykytovych/ftp-bruteforce-detector",
+    "mymongmong88/verafiling",
     "mzweilin/ipv6-attack-detector",
     "n1ghtj4r/bruteforce-script",
+    "n1k0m0/AmigaEmulator",
     "n1rog/S2_Watch",
     "n64hub/mario-party-engine",
     "n95460754/games",
+    "naborajs/CloudDrive",
     "nafianobo4545-tech/my-project",
     "naikm10/laboratorio-ubuntu-server",
+    "nakeery/cyber-capability-eval",
     "namandhakad712/Mirage",
     "naorlivne/dshp",
+    "natancabral/brute-force-lab-resilience-tests",
     "naveen-visk/GhostTrap",
     "nawabs11/terrarium",
+    "nbaliyan260/VeriCTI-RAG",
     "nbhattara/utkrix",
     "ncouture/MockSSH",
     "nehin17/NetGuard",
+    "nevincoco1/goof",
     "nexurasecurity/nexura-security",
     "nguyenthuan155632/secwatch",
     "nhl94dotcom/NOSE4Web",
+    "nico-scheibe/xyntal",
     "nielsentronte0-alt/landingpage",
     "nigelhorne/Web-VWF",
     "nikolasvalsamidis97/PastraStack",
+    "niranjanc14-creator/Freemium-APIs",
     "nirvaannair/SportsAnalyzer",
     "nish478/LSI-Cowrie",
     "nishu69/PhishGuard-AI",
@@ -1457,15 +1777,22 @@
     "ofuyuan/svrguard",
     "oguzy/ovizart",
     "ohugonnot/debian-server-hardening",
+    "ojr-projects/weft-scalefree",
     "oldhawk007xd/oldhawk-line",
     "oleg-koval/react-honeypot-field",
     "oliverthiele/server-install",
     "omar123JR/SAQR",
     "omererdem/honeything",
+    "onewaytek/owt-stack",
+    "onion-talk/oniontalk-demo",
+    "open-coder-ai/chock-catalog",
     "openbashok/attack-vectors",
     "opendrill/Cybersecurity-Azure-Lab",
+    "operations-ivy/brick-cicd-config",
+    "opscrew-hub/opscrew",
     "oputaernestina321-netizen/Brute_Force_Attack_Detection",
     "orlandopecanha/lab-bruteforce-medusa",
+    "oswinoswin/zalnet_analiza",
     "overcuriousity/peephole",
     "owasp-amass/resolve",
     "oweitman/fail2bancontrol",
@@ -1482,11 +1809,14 @@
     "paralax/awesome-honeypots",
     "parker-brown-family/tech-news",
     "parthkansal823/honeypot-sim2real",
+    "pasinduprabashwara2000/codecrafters-web",
     "password162156/sentinelaudit-ai",
+    "patbiber/domus",
     "patriciawat52/content-2020",
     "patricklai3/ism",
     "paulmann/Fail2Ban_AbuseIPDB",
     "pavelsilinskiiwork/pavelsilinskiiwork",
+    "pax-k/warden",
     "pcaphub/flypaper",
     "peak-brosmao/CamHost.space-Open-Soucre",
     "peg/snare",
@@ -1497,16 +1827,21 @@
     "php-3-shell/cs301-security-pack",
     "pivnoebidlo/scrying-glass",
     "pixian5/oneknife999",
+    "pixilnoise/pixilnoiseweb",
     "pjlantz/Hale",
     "plnl/shell",
+    "pmh2612/Hold-til-Dawn",
     "ponpaku/wp-easy-slug-protect",
     "posocap/theVault-Darknet-Market",
+    "potherca-blog/find-typos-on-github",
     "pouriyajamshidi/oxipot",
     "powerfulqa/RaidLootController",
     "ppacher/honeyssh",
     "ppissias/SeleneWatch",
     "praetorian-inc/brutus",
     "pranav162074/OpsPilot",
+    "prashanth-bad/prashanth-portfolio",
+    "prashantkul/gemini-cli-provenance-armor",
     "pratik982/wazuh-ssh-bruteforce-detection-lab",
     "praveen22goal/DSA",
     "princebuilds/threatlens-ai",
@@ -1521,9 +1856,13 @@
     "qfiber/q-pbx",
     "qiick-io/laravel-api-keys",
     "qiick-io/laravel-outbound",
+    "qrcodedoesntcode/FYP-Scripts",
+    "quanhua92/tutorials",
+    "quarry-design-group/quarry.team",
     "quartztester/freenet_ynh",
     "quinoneskiel96/pantheon-fitness",
     "qwdok/AstroHab-project",
+    "r-deangelis/ssh-bruteforce-detector",
     "r0hi7/HoneySMB",
     "r0waiu/Oenotrack",
     "rGnng/tab5capsule",
@@ -1535,6 +1874,7 @@
     "rafaelsoje/linux-sysadmin-toolbox",
     "raghavkhandal72-coder/raghavkhandal72-coder",
     "rahadbhuiya/cnsl",
+    "rahmec/librachain",
     "rahulhiray04-vw/RecoverySeed-V2",
     "rajkhatri08/source-governed-rag",
     "ramramu8387/Online-Library-Application",
@@ -1546,11 +1886,13 @@
     "rastraub/goodnews-site",
     "rauldev-yoru/hub-work",
     "rayenheni/cm",
+    "raymond493/flaskwholesale",
     "rbelshevitz/bfban",
     "really-gabagool/honeycomb",
     "realzephaniahjohnson/mothlight-honeypot-data",
     "rebizzz/aur-sentry",
     "recastsystems/woof-nam",
+    "refade/Zeus",
     "referefref/SMTPLLMPot",
     "referefref/canarytokendetector",
     "referefref/honeydet",
@@ -1559,11 +1901,14 @@
     "remolaan/velma",
     "renderbit-technologies/WordPress-GCP-VM-Setup",
     "rep/hpfeeds",
+    "resanul/Nulvix",
     "revelino01/vscode-in-rust",
+    "rewema/REWEMA",
     "rezzonance/TuxWall-HAOS-Integration",
     "rezzonance/tuxwall",
     "rflorian476/trestle",
     "rhaffle87/tnl-website",
+    "ribeiroruan74/smart-operations",
     "ricfulop/airgap-pqc-audit",
     "richardevs/debian13-ansible",
     "rickykazaf/proxy_manager",
@@ -1573,7 +1918,9 @@
     "rivitna/Malware",
     "rizwankarimlam/rizwankarimlam",
     "rjdunlap/neo",
+    "rmonsur/necronomicon",
     "rndnaame/nfqws-menu",
+    "rob531/zo-sentinel",
     "robertdavidgraham/telnetlogger",
     "robertdebock/ansible-role-fail2ban",
     "roflcoopter/viseron",
@@ -1583,6 +1930,7 @@
     "roisantoso-id/lock-every-bit",
     "romainmarcoux/malicious-ip",
     "romainmarcoux/malicious-outgoing-ip",
+    "roots3rg10/HoneypotSEC",
     "rowan-dauria/cheatbench-inspect",
     "rpavlyuk/miktotik-block-login-bruteforce",
     "rshipp/awesome-malware-analysis",
@@ -1599,6 +1947,7 @@
     "rysti0402/honeypot",
     "s1gm4h4ck3r/vps-bootstrap",
     "s1lv1ofontes/bruteforce",
+    "s7ck-Team/exploit-db",
     "sa7mon/miniprint",
     "safetycatch/safetycatch",
     "safetycatch/safetycatch-engine",
@@ -1618,10 +1967,12 @@
     "samrasmail681-sys/solana-pump-fun-sniper-bot",
     "samuelSavanovic/gem",
     "samuelling/blackhole",
+    "sanbir/evm-hack-registry",
     "sanhua1/MAIO",
     "saniamactelinap/Placement-Prep",
     "sanketnichit/cti-evidence-lab",
     "saraivaruas/sentinel-hids",
+    "sarckan/daily-ai-security-lab",
     "sarvar1101/swarmTrap",
     "sattle-tech/sattle",
     "savagepanda/OpenGoTo",
@@ -1652,6 +2003,7 @@
     "shahnur07/cloud-security-learning",
     "shantanusaha108/LeetcodeSolutions",
     "shapon7k/mystic-maze-3d",
+    "shaykatb365-hub/portfolio",
     "shbhmsingh72/Honeypot-Research-Papers",
     "sheloab/telegram-vps-status-bot",
     "shinjikhun73/Hybrid-Quantum-Classical-Timetable-Optimization-",
@@ -1660,8 +2012,10 @@
     "shjalayeri/pwnypot",
     "shubhangamK/soc-triage",
     "sidneypsilva/dio-simulacao-brute-force-medusa",
+    "silvermete0r/distraction-agnostic-bench",
     "simmeh024/edictumgame",
     "simo-ansel/HardServer",
+    "sinXne0/cinder-field-console",
     "sinhsac/brute-force-attack",
     "sirlordalbatten/fp-cafe",
     "sjhilt/GasPot",
@@ -1686,8 +2040,10 @@
     "somrajcode/AttackTrace",
     "sonii-shivansh/cycle-integral-sensor-certificates",
     "sopjaniedon/pips-backend",
+    "sothis/fenestal",
     "sous-chefs/fail2ban",
     "spacegit09/openrocketcloud",
+    "sparkdotfi/spm",
     "sparkycz1/honeypot-shelf",
     "spliti123/quietly",
     "spmedia/PhishingSecLists",
@@ -1703,6 +2059,7 @@
     "stamparm/hontel",
     "stamparm/ipsum",
     "stamworkspace-hue/google-ai-lens-mapper",
+    "statick88/whoami-labs-writeups",
     "stepan4002/plumbcheck",
     "stephanecharette/DarkMark",
     "steponeerror/ip-radar-blocklist",
@@ -1711,35 +2068,47 @@
     "straightchlorine/honeywatch",
     "strangelookingnerd/fail2ban-map",
     "strmt7/VulnerabilityScreener",
+    "stromwise/Ethical-Hacking",
+    "studio-nosa-tech/zignos-recipes",
+    "stumbras/ea-exam-app",
     "stylishlasher/stylish-dots",
     "sudheer898/novaretail-sentinel-soc",
+    "sugnauk/BoosterPackArmy",
     "sumitgoxlofficial-jpg/Medoro",
     "sunbird89629/mysql-viewer",
     "sushanthns05/awssbg-sjbit",
+    "suspicidy/suspicidy",
     "svmayurkaarthic2005/TraceShield_X_MongoDB",
+    "swethayatham9393/p4kube-trust-m3",
     "swimkevin/poker-sparring",
+    "swipswaps/opencode-deepseek-jev",
     "sxjalxo/Hivemind",
     "sykt-org/threat-ip-list",
     "synthaea-lab/agent",
     "sys1own/shbt-swarm",
     "szym47/Enterprise-SOC-Lab",
     "szzxli/soc-home-lab",
+    "tachiikoma/nezumi",
     "tahamahmooddiyal-code/second",
     "tahtah2020/science-island",
     "takenthatusernameis-collab/Ethical-Hacking",
     "talcaldeg/fenix",
     "tansir-1/vps-security-bootstrap",
     "tapiokada/RacingIBR",
+    "tasneemalhussain/operation-night-shift",
     "tato10861-code/memaudit-context-forge",
+    "tbagriyanik/yeniFPS",
     "tdiprima/Server-Fortress",
     "teal33t/osint-notes",
     "teamtrailhq/teamtrail-landing",
+    "tedinroc/clausecover",
     "tedorigawa001/PersonalDeviceScanner-MCP",
     "telekom-security/ewsposter",
     "telekom-security/telekom-security.github.io",
     "telekom-security/tpotce",
     "telekom-security/tpotmobile",
     "tereno-xyz/nami",
+    "terrancemcarthur/rwbbp",
     "thanhloi2055-blip/phish-guardian-ollama",
     "thanhzkx/esp32-ble-mesh-sensor-network",
     "thedhanushkiran/VENOM",
@@ -1750,6 +2119,7 @@
     "thikari/homeos",
     "thinkst/canarytokens",
     "thinkst/opencanary",
+    "thisissaditya/Class-Snap",
     "thomasegense/MD5FixPointSearchGPU",
     "thomaspatzke/Log4Pot",
     "thomaspricetj-hash/TrueDefense",
@@ -1761,6 +2131,7 @@
     "timoschick/form-context-model",
     "timurproko/herdr-app",
     "tinytruthsai-sudo/celestial-laser-heart",
+    "titanentteamhub/TitanSISdnBhd",
     "tkightly/go-magic-links",
     "tldr-it-stepankutaj/jwt_inspector",
     "tmuniz570/enterprise-fleet-management-showcase",
@@ -1776,6 +2147,7 @@
     "tomka700/Minimal-path",
     "tommie0079/Tpot-honeypot-setup",
     "tommylaroso-cyber/lab-kql-fuerza-bruta-persistencia",
+    "toolsaoffical-ssss/mrsaqib242",
     "topbrain901/countscore",
     "tordagaz-ops/goplus-token-safety",
     "torque59/nosqlpot",
@@ -1793,6 +2165,8 @@
     "true402/elizaos-plugin-true402",
     "true402/langchain-true402",
     "ttahsin124-wq/Cha-Bagan-MU-Hackathon-Team-Nexus-Builders",
+    "tucksravin/the-burrow-website",
+    "tuomashatakka/three-isometric-scape",
     "tushroy/bdix-isp-blocks",
     "tylrcc/tremor-mesh",
     "ufukart/Blacklist",
@@ -1801,17 +2175,20 @@
     "uozumi212/potepan-timerWatch",
     "upa/ofpot",
     "urule99/jsunpack-n",
+    "usamaahmedsh/synthetic-data-langchain-rag",
     "uthasuryo/ctutama-system",
     "vaishnavi-shaji0714/AI-Newsletter-AIBrief",
     "valmirjunior2109-spec/Publishub-",
     "vamamurin/SOC-and-Threat-Hunting-Lab",
     "vanhauser-thc/thc-hydra",
+    "vantaflow/claude-sessions-manager",
     "varshithaaaagedda/Vyuham-",
     "vdribeiro/AppBuilder",
     "vector-lab-tools/abliterator",
     "vflame6/bruter",
     "viacheslav-sotov/xai-ids-explanation-robustness",
     "viizx/projekt-midi",
+    "vinay-kumar-kode/vinay-kumar-kode",
     "vineentpanchal06-ui/physio-website",
     "vinsanitypow/chess-tutor",
     "vishalmysore/layaVsArtex",
@@ -1821,26 +2198,39 @@
     "vlad-kytsia/rateshoplive-wordpress-project",
     "vladoky/bash-sec-lab-students",
     "vnral/honeypot-interaction-analytics",
+    "votecoffee/Studio5000Emulator",
     "vulnix0x4/a-better-antivirus",
     "vulpesbase/supamask",
     "vuola/denoiser",
     "vwinck-dev/WIP-edgelink",
     "vx4500/eo-sevel",
+    "walkerp5/simulated-incident-response",
     "wampus1/Minceraft",
     "wangwanjie/gately",
     "wanleung/hklug-sitegen",
     "waranya-pan/waranya-pan.github.io",
+    "warnerswork788-star/fortres",
+    "waynestate/helmet",
+    "weberlu88/2022-CCoE",
     "webishdev/fail2ban-dashboard",
     "webxtekstudio/hestiacp-toolkit",
+    "wehrwolfmann/rexon",
     "werklade/werkterm",
     "whosmitri/ssh-hardening-bruteforce",
     "wiam-bahri/petmatch",
+    "wigwoo1/Super-Mario-64-DS-Enhanced-PC-Port",
+    "wiktor-k/the-game",
     "wilianne/forca-bruta-ftp-medusa",
     "wjgoarxiv/litcodex",
     "wjgoarxiv/lithermes",
     "wjgoarxiv/litopencode",
     "wobqqq/oc-fortify-smart-ip-blocker-plugin",
     "wolfSSL/wolfMQTT",
+    "womanpower763-cell/Threat-Forge",
+    "wongakim-99/portfolio",
+    "woodenbehere/WrymBattle",
+    "worstenbrood/Klangkern",
+    "wottpal/blitzkvm",
     "wp-fail2ban/addon-cf7",
     "wp-fail2ban/addon-gf",
     "wp-fail2ban/wp-fail2ban",
@@ -1848,36 +2238,47 @@
     "wpformation/login-armor-plugin",
     "wpiotrw/MS_SOC",
     "wujiit/qilnmp",
+    "wuyoscar/AISafetyHot",
     "wxwreak/sshs",
     "wyn-cmd/LLM-SSH-Honeypot",
+    "x-krizn/minuteman-v-2",
+    "x0jonatanfp/fail2ban-notifier",
     "x0jonatanfp/fail2ban-telegram-notifier",
     "x0jonatanfp/server-status",
     "x90skysn3k/brutespray",
     "x90skysn3k/grdp",
     "xWuWux/wlb-golden-image",
     "xarly/HoneyGas",
+    "xaviigna/sonia-woocommerce",
     "xddesigners/silverstripe-passwordless-login",
     "xfajarnesr/arbre",
     "xiaokeqing/xiaokeqing.github.io",
     "xiaoxiaoleo/HoneyMysql",
+    "xiehuaian77-sketch/paper-trading-desk",
     "xlondra/BasicBruteforce",
     "xme/dshield-docker",
+    "xuanxuan205/archive-password-recovery",
     "yablonsky-io/yablonsky-security",
     "yacinehrc/Dev_Studio",
     "yahuisme/vps-setup",
+    "yanivbahalul/IRIS",
     "ygorsmc/deteccao-animais-yolov4",
     "yoav-zibin/course",
     "yomiplush/2026-world-is-a-fuck-incident",
     "yorvoid/throttle",
+    "yosrFr/iot-ids",
     "yosyfov/Brute-force-Incident-Reporter",
     "yottajunaid/Master-Darknet",
     "yuchincheng/HpfeedsHoneyGraph",
     "yuckjudgment-17/ILL-Leaked-Build-2026",
+    "yukiCodesStuff/LLM-Code-Vuln-Detection",
     "yunginnanet/HellPot",
     "yusefmustafa/iso-sniper",
     "yusufpputra694-stack/biro-kasus",
     "yvesago/imap-honey",
+    "ywei-builds/solana-pool-survival-radar",
     "ywk20030521/pfc-scientific-research-agent",
+    "z0rs/get",
     "zacharychamberland23-eng/Orbite-App",
     "zackattackly/brute-force-recomp",
     "zadvorny-oleksiy/aurora-booking",
@@ -1885,9 +2286,12 @@
     "zapplyjobs/Visa-Sponsored-Jobs-2027",
     "zeldaim/wazuh-slack-alertbot",
     "zencefilefendi/zerdecalistops",
+    "zenovaagency/truplexy",
     "zerwes/opnsense-fail2ban",
     "zhangjiayang6835-cyber/ai-research",
+    "zheonebro/tailproof-solana-agent",
     "zigorminsk-debug/dashboard-client",
+    "zijistark/ck2utils",
     "zoeanderson1884/misc-5",
     "zombiecowboyOG/Mega-Arena",
     "zpovsic/My-MeteoCraft"
@@ -9328,6 +9732,1622 @@
     "Ziemeck/bifrozt-ansible": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-04"
+    },
+    "tachiikoma/nezumi": {
+      "reason": "Zu alt: 3525d",
+      "rejected_at": "2026-12-04"
+    },
+    "suspicidy/suspicidy": {
+      "reason": "Zu alt: 2685d",
+      "rejected_at": "2026-12-04"
+    },
+    "NotUSEC/CyberDefHelperBot": {
+      "reason": "Zu alt: 55d",
+      "rejected_at": "2026-12-04"
+    },
+    "bpbpublications/Mastering-Honeypots": {
+      "reason": "Zu alt: 791d",
+      "rejected_at": "2026-12-04"
+    },
+    "MathTauAthogen/autoTOS": {
+      "reason": "Zu alt: 1622d",
+      "rejected_at": "2026-12-04"
+    },
+    "TejaShiv/Basic-Honeypot-Tutorial": {
+      "reason": "Zu alt: 801d",
+      "rejected_at": "2026-12-04"
+    },
+    "dev4210/search": {
+      "reason": "Zu alt: 54d",
+      "rejected_at": "2026-12-04"
+    },
+    "1Woody/Seax": {
+      "reason": "Zu alt: 2364d",
+      "rejected_at": "2026-12-04"
+    },
+    "Mahendranath-Porandla/ehcd": {
+      "reason": "Zu alt: 520d",
+      "rejected_at": "2026-12-04"
+    },
+    "husain-barot-786/Honeypot-Server-to-Detect-Attack-Patterns": {
+      "reason": "Zu alt: 506d",
+      "rejected_at": "2026-12-04"
+    },
+    "DanielAndrade53/MSc-Cybersecurity-LC1": {
+      "reason": "Zu alt: 159d",
+      "rejected_at": "2026-12-04"
+    },
+    "z0rs/get": {
+      "reason": "Zu alt: 197d",
+      "rejected_at": "2026-12-04"
+    },
+    "berk-kucuk/Maze-Security": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Hackershala-Github/RubyWebPot": {
+      "reason": "Zu alt: 2227d",
+      "rejected_at": "2026-12-04"
+    },
+    "burakbasal/burakbasal.github.io": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "OneDR/kali-web-hacks": {
+      "reason": "Zu alt: 3260d",
+      "rejected_at": "2026-12-04"
+    },
+    "Irora-dev/trailer-stage": {
+      "reason": "Zu alt: 86d",
+      "rejected_at": "2026-12-04"
+    },
+    "stromwise/Ethical-Hacking": {
+      "reason": "Zu alt: 1080d",
+      "rejected_at": "2026-12-04"
+    },
+    "potherca-blog/find-typos-on-github": {
+      "reason": "Zu alt: 1085d",
+      "rejected_at": "2026-12-04"
+    },
+    "Mohamed-dhia-saadi/inteligent-honeypot-": {
+      "reason": "Zu alt: 165d",
+      "rejected_at": "2026-12-04"
+    },
+    "Malone-Global-University/MU": {
+      "reason": "IP-Datei 83d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "move6729/operational-stack": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "rewema/REWEMA": {
+      "reason": "Zu alt: 2861d",
+      "rejected_at": "2026-12-04"
+    },
+    "statick88/whoami-labs-writeups": {
+      "reason": "Zu alt: 33d",
+      "rejected_at": "2026-12-04"
+    },
+    "bakery/archer": {
+      "reason": "Zu alt: 3942d",
+      "rejected_at": "2026-12-04"
+    },
+    "lmacken/lewk.org": {
+      "reason": "Zu alt: 4379d",
+      "rejected_at": "2026-12-04"
+    },
+    "corydave/FLCC-CourseContent": {
+      "reason": "IP-Datei 38d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "oswinoswin/zalnet_analiza": {
+      "reason": "Zu alt: 78d",
+      "rejected_at": "2026-12-04"
+    },
+    "refade/Zeus": {
+      "reason": "Zu alt: 1702d",
+      "rejected_at": "2026-12-04"
+    },
+    "HCDestroyer/horus-flow": {
+      "reason": "IP-Datei 57d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "rahmec/librachain": {
+      "reason": "Zu alt: 1298d",
+      "rejected_at": "2026-12-04"
+    },
+    "roots3rg10/HoneypotSEC": {
+      "reason": "Zu alt: 201d",
+      "rejected_at": "2026-12-04"
+    },
+    "ArkhamKnightGPC/AHA_Challenge_2026": {
+      "reason": "Zu alt: 212d",
+      "rejected_at": "2026-12-04"
+    },
+    "nbaliyan260/VeriCTI-RAG": {
+      "reason": "Zu alt: 199d",
+      "rejected_at": "2026-12-04"
+    },
+    "Crokily/pi-durable-bot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Quasynvo/Quasnooze": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "meSingh/polinrider-scanner": {
+      "reason": "IP-Datei 54d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "RakTikoo/skillscan": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "JoasASantos/DECOYNTRA": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "onion-talk/oniontalk-demo": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "wottpal/blitzkvm": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "xuanxuan205/archive-password-recovery": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "UtshaBasak/Prohori": {
+      "reason": "IP-Datei 32d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "Aryan4lx/Ophira": {
+      "reason": "IP-Datei 68d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "abrudtkuhl/tokenpot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "prashanth-bad/prashanth-portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mammuth/hoerbert": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "natancabral/brute-force-lab-resilience-tests": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "beamreach-ai/compass": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "x0jonatanfp/fail2ban-notifier": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "minotaurstokertalk48/honeypot-detector": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "aryangyro/deception-technology-cloud-security": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "womanpower763-cell/Threat-Forge": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Parimal-Patel-25/sentinel-ai-honeypot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "flaveh/project-hive": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Ahmed-Maatoug/honeypot-security-lab": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "David-f6/attack-defense-lab": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "waynestate/helmet": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mykytovych/ftp-bruteforce-detector": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "r-deangelis/ssh-bruteforce-detector": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Zawarrudo/ssh_bruteforce_detector": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Amour9/SIEM-Threat-Detection-": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "DakotaJ17/threat-hunt-console": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ahmedwaled10/soc-insider-threat-investigation": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Sahil3785/malware-behaviour-analysis-macos": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Bigsnack7/AegisForge": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "caretak3r/attack-box": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "OlguD/bot-proxy": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Emanuel-Shealy/Splunk-SIEM-Threat-Detection-Lab": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "4sails/mcp-guard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "amitvijayan/kql-threat-hunting": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Sugablade/honeypot-cowrie": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "WelcomeToYourGalaxy/invasion-feed": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Carter54git/Greates-Games-Decompilations-List": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "dogum/procedural-art": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "wuyoscar/AISafetyHot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "exoteric33/ps2-native-recomp": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "artguru-tech-team/factory-oss": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "opscrew-hub/opscrew": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "sinXne0/cinder-field-console": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Playback71/homelab-dashboard-starter-kit": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "engenhariainversa/termhub": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "DeveloperPuneet/Crowdwide": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Evil-Project/gymbag": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "wigwoo1/Super-Mario-64-DS-Enhanced-PC-Port": {
+      "reason": "IP-Datei 47d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "sothis/fenestal": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "wehrwolfmann/rexon": {
+      "reason": "IP-Datei 33d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "mohazab2006/SentinelOps": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "naborajs/CloudDrive": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mgkvibez/mgkvibez": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "open-coder-ai/chock-catalog": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Saurabh701/Leakky": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Sanjith1236/Sanjith1236": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "manasishivarkar/AetherWarden": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "maxiikk/tabazing": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "chasebuilds/chasebuilds": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Arsalan-Shamsi/Transformer-game": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "cristian08leal/Aprendizaje_Federado": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ccaiccie/azure-new-features": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "cbeeswax/software-factory": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "pmh2612/Hold-til-Dawn": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "krilar1/ForeverTools": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kostaskiousis/alice-malouhi": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "lorenzomorselli2009-sudo/reel2skill": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "votecoffee/Studio5000Emulator": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Araxeus/vendorfiles-rs": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "efe-gucluturk/sec-learning-30days": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "hplogin69-crypto/AI-Soc-Incident-Triage": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "RacineDeA/isomesh": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "thisissaditya/Class-Snap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Aniket-Das-2006/Attendily": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Muhammad-Ibraheem-kamboh/ibrahim-abdaal-portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "swethayatham9393/p4kube-trust-m3": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "alexirk97-ship-it/al3x38-intent-guard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ArthurS357/LuaTools_Amethyst": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "aisecnomad/Nexus-TatarusGate": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "1740443398/hnbsdlovewall": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "sugnauk/BoosterPackArmy": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "tbagriyanik/yeniFPS": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Lorsieab2/Virtual-Families-1-Fun-Patcher": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "arm2arm/openmhd-rs-": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "FormedilPadovaCPT/segreteria": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "FranekJemiolo/nibgrid": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "AnthonyX4/ting-mvp": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "arshmicrosoft-boop/dshap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "PtoDari/Toonville": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "cristiangirlea/jobpilot-core": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "1800bobrossdotcom-byte/50CharlotteSquare": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kwy404/valkyr": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "walkerp5/simulated-incident-response": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "aaadarsh1337/aaadarsh1337": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "IntoTheOblivion/gestorante": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "micahrye/alm": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Rizbartg13/solsleuth": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "gauravquest00-create/FolioCraft-Creative-design": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "derekz7/DukeTheBot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "MalTarDesigns/ridedesk": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "JustSendIt/JustSendIt": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "pixilnoise/pixilnoiseweb": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "zheonebro/tailproof-solana-agent": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ywei-builds/solana-pool-survival-radar": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "juanignaciodelage-commits/wood-origen": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "WrazyAI/launchloom": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "auroris/AurorisNet.Umbraco.AppBlocks": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "tucksravin/the-burrow-website": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "zenovaagency/truplexy": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "HeH-1a/KU_NationalDay": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "BaoulyNelson/Le-Meridien-Magazine-d-actualites": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "muammeryldrm42/Talons-Compass": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "OneForAllHub/trending-ai-mcp-radar": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "justbiar/kalibra": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "afoolish-droid/thefuturemrsblue": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "sparkdotfi/spm": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "AdverserialAI/cyberseek-transparency": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jprejsnar/security-mcp-fixer": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "studio-nosa-tech/zignos-recipes": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "SkillzBench/skills": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "resanul/Nulvix": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "patbiber/domus": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "worstenbrood/Klangkern": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "vantaflow/claude-sessions-manager": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "muscleshubfit-cpu/alkemos-aws": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "MrTech59/Prism": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "eff3ct0/assay": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "hyenayena/yenadoer": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jinxyo8/rust-soc": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "chuansuodiqiu/watch_repos": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ojr-projects/weft-scalefree": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "operations-ivy/brick-cicd-config": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "HeywoodGeblomi/fbs-gyro-pipeline": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ahmedwaled10/blueshield-ids": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "lynhmochi/context-gateway": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Network-Detection-and-Response/backend": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "epicstudiohelpdesk-arch/GYMDECK": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "pax-k/warden": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Vivek-7542/Secure_instrusion_detection_system": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "0magicinside/browserPP": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "krishnagokul8778-debug/offensive-security-writeups": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "BaPark-FHSU-ASE/Group_1_Advanced_Software_Engineering_Proj": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "drgunn1/dm-agentic-ai-network-management": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "keromagedpress/cyberguard-ai-ontology": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "VaughnValle/manual-override": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "dolisyyurni/n-queen_P1_16": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Ajjya/mug-agents": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Stormth/algo-topk-search": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mmesenasco/duppel": {
+      "reason": "Größe: 1 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Daksh-create349/DSA-2-Final-Project": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "meintervuai/MeIntervUAI": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "bisso92700-star/testporte": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Teraxored/Architecture-secu": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Ankitraj-17/DSA-2D-map-": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jonashomelab/homelab": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "inoculum-sec/CySA-CS0-004-home-soc-lab": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "swipswaps/opencode-deepseek-jev": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Double-IQ/Transfer-IQ": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "munisp/openhealthOS": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "sarckan/daily-ai-security-lab": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mischa-thisness/warpkm": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "CLorat/Infra-Viewer": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Yashvi29-power/VulnWatch": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ansh-sm/phishguard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "titanentteamhub/TitanSISdnBhd": {
+      "reason": "Größe: 3753323 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "hamster513/stools": {
+      "reason": "IP-Datei 25d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "brownnetuk/PawfectPetsSherborne": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jiahaoc040-ai/veriflow": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "krzlew/YurOTS-Reforged": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "wiktor-k/the-game": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Ashin90480/eventwebsite": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kerimdziho/honeylure": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jinllllll/ask-peter": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Adriano-Amato/gamedev-site": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "wongakim-99/portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Rhodawk-AI/rhodawk-bounty-hunter": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Priyanshu123228/Enrich": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kacperka1906/kkcoaching": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Shourya-Sinha/shourya-sinha-gallery": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "yosrFr/iot-ids": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "toolsaoffical-ssss/mrsaqib242": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "MrParticle02/MrParticle02": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ribeiroruan74/smart-operations": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mymongmong88/verafiling": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "manchimsettianand/skycloud": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "igor-kostenevich/nuxt-cms-core": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mykholy/mavvix-egypt-hidden-wonders": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "akcept24/handyman": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Sviraj/skymirror": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "terrancemcarthur/rwbbp": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "raymond493/flaskwholesale": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "quarry-design-group/quarry.team": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "DonDavis123/LMS_BACK": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "onewaytek/owt-stack": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "xiehuaian77-sketch/paper-trading-desk": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "growthoraaravind-cell/aero-tech": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "TailoredAgents/Tailoredagentssite": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Mahalakshmi0112/BEARTRAP_": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "RajleeGames/school-link-website": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "etozheprime-jpg/moroza-site": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Field-and-Vine/website": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "warnerswork788-star/fortres": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Falupi22/falupi-portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "nico-scheibe/xyntal": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Randec123/smart-money-terminal": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "shaykatb365-hub/portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "liveMonment/aevum-guard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "gopica-muthukumar/SENTRA": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "rmonsur/necronomicon": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "tasneemalhussain/operation-night-shift": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Jayrr-Dev/Reddit-s-Game-of-the-Day-Hackathon": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Faizanmal/GhostRelay": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "MaiAditya/MaiAditya": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "infoaicyro/Aicyro-pro-closedesk": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "AbdulMAbdi/PrismDAW": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "AK-Thakwani/Fraud.ai": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "tedinroc/clausecover": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "MANIKANTA-G8/agentic-ai-data-analyst": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "moh30ly/techadastra": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Janja76/mobaweb": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Naveen-1003/bearTrap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "SolFlare-V/bearTrap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Mahalakshmi0112/bearTrap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Onoiro/sportmemo": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "filplas018/launchpad-web-template": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "juaanmgg/AI-SOC-log-analyzer": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "coolinger2019-wq/AI-SafeGuard": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "adelsherif8/claude-bridge": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Elghandour77/NetGuard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Surabhisaste22/home-services-portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "joshuanwankwo82-web/proxiforge": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "hazmmhmdalshadhly12-ui/X": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Burakhan7/ocak_cbu": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "carolina-labculture/tuts-lp": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "faizandevx/personal-portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "lana-pu/rapid-medical": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "KshitijD-24/Portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mundkes-tech/Mundke-Jewels": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "criercomm/acessrank-combined": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "justincode435/st": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "agarwalpranay02/pranay-agarwal": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Ojas1004/portfolio-ojasos": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "arifbillahcse/personal-portfolio-website-for-doctor": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "misha17-27/alizadehgroup.net": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "RayHelix/longtail-receipts": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "maxxexee/pulse-markets": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "fatihsenel/crypt-skirmish": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "woodenbehere/WrymBattle": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "stumbras/ea-exam-app": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "christergronvold-cmd/Sorlandet": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "brandon-lai/magnus": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "czinabu/Verge": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "incrediblecrab/armchair-mathematics": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Faketisha/Secretdi": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "henryvds166-commits/stapeliad-collector": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "lpopovic008/BUFF": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "masboyalexandria/setpay": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "tuomashatakka/three-isometric-scape": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "G340G/egt2": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Tharindu-Dilshan-Ekanayake/minecraft": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Vinayak-Sutar/game-test": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "goldcitybricks/memphys-mane": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "dovvnloading/grand-theft-voxel": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "xaviigna/sonia-woocommerce": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "loganhaack/casino": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jerry-vrabel-development/unhoused-help": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jffantinidesign/jffantinidesign": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "pasinduprabashwara2000/codecrafters-web": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "heyvian/poly-nation": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "evantampa129/HIPPARCHUS-SpaceApps2026": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "CaltechOpticalObservatories/sight": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Dansam97/news-image-20261204": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "anttiluode/Genealogy": {
+      "reason": "IP-Datei 31d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "alexweiser/MTP-code": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ethduke/settled-conjectures": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "goehringcory-lang/Yosemite-Game": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "x-krizn/minuteman-v-2": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Gaurav560/labbox": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "maxroberts/roboscope": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "WelcomeToYourGalaxy/space-life-news": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Sayantani9/Shine-s_Portfolio": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "niranjanc14-creator/Freemium-APIs": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "vinay-kumar-kode/vinay-kumar-kode": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "ashmckenzie/go-sshoney": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "darkarnium/kako": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "bocajspear1/honeyhttpd": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "IllusiveNetworks-Labs/WebTrap": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "mushorg/snare": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kryptoslogic/rdppot": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "yanivbahalul/IRIS": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "Dylanist/hegemon-front": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "lgulliver/tome-of-vengeance": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "25ug1byai170/final_chaturanga": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "bashirmouri/adv-patch-traffic-signs": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "TsvetomirMihaylov/fav-sp-game": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "fullsend-ai/strat-creator-evals": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "joojoohappy/TARA_Slow-Poison": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "dikshya-pahari/spire-fault-injection": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "ClementeMera/lol-skill-arena": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "FerumXL/minecraft": {
+      "reason": "IP-Datei 26d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "amrutaiti10-coder/promptshield": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Atabisx/atabis-online": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-04"
+    },
+    "nakeery/cyber-capability-eval": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "kofdarc/PaperRanker": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Louisa-Lois/lift": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "efeberk21/tughra": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "MDGrey33/crypto-readiness-kit": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "jkft007/VeilVia": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "zijistark/ck2utils": {
+      "reason": "Zu alt: 801d",
+      "rejected_at": "2026-12-04"
+    },
+    "usamaahmedsh/synthetic-data-langchain-rag": {
+      "reason": "Zu alt: 355d",
+      "rejected_at": "2026-12-04"
+    },
+    "Naragorn/OblivionWalkers": {
+      "reason": "IP-Datei 37d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "csandoval63/BO2-Raw-files": {
+      "reason": "Zu alt: 3825d",
+      "rejected_at": "2026-12-04"
+    },
+    "rob531/zo-sentinel": {
+      "reason": "IP-Datei 104d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "Chou2021/training-free-fsod": {
+      "reason": "Zu alt: 180d",
+      "rejected_at": "2026-12-04"
+    },
+    "MoAlborati/AIC-X-Crowdstrike-Hackathon-Track-3": {
+      "reason": "Zu alt: 53d",
+      "rejected_at": "2026-12-04"
+    },
+    "lunrongchen/Setrend": {
+      "reason": "Zu alt: 3832d",
+      "rejected_at": "2026-12-04"
+    },
+    "Sheep-Hunter/prowler-viewer": {
+      "reason": "IP-Datei 24d alt",
+      "rejected_at": "2026-12-04"
+    },
+    "DurishettyAnirudh/AI-Code-Remediation-Microservice": {
+      "reason": "Zu alt: 373d",
+      "rejected_at": "2026-12-04"
+    },
+    "losdelfuego/deadly.team": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "dev-ro/capstone": {
+      "reason": "Zu alt: 933d",
+      "rejected_at": "2026-12-04"
+    },
+    "HughXuechen/paper-repo-BlockchainGameOverviewLDA": {
+      "reason": "Zu alt: 914d",
+      "rejected_at": "2026-12-04"
+    },
+    "n1k0m0/AmigaEmulator": {
+      "reason": "Zu alt: 33d",
+      "rejected_at": "2026-12-04"
+    },
+    "qrcodedoesntcode/FYP-Scripts": {
+      "reason": "Zu alt: 3396d",
+      "rejected_at": "2026-12-04"
+    },
+    "maxDepa/YGOllama": {
+      "reason": "Zu alt: 557d",
+      "rejected_at": "2026-12-04"
+    },
+    "sanbir/evm-hack-registry": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "califio/publications": {
+      "reason": "Zu alt: 49d",
+      "rejected_at": "2026-12-04"
+    },
+    "geftimov/hadoop-map-reduce-patterns": {
+      "reason": "Zu alt: 52d",
+      "rejected_at": "2026-12-04"
+    },
+    "drjeong/cyse501": {
+      "reason": "Zu alt: 109d",
+      "rejected_at": "2026-12-04"
+    },
+    "KTRiles55/RATTLE": {
+      "reason": "Zu alt: 178d",
+      "rejected_at": "2026-12-04"
+    },
+    "quanhua92/tutorials": {
+      "reason": "Zu alt: 147d",
+      "rejected_at": "2026-12-04"
+    },
+    "Fayza42/AtomicRedTeamOrchestrator": {
+      "reason": "Zu alt: 470d",
+      "rejected_at": "2026-12-04"
+    },
+    "nevincoco1/goof": {
+      "reason": "Zu alt: 293d",
+      "rejected_at": "2026-12-04"
+    },
+    "bayufedra/Research-NAIST-SE-2024": {
+      "reason": "Zu alt: 603d",
+      "rejected_at": "2026-12-04"
+    },
+    "TeeLaReina/Cloud-Native-Detection-and-Response-Pipeline-Jirrix": {
+      "reason": "Zu alt: 79d",
+      "rejected_at": "2026-12-04"
+    },
+    "ghazyachmed/cekbao": {
+      "reason": "Zu alt: 36d",
+      "rejected_at": "2026-12-04"
+    },
+    "mamont0v/appsec-lowcode-platform": {
+      "reason": "Zu alt: 643d",
+      "rejected_at": "2026-12-04"
+    },
+    "DeepSourceCorp/benchmarks": {
+      "reason": "Zu alt: 227d",
+      "rejected_at": "2026-12-04"
+    },
+    "ThunderySpoon7/COMP-5700": {
+      "reason": "Zu alt: 446d",
+      "rejected_at": "2026-12-04"
+    },
+    "FanetteSaury/dailycti": {
+      "reason": "Zu alt: 249d",
+      "rejected_at": "2026-12-04"
+    },
+    "Sectumsempra-1/YearlyReportAgent": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "Dante-t0/pair-implementation": {
+      "reason": "Zu alt: 729d",
+      "rejected_at": "2026-12-04"
+    },
+    "isamu-isozaki/AI-Pentest-Benchmark": {
+      "reason": "Zu alt: 770d",
+      "rejected_at": "2026-12-04"
+    },
+    "jmhorcas/smoke-research": {
+      "reason": "Zu alt: 695d",
+      "rejected_at": "2026-12-04"
+    },
+    "d0w/supplychainattack-research": {
+      "reason": "Zu alt: 492d",
+      "rejected_at": "2026-12-04"
+    },
+    "s7ck-Team/exploit-db": {
+      "reason": "Zu alt: 1794d",
+      "rejected_at": "2026-12-04"
+    },
+    "KERNlang/agon": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "yukiCodesStuff/LLM-Code-Vuln-Detection": {
+      "reason": "Zu alt: 722d",
+      "rejected_at": "2026-12-04"
+    },
+    "jhonprima/RAG-FINETUNING_LLM-WEB-CYBER": {
+      "reason": "Zu alt: 141d",
+      "rejected_at": "2026-12-04"
+    },
+    "mist941/dclean": {
+      "reason": "Zu alt: 635d",
+      "rejected_at": "2026-12-04"
+    },
+    "contractAnalysis/smartExecutor": {
+      "reason": "Zu alt: 544d",
+      "rejected_at": "2026-12-04"
+    },
+    "alanshlam/Pentest": {
+      "reason": "Zu alt: 385d",
+      "rejected_at": "2026-12-04"
+    },
+    "silvermete0r/distraction-agnostic-bench": {
+      "reason": "Zu alt: 232d",
+      "rejected_at": "2026-12-04"
+    },
+    "RahulModak74/working_agents": {
+      "reason": "Zu alt: 393d",
+      "rejected_at": "2026-12-04"
+    },
+    "MJavadHzr/netban-task": {
+      "reason": "Zu alt: 698d",
+      "rejected_at": "2026-12-04"
+    },
+    "prashantkul/gemini-cli-provenance-armor": {
+      "reason": "Zu alt: 226d",
+      "rejected_at": "2026-12-04"
+    },
+    "weberlu88/2022-CCoE": {
+      "reason": "Zu alt: 1212d",
+      "rejected_at": "2026-12-04"
+    },
+    "jce0042/COMP-5700-Project": {
+      "reason": "Zu alt: 224d",
+      "rejected_at": "2026-12-04"
+    },
+    "kureha-yamaguchi/reasoning-manipulation": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-04"
+    },
+    "massmola/sim": {
+      "reason": "Zu alt: 685d",
+      "rejected_at": "2026-12-04"
+    },
+    "JoaoGabriel1601/Security-Coding-trabalho-main": {
+      "reason": "Zu alt: 202d",
+      "rejected_at": "2026-12-04"
+    },
+    "manishengi/WordFrequencyProblem": {
+      "reason": "Zu alt: 4147d",
+      "rejected_at": "2026-12-04"
+    },
+    "AfifuddinM/Caudtitor": {
+      "reason": "Zu alt: 753d",
+      "rejected_at": "2026-12-04"
+    },
+    "LanceYing2004/WebScraper": {
+      "reason": "Zu alt: 681d",
+      "rejected_at": "2026-12-04"
+    },
+    "fermat-hkrc/Fermat-Review-Board": {
+      "reason": "Zu alt: 94d",
+      "rejected_at": "2026-12-04"
+    },
+    "jsadg/CSCE240": {
+      "reason": "Zu alt: 953d",
+      "rejected_at": "2026-12-04"
+    },
+    "manodhithyaa-dev/GraphCode": {
+      "reason": "Zu alt: 111d",
+      "rejected_at": "2026-12-04"
+    },
+    "AqibTayyab/dependency-guard": {
+      "reason": "Zu alt: 34d",
+      "rejected_at": "2026-12-04"
     }
   },
   "content_sniff_state_version": 3,
@@ -10680,14 +12700,14 @@
       "platform": "github",
       "added": "2026-07-05",
       "last_checked": "2026-12-04",
-      "ip_count": 15745,
-      "ip_fingerprint": "e12144c81a6f8337",
+      "ip_count": 16934,
+      "ip_fingerprint": "2646cf6a33b5382d",
       "overlap_pct": 1.4,
       "fp_rate": 0.5,
       "rep_score": 100,
       "stars": 51,
       "days_old": 0,
-      "file_days_old": 3,
+      "file_days_old": 0,
       "search_sources": [
         "topic:proxy-list"
       ],
