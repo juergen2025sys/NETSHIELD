@@ -8,16 +8,16 @@
   "since": "2026-12-04"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
-  "fp": "53b0a70a4fcc0df03a8c3f95d77196d3c42ee492",
-  "since": "2026-12-03"
+  "fp": "e32932fbada44f87c8c7d8b2fcdf36e423136f7a",
+  "since": "2026-12-04"
  },
  "claudiusdecimius_ioc_ipsets_bruteforceblocker": {
-  "fp": "780296986b971fb401a666ccf6006c0ede7c066a",
-  "since": "2026-12-03"
+  "fp": "6a19f07432229f9d507ed5e03d40eb49191715d0",
+  "since": "2026-12-04"
  },
  "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
-  "fp": "463561c3542371a828310e38ea172a95d69a7c0d",
-  "since": "2026-12-03"
+  "fp": "ea5fafaddb8fb0a63ccf0dbbd4b0df3451508fc7",
+  "since": "2026-12-04"
  },
  "configserverapps_service_blocklists_blocklist_webcrawlers": {
   "fp": "eb00be22c4c730a099da893fcf942a7214e42cd6",
@@ -76,11 +76,11 @@
   "since": "2026-12-04"
  },
  "mrmarble_proxy_list": {
-  "fp": "a6b8a4c06d9b07f6de5207b99dc6199133dba77a",
+  "fp": "8b495a708b368b66b0e486b5073bf12523082fb3",
   "since": "2026-12-04"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "22f729234eb0585325f6390790f6e700cae30691",
+  "fp": "926ef0d39effaece660fb9e033b7864b1e8f83ff",
   "since": "2026-12-04"
  },
  "noctiro_getproxy": {
@@ -112,23 +112,23 @@
   "since": "2026-12-04"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "07d5325b619eb54bf3b8f7ed7d0560de4c34ac67",
+  "fp": "ef73e530a9a23092ccd2c8151706d5214b7b0123",
   "since": "2026-12-04"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "5510117029b7d47ba4bb5f75942e21ec41f49fd2",
+  "fp": "e7d41e95da1da5349a7dc0512f7a13cf8f702249",
   "since": "2026-12-04"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "a2c62a027065b5378b93414e3bdfb24d04bd3078",
+  "fp": "67999151bcb25f54f21c7e6d71d1020d3aeac0a7",
   "since": "2026-12-04"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "1b44bf95ad88c1a5d4a6e4c7e98a5504d621fcbf",
+  "fp": "94a93994843dcc557eeec3b0a00518cf5e901274",
   "since": "2026-12-04"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "7f11aa8213762246e1d23e3ee5d334ff20d91d42",
+  "fp": "c01eed71e92719bbca4344b829b04e00add398c2",
   "since": "2026-12-04"
  }
 }
