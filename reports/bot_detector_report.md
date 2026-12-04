@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-04 16:34 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-04 18:52 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,473,640** |
-| Neu (heute) | **+37** |
-| Entfernt | **-39** |
+| Gesamt IPs | **1,473,692** |
+| Neu (heute) | **+100** |
+| Entfernt | **-48** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 33 |
@@ -26,14 +26,14 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,800 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,608 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,186 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,014 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,865 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,010 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 466 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 273 |
-| ✅ `tuanminpay_live_proxy` | 15,745 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,161 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_all_ssl` | 656 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list_socks5_all` | 307 |
+| ✅ `tuanminpay_live_proxy` | 16,934 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,388 |
 | ✅ `noctiro_getproxy` | 4,573 |
 | ✅ `noctiro_getproxy_socks5` | 7,153 |
@@ -49,8 +49,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 631 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,154 |
 | ✅ `lula73_bot_detector` | 231,927 |
-| ✅ `mrmarble_proxy_list` | 1,218 |
-| ✅ `mrmarble_proxy_list_http` | 364 |
+| ✅ `mrmarble_proxy_list` | 1,203 |
+| ✅ `mrmarble_proxy_list_http` | 370 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 763 |
 | ✅ `td_commits_botnets` | 17,218 |
 
@@ -59,4 +59,4 @@
 > Diese 33 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-04 16:34 CET (Europe/Berlin)*
+*Generiert: 2026-12-04 18:52 CET (Europe/Berlin)*
