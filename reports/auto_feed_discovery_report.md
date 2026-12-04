@@ -1,5 +1,5 @@
 # Auto Feed Discovery – Report
-**Aktualisiert:** 2026-12-04 15:33 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-04 16:10 CET (Europe/Berlin)
 
 **Suchmodus:** nur Honigtöpfe (manueller Lauf)
 
@@ -10,25 +10,25 @@
 |---|---|
 | Discovery-Graph Seed-Repos | 0 |
 | Discovery-Graph neue Kandidaten | 0 |
-| Kandidaten gesamt | **2730** |
-| davon GitHub (Topics+Code) | **2688** |
+| Kandidaten gesamt | **2698** |
+| davon GitHub (Topics+Code) | **2656** |
 | davon GitLab | **42** |
-| davon Awesome-Lists | **226** |
-| Tools/Libraries vor Eval gefiltert | **251** |
-| davon Hard-Reject (awesome-Liste etc.) | **25** |
-| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **1099** |
+| davon Awesome-Lists | **184** |
+| Tools/Libraries vor Eval gefiltert | **172** |
+| davon Hard-Reject (awesome-Liste etc.) | **28** |
+| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **1446** |
 | Vorfilter: DI-/IoC-Bibliotheken | **0** |
-| EVAL-Kandidaten (nach Stratifizierung) | **281** |
+| EVAL-Kandidaten (nach Stratifizierung) | **241** |
 | davon bereits rejected (übersprungen) | **0** |
 | davon bereits approved (übersprungen) | **0** |
-| tatsächlich evaluierte Repositories | **281** |
+| tatsächlich evaluierte Repositories | **241** |
 | davon angenommene Repositories | **0** |
-| davon abgelehnte Repositories | **281** |
+| davon abgelehnte Repositories | **241** |
 | Neu angenommene Feed-Dateien | **0** |
 | davon aus GitLab | **0** |
 | davon aus Awesome-Lists | **0** |
 | Bestehende Feed-Dateien aktualisiert | **147** |
-| Abgelehnte Repositories (dieser Run) | **281** |
+| Abgelehnte Repositories (dieser Run) | **241** |
 | davon GitLab abgelehnt | **0** |
 | Feeds gesamt (aktiv) | **147** |
 | IPs direkt in seen_db geschrieben | **0 (Registry-only)** |
@@ -36,17 +36,17 @@
 | seen_db | **nicht geoeffnet (bewusste Rollentrennung)** |
 | Ablauf-Kandidaten Watchlist (30d) | **nicht geprueft – Combined ist allein zustaendig** |
 | Ablauf-Kandidaten Active (180d) | **nicht geprueft – Combined ist allein zustaendig** |
-| HQ-Referenz-IPs (5 Quellen) | **180737** |
-| SQLite-Refresh-Cache-Hits | **144/147** |
+| HQ-Referenz-IPs (5 Quellen) | **180935** |
+| SQLite-Refresh-Cache-Hits | **146/147** |
 
 ---
 ## 📊 Reject-Gründe (dieser Run)
 
 | Grund | Anzahl |
 |---|---|
-| Keine IP-Datei im Repo | **256** |
-| IP-Datei veraltet (>21d, Proxy >5d) | **13** |
-| Falsche Größe (<30 / >2,000,000 IPs) | **11** |
+| Keine IP-Datei im Repo | **210** |
+| IP-Datei veraltet (>21d, Proxy >5d) | **15** |
+| Falsche Größe (<30 / >2,000,000 IPs) | **15** |
 | Overlap mit HQ-Feeds zu gering (<20%) | **1** |
 
 ---
@@ -54,287 +54,247 @@
 
 | Repo | Plattform | Grund |
 |---|---|---|
-| `YauheniPo/popot-bot-2.0` | GITHUB | IP-Datei 89d alt |
-| `vishalmysore/layaVsArtex` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Jaskaranbandral-07/mirage-junior` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `safetycatch/safetycatch-engine` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `safetycatch/safetycatch` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `NghiaBT71/asn-shield-policy` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `MrNINE-Bot/TheGodScalper` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Polinabs28/solana-longtail-bot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `lloydsmart/aruba-cert-renewer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `harsh-mr/check-vuln-in-keys` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `senbascans-cloud/Guardian-Security-Suite-Threat-Scanner-IP-Dataset` | GITHUB | Overlap zu gering: 7.1% |
-| `mahadev1234-jpg/enterprise-multistage-attack-detector` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `arc-depth/arc-depth` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `kotivahdit/kotivahdit.github.io` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `fernandesrocky165-boop/ai-malware-research-intern-2407` | GITHUB | Größe: 0 IPs |
-| `Medina-Telemetry-Systems/detections-public` | GITHUB | Größe: 0 IPs |
-| `danilocmarino/soc-linux-threat-detection` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `CodeRabbit-byte/honeywire` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `openbashok/attack-vectors` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `benjaminceo315-bot/week-4-network-walks` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `dashaun-tanzu/recent-cve-news` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `JackRushante/DBZ-Super-Saiya-Densetsu-Rust` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gonzalo-araoz/SV3DS-releases` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `thesupersupersigma/rustyAC` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mxr-software/marso-skills` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `DerekTurtleRoe/Turtle64` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `lucemia/game-dna` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `JoonasFI/OpenHolter` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `qfiber/q-pbx` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `milletcode/milletcode` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mansi0xc/otter` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `peak-brosmao/CamHost.space-Open-Soucre` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `MokuTeam/herdr-agent-board` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `luuvasara/unraid-cve-lens` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `zackattackly/brute-force-recomp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Nassami1/tracedd` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `sattle-tech/sattle` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mu2e/analysis-mcp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ywk20030521/pfc-scientific-research-agent` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `fyodoriv/agentbrew` | GITHUB | IP-Datei 47d alt |
-| `Planetbiru/GUS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `LEO-FRANCIS-A/XSS-Web-Security-Academy-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `hrabanazviking/RuneForgeAI-Samverk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `yomiplush/2026-world-is-a-fuck-incident` | GITHUB | IP-Datei 27d alt |
-| `sanhua1/MAIO` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `dislab-gzhu/JPPO` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jatgm/colors` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ShantanuKyada/VsCodesLabs-portfolio-website` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Auyante/LumoHQ` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `KoenVdH/sommerwire` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `AMRISHKUMARDWIVEDI08/NaiKiDukaan` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `aws-samples/sample-hyperscale-agent-meta-harness` | GITHUB | Größe: 0 IPs |
-| `vitorhmina/QoSI_TP3` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `nhl94dotcom/NOSE4Web` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `hurelhuyag/hostroute` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `duttaanubhab777-code/Email-Sender` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `TheSamLePirate/black-hole-gpu` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Shardfall-Dev/Shardfall` | GITHUB | Größe: 0 IPs |
-| `r0waiu/Oenotrack` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ljmerza/zwave-multicast-group` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `devonflap/RYNOSCAN` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Xalzeroph/Structologics` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mtabedi1390-design/GALFOLD` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Reddappareddy3694/College-Website-Authentication-Security-Assessment` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Vis6473/Comptia-Study-game` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `zoeanderson1884/misc-5` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `S18-01/Siddharth-Portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mediator5/freshhaven-cleaning` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `solarveedu-mdu/sathish-portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `rumadigitalacademy-hub/ruma-news-stage-1` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `freelighttakahashi/ECsite` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `lno-Mier/mierco-site` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `pavelsilinskiiwork/pavelsilinskiiwork` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mediator5/the-spotless-standard` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `grantstephens/parley` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `camster91/ashbi-testimonials` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `easyecommercemarketing/leadgen-cms` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mediator5/lumen-key-stays` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `radoamws/toulouseweb_refonte` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `PauseAI/pfp-hub` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mediator5/driftwell-stays` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `17yyamada-tech/dealwire_dailyupdate` | GITHUB | Größe: 0 IPs |
-| `0xKroveth/reconhawk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `arfnsan/Warung-Banjar` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `AlveeeRahman/AliasZero` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `crisnc100/firstcall` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Mediator5/haven-row-realty` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `sopjaniedon/pips-backend` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Christian8799/that-is-a-ban` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Benoni-tech/Steward-Eye-Marketing` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `benascode/coiffeur-www` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `shahnur07/cloud-security-learning` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jmmreckman/opdracht` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `paolo-depa/opencode-complexity-orchestrator` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mindkind1337/tessel-rust` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `seiixdd/6-triaged-vulnerability-report` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `MHaziqIdrus/Lab-6` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `akuvvet/wwok` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `era-oss/broomie` | GITHUB | Größe: 0 IPs |
-| `kinipradeep/Kamao` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `trevordcampbell/mise-setup` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `KreesM7/QuantumScan` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `aliaydemir/nfa-src` | GITHUB | Größe: 0 IPs |
-| `patricklai3/ism` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `JackBerck/mcp-auditor` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `topbrain901/countscore` | GITHUB | IP-Datei 77d alt |
-| `Nanopaniago/npeh-music` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `tobiasosDev/gespann-core` | GITHUB | Größe: 0 IPs |
-| `Your-Web-Page/your-seamstress` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Branly-Net/linux_sentinel` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Anushree06004/Lab-6-VA-Week-7-L01-B01` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `borabaysal/Agent_Supply_Chain_Auditor` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `thikari/homeos` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `notsobs/Alert-enrichment-automation` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `solo-projects-org/solo-09c03bb4-89f3531d-bf33-418a-815f-edbd6b5ceb0d` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `SOLOMBARATOJO/novae-ecommerce` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jejesssss/n-queen_P1_08` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `khaneilcampbell/khaneilcampbell` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `yacinehrc/Dev_Studio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `emmanuelagullo/petits-pas` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `saniamactelinap/Placement-Prep` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Delkatonne/Academie-Diplomatie` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `cybersafetywitharbaz/cyber-safety-with-arbaz` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `7r5995wx/Kinetic` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `CaptinAdventure/BeamIt` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `TryHackX/ZitroStats-Core` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `MarshMeadowAlt/Cybersecurity-Resources-backup` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Servosity/ai-tabs` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Jeremiah-D/webhook-relay-ts` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `chinedunkem1/tpot-honeynet-regional-analysis` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `indocanadian416/CyberDetect` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `kukrejaagirish/jarvis-soc-sentinel` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `krishnpatel0/baz` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `xddesigners/silverstripe-passwordless-login` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `caretak3r/x-ai-development-tips` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `tohidpourjalali/tohid-pourjalali-portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `smjemd/smjemd.github.io` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Chadjective/avoid-sentinel` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ArIonMark1/IrenBeauty` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `rflorian476/trestle` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ViditaArolkar/ViditaArolkar` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `braveneworg/braveneworg.com` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `liamesika21-sudo/mia-robotics` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `menj/bestofislam` | GITHUB | Größe: 0 IPs |
-| `Habibakhan77/University-of-swat` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `4r6ie/class_pay` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `nbhattara/utkrix` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `paladin2005/winctrl-icp-info` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Yeagerist0/Yeagerist0` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Devesh6996/f1-energy-strategy` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `sajeevnetworksolutions-lgtm/MedBlock-Share` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `JMFlin/everquest-companion` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jourlez/plangraph` | GITHUB | Größe: 0 IPs |
-| `Add-Interactive/Nexus-Gearworks` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Yedman3585/Machine-Learning-Winter-26-IITU` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gabrieleviolait/starfront-arena` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Pilgrimage123/Flannel-storm3` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mangaltepe/2DSpriteMaker` | GITHUB | Größe: 0 IPs |
-| `Little-Sufi/OMNIFORGE` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ttahsin124-wq/Cha-Bagan-MU-Hackathon-Team-Nexus-Builders` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mnowfalcyberxtron-cmyk/THREATLEDGER1` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `EvgeniyKrishtopa/Poetry-Hub` | GITHUB | IP-Datei 49d alt |
-| `christinesimbolon/project-sewa-jas` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `leoruinikita-beep/wayofadragon` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `bomarko/kurzy.medovnikysona.sk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `GabrielBrandCast31/TrackWhatsapp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `EYONET/DEMO` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Bernabas-Tesema/arbaminch_tourism` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `HukumDon/suman-Bhandari-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Hemiscope/Hemiscope` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `geisera/map-maker` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ashleycog88/crypto-war-room` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `nielsentronte0-alt/landingpage` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Norantio/BetterBallotsNebraska` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Biomar-digital/bond007` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `matthewdgreen/fridges` | GITHUB | IP-Datei 31d alt |
-| `eka0789/alltools` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `AnuragDarji/tmkoc-web-app` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gufran-ansari/mn-shah` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `officialdawg25-ai/Noctra-Hours-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `wampus1/Minceraft` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `joegaudet/ember-formwright` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `llpujadas/medieval.gavpc.cat` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Oscarmadd/pool-game` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `yusefmustafa/iso-sniper` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Nr1414-dev/word-game-letter-thief` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `blockstraveler/randygoat` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `uozumi212/potepan-timerWatch` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jeoffersondelapena/xiv-helper` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Gfrisella/Presentation_UZH_target_prod` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Luccet/diagrams` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `alomoa/What-I-ve-Done-Blog` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `hojin8811-dev/Dot-baseball` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Sang-HCMUT/stm32-autosar-multi_ecu-can` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `linusluef/2isar2heat` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `viizx/projekt-midi` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `branneman/money` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `k0eeee/dumplingpassport` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `LinuxGroove/potluck` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `generoi/gds-llms` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Vidnewgen/simtele-risk-proyecto-inf-373` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `KeerthiVasan11411/LegalHub` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gouthamlal666/gitex_lp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `oficialraphaelbruno-pixel/Julia-Santos-Epil` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `teamtrailhq/teamtrail-landing` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `farisareziq/masjid-bandar-labis` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `charlesmdp/magicmillfair` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `kummahiih/python-lattice-filtration-equations` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `astrophile73/H-I-Auto-Hunt` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Reheight/Umbra` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `simmeh024/edictumgame` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `stamworkspace-hue/google-ai-lens-mapper` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ahlex2/PASSWORD-CRACKING-WITH-NETWORKWALKS-TOOLS-WK3-PM2` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `AnIdiotMods/hearthsheet` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `SCAI-NGO/kumbukumbu` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ChaseCoble/FinalProjectChaseCoble` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `pixian5/oneknife999` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `rGnng/tab5capsule` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `huanghuangdaquan-beep/Unhollowed-Windows` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `vinsanitypow/chess-tutor` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `tapiokada/RacingIBR` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `kevinelong/local-llm-lab` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `imburk/hextable` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jerryjuche/padi` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mohammad-faqusa/java-remastered` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `CCKrish10/kingdom-of-ember` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `todoakira/RDM_JAVA` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `harveynguyen33/gobstack` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gmanldn/smoothcast` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `vector-lab-tools/abliterator` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `E-An-143/TermFolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ivanCipriano/MultiMark` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Danyalsk/bhelpuri` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Ramazan-Mohaqeq/windows-security-log-analysis` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `DeNic0la/Agents` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `tahamahmooddiyal-code/second` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `muhammedsara/eew-system` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Tahns/hemicycle-france` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `basim900/The-Hash-and-Revoke-Trap` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `AkoTaco-student/Hackathon2026` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gitmaximilian/rookie-chess` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `cossacklabs/acra` | GITHUB | IP-Datei 816d alt |
-| `buffer/libemu` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mkishere/sshsyrup` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `blaverick62/SIREN` | GITHUB | IP-Datei 3184d alt |
-| `jedie/django-kippo` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `referefref/modpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `andrew-morris/kippo_detect` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `buffer/thug` | GITHUB | IP-Datei 1431d alt |
-| `honeytrap/honeytrap` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gregcmartin/Kippo_JunOS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `kingtuna/go-emulators` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `cypwnpwnsocute/RedisHoneyPot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `CanadianJeff/honeywrt` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Marist-Innovation-Lab/PasitheaHoneypot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `buffer/pylibemu` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `mushorg/tanner` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `sefcom/honeyplc` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `honeynet/apkinspector` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Joss-Steward/honeypotDisplay` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `nsmfoo/antivmdetection` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `0x4D31/honeybits` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `chaitin/mimicry` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `0x4D31/galah` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `stamparm/hontel` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ciscocsirt/dhp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `GovCERT-CZ/Shockpot-Frontend` | GITHUB | IP-Datei 4049d alt |
-| `Plazmaz/MongoDB-HoneyProxy` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `WebDecoy/FCaptcha` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Cymmetria/MTPot` | GITHUB | IP-Datei 3676d alt |
-| `mfontani/kippo-stats` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `glaslos/honeyprint` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `robertdavidgraham/telnetlogger` | GITHUB | IP-Datei 3688d alt |
-| `upa/ofpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `dutchcoders/troje` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `huuck/ADBHoney` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ajackal/arctic-swallow` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `schmalle/medpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ppacher/honeyssh` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `threatstream/shockpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `jaksi/sshesame` | GITHUB | IP-Datei 1992d alt |
+| `markets/invisible_captcha` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `DorianChn/shanchuanzhi-agent-canary` | GITHUB | IP-Datei 55d alt |
+| `dynatrace-oss/koney` | GITHUB | IP-Datei 340d alt |
+| `diamondrubinny/Norea` | GITHUB | Größe: 0 IPs |
+| `hedgerow-dev/coldframe` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `adanalvarez/HoneyTrail` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `wobqqq/oc-fortify-smart-ip-blocker-plugin` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `sous-chefs/fail2ban` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `makushingu/harness-maxxing` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `cauliflowermossgrape/idrive7-apps` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `tracebit-com/turingpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `EricDriussi/host-your-own` | GITHUB | IP-Datei 666d alt |
+| `Bader-Idris/nuxt4-fullstack-portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Mattmorris-dev/netwatch-sec` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `laugiov/scambuster` | GITHUB | IP-Datei 121d alt |
+| `qfdk/anubis` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ENIACore/server-configs` | GITHUB | IP-Datei 113d alt |
+| `HackingLZ/AgentProvocateur` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `XTM-One-Platform/xtm-one` | GITHUB | Größe: 0 IPs |
+| `infOpen/ansible-role-fail2ban` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `oweitman/fail2bancontrol` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `madalinpopa/ubuntu-server-automation` | GITHUB | IP-Datei 36d alt |
+| `LeisureLinux/ebook-ssh-hardening` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `tansir-1/vps-security-bootstrap` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `szzxli/soc-home-lab` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Choffolo/spikes402` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `roisantoso-id/lock-every-bit` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `omar123JR/SAQR` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ErcinDedeoglu/proxma` | GITHUB | IP-Datei 627d alt |
+| `foundata/ansible-collection-fail2ban` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `igor-batrakov/new-vps-setup` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Ludocius/creep` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `AliceGrey/c2magnet-feed` | GITHUB | Overlap zu gering: 0.6% |
+| `jvS0uzx/dockkeeper_collector` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `juliedavila/seamline` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Stolls32/quant-lab` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `genaropass/Gen-OS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `xWuWux/wlb-golden-image` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `dev-lonewolf/auditoria-seguranca-instalacao` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `vamamurin/SOC-and-Threat-Hunting-Lab` | GITHUB | Größe: 0 IPs |
+| `devttyac/llm-keygate` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `rickykazaf/proxy_manager` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `e888ie/open-source-sensitive-info-sanitizer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `michal-bowanko/container-security-soc-lab` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `nehin17/NetGuard` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Abakus2k/AbaKit` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Kol-ri/modernuo-shardfolk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `sanketnichit/cti-evidence-lab` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `laaielichter/Gulliver` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `storytold/craft-libs` | GITHUB | IP-Datei 23d alt |
+| `storytold/deckcraft` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `mmegasuporte/roblox-experience-pulse` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `laaielichter/Threesmith` | GITHUB | IP-Datei 30d alt |
+| `sergiomanzur/ariaOfSorrow-recomp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `UnknownDev2018/Kov-Sec` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `asaslaw/stackvend` | GITHUB | Größe: 0 IPs |
+| `Dittobyte/Crest` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Chaoqi31/starwave` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `spacegit09/openrocketcloud` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `DefiAudit0x/sentinel-guard` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ui-west3/parallax` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `nguyenthuan155632/secwatch` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `dionyziuz/proof_harness` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Daddyg88/Starling` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `dhlevi/world-forge` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `pyxorium/raku` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kartar-sachmeet/ExperimentEML` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Davebee123/Blackbox` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `varshithaaaagedda/Vyuham-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `manvithofficial2007/Hackstorm` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kirusigan03/Portfolio-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `chinchiang/MultiAgentGama` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bamchoh/tsukuraku` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bceverly/restate` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bsbachhav06-creator/foodbridge` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `rajkhatri08/source-governed-rag` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `javixeneize/kova` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Aaronjacobs000/sophos-fusion-skills` | GITHUB | Größe: 0 IPs |
+| `RahulPant1/clipforge` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `drakeo338/drakeo338` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ElkanMining/NOLA-RC-plane-W-espnow` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Bezoon5/JimsBarDartsScoringApp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `wiam-bahri/petmatch` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `gitwithmasum/Aurora-Planet-Tracker` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `clpi/software-is-a-closed-loop` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `jsrijith/pocketplay` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `jackdavis7298/Dotfiles` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `OlivedOlive/olived-backend` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `JKershaw/lighthouse` | GITHUB | IP-Datei 66d alt |
+| `503vincent24-spec/Rest-Assured` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `jsonmac96/gamatechsystems` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `LuxrajKayal/Luxraj-Blog` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kodie4004-coder/grok-desk-paper` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `dgeniust/cong-ty-kim-ngoan` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Luzdoluar-br/SITEANUBIS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `leanershahid/GymBro-Sales-Desk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kyvo-app/kyvo-app.github.io` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `cphkami/fillox.dk` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Astaa25/GenBI-PNL` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `YohanVallier/VALLIERFLUX` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `etran8/willowbrook-push` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `fernandojlodeiro/laucen` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `JulianDavelaar/ticket-website` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `cestercian/automation-oss-findings` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `aljaz-h/hopover` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `revelino01/vscode-in-rust` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bertranMiquel/experiment-explorer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `CRYPY7/crypy` | GITHUB | Größe: 0 IPs |
+| `cush4prez/disa-stig-rhel` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `marvin-lampe/opensuse-leap-hardened` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `begics/genai-rag-mvp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `marketscanner247/crypto-grabber` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `android-4-linux/meta-android-4-linux` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `NyrfHello/retro-uninstaller` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `hariharagangabusiness/venkateshwara-erp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `pranav162074/OpsPilot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `hamidmatiny/JANUS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `TveitTheGhost/TveitTheGhost` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `jihaabhar/LAB-WEEK-6-7` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `TsoupeisEleftherios/QSCAN` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `samflipppy/mcp-auditor` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `samflipppy/dvagent` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `vuola/denoiser` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kishore007447/submap` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shinjikhun73/Hybrid-Quantum-Classical-Timetable-Optimization-` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `joel-heath/AdventOfCode2026` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `AmmarBasha2011/apl-zxcvbn` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `puberty-ux/ps4` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ofelipeguimaraes/codeman` | GITHUB | IP-Datei 51d alt |
+| `mihalera/first` | GITHUB | Größe: 0 IPs |
+| `sudheer898/novaretail-sentinel-soc` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Tharungowdapr/Click-fraud-detection-with-AI` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `LuffyxYash1044/ml-ids-project` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shubhangamK/soc-triage` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `toussamakram-lab/tems` | GITHUB | Größe: 0 IPs |
+| `nyimbi/nyimbi-skills` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `wpiotrw/MS_SOC` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `joomo-enterprises/suricata-cve-2026-57227` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `IhleMa/ashenvale-idle` | GITHUB | Größe: 0 IPs |
+| `RonahDev/Kietfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `sumitgoxlofficial-jpg/Medoro` | GITHUB | IP-Datei 35d alt |
+| `agent-memory-atlas-archive/darshan-gowdaa--MeetMaxxing` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `UFOBob069/seniorlivingplus` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `CEODriveClear/gd-enhance-consultant-team` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Badutitem/bsc-token-safety-scout` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `gustavojg/duchas2` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `deyoungjohn/shear` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `faaatopoa-byte/long-tail-agent` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Mediator5/meridian-freightworks` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `getermayi/geter` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Mediator5/ironroute-logistics` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `mahadevrdalvi20-coder/RKDalvi` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `tato10861-code/memaudit-context-forge` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `MuradxPulsar/TraceGraph` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bobisme/playpen` | GITHUB | Größe: 0 IPs |
+| `HarshkumarG007/DLSM` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Austine247-droid/End-to-End-Security-Monitoring.` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `TAM-DS/TAM-DS` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `SzymonZaw/TestD2` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `AnPaKo/bb-mail` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `KhalidNazih/Tetraveil` | GITHUB | IP-Datei 41d alt |
+| `HakanURAL06/alumni` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `bigtaoo/potion-siege` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ixkipe/card-synth` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `petrhromadka/agent-tag` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `JoskoLatin/ulEditor` | GITHUB | IP-Datei 61d alt |
+| `AadithyanRaju/Aadithyan_Minor_Project_QSAC` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `EssoToni/cybersecurity-soc-portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Wobo-ai/Remote-Tech-Jobs` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `josejavish1/intentlock` | GITHUB | Größe: 0 IPs |
+| `deeptouchit/deeptouchit-isp-erp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `kumardkdeepak196-create/ranjith-r-portfolio` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `mayaritchie95/busy-boys-roofing` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `vaishnavi-shaji0714/AI-Newsletter-AIBrief` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `gulbaztariq/newnfcportalfaisal` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Sporium/veyra-orbital` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `yusufpputra694-stack/biro-kasus` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `d-even/Dulcius` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shadehq-dev/shade-module-forms` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shadehq-dev/shade-module-commerce` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shadehq-dev/shade-module-appointments` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `miguel150815/hidraulica-pastors` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `krishnachaubey0097-afk/leadNivash` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `samhithaharini/catering-website` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Xusan-077/maktab365-app` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `hajeklu/rodinny-dum` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `hojin8811-dev/Dot-soccer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `AlexMoriquand/WEB_3D_motor` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `angelraph/vantline` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ChicAfricanCulture/fufu-for-mama` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `aimansyed033-wq/Dastarkhawan` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `nirvaannair/SportsAnalyzer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `diogorbg/gdMana-Glade` | GITHUB | Größe: 0 IPs |
+| `aminelli/OVED756-Kubernetes` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `sssstavrossss/gym-bro` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `aussierulesdynasties/Afl-auto-battler` | GITHUB | Größe: 0 IPs |
+| `makov-dev/Repository-x` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `WaifaiMT/susu` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `trgianghuynh1808/tea-party-two-player` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Filip-01S/claude-test` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `samuelling/blackhole` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `mignaciolopez/WaterPumpController` | GITHUB | Größe: 0 IPs |
+| `BjarturBlaer99/hearthvale` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `jurekopac26-beep/dirkaska-igra` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `lahdlahd/taxpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `anishnadella-stack/backyardgolf` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `samuelSavanovic/gem` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Dolagobindamohanty/india-explorer` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `SrResult/erp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `javimdq90-lgtm/ai-radar` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `tinytruthsai-sudo/celestial-laser-heart` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `DERRECKtangram/slhr` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `SAUCEPAN-Astro/Saucepan` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `erikvanberkel/solar-system` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Yargf0/people-graph-mcp` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Studio-Goud/KidsVaultv2` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `sebi0813/fakten-news` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `beknar/battlecruiser-4000-bc` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `SolutionsAsService/terraria-khemet` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `itaiag/rc-sheets` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Loyd001/loyd-overlay` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `TylerNicastro/dnd_engine` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `thesubh213/revlyra` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `WaarlandIT/cve-agent` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `gfuid/CRM` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Priyanshh1407/MailMind` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `KalinTodorov/the-deliberation` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `igbaskin/cmf-qsar` | GITHUB | Größe: 0 IPs |
+| `MarcoTonutto/H4CK` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `ai-ecoverse/slicc-browsers` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `LautaroOrellano/cyber-ai-daily` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `matthijsgg/maplestory-classic-tracker` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `srujansushma8-glitch/CallShield-AI` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `shapon7k/mystic-maze-3d` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `AleonSC/Top-down-arena` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `alisiabentley2-lgtm/sagaedition` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `magisterquis/vnclowpot` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `BinaryDefense/artillery` | GITHUB | IP-Datei 3476d alt |
+| `threatstream/mhn` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `MartinIngesen/HonnyPotter` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `Ziemeck/bifrozt-ansible` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
 
 ---
 ## 📋 Alle aktiven Auto-Feeds
@@ -490,7 +450,7 @@
 | `gennadii75_sml_network_v2` | GITHUB | 337 | 62.0% | 0 | 2026-12-04 |
 
 ---
-*Generiert: 2026-12-04 15:33 CET (Europe/Berlin)*
+*Generiert: 2026-12-04 16:10 CET (Europe/Berlin)*
 
 ---
 ## ⏱️ Laufzeit je Phase
@@ -498,11 +458,11 @@
 | Phase | Dauer |
 |---|---:|
 | HQ-Referenz | 0.1 min |
-| Discovery-Graph | 3.9 min |
-| GitHub Fresh Discovery | 2.7 min |
-| GitLab Discovery | 0.7 min |
-| Bestehende Feeds refreshen | 0.4 min |
-| Kandidaten bewerten | 1.7 min |
+| Discovery-Graph | 3.5 min |
+| GitHub Fresh Discovery | 2.0 min |
+| GitLab Discovery | 1.0 min |
+| Bestehende Feeds refreshen | 0.3 min |
+| Kandidaten bewerten | 1.6 min |
 
 ## 🔎 Trichter (Rekorder)
 
@@ -510,29 +470,27 @@ Jedes gesehene Repo endet in genau einer Stufe. Komplette Liste: Actions-Artifac
 
 | Stufe | Repos |
 |---|---:|
-| 1-Suche | 121 |
-| 3-Vorfilter | 2,435 |
-| 4-Pruefplatz | 11 |
-| 5-Bewertung | 281 |
+| 1-Suche | 120 |
+| 3-Vorfilter | 2,451 |
+| 5-Bewertung | 241 |
 
 **Haeufigste Gruende je Stufe**
 
 | Stufe | Grund | Anzahl |
 |---|---|---:|
-| 1-Suche | Ausschluss-Stichwort 'domain' | 26 |
-| 1-Suche | Ausschluss-Stichwort 'ads' | 25 |
-| 1-Suche | Ausschluss-Stichwort 'vpn' | 15 |
-| 1-Suche | Ausschluss-Stichwort 'geoip' | 11 |
-| 1-Suche | Ausschluss-Stichwort 'geolocation' | 10 |
-| 1-Suche | Ausschluss-Stichwort 'hosts' | 10 |
-| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 1,099 |
-| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 919 |
-| 3-Vorfilter | sieht aus wie Werkzeug/Bibliothek (Tool-Heuristik) | 224 |
-| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 80 |
-| 3-Vorfilter | frueher abgelehnt: Größe: N IPs (N-N-N) | 70 |
-| 3-Vorfilter | Hard-Reject (Name, z.B. awesome-) | 25 |
-| 4-Pruefplatz | kein Pruefplatz (Quote der Quelle voll) | 11 |
-| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 256 |
-| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 13 |
-| 5-Bewertung | abgelehnt: Größe: N IPs | 11 |
+| 1-Suche | Ausschluss-Stichwort 'domain' | 31 |
+| 1-Suche | Ausschluss-Stichwort 'ads' | 20 |
+| 1-Suche | Ausschluss-Stichwort 'hosts' | 14 |
+| 1-Suche | Ausschluss-Stichwort 'vpn' | 13 |
+| 1-Suche | Ausschluss-Stichwort 'geoip' | 9 |
+| 1-Suche | Ausschluss-Stichwort 'geolocation' | 9 |
+| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 1,441 |
+| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 710 |
+| 3-Vorfilter | sieht aus wie Werkzeug/Bibliothek (Tool-Heuristik) | 144 |
+| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 67 |
+| 3-Vorfilter | frueher abgelehnt: Größe: N IPs (N-N-N) | 44 |
+| 3-Vorfilter | Hard-Reject (Name, z.B. awesome-) | 28 |
+| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 210 |
+| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 15 |
+| 5-Bewertung | abgelehnt: Größe: N IPs | 15 |
 | 5-Bewertung | abgelehnt: Overlap zu gering: N.N% | 1 |
