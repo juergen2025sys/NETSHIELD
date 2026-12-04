@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-04 10:49 CET
-# Eintraege: 230440
+# Aktualisiert: 2026-12-04 12:13 CET
+# Eintraege: 230441
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -79407,6 +79407,7 @@ fcbxn.nova7frame.life
 fccb4.signing.unitynotarypublic.com
 fcdn.jsdelivr.autos
 fcdn.space
+fcdnbovres.cc
 fce2f.asset.tradingvein.xyz
 fceacebook.com
 fch.rfc.zitoprohealth.com
