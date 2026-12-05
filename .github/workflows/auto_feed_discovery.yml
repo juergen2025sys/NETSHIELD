@@ -4181,6 +4181,12 @@ jobs:
           # Proxy-/Bot-Detector-Feeds (eigene Zielliste, nicht im Combined).
           OWN_MIN_IPS   = 1000
           OWN_MIN_SHARE = 0.02
+          # FIX HONIG-KOPIE (2026-12-05 abends, Nutzerwunsch): Die Honigtopf-
+          # Ausnahme gilt nur, wenn der Feed wenigstens 0,5 % eigene IPs hat.
+          # Echte Sensoren sehen immer eigene Angreifer (mutebefehl 7 %,
+          # beartester34 8 %); 0 % = Kopie, nur "ssh" im Namen (Lauf #288:
+          # alsyundawy blocklist_ssh = blocklist.de ssh.txt, 0 eigene IPs).
+          OWN_HONEY_MIN_SHARE = 0.005
           _CLONE_LAST = {"reason": ""}
 
           def _own_exempt(name="", repo="", file_path="", url=""):
@@ -4221,6 +4227,10 @@ jobs:
               if not _done or _own / _n >= OWN_MIN_SHARE:
                   return False
               _ex = _own_exempt(name, repo, file_path, url)
+              if _ex == "Honigtopf/Sensor" and _own / _n < OWN_HONEY_MIN_SHARE:
+                  log(f"  ⚠ {name}: Honigtopf-Name, aber nur {_own:,} eigene IPs "
+                      f"({_own / _n:.1%}, min. {OWN_HONEY_MIN_SHARE:.1%}) – Kopie, keine Ausnahme")
+                  _ex = ""
               if _ex:
                   log(f"  🍯 {name}: nur {_own:,} eigene IPs ({_own / _n:.1%} von {_n:,}) – "
                       f"{_ex}, bleibt trotzdem")
@@ -4241,7 +4251,8 @@ jobs:
               if _HONEY_PROTECT_RE.search(f"{name} {repo} {file_path} {url}"):
                   log(f"  🍯 {name}: sieht wie Kopie von {_b} aus ({_cont:.1%} enthalten, "
                       f"{_ratio:.0%} der seltenen IPs) – Honigtopf/Sensor, bleibt trotzdem")
-                  return False
+                  # FIX HONIG-KOPIE: ohne eigene IPs trotzdem ablehnen
+                  return _own_ips_too_few(name, repo, url, file_path, ips, log=log)
               log(f"  ⏭ {name}: Kopie von {_b} ({_cont:.1%} enthalten, {_ratio:.0%} der "
                   f"seltenen IPs auch dort) – nicht aufgenommen")
               return True
