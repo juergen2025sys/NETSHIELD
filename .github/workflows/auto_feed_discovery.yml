@@ -1,4 +1,4 @@
-name: Auto Feed Discovery
+﻿name: Auto Feed Discovery
 
 on:
   schedule:
@@ -1191,6 +1191,10 @@ jobs:
           # deutlich unter Limit. SSRF-Schutz via fetch_url greift nicht hier,
           # daher hardcoded HTTPS + Domain-Check im Pfad.
           # Gibt None bei Fehler zurück (identisch zu gh_api).
+          # Gesamt-Wartebudget fuer GitLab-Rate-Limits pro Lauf (Sekunden),
+          # damit eine lange 429-Serie nicht die ganze Laufzeit frisst.
+          _GITLAB_WAIT_LEFT = [240]
+
           def gitlab_api(path, retries=2):
               url = f"https://gitlab.com/api/v4{path}"
               # Sicherheitscheck: nur gitlab.com erlaubt, kein SSRF
@@ -1205,6 +1209,28 @@ jobs:
                           return json.loads(r.read().decode("utf-8"))
                   except urllib.error.HTTPError as e:
                       if e.code in (429, 403):
+                          # FIX GITLAB-WAIT (2026-12-05): vorher sofortiger Skip -
+                          # am 02.12. fielen so ~50 GitLab-Topic-Suchen in Folge
+                          # aus. Jetzt Retry-After/RateLimit-Reset lesen und
+                          # EINMAL warten (max. 60 s, sonst 30 s), dann Retry.
+                          if (attempt < retries - 1 and _GITLAB_WAIT_LEFT[0] > 0
+                                  and not _check_timeout("GitLab-Wait")):
+                              _gw = 30
+                              try:
+                                  _hd = e.headers
+                                  _ra = str((_hd.get("Retry-After", "") if _hd else "") or "").strip()
+                                  _rr = str((_hd.get("RateLimit-Reset", "") if _hd else "") or "").strip()
+                                  if _ra.isdigit():
+                                      _gw = int(_ra) + 2
+                                  elif _rr.isdigit() and int(_rr) > time.time():
+                                      _gw = int(_rr) - int(time.time()) + 2
+                              except Exception:
+                                  pass
+                              _gw = max(5, min(60, _gw, _GITLAB_WAIT_LEFT[0]))
+                              _GITLAB_WAIT_LEFT[0] -= _gw
+                              print(f"  GitLab Rate-Limit (HTTP {e.code}) – warte {_gw}s, dann neuer Versuch")
+                              time.sleep(_gw)
+                              continue
                           print(f"  GitLab Rate-Limit (HTTP {e.code}) – skip {path}")
                           return None
                       elif e.code in TRANSIENT_CODES and attempt < retries - 1:
@@ -3181,9 +3207,39 @@ jobs:
               print(f"\nCode-Search startet: Lauf #{_iso_week}, Chunk {_code_chunk_idx+1}/"
                     f"{_CODE_CHUNK_COUNT} ({len(_code_chunk)} von {len(SEARCH_CODE_QUERIES)} Queries)")
 
-              # Eigener gh_api-Wrapper für Code-Search ohne Wartezeit bei 429.
-              # Normales gh_api wartet bis zu MAX_WAIT_SECONDS (90s) – für Code-Search
-              # wollen wir bei 429 sofort skippen damit der Circuit-Breaker schnell feuert.
+              # FIX CODE-SEARCH-WAIT (2026-12-05, Nutzerwunsch "mehr Feeds"):
+              # Befund aus allen Laeufen 01.-04.12.: Code-Search bekam schon
+              # bei der ERSTEN Query HTTP 429 (die Topic-/Recent-Suche direkt
+              # davor hat das Such-Kontingent verbraucht). Mit "sofortiger
+              # Skip" griff nach 4 Queries der Circuit-Breaker -> Code-Search
+              # lieferte seit Tagen 0 Kandidaten, obwohl sie der treffsicherste
+              # Suchweg ist (filename:-Queries finden direkt IP-Dateien).
+              # Jetzt: bei 403/429 Retry-After bzw. X-RateLimit-Reset lesen,
+              # EINMAL warten (max. 65 s, Standard 61 s) und erneut versuchen.
+              # Die ganze Phase hat ein eigenes Zeitbudget (_CS_PHASE_MAX),
+              # damit fuer die Bewertung danach genug Laufzeit bleibt.
+              _CS_PHASE_START = time.time()
+              _CS_PHASE_MAX = 12 * 60
+              _CS_MAX_WAIT = 65
+
+              def _cs_wait_seconds(e):
+                  _hdr = getattr(e, "headers", None)
+                  try:
+                      _ra = (_hdr.get("Retry-After", "") if _hdr else "") or ""
+                      if str(_ra).strip().isdigit():
+                          return min(_CS_MAX_WAIT, max(5, int(_ra) + 2))
+                  except Exception:
+                      pass
+                  try:
+                      _rs = (_hdr.get("X-RateLimit-Reset", "") if _hdr else "") or ""
+                      if str(_rs).strip().isdigit():
+                          _w = int(_rs) - int(time.time()) + 3
+                          if _w > 0:
+                              return min(_CS_MAX_WAIT, max(5, _w))
+                  except Exception:
+                      pass
+                  return 61
+
               def _gh_code_search(path):
                   url = f"https://api.github.com{path}"
                   headers = {
@@ -3192,24 +3248,38 @@ jobs:
                   }
                   if GH_TOKEN:
                       headers["Authorization"] = f"Bearer {GH_TOKEN}"
-                  try:
-                      with safe_urlopen(url, headers=headers, timeout=15) as r:
-                          return json.loads(r.read().decode("utf-8"))
-                  except urllib.error.HTTPError as e:
-                      if e.code in (403, 429, 422):
-                          # Sofortiger Skip – kein Warten, Circuit-Breaker soll greifen
-                          print(f"  Code-Search HTTP {e.code} – sofortiger Skip (kein Warten)")
+                  for _cs_try in range(2):
+                      try:
+                          with safe_urlopen(url, headers=headers, timeout=15) as r:
+                              return json.loads(r.read().decode("utf-8"))
+                      except urllib.error.HTTPError as e:
+                          if e.code == 422:
+                              print(f"  Code-Search HTTP 422 (Query ungueltig) – Skip")
+                              return None
+                          if e.code in (403, 429):
+                              _w = _cs_wait_seconds(e)
+                              _rest = _CS_PHASE_MAX - (time.time() - _CS_PHASE_START)
+                              if _cs_try == 0 and _w < _rest and not _check_timeout("Code-Search-Wait"):
+                                  print(f"  Code-Search HTTP {e.code} – warte {_w}s, dann neuer Versuch")
+                                  time.sleep(_w)
+                                  continue
+                              print(f"  Code-Search HTTP {e.code} – Skip (nach Warten bzw. Phasenbudget)")
+                              return None
+                          print(f"  Code-Search HTTP {e.code} für {path}")
                           return None
-                      print(f"  Code-Search HTTP {e.code} für {path}")
-                      return None
-                  except Exception as ex:
-                      print(f"  Code-Search Fehler: {ex}")
-                      return None
+                      except Exception as ex:
+                          print(f"  Code-Search Fehler: {ex}")
+                          return None
+                  return None
 
               def _search_code_one(query):
                   if _cs_break_event.is_set():
                       return None
                   if _check_timeout("Code-Search-Query"):
+                      _cs_break_event.set()
+                      return None
+                  if time.time() - _CS_PHASE_START > _CS_PHASE_MAX:
+                      print(f"  Code-Search: Phasenbudget {_CS_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
                       _cs_break_event.set()
                       return None
                   print(f"Suche Code: {query}...")
