@@ -546,8 +546,16 @@ jobs:
           # vom Report Generator angestossen (Gate 50 min) -> Nachholen erst,
           # wenn > 75 min kein Erfolg (60 min + 15 min Puffer). GitHub
           # verwirft geplante Slots oft komplett - dann holt der Watchdog nach.
+          # FIX REPORT-STUENDLICH (2026-12-05, Nutzer "der reportgenerator
+          # laeuft zu wenig"): Am 05.12. kamen repo-weit nur ~2 Cron-Starts
+          # pro Stunde durch, der Report lief 14:56->16:05, 17:01->18:44 und
+          # ab 19:31 UTC gar nicht. Die Slot-Pruefung greift nur, wenn der
+          # Watchdog zufaellig zwischen x:55 und x+1:30 laeuft; sonst wartete
+          # er die Max-Age von 150 min ab. Weil der Report Honigtopf und
+          # Honigtopf 2 stuendlich anstoesst, fielen die mit aus.
+          # Max-Age 150 -> 75 min (60 + 15 Puffer, wie bei honigtopf).
           ZIELE="honigtopf.yml|0|0|0|75|
-          netshield_report_generator.yml|60|30|25|150|
+          netshield_report_generator.yml|60|30|25|75|
           honeypot_monitor.yml|0|0|0|420|
           update_bot_detector.yml|0|0|0|1560|"
 

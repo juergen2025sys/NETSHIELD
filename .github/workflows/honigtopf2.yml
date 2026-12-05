@@ -16,16 +16,18 @@ name: Honigtopf 2
 #
 # Hauptausloeser ist der NETSHIELD Report Generator (stuendlich, Step
 # "Trigger Honigtopf 2" mit von_report=true). Der Gate unten laesst dann nur
-# durch, wenn das letzte echte Sammeln (Commit der state.tsv) >= 170 min her
-# ist -> etwa alle 3 Stunden. Von Hand: Bremse 12 min.
-# Der Cron ist nur Fallback.
+# durch, wenn das letzte echte Sammeln (Commit der state.tsv) >= 45 min her
+# ist -> etwa jede Stunde (05.12.2026 Nutzerwunsch "1h erneuert", vorher
+# 170 min). 45 statt 60, weil der Commit erst am Laufende entsteht (~6 min)
+# und die Report-Anstoesse nicht exakt stuendlich kommen. Von Hand: 12 min.
+# Der Cron ist nur Fallback (jetzt stuendlich, gleiche 45-min-Bremse).
 on:
   schedule:
-    - cron: '23 5,17 * * *'
+    - cron: '23 * * * *'
   workflow_dispatch:
     inputs:
       von_report:
-        description: "Vom Report Generator angestossen: nur laufen, wenn das letzte echte Sammeln >= 170 min her ist."
+        description: "Vom Report Generator angestossen: nur laufen, wenn das letzte echte Sammeln >= 45 min her ist."
         type: boolean
         default: false
 
@@ -56,8 +58,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VON_REPORT: ${{ github.event.inputs.von_report }}
         run: |
-          if [ "${VON_REPORT}" = "true" ]; then
-            FENSTER_MIN=170
+          # 05.12.2026: stuendlich statt alle 3 h (Report-Anstoss und Cron)
+          if [ "${VON_REPORT}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            FENSTER_MIN=45
           else
             FENSTER_MIN=12
           fi
