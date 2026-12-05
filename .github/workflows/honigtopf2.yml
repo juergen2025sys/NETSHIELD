@@ -98,7 +98,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for f in honigtopf2/honigtopf2_ips.txt honigtopf2/honigtopf2_state.tsv honigtopf2/honigtopf2_report.md \
-                   honigtopf2/honigtopf2_meldungen.tsv honigtopf2/honigtopf2_lauf.jsonl; do
+                   honigtopf2/honigtopf2_meldungen.tsv honigtopf2/honigtopf2_lauf.jsonl \
+                   honigtopf2/honigtopf2_neu.txt; do
             # Eine einzelne Datei (z. B. durch .gitignore gesperrt) darf den
             # Commit der IP-Liste nie mehr verhindern (Fehler 05.12.2026:
             # *.log stand in .gitignore -> Lauf-Protokoll heisst jetzt .jsonl).
