@@ -63,7 +63,10 @@ jobs:
     # Puffer fuer Checkout/Cache/Commit/Push. Der Dynamic-Cap-Fix (siehe
     # "EVAL-BUDGET-DYNAMIC" weiter unten) bleibt als zusaetzliches
     # Sicherheitsnetz aktiv, falls eine Woche trotzdem laenger braucht.
-    timeout-minutes: 40
+    # 25-MIN-UMBAU (2026-12-05, Nutzervorgabe "max 25 Min"): Job-Limit 25 Min,
+    # Skript-Cutoff 21 Min (siehe _MAX_RUNTIME_SECONDS), Rest = Puffer fuer
+    # Checkout/Cache/Speichern/Commit/Push.
+    timeout-minutes: 25
 
     steps:
       # Idempotenz-Guard: Bei mehreren Cron-Slots (4:37, 7:23, 11:47 UTC) verhindert
@@ -383,7 +386,8 @@ jobs:
           # verhungern, falls Topic-/Code-Search mal nicht frueh durch
           # Rate-Limits abbrechen. 3-4 Min Puffer bleiben trotzdem.
           _JOB_START = time.time()
-          _MAX_RUNTIME_SECONDS = 35 * 60  # 35 Minuten = harter Cutoff (war 26)
+          # 25-MIN-UMBAU (2026-12-05): 21 Min Skript-Cutoff bei 25 Min Job-Limit.
+          _MAX_RUNTIME_SECONDS = 21 * 60  # harter Cutoff (war 35)
           # FIX TEST-MODE (2026-11-29): Testlauf fuer bestimmte Repos.
           # Manuell starten (Run workflow) und im Feld "test_repos" z.B.
           # "lula73/bot-detector nawabs11/terrarium" eintragen. Dann werden
@@ -1193,7 +1197,8 @@ jobs:
           # Gibt None bei Fehler zurück (identisch zu gh_api).
           # Gesamt-Wartebudget fuer GitLab-Rate-Limits pro Lauf (Sekunden),
           # damit eine lange 429-Serie nicht die ganze Laufzeit frisst.
-          _GITLAB_WAIT_LEFT = [240]
+          # 25-MIN-UMBAU (2026-12-05): kein Warten mehr (0 s), 429 = sofort Skip.
+          _GITLAB_WAIT_LEFT = [0]
 
           def gitlab_api(path, retries=2):
               url = f"https://gitlab.com/api/v4{path}"
@@ -2875,6 +2880,165 @@ jobs:
           print(f"Discovery-Graph: {_graph_checked} Seed-Repos, {_graph_cache_hits} SQLite-Hits, "
                 f"{_graph_added} neue Kandidaten ({GRAPH_WORKERS} Worker)")
           _github_found = 0
+          # NEU 25-MIN-UMBAU (2026-12-05): Code-Suche laeuft jetzt ZUERST.
+          # Vorher kam sie nach ~15 Min Topic-/Recent-/Owner-Suche und bekam
+          # oft sofort HTTP 429. Jetzt frisches Such-Kontingent, eigenes
+          # Phasenbudget, kein Warten mehr.
+          _iso_week = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) or now.isocalendar()[1]
+          # FIX CODE-SEARCH-ALWAYS-ON (2026-07-31): Root-Cause-Befund war, dass
+          # die alte Schwelle (Skip sobald candidate_repos >= 300) die
+          # Code-Search PRAKTISCH BEI JEDEM LAUF verhinderte, weil die
+          # Topic-Suche allein schon tausende Kandidaten liefert. Dabei ist
+          # Code-Search laut Konstruktion (filename:-Queries matchen direkt
+          # IP_FILE_PATTERNS) der treffsicherste Suchpfad und hatte trotzdem
+          # ein eigenes, dadurch staendig leeres Eval-Budget (QUOTA_CODE).
+          #
+          # Fix: Schwelle entfernt, Code-Search laeuft jetzt IMMER, aber mit
+          # wochenweise rotierten Query-Chunks (analog zur Topic-Rotation
+          # oben) statt aller 135 Queries auf einmal - das haelt die Phase
+          # bei ca. 27 Queries * 7s ≈ 3,2 Minuten statt bis zu 15,75 Minuten
+          # bei vollem Durchlauf. Voller Query-Katalog wird alle 5 Wochen
+          # einmal komplett durchsucht.
+          #
+          # FIX CODE-SEARCH-RATELIMIT (unveraendert):
+          #   1. MAX_WAIT_SECONDS für Code-Search = 0 → sofortiger Skip bei 429,
+          #      kein langes Warten das den Timeout auffrisst
+          #   2. Circuit-Breaker auf 2 statt 5 reduziert – beim ersten Doppel-429
+          #      sofort abbrechen statt 5× 65s zu warten
+          #   3. Nur 1 Worker statt 2 – verhindert parallele 429-Bursts
+          import threading as _threading
+          _cs_skip_lock = _threading.Lock()
+          _cs_consecutive_skips = [0]
+          _cs_break_event = _threading.Event()
+
+          # FIX REACH-2026-07-31: Von 5 auf 3 Chunks verkuerzt (45 statt 27
+          # Queries pro Lauf, volle Abdeckung alle 3 statt 5 Wochen). Der
+          # Circuit-Breaker (siehe unten, jetzt 4 statt 2) faengt weiterhin
+          # ab, falls Rate-Limits frueh zuschlagen - im letzten Lauf brach
+          # die Phase nach nur 8 von 27 Queries wegen zweier 429 in Folge ab
+          # und kostete dadurch nur 57s statt der budgetierten ~3 Min.
+          # FIX REACH-40MIN (2026-08-02): Von 3 auf 2 Chunks verkuerzt (mehr
+          # Queries pro Lauf), voller Katalog jetzt alle 2 statt 3 Wochen.
+          # 25-MIN-UMBAU (2026-12-05): 5 Chunks (~34 Queries x 7 s = ~4 Min).
+          _CODE_CHUNK_COUNT = 5
+          _code_chunk_idx = _iso_week % _CODE_CHUNK_COUNT
+          # Pro Lauf reservierte Botnet-/Scanner-/Format-Suchen, gleiches Request-Budget.
+          _code_chunk = prioritized_code_queries(SEARCH_CODE_QUERIES, _iso_week, _CODE_CHUNK_COUNT)
+          if HONEYPOT_MODE:
+              # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
+              _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
+
+          if _check_timeout("Code-Search-Start"):
+              print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
+          else:
+              print(f"\nCode-Search startet: Lauf #{_iso_week}, Chunk {_code_chunk_idx+1}/"
+                    f"{_CODE_CHUNK_COUNT} ({len(_code_chunk)} von {len(SEARCH_CODE_QUERIES)} Queries)")
+
+              # FIX CODE-SEARCH-WAIT (2026-12-05, Nutzerwunsch "mehr Feeds"):
+              # Befund aus allen Laeufen 01.-04.12.: Code-Search bekam schon
+              # bei der ERSTEN Query HTTP 429 (die Topic-/Recent-Suche direkt
+              # davor hat das Such-Kontingent verbraucht). Mit "sofortiger
+              # Skip" griff nach 4 Queries der Circuit-Breaker -> Code-Search
+              # lieferte seit Tagen 0 Kandidaten, obwohl sie der treffsicherste
+              # Suchweg ist (filename:-Queries finden direkt IP-Dateien).
+              # Jetzt: bei 403/429 Retry-After bzw. X-RateLimit-Reset lesen,
+              # EINMAL warten (max. 65 s, Standard 61 s) und erneut versuchen.
+              # Die ganze Phase hat ein eigenes Zeitbudget (_CS_PHASE_MAX),
+              # damit fuer die Bewertung danach genug Laufzeit bleibt.
+              # 25-MIN-UMBAU (2026-12-05): Warten wieder entfernt (kostete bis
+              # zu 65 s je 429). Die Code-Suche laeuft jetzt als ERSTE Suche
+              # mit frischem Kontingent; bei 429 sofort Skip, Phase max. 4 Min.
+              _CS_PHASE_START = time.time()
+              _CS_PHASE_MAX = 4 * 60
+
+              def _gh_code_search(path):
+                  url = f"https://api.github.com{path}"
+                  headers = {
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  }
+                  if GH_TOKEN:
+                      headers["Authorization"] = f"Bearer {GH_TOKEN}"
+                  try:
+                      with safe_urlopen(url, headers=headers, timeout=15) as r:
+                          return json.loads(r.read().decode("utf-8"))
+                  except urllib.error.HTTPError as e:
+                      if e.code == 422:
+                          print(f"  Code-Search HTTP 422 (Query ungueltig) – Skip")
+                      elif e.code in (403, 429):
+                          print(f"  Code-Search HTTP {e.code} – Skip (kein Warten)")
+                      else:
+                          print(f"  Code-Search HTTP {e.code} für {path}")
+                      return None
+                  except Exception as ex:
+                      print(f"  Code-Search Fehler: {ex}")
+                      return None
+
+              def _search_code_one(query):
+                  if _cs_break_event.is_set():
+                      return None
+                  if _check_timeout("Code-Search-Query"):
+                      _cs_break_event.set()
+                      return None
+                  if time.time() - _CS_PHASE_START > _CS_PHASE_MAX:
+                      print(f"  Code-Search: Phasenbudget {_CS_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
+                      _cs_break_event.set()
+                      return None
+                  print(f"Suche Code: {query}...")
+                  encoded_query = urllib.parse.quote(query, safe=':+*')
+                  # FIX AUDIT-PERF-1 (2026-07-14): per_page von 30 auf den von
+                  # GitHub dokumentierten Maximalwert 100 angehoben
+                  # (docs.github.com/en/rest/search/search - "returns up to
+                  # 100 results per page"). Das Rate-Limit fuer Code-Search
+                  # ist laut GitHub-Doku 9 Requests/Minute PRO TOKEN
+                  # (authentifiziert; docs.github.com/en/rest/search/search,
+                  # Stand 2026-07-18) - der vorherige Kommentar nannte
+                  # faelschlich 10. Bei gleicher Anzahl Requests und gleichem
+                  # sleep liefert jeder Call bis zu 3,3x mehr Treffer, also
+                  # mehr Kandidaten in derselben Laufzeit.
+                  data = _gh_code_search(
+                      f"/search/code?q={encoded_query}&sort=indexed&order=desc&per_page=100"
+                  )
+                  if data is None:
+                      with _cs_skip_lock:
+                          _cs_consecutive_skips[0] += 1
+                          # FIX REACH-2026-07-31: Schwelle von 2 auf 4 erhoeht.
+                          # Der urspruengliche Wert 2 war fuer die ALTE Version
+                          # mit bis zu 65s Wartezeit pro 429 gedacht (5x65s =
+                          # >5 Min Kosten). Seit _gh_code_search bei 429/403/422
+                          # SOFORT ohne Warten skippt (siehe oben), kostet ein
+                          # Fehlschlag nur noch den Requestlauf selbst (~1-2s) -
+                          # 4 statt 2 Versuche kosten also kaum mehr Zeit, ueber-
+                          # stehen aber kurze/transiente Spitzen (wie im Log vom
+                          # 31.07. beobachtet: Abbruch nach nur 8 von 27 Queries).
+                          if _cs_consecutive_skips[0] >= 4:
+                              print(f"  CIRCUIT-BREAKER: 4 Code-Queries in Folge fehlgeschlagen "
+                                    f"– Code-Search abgebrochen, weiter mit vorhandenen Kandidaten")
+                              _cs_break_event.set()
+                  else:
+                      with _cs_skip_lock:
+                          _cs_consecutive_skips[0] = 0
+                      for item in data.get("items", []):
+                          repo = item.get("repository")
+                          add_repo_candidate(candidate_repos, repo, f"code:{query}")
+                          # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
+                          # damit nur echte Feed-Dateien Vorrang bekommen.
+                          _fn = (repo or {}).get("full_name") or ""
+                          if _fn and item.get("name"):
+                              _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
+                  # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
+                  # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
+                  # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
+                  # Bei ca. 27 Queries pro Wochen-Chunk (siehe _CODE_CHUNK_COUNT
+                  # oben) sind das ca. 3,2 Min pro Lauf statt bis zu 15,75 Min
+                  # bei allen 135 Queries auf einmal.
+                  time.sleep(7)
+                  return data
+
+              # 1 Worker statt 2: verhindert parallele 429-Bursts
+              with ThreadPoolExecutor(max_workers=1) as _cs_ex:
+                  list(_cs_ex.map(_search_code_one, _code_chunk))
+
 
           # FIX ROTATION-30MIN (2026-07-31): Vorher wurden ALLE 249 Topics
           # JEDEN Lauf mit sort=updated&per_page=100 (nur Seite 1) abgefragt.
@@ -2918,44 +3082,45 @@ jobs:
           # FIX REACH-40MIN (2026-08-02): Von 3 auf 2 Chunks verkuerzt (mehr
           # Topics pro Lauf dank 40-Minuten-Budget), voller Katalog jetzt
           # alle 2 statt alle 3 Wochen komplett durchsucht.
-          _TOPIC_CHUNK_COUNT = 2
-          _topic_chunk_idx = _iso_week % _TOPIC_CHUNK_COUNT
-          _topic_chunk = SEARCH_TOPICS[_topic_chunk_idx::_TOPIC_CHUNK_COUNT]
+          # ── NEU 25-MIN-UMBAU (2026-12-05): GraphQL-Sammelsuche ───────────
+          # Vorher: jede Topic-/Recent-/Owner-Suche ein eigener REST-Aufruf
+          # (2 Seiten x 100, je 2 s Pause) -> ~13,5 Min allein fuer die Topics,
+          # der Lauf erreichte die Bewertung nicht mehr. Jetzt werden alle
+          # Suchen nur GESAMMELT und spaeter (nach der Trusted-Owner-Liste)
+          # gebuendelt ueber die GraphQL-API geschickt: 2 Suchen je Anfrage
+          # (je 50 Treffer), 6 Anfragen parallel. Live getestet am 05.12.:
+          # 2x50 5-9 s, 5x50 teils und 5x100/10x100 immer HTTP 502.
+          # Damit passt der KOMPLETTE Topic-Katalog in jeden Lauf (keine
+          # Chunk-Rotation mehr), Phasenbudget 6 Min. Schlaegt eine Anfrage
+          # fehl, werden ihre Suchen einzeln wiederholt, danach ein kleiner
+          # REST-Rest als Notnagel.
+          _GQL_JOBS = []   # (graphql_query, source_label, rest_path)
+          _TOPIC_CHUNK_COUNT = 1
+          _topic_chunk_idx = 0
+          _topic_chunk = list(dict.fromkeys(SEARCH_TOPICS))
           if HONEYPOT_MODE:
               # Honigtopf-Modus: alle passenden Topics auf einmal, keine Rotation.
               _topic_chunk = _honeypot_filter(SEARCH_TOPICS, HONEYPOT_EXTRA_TOPICS)
-          # FIX MORE-FEEDS (2026-11-29): Sortierung von der Chunk-Paritaet
-          # entkoppelt - vorher wurde Chunk 1 immer nach "updated" und Chunk 2
-          # immer nach "created" durchsucht, d.h. jede Haelfte sah nur eine
-          # der beiden Sichtweisen.
-          _topic_sort = "updated" if ((_iso_week // _TOPIC_CHUNK_COUNT) % 2 == 0) else "created"
+          # Startpunkt je Lauf verschieben: falls das Phasenbudget doch mal
+          # greift, fehlen nicht immer dieselben Topics am Listenende.
+          if _topic_chunk:
+              _rot = (_iso_week * 37) % len(_topic_chunk)
+              _topic_chunk = _topic_chunk[_rot:] + _topic_chunk[:_rot]
+          # Sortierung wechselt je Lauf zwischen "updated" und "created".
+          _topic_sort = "updated" if (_iso_week % 2 == 0) else "created"
           if HQ_SEARCH_MODE:
               _topic_sort = "updated"   # frisch gepflegte Repos zuerst
-          print(f"Topic-Rotation: Lauf #{_iso_week}, Chunk {_topic_chunk_idx+1}/{_TOPIC_CHUNK_COUNT} "
-                f"({len(_topic_chunk)} von {len(SEARCH_TOPICS)} Topics), sort={_topic_sort}")
-
-          for topic in _topic_chunk:
-              if _check_timeout("Topic-Suche"):
-                  break
-              print(f"Suche GitHub-Topic: {topic}...")
-              for _page in (1, 2):
-                  if _check_timeout("Topic-Suche-Paginierung"):
-                      break
-                  data = gh_api(
+          print(f"Topic-Suche (GraphQL): Lauf #{_iso_week}, alle {len(_topic_chunk)} "
+                f"von {len(SEARCH_TOPICS)} Topics, sort={_topic_sort}")
+          _topic_jobs = []
+          if not _check_timeout("Topic-Suche"):
+              for topic in _topic_chunk:
+                  _topic_jobs.append((
+                      f"topic:{topic} sort:{_topic_sort}-desc",
+                      f"topic:{topic}",
                       f"/search/repositories?q=topic:{topic}&sort={_topic_sort}"
-                      f"&order=desc&per_page=100&page={_page}"
-                  )
-                  time.sleep(2)
-                  if not data:
-                      break
-                  _items = data.get("items", [])
-                  for repo in _items:
-                      add_repo_candidate(candidate_repos, repo, f"topic:{topic}")
-                      _github_found += 1
-                  if len(_items) < 100:
-                      break  # keine weitere Seite noetig, Ergebnis erschoepft
-
-          print(f"\nGitHub-Topic-Suche: {_github_found} Treffer → {len(candidate_repos)} Kandidaten")
+                      f"&order=desc&per_page=100",
+                  ))
 
           _set_live("GitHub Fresh Discovery", "Neue Repositories durchsuchen")
           # ── Schritt 2b: Kuerzlich erstellte Repos ────────────────────────
@@ -3003,22 +3168,17 @@ jobs:
           _recent_cutoff = (now - timedelta(days=RECENT_REPOS_DAYS)).strftime("%Y-%m-%d")
           _recent_found = 0
           print(f"\n── Schritt 2b: Kuerzlich erstellte Repos (seit {_recent_cutoff}) ──")
-          for _rterm in dict.fromkeys(_honeypot_filter(RECENT_SEARCH_TERMS, HONEYPOT_EXTRA_TOPICS)):
-              if _check_timeout("Recent-Repos-Suche"):
-                  break
-              _rdata = gh_api(
-                  f"/search/repositories?q={urllib.parse.quote(_rterm)}"
-                  f"+created:>={_recent_cutoff}+in:name,description,readme"
-                  f"&sort=updated&order=desc&per_page=50"
-              )
-              time.sleep(2)
-              if not _rdata:
-                  continue
-              _ritems = _rdata.get("items", [])
-              for repo in _ritems:
-                  add_repo_candidate(candidate_repos, repo, f"recent:{_rterm}")
-                  _recent_found += 1
-          print(f"Recent-Repos-Suche: {_recent_found} Treffer → {len(candidate_repos)} Kandidaten")
+          # 25-MIN-UMBAU: nur sammeln, Ausfuehrung gebuendelt per GraphQL (s. u.)
+          _recent_jobs = []
+          if not _check_timeout("Recent-Repos-Suche"):
+              for _rterm in dict.fromkeys(_honeypot_filter(RECENT_SEARCH_TERMS, HONEYPOT_EXTRA_TOPICS)):
+                  _recent_jobs.append((
+                      f"{_rterm} created:>={_recent_cutoff} in:name,description,readme sort:updated-desc",
+                      f"recent:{_rterm}",
+                      f"/search/repositories?q={urllib.parse.quote(_rterm)}"
+                      f"+created:>={_recent_cutoff}+in:name,description,readme"
+                      f"&sort=updated&order=desc&per_page=50",
+                  ))
 
           # ── Owner-Track-Record (selbstlernende Gewichtung) ──────────────────
           # FIX OWNER-TRACK-RECORD (2026-08-03, Position 2026-08-04): Automatisch
@@ -3139,203 +3299,163 @@ jobs:
               print(f"  +{_learned_added} selbstgelernte(r) Owner aus Owner-Track-Record "
                     f"ergaenzt (nie manuell in KNOWN_REPOS, aber bewaehrt)")
 
-          _owner_found = 0
-          for _owner in _trusted_owners:
-              if _check_timeout("Trusted-Owner-Suche"):
-                  break
-              print(f"  Suche weitere Repositories von bewährtem Betreiber: {_owner}...")
-              _owner_data = gh_api(
-                  f"/search/repositories?q=user:{urllib.parse.quote(_owner)}+archived:false"
-                  f"&sort=updated&order=desc&per_page={TRUSTED_OWNER_REPO_LIMIT}"
-              )
-              time.sleep(1)
-              if not _owner_data:
-                  continue
-              for _repo in _owner_data.get("items", []):
-                  _before = len(candidate_repos)
-                  add_repo_candidate(candidate_repos, _repo, f"trusted-owner:{_owner}")
-                  if len(candidate_repos) > _before:
-                      _owner_found += 1
+          # 25-MIN-UMBAU: nur sammeln, Ausfuehrung gebuendelt per GraphQL (s. u.)
+          _owner_jobs = []
+          if not _check_timeout("Trusted-Owner-Suche"):
+              for _owner in _trusted_owners:
+                  if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}", _owner or ""):
+                      continue
+                  _owner_jobs.append((
+                      f"user:{_owner} archived:false sort:updated-desc",
+                      f"trusted-owner:{_owner}",
+                      f"/search/repositories?q=user:{urllib.parse.quote(_owner)}+archived:false"
+                      f"&sort=updated&order=desc&per_page={TRUSTED_OWNER_REPO_LIMIT}",
+                  ))
 
-          print(f"Trusted-Owner-Suche: {_owner_found} zusätzliche Kandidaten")
+          # ── GraphQL-Sammelsuche ausfuehren (25-MIN-UMBAU 2026-12-05) ──────
+          # Reihenfolge: Recent + Trusted-Owner zuerst (klein, hohe Trefferquote),
+          # dann der komplette Topic-Katalog.
+          _GQL_URL = "https://api.github.com/graphql"
+          # Live-Messung 05.12.: GitHub bricht eine GraphQL-Anfrage nach ~10 s
+          # mit HTTP 502 ab; 5 Suchen je Anfrage lagen bei 9-10,5 s (teils 502),
+          # 2 Suchen bei 5-9 s, 6 solcher Anfragen parallel alle ok (9,6 s).
+          _GQL_PER_REQ = 2        # 2 Suchen je Anfrage (5 -> teils HTTP 502)
+          _GQL_FIRST = 50         # Treffer je Suche (100 -> HTTP 502)
+          _GQL_WORKERS = 6        # parallele Anfragen
+          _GQL_PHASE_MAX = 6 * 60
+          _GQL_REST_FALLBACK_MAX = 15
+          _GQL_FIELDS = ("... on Repository { nameWithOwner description stargazerCount "
+                         "forkCount pushedAt updatedAt isArchived primaryLanguage { name } "
+                         "repositoryTopics(first: 20) { nodes { topic { name } } } }")
 
-          # FIX CODE-SEARCH-ALWAYS-ON (2026-07-31): Root-Cause-Befund war, dass
-          # die alte Schwelle (Skip sobald candidate_repos >= 300) die
-          # Code-Search PRAKTISCH BEI JEDEM LAUF verhinderte, weil die
-          # Topic-Suche allein schon tausende Kandidaten liefert. Dabei ist
-          # Code-Search laut Konstruktion (filename:-Queries matchen direkt
-          # IP_FILE_PATTERNS) der treffsicherste Suchpfad und hatte trotzdem
-          # ein eigenes, dadurch staendig leeres Eval-Budget (QUOTA_CODE).
-          #
-          # Fix: Schwelle entfernt, Code-Search laeuft jetzt IMMER, aber mit
-          # wochenweise rotierten Query-Chunks (analog zur Topic-Rotation
-          # oben) statt aller 135 Queries auf einmal - das haelt die Phase
-          # bei ca. 27 Queries * 7s ≈ 3,2 Minuten statt bis zu 15,75 Minuten
-          # bei vollem Durchlauf. Voller Query-Katalog wird alle 5 Wochen
-          # einmal komplett durchsucht.
-          #
-          # FIX CODE-SEARCH-RATELIMIT (unveraendert):
-          #   1. MAX_WAIT_SECONDS für Code-Search = 0 → sofortiger Skip bei 429,
-          #      kein langes Warten das den Timeout auffrisst
-          #   2. Circuit-Breaker auf 2 statt 5 reduziert – beim ersten Doppel-429
-          #      sofort abbrechen statt 5× 65s zu warten
-          #   3. Nur 1 Worker statt 2 – verhindert parallele 429-Bursts
-          import threading as _threading
-          _cs_skip_lock = _threading.Lock()
-          _cs_consecutive_skips = [0]
-          _cs_break_event = _threading.Event()
-
-          # FIX REACH-2026-07-31: Von 5 auf 3 Chunks verkuerzt (45 statt 27
-          # Queries pro Lauf, volle Abdeckung alle 3 statt 5 Wochen). Der
-          # Circuit-Breaker (siehe unten, jetzt 4 statt 2) faengt weiterhin
-          # ab, falls Rate-Limits frueh zuschlagen - im letzten Lauf brach
-          # die Phase nach nur 8 von 27 Queries wegen zweier 429 in Folge ab
-          # und kostete dadurch nur 57s statt der budgetierten ~3 Min.
-          # FIX REACH-40MIN (2026-08-02): Von 3 auf 2 Chunks verkuerzt (mehr
-          # Queries pro Lauf), voller Katalog jetzt alle 2 statt 3 Wochen.
-          _CODE_CHUNK_COUNT = 2
-          _code_chunk_idx = _iso_week % _CODE_CHUNK_COUNT
-          # Pro Lauf reservierte Botnet-/Scanner-/Format-Suchen, gleiches Request-Budget.
-          _code_chunk = prioritized_code_queries(SEARCH_CODE_QUERIES, _iso_week, _CODE_CHUNK_COUNT)
-          if HONEYPOT_MODE:
-              # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
-              _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
-
-          if _check_timeout("Code-Search-Start"):
-              print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
-          else:
-              print(f"\nCode-Search startet: Lauf #{_iso_week}, Chunk {_code_chunk_idx+1}/"
-                    f"{_CODE_CHUNK_COUNT} ({len(_code_chunk)} von {len(SEARCH_CODE_QUERIES)} Queries)")
-
-              # FIX CODE-SEARCH-WAIT (2026-12-05, Nutzerwunsch "mehr Feeds"):
-              # Befund aus allen Laeufen 01.-04.12.: Code-Search bekam schon
-              # bei der ERSTEN Query HTTP 429 (die Topic-/Recent-Suche direkt
-              # davor hat das Such-Kontingent verbraucht). Mit "sofortiger
-              # Skip" griff nach 4 Queries der Circuit-Breaker -> Code-Search
-              # lieferte seit Tagen 0 Kandidaten, obwohl sie der treffsicherste
-              # Suchweg ist (filename:-Queries finden direkt IP-Dateien).
-              # Jetzt: bei 403/429 Retry-After bzw. X-RateLimit-Reset lesen,
-              # EINMAL warten (max. 65 s, Standard 61 s) und erneut versuchen.
-              # Die ganze Phase hat ein eigenes Zeitbudget (_CS_PHASE_MAX),
-              # damit fuer die Bewertung danach genug Laufzeit bleibt.
-              _CS_PHASE_START = time.time()
-              _CS_PHASE_MAX = 12 * 60
-              _CS_MAX_WAIT = 65
-
-              def _cs_wait_seconds(e):
-                  _hdr = getattr(e, "headers", None)
-                  try:
-                      _ra = (_hdr.get("Retry-After", "") if _hdr else "") or ""
-                      if str(_ra).strip().isdigit():
-                          return min(_CS_MAX_WAIT, max(5, int(_ra) + 2))
-                  except Exception:
-                      pass
-                  try:
-                      _rs = (_hdr.get("X-RateLimit-Reset", "") if _hdr else "") or ""
-                      if str(_rs).strip().isdigit():
-                          _w = int(_rs) - int(time.time()) + 3
-                          if _w > 0:
-                              return min(_CS_MAX_WAIT, max(5, _w))
-                  except Exception:
-                      pass
-                  return 61
-
-              def _gh_code_search(path):
-                  url = f"https://api.github.com{path}"
-                  headers = {
-                      "Accept": "application/vnd.github+json",
-                      "X-GitHub-Api-Version": "2022-11-28",
-                  }
-                  if GH_TOKEN:
-                      headers["Authorization"] = f"Bearer {GH_TOKEN}"
-                  for _cs_try in range(2):
-                      try:
-                          with safe_urlopen(url, headers=headers, timeout=15) as r:
-                              return json.loads(r.read().decode("utf-8"))
-                      except urllib.error.HTTPError as e:
-                          if e.code == 422:
-                              print(f"  Code-Search HTTP 422 (Query ungueltig) – Skip")
-                              return None
-                          if e.code in (403, 429):
-                              _w = _cs_wait_seconds(e)
-                              _rest = _CS_PHASE_MAX - (time.time() - _CS_PHASE_START)
-                              if _cs_try == 0 and _w < _rest and not _check_timeout("Code-Search-Wait"):
-                                  print(f"  Code-Search HTTP {e.code} – warte {_w}s, dann neuer Versuch")
-                                  time.sleep(_w)
-                                  continue
-                              print(f"  Code-Search HTTP {e.code} – Skip (nach Warten bzw. Phasenbudget)")
-                              return None
-                          print(f"  Code-Search HTTP {e.code} für {path}")
-                          return None
-                      except Exception as ex:
-                          print(f"  Code-Search Fehler: {ex}")
-                          return None
+          def _gql_post(_query):
+              if not GH_TOKEN:
                   return None
+              _req = urllib.request.Request(
+                  _GQL_URL,
+                  data=json.dumps({"query": _query}).encode("utf-8"),
+                  method="POST",
+                  headers={"Authorization": f"Bearer {GH_TOKEN}",
+                           "Content-Type": "application/json",
+                           "Accept": "application/json",
+                           "User-Agent": "NETSHIELD-Auto-Feed-Discovery"})
+              try:
+                  with urllib.request.urlopen(_req, timeout=25) as _r:
+                      return json.loads(_r.read().decode("utf-8"))
+              except urllib.error.HTTPError as _e:
+                  print(f"  GraphQL HTTP {_e.code}")
+              except Exception as _ex:
+                  print(f"  GraphQL Fehler: {_ex}")
+              return None
 
-              def _search_code_one(query):
-                  if _cs_break_event.is_set():
-                      return None
-                  if _check_timeout("Code-Search-Query"):
-                      _cs_break_event.set()
-                      return None
-                  if time.time() - _CS_PHASE_START > _CS_PHASE_MAX:
-                      print(f"  Code-Search: Phasenbudget {_CS_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
-                      _cs_break_event.set()
-                      return None
-                  print(f"Suche Code: {query}...")
-                  encoded_query = urllib.parse.quote(query, safe=':+*')
-                  # FIX AUDIT-PERF-1 (2026-07-14): per_page von 30 auf den von
-                  # GitHub dokumentierten Maximalwert 100 angehoben
-                  # (docs.github.com/en/rest/search/search - "returns up to
-                  # 100 results per page"). Das Rate-Limit fuer Code-Search
-                  # ist laut GitHub-Doku 9 Requests/Minute PRO TOKEN
-                  # (authentifiziert; docs.github.com/en/rest/search/search,
-                  # Stand 2026-07-18) - der vorherige Kommentar nannte
-                  # faelschlich 10. Bei gleicher Anzahl Requests und gleichem
-                  # sleep liefert jeder Call bis zu 3,3x mehr Treffer, also
-                  # mehr Kandidaten in derselben Laufzeit.
-                  data = _gh_code_search(
-                      f"/search/code?q={encoded_query}&sort=indexed&order=desc&per_page=100"
-                  )
-                  if data is None:
-                      with _cs_skip_lock:
-                          _cs_consecutive_skips[0] += 1
-                          # FIX REACH-2026-07-31: Schwelle von 2 auf 4 erhoeht.
-                          # Der urspruengliche Wert 2 war fuer die ALTE Version
-                          # mit bis zu 65s Wartezeit pro 429 gedacht (5x65s =
-                          # >5 Min Kosten). Seit _gh_code_search bei 429/403/422
-                          # SOFORT ohne Warten skippt (siehe oben), kostet ein
-                          # Fehlschlag nur noch den Requestlauf selbst (~1-2s) -
-                          # 4 statt 2 Versuche kosten also kaum mehr Zeit, ueber-
-                          # stehen aber kurze/transiente Spitzen (wie im Log vom
-                          # 31.07. beobachtet: Abbruch nach nur 8 von 27 Queries).
-                          if _cs_consecutive_skips[0] >= 4:
-                              print(f"  CIRCUIT-BREAKER: 4 Code-Queries in Folge fehlgeschlagen "
-                                    f"– Code-Search abgebrochen, weiter mit vorhandenen Kandidaten")
-                              _cs_break_event.set()
-                  else:
-                      with _cs_skip_lock:
-                          _cs_consecutive_skips[0] = 0
-                      for item in data.get("items", []):
-                          repo = item.get("repository")
-                          add_repo_candidate(candidate_repos, repo, f"code:{query}")
-                          # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
-                          # damit nur echte Feed-Dateien Vorrang bekommen.
-                          _fn = (repo or {}).get("full_name") or ""
-                          if _fn and item.get("name"):
-                              _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
-                  # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
-                  # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
-                  # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
-                  # Bei ca. 27 Queries pro Wochen-Chunk (siehe _CODE_CHUNK_COUNT
-                  # oben) sind das ca. 3,2 Min pro Lauf statt bis zu 15,75 Min
-                  # bei allen 135 Queries auf einmal.
-                  time.sleep(7)
-                  return data
+          def _gql_node_to_repo(_n):
+              # GraphQL-Knoten -> dieselben Felder wie ein REST-Suchtreffer
+              if not isinstance(_n, dict) or not _n.get("nameWithOwner"):
+                  return None
+              if _n.get("isArchived"):
+                  return None
+              return {
+                  "full_name": _n["nameWithOwner"],
+                  "description": _n.get("description") or "",
+                  "stargazers_count": _n.get("stargazerCount") or 0,
+                  "forks_count": _n.get("forkCount") or 0,
+                  "pushed_at": _n.get("pushedAt") or "",
+                  "updated_at": _n.get("updatedAt") or "",
+                  "language": ((_n.get("primaryLanguage") or {}).get("name") or ""),
+                  "topics": [((_t or {}).get("topic") or {}).get("name", "")
+                             for _t in ((_n.get("repositoryTopics") or {}).get("nodes") or [])
+                             if (_t or {}).get("topic")],
+              }
 
-              # 1 Worker statt 2: verhindert parallele 429-Bursts
-              with ThreadPoolExecutor(max_workers=1) as _cs_ex:
-                  list(_cs_ex.map(_search_code_one, _code_chunk))
+          def _gql_run_batch(_batch):
+              _parts = [
+                  f"q{_i}: search(query: {json.dumps(_q)}, type: REPOSITORY, "
+                  f"first: {_GQL_FIRST}) {{ nodes {{ {_GQL_FIELDS} }} }}"
+                  for _i, (_q, _l, _rp) in enumerate(_batch)
+              ]
+              _res = _gql_post("query { " + " ".join(_parts) + " }") or {}
+              _data = _res.get("data") or {}
+              _ok, _failed = [], []
+              for _i, _job in enumerate(_batch):
+                  _blk = _data.get(f"q{_i}")
+                  if not isinstance(_blk, dict):
+                      _failed.append(_job)
+                      continue
+                  _repos = [r for r in (_gql_node_to_repo(n) for n in (_blk.get("nodes") or [])) if r]
+                  _ok.append((_job[1], _repos))
+              return _ok, _failed
+
+          _gql_t0 = time.time()
+
+          def _gql_over_budget():
+              return (time.time() - _gql_t0) > _GQL_PHASE_MAX or _check_timeout("Topic-Suche-GraphQL")
+
+          def _gql_work(_batch):
+              # Laeuft im Worker-Thread: nur Netz, KEINE Aenderung an candidate_repos.
+              if _gql_over_budget():
+                  return [], [], list(_batch)
+              _ok, _failed = _gql_run_batch(_batch)
+              _still = []
+              for _job in _failed:   # fehlgeschlagene Suchen einzeln wiederholen
+                  if _gql_over_budget():
+                      _still.append(_job)
+                      continue
+                  _ok2, _f2 = _gql_run_batch([_job])
+                  _ok += _ok2
+                  _still += _f2
+              return _ok, _still, []
+
+          _gql_all_jobs = _recent_jobs + _owner_jobs + _topic_jobs
+          _gql_batches = [_gql_all_jobs[i:i + _GQL_PER_REQ]
+                          for i in range(0, len(_gql_all_jobs), _GQL_PER_REQ)]
+          _gql_stats = {"topic": [0, 0], "recent": [0, 0], "trusted-owner": [0, 0]}  # [Treffer, neue Kandidaten]
+          _gql_failed, _gql_skipped, _gql_ok_n = [], [], 0
+          if _gql_batches:
+              print(f"\nGraphQL-Sammelsuche: {len(_recent_jobs)} Recent + {len(_owner_jobs)} "
+                    f"Trusted-Owner + {len(_topic_jobs)} Topic-Suchen in {len(_gql_batches)} "
+                    f"Anfragen ({_GQL_WORKERS} parallel, Budget {_GQL_PHASE_MAX // 60} Min)")
+              with ThreadPoolExecutor(max_workers=_GQL_WORKERS) as _gx:
+                  for _ok, _failed, _skipped in _gx.map(_gql_work, _gql_batches):
+                      _gql_failed += _failed
+                      _gql_skipped += _skipped
+                      for _label, _repos in _ok:
+                          _gql_ok_n += 1
+                          _kind = _label.split(":", 1)[0]
+                          for _repo in _repos:
+                              _before = len(candidate_repos)
+                              add_repo_candidate(candidate_repos, _repo, _label)
+                              if _kind in _gql_stats:
+                                  _gql_stats[_kind][0] += 1
+                                  if len(candidate_repos) > _before:
+                                      _gql_stats[_kind][1] += 1
+              # Notnagel: wenige endgueltig fehlgeschlagene Suchen per REST
+              _rest_ok = 0
+              for _q, _label, _rp in _gql_failed[:_GQL_REST_FALLBACK_MAX]:
+                  if (time.time() - _gql_t0) > _GQL_PHASE_MAX + 60 or _check_timeout("Topic-Suche-REST"):
+                      break
+                  _d = gh_api(_rp, retries=1)
+                  time.sleep(1)
+                  if not _d:
+                      continue
+                  _rest_ok += 1
+                  _kind = _label.split(":", 1)[0]
+                  for _repo in _d.get("items", []):
+                      _before = len(candidate_repos)
+                      add_repo_candidate(candidate_repos, _repo, _label)
+                      if _kind in _gql_stats:
+                          _gql_stats[_kind][0] += 1
+                          if len(candidate_repos) > _before:
+                              _gql_stats[_kind][1] += 1
+              print(f"GraphQL-Sammelsuche fertig in {time.time() - _gql_t0:.0f}s: "
+                    f"{_gql_ok_n} Suchen ok, {len(_gql_failed)} fehlgeschlagen "
+                    f"({_rest_ok} per REST nachgeholt), {len(_gql_skipped)} wegen Budget "
+                    f"uebersprungen")
+          _github_found = _gql_stats["topic"][0]
+          _recent_found = _gql_stats["recent"][0]
+          _owner_found = _gql_stats["trusted-owner"][1]
+          print(f"GitHub-Topic-Suche: {_github_found} Treffer, {_gql_stats['topic'][1]} neue Kandidaten")
+          print(f"Recent-Repos-Suche: {_recent_found} Treffer, {_gql_stats['recent'][1]} neue Kandidaten")
+          print(f"Trusted-Owner-Suche: {_owner_found} zusätzliche Kandidaten")
 
           print(f"\nNach GitHub-Suche: {len(candidate_repos)} Kandidaten gesamt")
 
@@ -3484,8 +3604,17 @@ jobs:
 
           # Nur Topics-Suche – GitLab-Code-Search ist ohne Auth sehr limitiert
           _gitlab_found = 0
+          # 25-MIN-UMBAU (2026-12-05): GitLab-Phase max. 2,5 Min (vorher bis 6 Min).
+          _GL_T0 = time.time()
+          _GL_PHASE_MAX = 150
+
+          def _gl_over_budget():
+              if time.time() - _GL_T0 > _GL_PHASE_MAX:
+                  return True
+              return False
+
           for _gl_term in _honeypot_filter(GITLAB_SEARCH_TERMS, HONEYPOT_EXTRA_TOPICS):
-              if _check_timeout("GitLab-Suche"):
+              if _check_timeout("GitLab-Suche") or _gl_over_budget():
                   break
               print(f"  Suche GitLab-Topic: {_gl_term}...")
               for _gl_page in (1, 2):
@@ -3514,7 +3643,7 @@ jobs:
               "phishing ip list",
           ]
           for _gl_kw in _honeypot_filter(GITLAB_KEYWORDS, HONEYPOT_EXTRA_GITLAB_KEYWORDS):
-              if _check_timeout("GitLab-Keyword"):
+              if _check_timeout("GitLab-Keyword") or _gl_over_budget():
                   break
               print(f"  Suche GitLab-Keyword: {_gl_kw}...")
               for _gl_page in (1, 2):
@@ -4126,8 +4255,15 @@ jobs:
           _registered_files = {(v.get("repo",""), v.get("file",""))
                                 for v in approved_feeds.values()}
 
+          # 25-MIN-UMBAU (2026-12-05): Extra-File-Scan max. 2 Min, Rest
+          # kommt mit der Rotation im naechsten Lauf dran.
+          _XF_T0 = time.time()
+          _XF_PHASE_MAX = 120
           for _repo, _rmeta in _repos_to_scan.items():
               if _check_timeout("Extra-File-Scan"):
+                  break
+              if time.time() - _XF_T0 > _XF_PHASE_MAX:
+                  print(f"  Extra-File-Scan: Phasenbudget {_XF_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
                   break
 
               _platform = _rmeta["platform"]
