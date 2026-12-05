@@ -71,6 +71,7 @@ OUT_FILE = "honigtopf2/honigtopf2_ips.txt"
 STATE_FILE = "honigtopf2/honigtopf2_state.tsv"
 REPORT_FILE = "honigtopf2/honigtopf2_report.md"
 MELD_FILE = "honigtopf2/honigtopf2_meldungen.tsv"
+NEU_FILE = "honigtopf2/honigtopf2_neu.txt"
 LAUF_FILE = "honigtopf2/honigtopf2_lauf.jsonl"
 
 SEARCH_TERMS = [
@@ -106,6 +107,40 @@ _LOCK = threading.Lock()
 _TL = threading.local()          # Wiederholungen/Fehler der laufenden Meldung
 EVENTS = []                      # besondere Ereignisse (HTTP-Fehler, Abbrueche)
 REC_STORE = {}                   # Meldungs-ID -> Datensatz (Dauer, Seiten, Fehler)
+AKTIV = {}                       # was gerade laeuft (fuer den Herzschlag)
+PHASE = {"name": "Start", "gesamt": 0, "fertig": 0}
+HERZ_SEKUNDEN = 15               # Livestand-Takt (Nutzerwunsch: "viel mehr Live-Log")
+
+
+class Herzschlag(threading.Thread):
+    """Schreibt alle HERZ_SEKUNDEN eine Statuszeile ins Log: Phase,
+    Fortschritt, Budget, Anfragen/Fehler und JEDE gerade laufende Abfrage mit
+    Seite und Dauer - damit man auch bei einer 5-Minuten-Meldung sieht, dass
+    (und woran) gearbeitet wird."""
+
+    def __init__(self):
+        super().__init__(daemon=True)
+        self._halt = threading.Event()
+
+    def run(self):
+        while not self._halt.wait(HERZ_SEKUNDEN):
+            jetzt = time.time()
+            with _LOCK:
+                laeuft = sorted(AKTIV.values(), key=lambda a: a["t0"])
+                fehler = STAT["http_429"] + STAT["timeout"] + STAT["netz"] + \
+                    sum(v for k, v in STAT.items() if k.startswith("http_5"))
+                zeile = (f"  ♥ {fmt_s(jetzt - T0)} | {PHASE['name']}"
+                         + (f" {PHASE['fertig']}/{PHASE['gesamt']}" if PHASE["gesamt"] else "")
+                         + f" | Budget {fmt_s(max(0, TIME_BUDGET - (jetzt - T0)))}"
+                         + f" | Anfragen {STAT['anfragen']}, Wdh {STAT['wiederholungen']}, Fehler {fehler}")
+            print(zeile, flush=True)
+            for a in laeuft:
+                d = jetzt - a["t0"]
+                print(f"      ↳ {a['text'] or 'startet'} – seit {fmt_s(d)}"
+                      + ("  ⚠ haengt?" if d >= 2 * SLOW_SECONDS else ""), flush=True)
+
+    def stop(self):
+        self._halt.set()
 
 # Quellname nie in Dateien/Logs schreiben (Nutzerwunsch: Tarnung). Die
 # Suchwoerter stehen absichtlich nur verschluesselt (ROT13) im Code.
@@ -115,6 +150,28 @@ _TARN_RE = re.compile(r"(?i)\b(" + codecs.decode(
 
 def tarn(text):
     return _TARN_RE.sub("Q", str(text or "")).replace("\t", " ").replace("\n", " ")[:90]
+
+
+try:
+    from zoneinfo import ZoneInfo
+    _DE = ZoneInfo("Europe/Berlin")
+except Exception:  # noqa: BLE001 - ohne Zeitzonen-Daten: feste MEZ
+    _DE = timezone(timedelta(hours=1), "MEZ")
+
+
+def de_zeit(dt=None):
+    """Deutsche Zeit fuer Anzeigen (Nutzerwunsch 05.12.2026): z. B.
+    "05.12.2026 18:08 Uhr (MEZ)" - Sommerzeit automatisch MESZ. Intern
+    (Startpunkt im Speicher) bleibt alles UTC."""
+    d = (dt or datetime.now(timezone.utc)).astimezone(_DE)
+    zone = "MESZ" if d.dst() and d.dst().total_seconds() else "MEZ"
+    return f"{d:%d.%m.%Y %H:%M} Uhr ({zone})"
+
+
+def _kopf_name(name):
+    """Einreicher-Name fuer Kommentarzeilen: getarnt und ohne Ziffer-Punkt-
+    Folgen (z. B. "user1.2.3"), die ein IP-Parser missverstehen koennte."""
+    return re.sub(r"\d+(\.\d+)+", "#", tarn(name)).replace(",", " ")[:30] or "?"
 
 
 def over_budget():
@@ -442,52 +499,77 @@ def main():
     now = datetime.now(timezone.utc)
 
     last, ips = load_state()
+    n_vorher = len(ips)
     autoren_vorher = set(v.get("von", "") for v in ips.values())
     lauf_log = load_lauf_log()
     vorlauf = lauf_log[-1] if lauf_log else None
     since = (last - timedelta(hours=OVERLAP_HOURS)) if last else (now - timedelta(days=FIRST_RUN_DAYS))
     min_created = now - timedelta(days=MAX_AGE_DAYS)
     live_min = now - timedelta(days=LIVE_MAX_AGE_DAYS)
-    print(f"Honigtopf 2: Meldungen geaendert seit {since:%Y-%m-%d %H:%M} UTC, "
-          f"Eintraege ab {min_created:%Y-%m-%d} (Live-Feeds ab {live_min:%Y-%m-%d})")
+    print(f"Honigtopf 2: Meldungen geaendert seit {de_zeit(since)}, "
+          f"Eintraege ab {min_created:%d.%m.%Y} (Live-Feeds ab {live_min:%d.%m.%Y})")
     if vorlauf:
         print(f"Vorlauf: {vorlauf.get('zeit', '?')} | Liste {vorlauf.get('liste', '?')} IPs | "
               f"{vorlauf.get('meldungen', '?')} Meldungen | {vorlauf.get('laufzeit', '?')}s | "
               f"Urteil {vorlauf.get('urteil', '?')}")
 
-    # 1) Meldungen ueber die Suche finden
-    print("::group::Suche je Begriff")
+    herz = Herzschlag()
+    herz.start()
+
+    # 1) Meldungen ueber die Suche finden - PARALLEL (05.12.: jede Suche
+    # dauert ~12 s, 15 Begriffe nacheinander = 3 min). Ausgewertet wird
+    # danach in fester Begriffs-Reihenfolge, damit das Ergebnis gleich bleibt.
+    PHASE["name"] = "Suche"
+    print(f"Suche: {len(SEARCH_TERMS)} Begriffe, {PARALLEL} gleichzeitig …", flush=True)
+
+    def such_begriff(term):
+        t_term = time.time()
+        with _LOCK:
+            AKTIV[f"suche:{term}"] = {"text": f"Suche \"{term}\"", "t0": t_term}
+        treffer = []
+        try:
+            for page in range(1, MAX_PAGES_PER_TERM + 1):
+                if over_budget():
+                    break
+                q = urllib.parse.quote(term)
+                data = api_get(f"{ZUGANG['suche']}?q={q}&sort=-modified&limit={MELD_PER_PAGE}&page={page}", key)
+                res = (data or {}).get("results") or []
+                older = False
+                for p in res:
+                    mod = parse_dt(p.get("modified"))
+                    if not mod or mod < since:
+                        older = True
+                        continue
+                    treffer.append((p, mod))
+                if older or len(res) < MELD_PER_PAGE or not (data or {}).get("next"):
+                    break
+        finally:
+            with _LOCK:
+                AKTIV.pop(f"suche:{term}", None)
+        sek = time.time() - t_term
+        print(f"  ✓ Suche {term:<16} {len(treffer):>4} geaendert, {sek:5.1f}s", flush=True)
+        return term, treffer, sek
+
     meldungen = {}
     such_stat = []
-    for term in SEARCH_TERMS:
-        if over_budget():
-            break
-        t_term = time.time()
+    with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+        such_ergebnis = list(ex.map(such_begriff, SEARCH_TERMS))
+    for term, treffer_liste, sek in such_ergebnis:
         treffer = neu_term = 0
-        for page in range(1, MAX_PAGES_PER_TERM + 1):
-            q = urllib.parse.quote(term)
-            data = api_get(f"{ZUGANG['suche']}?q={q}&sort=-modified&limit={MELD_PER_PAGE}&page={page}", key)
-            res = (data or {}).get("results") or []
-            older = False
-            for p in res:
-                mod = parse_dt(p.get("modified"))
-                if not mod or mod < since:
-                    older = True
-                    continue
-                author = (p.get("author_name") or "").strip()
-                if author.lower() in BLOCKED_AUTHORS:
-                    STAT["meldung_gesperrt"] += 1
-                    continue
-                treffer += 1
-                if p["id"] not in meldungen:
-                    neu_term += 1
-                meldungen.setdefault(p["id"], {"author": author, "name": p.get("name", ""),
-                                               "mod": mod, "begriff": term})
-            if older or len(res) < MELD_PER_PAGE or not (data or {}).get("next"):
-                break
-        such_stat.append({"begriff": term, "treffer": treffer, "neu": neu_term,
-                          "sek": round(time.time() - t_term, 1)})
-        print(f"  {term:<16} {treffer:>4} Treffer, {neu_term:>4} neu, {time.time() - t_term:5.1f}s")
+        for p, mod in treffer_liste:
+            author = (p.get("author_name") or "").strip()
+            if author.lower() in BLOCKED_AUTHORS:
+                STAT["meldung_gesperrt"] += 1
+                continue
+            treffer += 1
+            if p["id"] not in meldungen:
+                neu_term += 1
+            meldungen.setdefault(p["id"], {"author": author, "name": p.get("name", ""),
+                                           "mod": mod, "begriff": term})
+        such_stat.append({"begriff": term, "treffer": treffer, "neu": neu_term, "sek": round(sek, 1)})
+    print("::group::Suche je Begriff (Zusammenfassung)")
+    for s_ in such_stat:
+        print(f"  {s_['begriff']:<16} {s_['treffer']:>4} Treffer, {s_['neu']:>4} neu, {s_['sek']:5.1f}s")
     print("::endgroup::")
     t_suche = time.time() - T0
     print(f"Honigtopf 2: {len(meldungen)} geaenderte Meldungen gefunden "
@@ -501,6 +583,8 @@ def main():
     autor_ok = Counter()
     seen_today = set()
     meld_rec = {}
+    neu_set = set()               # IPs, die vor diesem Lauf nicht in der Liste waren
+    neu_autor = Counter()
 
     def fetch_meldung(pid):
         meta = meldungen[pid]
@@ -510,13 +594,22 @@ def main():
         _TL.rec = rec
         t = time.time()
         out = []
+        akt = {"text": "", "t0": t}
+        with _LOCK:
+            AKTIV[pid] = akt
         try:
             for page in range(1, MAX_EINTRAG_PAGES + 1):
                 if over_budget():
                     rec["fertig"] = False
                     break
+                gesamt = rec.get("gesamt")
+                akt["text"] = (f"{rec['von']} Seite {page}"
+                               + (f"/{min(MAX_EINTRAG_PAGES, -(-gesamt // 1000))}" if gesamt else "")
+                               + f", {len(out):,} Eintraege")
                 data = api_get(ZUGANG["liste"].replace("{id}", pid) + f"?limit=1000&page={page}", key)
                 res = (data or {}).get("results") or []
+                if page == 1 and isinstance((data or {}).get("count"), int):
+                    rec["gesamt"] = data["count"]
                 rec["seiten"] = page
                 out.extend(res)
                 if not (data or {}).get("next") or not res:
@@ -527,10 +620,16 @@ def main():
             rec["eintraege"] = len(out)
             with _LOCK:
                 REC_STORE[pid] = rec
-        if rec["sek"] >= SLOW_SECONDS:
-            print(f"  ⏳ langsam: {rec['von']} \"{rec['name'][:40]}\" {rec['seiten']} Seiten, "
-                  f"{rec['eintraege']} Eintraege, {fmt_s(rec['sek'])}"
-                  + (f", {rec['wdh']} Wiederholungen" if rec["wdh"] else ""), flush=True)
+                AKTIV.pop(pid, None)
+                PHASE["fertig"] += 1
+                nr = PHASE["fertig"]
+        langsam = rec["sek"] >= SLOW_SECONDS
+        print(f"  {'⏳' if langsam else '✓'} {nr}/{len(meldungen)} {rec['von']} \"{rec['name'][:45]}\" "
+              f"{rec['seiten']} S., {rec['eintraege']:,} Eintraege, "
+              f"{fmt_s(rec['sek']) if rec['sek'] >= 1 else str(rec['sek']) + 's'}"
+              + (" – LANGSAM" if langsam else "")
+              + (f", {rec['wdh']} Wdh" if rec["wdh"] else "")
+              + ("" if rec["fertig"] else " – ABGEBROCHEN (Budget)"), flush=True)
         return pid, out, rec["fertig"]
 
     # Aelteste zuerst, in Paketen zu je PARALLEL*4 Meldungen. Reicht das
@@ -542,6 +641,9 @@ def main():
     erledigt = 0
     chunk = PARALLEL * 4
     t_abruf = time.time()
+    PHASE.update({"name": "Abruf", "gesamt": len(order), "fertig": 0})
+    print(f"Abruf: {len(order)} Meldungen, aelteste zuerst, {PARALLEL} gleichzeitig "
+          f"(Herzschlag alle {HERZ_SEKUNDEN}s zeigt, was gerade laeuft)", flush=True)
     for i in range(0, len(order), chunk):
         if over_budget():
             STAT["budget_erreicht"] += 1
@@ -561,7 +663,6 @@ def main():
         for pid, res, _ok in results:
             meta = meldungen[pid]
             a = meta["author"]
-            rec = None
             for ind in res:
                 if ind.get("type") != "IPv4":
                     continue
@@ -599,6 +700,8 @@ def main():
                 autor_ok[a] += 1
                 if ip not in ips:
                     neu_heute += 1
+                    neu_set.add(ip)
+                    neu_autor[a] += 1
                 day = seen_dt.strftime("%Y-%m-%d")
                 old = ips.get(ip, {}).get("seen", "")
                 ips[ip] = {"seen": max(day, old), "von": a}
@@ -619,6 +722,9 @@ def main():
               f" | Anfragen {STAT['anfragen']}, Wdh {STAT['wiederholungen']}{warn}", flush=True)
         if STAT["budget_erreicht"]:
             break
+
+    herz.stop()
+    PHASE["name"] = "Auswertung"
 
     # 3) Alte IPs entfernen
     cut = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
@@ -642,15 +748,39 @@ def main():
         else:
             print(f"::warning ::Nur {len(final)} IPs - erste Liste wird trotzdem geschrieben")
 
-    stamp = now.strftime("%Y-%m-%d %H:%M UTC")
+    stamp = de_zeit()          # Zeitpunkt des Schreibens, deutsche Zeit
     vorgerueckt = False
     if not schutz:
-        write_text_atomic(OUT_FILE, "\n".join([
+        # FIX MEHR-INFO-IM-KOPF (05.12.2026, Nutzerwunsch): Der Kopf zeigt,
+        # was dieser Lauf gebracht hat. Zahlen bewusst OHNE Tausenderpunkt
+        # und Einreicher-Namen ohne Ziffer-Punkt-Folgen, damit kein Parser
+        # (Combined, Firewall-URL-Tabelle) eine Kommentarzeile als IP liest.
+        neu_final = sort_ips([ip for ip in neu_set if ip in ips])
+        diff = len(final) - n_vorher
+        neu_top = ", ".join(f"{_kopf_name(a)} {n}" for a, n in neu_autor.most_common(8)) or "keine"
+        budget_txt = (f"Zeitbudget erreicht ({len(order) - erledigt} Meldungen im naechsten Lauf)"
+                      if STAT["budget_erreicht"] else "alle Meldungen erledigt")
+        kopf = [
             "# NETSHIELD - Honigtopf 2",
             f"# Stand: {stamp} | {len(final)} IPs | Meldungen der letzten {KEEP_DAYS} Tage",
+            f"# Dieser Lauf: {len(meldungen)} geaenderte Meldungen | {len(seen_today)} IPs gemeldet | "
+            f"{len(neu_final)} NEU | {expired} abgelaufen",
+            f"# Liste: vorher {n_vorher} -> jetzt {len(final)} ({diff:+d})",
+            f"# Neue IPs nach Einreicher: {neu_top}",
+            f"# Neue IPs einzeln: honigtopf2/honigtopf2_neu.txt | Verlauf: honigtopf2/honigtopf2_report.md",
+            f"# Laufzeit {fmt_s(laufzeit)} | {budget_txt} | Anfragen {STAT['anfragen']}, "
+            f"HTTP-429 {STAT['http_429']}",
             "# Community-Honigtopf-/Scanner-/Brute-Force-/C2-Meldungen, Weissliste + FP-Set gefiltert",
             "",
-            *final,
+        ]
+        write_text_atomic(OUT_FILE, "\n".join(kopf + final) + "\n")
+        write_text_atomic(NEU_FILE, "\n".join([
+            "# NETSHIELD - Honigtopf 2 - NEUE IPs dieses Laufs",
+            f"# Stand: {stamp} | {len(neu_final)} neue IPs (vorher nicht in der Liste)",
+            f"# nach Einreicher: {neu_top}",
+            "# Nur zur Info - die vollstaendige Liste ist honigtopf2/honigtopf2_ips.txt",
+            "",
+            *neu_final,
         ]) + "\n")
 
         # Zeitbudget erreicht -> Startpunkt nur bis zur letzten komplett
@@ -658,7 +788,7 @@ def main():
         if STAT["budget_erreicht"]:
             next_from = max(since, done_until) if done_until else since
             vorgerueckt = next_from > since
-            print(f"::warning ::Zeitbudget erreicht - weiter ab {next_from:%Y-%m-%d %H:%M} UTC im naechsten Lauf")
+            print(f"::warning ::Zeitbudget erreicht - weiter ab {de_zeit(next_from)} im naechsten Lauf")
         else:
             next_from = now
             vorgerueckt = True
@@ -771,21 +901,22 @@ def main():
         try:
             with open(summ, "a", encoding="utf-8") as f:
                 f.write("\n".join(kurz) + "\n")
-        except Exception:
-            pass
+        except OSError as _err:
+            # Kurzbericht ist nur Komfort - der Lauf darf daran nie scheitern
+            print(f"Hinweis: Step Summary nicht schreibbar ({_err})")
 
 
 def _lauf_fehler(ex):
     """Absturz: wenigstens einen Protokolleintrag schreiben."""
     try:
         log = load_lauf_log()
-        log.append({"zeit": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        log.append({"zeit": de_zeit(),
                     "urteil": STUFE[2], "absturz": f"{type(ex).__name__}: {ex}",
                     "laufzeit": round(time.time() - T0), "anfragen": STAT["anfragen"],
                     "trace": traceback.format_exc()[-1500:], "ereignisse": EVENTS[:30]})
         write_text_atomic(LAUF_FILE, "\n".join(json.dumps(x, ensure_ascii=False) for x in log[-LAUF_KEEP:]) + "\n")
-    except Exception:
-        pass
+    except Exception as _err:  # noqa: BLE001 - Absturzprotokoll darf den echten Fehler nie verdecken
+        print(f"Hinweis: Absturzprotokoll nicht schreibbar ({type(_err).__name__}: {_err})")
 
 
 if __name__ == "__main__":
