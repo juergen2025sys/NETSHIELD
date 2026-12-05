@@ -3969,22 +3969,64 @@ jobs:
               except Exception:
                   return None
 
-          def _near_duplicate_in_repo(repo, ips, exclude_name=""):
+          # FIX FRISCHER-VERGLEICH (2026-12-05 abends, Lauf #290): decoyra
+          # aendert seine Listen laufend. Der REFRESH-Stand von decoyra.ipset
+          # (1.326 IPs) war beim Extra-File-Scan schon ueberholt; die neue
+          # nginx-deny.conf (1.062 IPs) war zu 100 % gleich der AKTUELLEN
+          # decoyra.ipset, aber nicht zu 98 % im alten Stand -> als neuer Feed
+          # aufgenommen. Jetzt: Findet der Vergleich mit dem REFRESH-Stand
+          # nichts, werden die Geschwister-Listen desselben Repos frisch
+          # geladen (einmal je Lauf und Feed) und erneut verglichen.
+          _FRESH_SIBLING_IPS = {}
+          _fresh_sibling_lock = _threading.Lock()
+
+          def _fresh_sibling_ips(_n):
+              with _fresh_sibling_lock:
+                  if _n in _FRESH_SIBLING_IPS:
+                      return _FRESH_SIBLING_IPS[_n]
+              _url = (approved_feeds.get(_n) or {}).get("url", "")
+              _s = set()
+              if _url:
+                  try:
+                      _txt = fetch_raw(_url, limit=MAX_FEED_DOWNLOAD_BYTES, timeout=25)
+                      if _txt:
+                          _s = set(extract_ips(_txt, _url))
+                  except Exception as _fe:
+                      print(f"    ℹ Frischer Vergleich {_n}: Download fehlgeschlagen ({_fe.__class__.__name__})")
+              with _fresh_sibling_lock:
+                  _FRESH_SIBLING_IPS[_n] = _s
+              return _s
+
+          def _near_duplicate_in_repo(repo, ips, exclude_name="", fresh=False):
               """Name eines Feeds DESSELBEN Repos, in dem diese IP-Liste schon
-              (fast) vollstaendig steckt - sonst ''."""
+              (fast) vollstaendig steckt - sonst ''. fresh=True: zusaetzlich
+              gegen die aktuell geladenen Geschwister-Listen pruefen."""
               _new = set(ips or ())
               if not _new:
                   return ""
+              _candidates = []
               for _n, _s in _REPO_FEED_IPS.get((repo or "").lower(), {}).items():
                   if _n == exclude_name or _n not in approved_feeds or not _s:
                       continue
                   _age = _feed_age(_n)
                   if _age is None or _age > NEAR_DUP_MAX_KEEP_AGE:
                       continue   # veraltete Liste ist kein gueltiges "Original"
+                  _candidates.append(_n)
                   _inter = len(_new & _s)
                   if (_inter / len(_new) >= NEAR_DUP_CONTAINMENT
                           or _inter / len(_new | _s) >= NEAR_DUP_JACCARD):
                       return _n
+              if fresh:
+                  for _n in _candidates:
+                      _s = _fresh_sibling_ips(_n)
+                      if not _s:
+                          continue
+                      _inter = len(_new & _s)
+                      if (_inter / len(_new) >= NEAR_DUP_CONTAINMENT
+                              or _inter / len(_new | _s) >= NEAR_DUP_JACCARD):
+                          print(f"    ℹ Frischer Vergleich: steckt zu {_inter / len(_new):.0%} "
+                                f"in der aktuellen Fassung von {_n}")
+                          return _n
               return ""
 
           # Aufraeumen bereits registrierter Format-Duplikate je Repo.
@@ -4528,7 +4570,7 @@ jobs:
                       continue
                   # FIX FORMAT-DUPLIKATE: fast gleiche Liste (anderes Format,
                   # kleineres Zeitfenster) aus demselben Repo nicht aufnehmen.
-                  _nf_near = _near_duplicate_in_repo(_repo, _nf_ips)
+                  _nf_near = _near_duplicate_in_repo(_repo, _nf_ips, fresh=True)
                   if _nf_near:
                       print(f"    ⏭ {_nf['path']}: steckt schon in {_nf_near} "
                             f"(gleiche Liste in anderem Format/Zeitfenster) – uebersprungen")
@@ -5058,7 +5100,10 @@ jobs:
           # 2026-12-05 abends: 0,8 -> 0,5 s. Lauf #289: 751 Repos in 4,3 Min
           # = 0,34 s je Repo; 0,5 s laesst knapp 50 % Puffer. Bei 0,8 s war
           # der Zeit-Cap (~740) die eigentliche Grenze, nicht die 800 Plaetze.
-          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.5
+          # 2026-12-05 spaet: 0,5 -> 0,4 s. Lauf #290: 1.266 Repos in ~7,7 Min
+          # = 0,37 s je Repo, Lauf nach 16,7 von 21 Min fertig (4 Min ungenutzt).
+          # Der 90-s-Puffer unten bleibt als Sicherheit.
+          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.4
           # GraphQL-Dateibaum ist im Test 2-5x langsamer als REST (0,5-10 s
           # statt 0,4-1,9 s) -> Kandidaten jenseits des REST-Kontingents
           # werden mit 1,0 s gerechnet.
@@ -6108,7 +6153,7 @@ jobs:
                       return False
                   # FIX FORMAT-DUPLIKATE: gleiche Liste in anderem Format oder
                   # kleinerem Zeitfenster aus demselben Repo nicht doppelt laden.
-                  _near = _near_duplicate_in_repo(full_name, f_ips, exclude_name=_fname)
+                  _near = _near_duplicate_in_repo(full_name, f_ips, exclude_name=_fname, fresh=True)
                   if _near:
                       print(f"  ⏭ {_fname}: steckt schon in {_near} "
                             f"({f_path} = gleiche Liste in anderem Format/Zeitfenster) – uebersprungen")
