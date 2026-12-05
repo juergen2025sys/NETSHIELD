@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - C2-IPv4 aus malware/ + malicious/ (ohne Sinkholes)
 # Quelle: https://github.com/stamparm/trails
-# Aktualisiert: 2026-12-05 19:38 CET
-# Eintraege: 206083
+# Aktualisiert: 2026-12-05 20:31 CET
+# Eintraege: 206085
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 1.1.141.234
@@ -90734,6 +90734,7 @@
 188.191.106.233
 188.191.106.34
 188.191.106.71
+188.191.144.211
 188.191.96.216
 188.199.231.96
 188.2.200.58
@@ -127961,6 +127962,7 @@
 31.59.184.185
 31.59.185.129
 31.59.186.9
+31.59.220.100
 31.59.220.14
 31.59.39.249
 31.59.39.40
