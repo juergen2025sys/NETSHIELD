@@ -4170,11 +4170,73 @@ jobs:
                           _best = (_n, _cont, _only_ab / _rare)
               return _best
 
+          # FIX EIGENE-IPS (2026-12-05, Nutzerwunsch "keine doppelten Feeds"):
+          # Der Klon-Test oben erkennt nur 1:1-Spiegel EINER Quelle. Sammel-
+          # Kopien (aus mehreren Listen zusammengemischt, z.B. aozora_kenzu
+          # 182k / configserverapps am 05.12.: 0 eigene IPs) rutschten durch.
+          # Neue Regel: Feeds ab OWN_MIN_IPS IPs, von denen weniger als
+          # OWN_MIN_SHARE in KEINER Quelle eines anderen Betreibers stehen,
+          # bringen nichts Neues -> ablehnen (neu) bzw. entfernen (Refresh).
+          # Ausnahmen: Honigtopf-/Sensor-Feeds (_HONEY_PROTECT_RE) und
+          # Proxy-/Bot-Detector-Feeds (eigene Zielliste, nicht im Combined).
+          OWN_MIN_IPS   = 1000
+          OWN_MIN_SHARE = 0.02
+          _CLONE_LAST = {"reason": ""}
+
+          def _own_exempt(name="", repo="", file_path="", url=""):
+              if _HONEY_PROTECT_RE.search(f"{name} {repo} {file_path} {url}"):
+                  return "Honigtopf/Sensor"
+              if is_bot_detector_feed_name(name or "", file_path or ""):
+                  return "Proxy/Bot-Detector"
+              return ""
+
+          def _own_ip_count(repo, url, ips):
+              """(eigene IPs, fertig gezaehlt?) - eigene = in keiner Quelle
+              eines ANDEREN Betreibers. Bricht ab, sobald die 2-%-Schwelle
+              erreicht ist (dann ist der Feed sicher keine Kopie)."""
+              _a = set(ips or ())
+              if not _a:
+                  return 0, True
+              _base = _clone_base()
+              _oa = _clone_owner(repo, url)
+              _others = sorted((_s for _o, _s in _base["owner_sets"].items() if _o != _oa),
+                               key=len, reverse=True)
+              if not _others:
+                  return len(_a), True        # keine Vergleichsbasis -> nie ablehnen
+              _own = 0
+              _n = len(_a)
+              for _ip in _a:
+                  if not any(_ip in _s for _s in _others):
+                      _own += 1
+                      if _own / _n >= OWN_MIN_SHARE:
+                          return _own, False
+              return _own, True
+
+          def _own_ips_too_few(name, repo, url, file_path, ips, log=print, verb="nicht aufgenommen"):
+              """True = Sammel-Kopie ohne nennenswerte eigene IPs."""
+              _n = len(ips or ())
+              if _n < OWN_MIN_IPS:
+                  return False
+              _own, _done = _own_ip_count(repo, url, ips)
+              if not _done or _own / _n >= OWN_MIN_SHARE:
+                  return False
+              _ex = _own_exempt(name, repo, file_path, url)
+              if _ex:
+                  log(f"  🍯 {name}: nur {_own:,} eigene IPs ({_own / _n:.1%} von {_n:,}) – "
+                      f"{_ex}, bleibt trotzdem")
+                  return False
+              log(f"  ⏭ {name}: nur {_own:,} eigene IPs ({_own / _n:.1%} von {_n:,}, "
+                  f"min. {OWN_MIN_SHARE:.0%}) – Rest steht schon in anderen Quellen, {verb}")
+              _CLONE_LAST["reason"] = (f"Sammel-Kopie: nur {_own / _n:.1%} eigene IPs "
+                                       f"(min. {OWN_MIN_SHARE:.0%})")
+              return True
+
           def _clone_reject(name, repo, url, file_path, ips, log=print):
               """True = als Kopie ablehnen (Honigtoepfe nie)."""
+              _CLONE_LAST["reason"] = "Kopie einer vorhandenen Quelle (Klon-Test)"
               _hit = _cross_source_clone(name, repo, url, ips)
               if not _hit:
-                  return False
+                  return _own_ips_too_few(name, repo, url, file_path, ips, log=log)
               _b, _cont, _ratio = _hit
               if _HONEY_PROTECT_RE.search(f"{name} {repo} {file_path} {url}"):
                   log(f"  🍯 {name}: sieht wie Kopie von {_b} aus ({_cont:.1%} enthalten, "
@@ -4200,7 +4262,41 @@ jobs:
               _CLONE_BASE["source_owner"][name] = _o
               _CLONE_BASE["owner_sets"].setdefault(_o, set()).update(_s)
 
-          existing_repo_set = {v.get("repo") for v in approved_feeds.values() if v.get("repo")}
+          # FIX EIGENE-IPS beim REFRESH: bestehende Auto-Feeds mit derselben
+          # Regel pruefen. Groesste zuerst; ein entfernter Feed fliegt sofort
+          # aus der Vergleichsbasis, damit zwei Sammel-Kopien sich nicht
+          # gegenseitig rauswerfen (die kleinere bekommt dann ihre IPs zurueck).
+          # Repo ohne verbleibenden Feed -> 90 Tage abgelehnt (keine
+          # Wiederentdeckung derselben Kopie).
+          removed_copies = []
+          _own_check = sorted(
+              ((_n, _s) for _grp in _REPO_FEED_IPS.values() for _n, _s in _grp.items()
+               if _n in approved_feeds and len(_s) >= OWN_MIN_IPS),
+              key=lambda _x: len(_x[1]), reverse=True)
+          if _own_check:
+              print(f"\nEIGENE-IPS-PRUEFUNG: {len(_own_check)} bestehende Feeds ab {OWN_MIN_IPS:,} IPs")
+          for _n, _s in _own_check:
+              _f = approved_feeds.get(_n) or {}
+              _rp, _u = _f.get("repo", ""), _f.get("url", "")
+              if not _own_ips_too_few(_n, _rp, _u, _f.get("file", ""), _s, verb="entfernt"):
+                  continue
+              del approved_feeds[_n]
+              removed_copies.append(_n)
+              _REPO_FEED_IPS.get((_rp or "").lower(), {}).pop(_n, None)
+              if _n in _CLONE_BASE["source_sets"]:
+                  _o = _CLONE_BASE["source_owner"].pop(_n)
+                  _CLONE_BASE["source_sets"].pop(_n, None)
+                  _CLONE_BASE["owner_sets"][_o] = set().union(
+                      *(_ss for _sn, _ss in _CLONE_BASE["source_sets"].items()
+                        if _CLONE_BASE["source_owner"].get(_sn) == _o))
+              if _rp and not any(_v.get("repo") == _rp for _v in approved_feeds.values()):
+                  _rk = f"gitlab:{_rp}" if _f.get("platform") == "gitlab" else _rp
+                  rejected_repos.add(_rk)
+                  rejected_meta[_rk] = {"reason": _CLONE_LAST["reason"], "rejected_at": now_day}
+          if removed_copies:
+              print(f"Als Sammel-Kopie entfernt: {len(removed_copies)} Feeds: {', '.join(removed_copies)}")
+
+          existing_repo_set ={v.get("repo") for v in approved_feeds.values() if v.get("repo")}
 
           # ── Schritt 5a.5: Extra-Dateien in bestehenden Repos entdecken ──────
           # Problem: approved_feeds enthält pro Repo nur die erste/größte Datei.
@@ -4557,13 +4653,19 @@ jobs:
           # Awesome-Plaetze, 0 Treffer, meist ohne Listen-Hinweis - waehrend
           # 627 Topic-Repos MIT Hinweis keinen Platz bekamen. 80 Plaetze
           # wandern von Awesome in den Fresh-Pool (Summe bleibt 500).
-          EVAL_BUDGET   = 500   # 80+160+40+40+40+140
+          # FIX 800-PRUEFPLAETZE (2026-12-05, Nutzerwunsch, Lauf #285): Seit der
+          # GraphQL-Sammelsuche (25-Min-Umbau) war der Lauf nach 14 Min fertig,
+          # aber 3.680 Repos bekamen keinen Pruefplatz. Die Bewertung brauchte
+          # real 0,5 s je Repo (393 in 3,2 Min). Deshalb 500 -> 800 Plaetze,
+          # vor allem Reputation und Fresh (dort landen die Topic-Treffer).
+          # Der Dynamic-Cap kappt weiterhin bei Zeitmangel.
+          EVAL_BUDGET   = 800   # 80+280+40+40+40+320
           QUOTA_CODE    = 80
-          QUOTA_REP     = 160
+          QUOTA_REP     = 280
           QUOTA_GRAPH   = 40
           QUOTA_AWESOME = 40
           QUOTA_GITLAB  = 40
-          QUOTA_FRESH   = 140
+          QUOTA_FRESH   = 320
           # FIX THEMEN-QUOTEN (2026-12-01, Lauf 46697935777): Im Honigtopf-/HQ-
           # Modus fallen Graph und Awesome weg (80 Plaetze leer), der Lauf
           # brauchte nur 15 von 40 Min, aber 821 passende Repos bekamen keinen
@@ -4933,7 +5035,9 @@ jobs:
           # angehaengt wurden (Code > Rep > Awesome > GitLab > Fresh) - eine
           # Kappung am Ende trifft zuerst die niedrigst priorisierten
           # Fresh-Kandidaten, nicht die wertvollen Code-/Rep-Pool-Treffer.
-          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 1.5
+          # 2026-12-05: 1,5 -> 0,8 s. Gemessen in Lauf #285: 393 Repos in
+          # 3,2 Min = 0,49 s je Repo; 0,8 s laesst gut 60 % Puffer.
+          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.8
           _EVAL_PHASE_SAFETY_BUFFER_SECONDS = 90
           _elapsed_before_eval = time.time() - _JOB_START
           _remaining_before_cutoff = _MAX_RUNTIME_SECONDS - _elapsed_before_eval
@@ -5857,7 +5961,7 @@ jobs:
                       _clone_rejected_repos.add(reject_key)
                       evaluation_log.append({"repo": full_name, "result": "REJECTED",
                                              "feed_name": _fname, "platform": _platform_res,
-                                             "reason": "Kopie einer vorhandenen Quelle (Klon-Test)"})
+                                             "reason": _CLONE_LAST["reason"]})
                       return False
                   _is_new = _fname not in existing_feeds
                   _metrics = metrics or {}
