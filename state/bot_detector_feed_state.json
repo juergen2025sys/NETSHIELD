@@ -27,6 +27,10 @@
   "fp": "25315e4a269286f38b6e8a9bd53bf3aa6cbf42de",
   "since": "2026-12-05"
  },
+ "dxc_0_malicious_robots": {
+  "fp": "74175b03760a892a812ed9b1012b069b08f585b4",
+  "since": "2026-12-05"
+ },
  "gitrecon1455_fresh_proxy_list": {
   "fp": "6082976df338fda88810d02a06f55175e4bda553",
   "since": "2026-12-05"
@@ -76,11 +80,11 @@
   "since": "2026-12-05"
  },
  "mrmarble_proxy_list": {
-  "fp": "56961435c21c6717d6e299c48075fa1a4f398e52",
+  "fp": "bd576d0ec883d40cf5ccaece28602385f9f51094",
   "since": "2026-12-05"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "8edca44f16a5245a4f6933e3e06182aa7e28caa9",
+  "fp": "492507bdfa7e373d81192a66caed68cf7c28b8d2",
   "since": "2026-12-05"
  },
  "noctiro_getproxy": {
@@ -99,6 +103,10 @@
   "fp": "b1e4af0dd0825ef45b0a6260ae1a985416ae2cbf",
   "since": "2026-12-04"
  },
+ "solproxy_sol_free_proxy_list": {
+  "fp": "b267c5a0084610c5ed9eeec9d7dac569713650f1",
+  "since": "2026-12-05"
+ },
  "td_commits_botnets": {
   "fp": "a6f49375d5f4085d759aeb16c581d6d2d1104a62",
   "since": "2026-11-30"
@@ -112,23 +120,27 @@
   "since": "2026-12-05"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "ab97e30654e962dd83c2089127ff2a3d51096871",
+  "fp": "26452dc47a53811f09678526ac8c931a1b73f3a6",
   "since": "2026-12-05"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "f1491f64c318506aa5e17af30c4cc1ade3208225",
+  "fp": "bc9ee81eef19ceceb51387eba51e618755d4a124",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "4f4799c1428629074a674c2c690acd171af7c400",
+  "fp": "6a4f44c9a32076ca37d9e8d1cb64695f87099608",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "707613a2a7028da2ea4540a275b52e8b093b5a18",
+  "fp": "da9865e0dd87216e32309e36cc0a5a7a929dd0e3",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "db1fd8296b00144d84152676d449299e4000efe5",
+  "fp": "0c6b596f46fbdf40289c4b465f1a3891819c6bd4",
+  "since": "2026-12-05"
+ },
+ "xploits3c_vortex": {
+  "fp": "f6626b048a355c744edf0c852a5a293327a19e0e",
   "since": "2026-12-05"
  }
 }
