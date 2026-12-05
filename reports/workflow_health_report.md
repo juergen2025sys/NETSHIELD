@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-05 17:20 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-05 22:16 CET (Europe/Berlin)
 
 **Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `02f1c1a1e664b37eab6eafa74d56263e5fdff58c`
+✅ Commit: `e196bb4d86e0a2d2b2abd76f5b402b361dd4eb51`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -53,7 +53,7 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `history_fresh_start.yml` | ✅ OK | 0 | 0 | `20 5 1 * *`, `20 10 1 * *`, `20 16 1 * *`, `20 5 2 * *`, `20 5 3 * *` |
 | `honeypot_monitor.yml` | ✅ OK | 0 | 0 | `0 5,11,17,23 * * *` |
 | `honigtopf.yml` | ✅ OK | 0 | 0 | `17 */2 * * *` |
-| `honigtopf2.yml` | ✅ OK | 0 | 0 | `23 5,17 * * *` |
+| `honigtopf2.yml` | ✅ OK | 0 | 0 | `23 * * * *` |
 | `ip_ablauf.yml` | ✅ OK | 0 | 0 | `30 6 * * 1`, `55 */3 * * *` |
 | `ledger_diagnose.yml` | ✅ OK | 0 | 0 | – |
 | `netshield_report_generator.yml` | ✅ OK | 0 | 0 | `30 * * * *`, `45 * * * *`, `55 * * * *` |
@@ -75,4 +75,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-05 17:20 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-05 22:16 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
