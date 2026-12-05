@@ -10,7 +10,7 @@ name: Honigtopf 2
 # Diagnose (05.12.2026 abends): Livestand im Log, Experten-Urteil (Router
 # wie bei Mixture-of-Experts), Kurzbericht in der Step Summary,
 # honigtopf2_meldungen.tsv (jede Meldung des letzten Laufs) und
-# honigtopf2_lauf.log (eine JSON-Zeile je Lauf, letzte 60).
+# honigtopf2_lauf.jsonl (eine JSON-Zeile je Lauf, letzte 60).
 # Benoetigt die Secrets HONIGTOPF2_API_KEY und HONIGTOPF2_ZUGANG (Adresse,
 # Header und Pfade der Quelle - stehen bewusst nicht im Code).
 #
@@ -98,8 +98,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           for f in honigtopf2/honigtopf2_ips.txt honigtopf2/honigtopf2_state.tsv honigtopf2/honigtopf2_report.md \
-                   honigtopf2/honigtopf2_meldungen.tsv honigtopf2/honigtopf2_lauf.log; do
-            [ -f "$f" ] && git add -- "$f"
+                   honigtopf2/honigtopf2_meldungen.tsv honigtopf2/honigtopf2_lauf.jsonl; do
+            # Eine einzelne Datei (z. B. durch .gitignore gesperrt) darf den
+            # Commit der IP-Liste nie mehr verhindern (Fehler 05.12.2026:
+            # *.log stand in .gitignore -> Lauf-Protokoll heisst jetzt .jsonl).
+            if [ -f "$f" ]; then
+              git add -- "$f" || echo "::warning ::$f konnte nicht hinzugefuegt werden - uebersprungen"
+            fi
           done
           if git diff --staged --quiet; then
             echo "Keine Aenderungen"
