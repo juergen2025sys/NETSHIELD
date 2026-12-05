@@ -22,7 +22,7 @@ NEU 2026-12-05 abends (Nutzerwunsch "mehr Infos, was beim Lauf los ist"):
     Meldungen sofort melden (> SLOW_SECONDS).
   - Lauf-Protokoll: honigtopf2/honigtopf2_meldungen.tsv (jede Meldung des
     letzten Laufs mit Dauer, Seiten, Wiederholungen, Ergebnis) und
-    honigtopf2/honigtopf2_lauf.log (eine JSON-Zeile je Lauf, letzte 60).
+    honigtopf2/honigtopf2_lauf.jsonl (eine JSON-Zeile je Lauf, letzte 60).
   - Experten nach dem Mixture-of-Experts-Prinzip: Ein Router bewertet die
     Signale des Laufs und aktiviert nur die Experten, die etwas zu sagen
     haben (Tempo, Verbindung, Qualitaet, Neuheit, Alter, Menge). Jeder
@@ -71,7 +71,7 @@ OUT_FILE = "honigtopf2/honigtopf2_ips.txt"
 STATE_FILE = "honigtopf2/honigtopf2_state.tsv"
 REPORT_FILE = "honigtopf2/honigtopf2_report.md"
 MELD_FILE = "honigtopf2/honigtopf2_meldungen.tsv"
-LAUF_FILE = "honigtopf2/honigtopf2_lauf.log"
+LAUF_FILE = "honigtopf2/honigtopf2_lauf.jsonl"
 
 SEARCH_TERMS = [
     "honeypot", "cowrie", "t-pot", "dionaea", "ssh brute force", "brute force",
