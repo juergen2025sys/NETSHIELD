@@ -3704,8 +3704,31 @@ jobs:
                   return f"https://gitlab.com/{_repo}/-/raw/{_branch}/{_path}"
               return f"https://raw.githubusercontent.com/{_repo}/HEAD/{_path}"
 
+          # FIX CACHE-TAGESGENAU (2026-12-05 spaet, Lauf #291): Das Commit-
+          # Datum wurde auf den TAG gekuerzt ([:10]) und war zugleich der
+          # Schluessel des SQLite-Caches. Alle Commits eines Tages hatten
+          # damit dieselbe "Version" -> der Refresh lieferte den ERSTEN Stand
+          # des Tages, bis Mitternacht. Fall decoyra.ipset: 3 Commits am
+          # 05.12., Cache blieb bei 1.326 IPs, echte Datei 1.062 -> die
+          # neue nginx-deny.conf sah wie eine eigene Liste aus. Betrifft jeden
+          # Feed, der mehrmals am Tag committet (Honigtoepfe stuendlich).
+          # Jetzt: volle Uhrzeit als Version; das Dateialter in Tagen wird
+          # wie bisher ab Tagesbeginn gerechnet.
+          def _parse_commit_ts(_date_str):
+              _s = (_date_str or "").strip()
+              if not _s:
+                  return None
+              try:
+                  _dt = datetime.fromisoformat(_s.replace("Z", "+00:00"))
+                  return _dt.astimezone(timezone.utc)
+              except Exception:
+                  try:
+                      return datetime.strptime(_s[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                  except Exception:
+                      return None
+
           def _get_commit_date_for_feed(feed):
-              """Letztes Commit-Datum der IP-Datei ermitteln (GitHub oder GitLab)."""
+              """Letzter Commit-Zeitpunkt der IP-Datei (GitHub oder GitLab), sekundengenau."""
               # README-Commits sind keine Feed-Version: externe Feeds immer frisch laden.
               if feed.get("detected_by") == "external_url":
                   return None
@@ -3723,23 +3746,15 @@ jobs:
                       f"?path={urllib.parse.quote(_path)}&per_page=1"
                   )
                   if _commits and isinstance(_commits, list) and _commits:
-                      _date_str = _commits[0].get("committed_date", "")
-                      try:
-                          return datetime.strptime(_date_str[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                      except Exception:
-                          return None
+                      return _parse_commit_ts(_commits[0].get("committed_date", ""))
               else:
                   _commits = gh_api(
                       f"/repos/{_repo}/commits"
                       f"?path={urllib.parse.quote(_path)}&per_page=1"
                   )
                   if _commits and isinstance(_commits, list) and _commits:
-                      _date_str = (_commits[0].get("commit", {})
-                                   .get("committer", {}).get("date", ""))
-                      try:
-                          return datetime.strptime(_date_str[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
-                      except Exception:
-                          return None
+                      return _parse_commit_ts(_commits[0].get("commit", {})
+                                              .get("committer", {}).get("date", ""))
               return None
 
           # REFRESH muss denselben vollstaendigen Download wie die Erstpruefung
@@ -3767,7 +3782,9 @@ jobs:
               _file_dt = _get_commit_date_for_feed(_feed)
               _file_version = ""
               if _file_dt is not None:
-                  result["file_days"] = (now - _file_dt).days
+                  # Alter wie bisher ab Tagesbeginn, Cache-Version sekundengenau
+                  _file_day = _file_dt.replace(hour=0, minute=0, second=0, microsecond=0)
+                  result["file_days"] = (now - _file_day).days
                   _file_version = _file_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
                   _cached_ips = _sqlite_get_feed_ips(_url, _file_version)
                   if _cached_ips is not None:
