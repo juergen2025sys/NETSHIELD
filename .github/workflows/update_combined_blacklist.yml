@@ -1455,6 +1455,12 @@ jobs:
               # stamparm/maltrail C2-IPs (von NETSHIELD selbst nach dns/ erzeugt).
               # Test: 206.079 IPs, 157.420 neu, 0 Google/Quad9/DNS-Anbieter.
               "stamparm_c2_ips":            ("https://raw.githubusercontent.com/juergen2025sys/NETSHIELD/main/dns/stamparm_c2_ips.txt", False),
+              # 2026-12-05 (Nutzerwunsch): Honigtopf 2, von NETSHIELD selbst
+              # erzeugt (honigtopf2.yml): Community-Honigtopf-/Scanner-/Brute-
+              # Force-/C2-Meldungen der letzten 7 Tage, kotivahdit ausgenommen
+              # (eigene Quelle). Test: 50.417 IPs, 4.060 neu, 3 Weisslisten-
+              # Treffer. Non-HQ.
+              "honigtopf_2":                ("https://raw.githubusercontent.com/juergen2025sys/NETSHIELD/main/honigtopf2/honigtopf2_ips.txt", False),
               # "honeypot_blocklist" entfernt: yuexuana521/honeypot-blocklist Repo gelöscht
               # ENTFERNT (2026-08-05): nixbear_malicious - 52 Tage unveraendert lt. Stale-Feed-Report.
               "ufukart_blacklist":          ("https://raw.githubusercontent.com/ufukart/Blacklist/main/blacklist.txt", False),

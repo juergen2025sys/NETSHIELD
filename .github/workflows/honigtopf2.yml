@@ -1,0 +1,107 @@
+name: Honigtopf 2
+
+# NEU 2026-12-05 (Nutzerwunsch): Angreifer-IPs aus Community-Honigtopf-
+# Meldungen. Statt Abos (lieferten zu wenig) werden die Meldungen ueber die
+# Suche nach Honigtopf-/Scanner-/Brute-Force-/C2-Begriffen gefunden - neue
+# Einreicher kommen automatisch dazu. Sammelspeicher
+# honigtopf2/honigtopf2_state.tsv, IPs bleiben 7 Tage nach der letzten Meldung.
+# Ergebnis: honigtopf2/honigtopf2_ips.txt (Combined-Quelle "honigtopf_2"),
+# Bericht honigtopf2/honigtopf2_report.md - alles im Ordner honigtopf2/.
+# Benoetigt die Secrets HONIGTOPF2_API_KEY und HONIGTOPF2_ZUGANG (Adresse,
+# Header und Pfade der Quelle - stehen bewusst nicht im Code).
+#
+# Hauptausloeser ist der NETSHIELD Report Generator (stuendlich, Step
+# "Trigger Honigtopf 2" mit von_report=true). Der Gate unten laesst dann nur
+# durch, wenn der letzte Erfolg >= 170 min her ist -> etwa alle 3 Stunden.
+# Der Cron ist nur Fallback.
+on:
+  schedule:
+    - cron: '23 5,17 * * *'
+  workflow_dispatch:
+    inputs:
+      von_report:
+        description: "Vom Report Generator angestossen: nur laufen, wenn der letzte Erfolg >= 170 min her ist."
+        type: boolean
+        default: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+  actions: read
+  issues: none
+  packages: none
+  pull-requests: none
+  security-events: none
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  honigtopf2:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Skip if Honigtopf 2 ran recently
+        id: recent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VON_REPORT: ${{ github.event.inputs.von_report }}
+        run: |
+          if [ "${VON_REPORT}" = "true" ]; then
+            FENSTER_MIN=170
+          else
+            FENSTER_MIN=12
+          fi
+          cutoff=$(date -u -d "${FENSTER_MIN} min ago" +%s)
+          recent=$(gh run list \
+            --repo "${{ github.repository }}" \
+            --workflow=honigtopf2.yml \
+            --status=success \
+            --limit=15 \
+            --json databaseId,startedAt \
+            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select((.startedAt|fromdateiso8601) > $cutoff)] | length" 2>/dev/null || echo 0)
+          if [ "$recent" -gt 0 ]; then
+            echo "Honigtopf 2 lief in den letzten ${FENSTER_MIN}min schon - skip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Kein Honigtopf-2-Lauf in den letzten ${FENSTER_MIN}min - fuehre aus"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Repository
+        if: steps.recent.outputs.skip != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Meldungen suchen und IPs sammeln
+        if: steps.recent.outputs.skip != 'true'
+        env:
+          HONIGTOPF2_API_KEY: ${{ secrets.HONIGTOPF2_API_KEY }}
+          HONIGTOPF2_ZUGANG: ${{ secrets.HONIGTOPF2_ZUGANG }}
+        run: python3 -u honigtopf2/honigtopf2_build.py
+
+      - name: Commit
+        if: steps.recent.outputs.skip != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in honigtopf2/honigtopf2_ips.txt honigtopf2/honigtopf2_state.tsv honigtopf2/honigtopf2_report.md; do
+            [ -f "$f" ] && git add -- "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "Keine Aenderungen"
+            exit 0
+          fi
+          git commit -m "Honigtopf 2: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M %Z')"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}" && git rebase -X theirs "origin/${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { echo "Push erfolgreich (Versuch $attempt)"; exit 0; }
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 3))
+          done
+          echo "FEHLER: Push nach 5 Versuchen fehlgeschlagen"
+          exit 1

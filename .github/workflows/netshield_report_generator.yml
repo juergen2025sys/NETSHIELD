@@ -15,7 +15,7 @@ env:
 
 permissions:
   contents: write
-  actions: write    # write noetig fuer 'gh workflow run' (Trigger am Ende: Bot-Detector 2026-07-05, Honeypot Monitor 2026-07-25, Auto-Feed Refresh 2026-09-02, Offene Proxies 2026-11-16)
+  actions: write    # write noetig fuer 'gh workflow run' (Trigger am Ende: Bot-Detector 2026-07-05, Honeypot Monitor 2026-07-25, Auto-Feed Refresh 2026-09-02, Offene Proxies 2026-11-16, Honigtopf 2 2026-12-05)
   issues: none
   packages: none
   pull-requests: none
@@ -779,6 +779,28 @@ jobs:
               --ref "${GITHUB_REF_NAME}" \
               -f von_report=true && exit 0
             echo "::warning::Trigger Honigtopf Versuch $i fehlgeschlagen"
+            sleep $((i * 10))
+          done
+          exit 1
+
+      - name: Trigger Honigtopf 2
+        # 2026-12-05 (Nutzerwunsch): Der Report stoesst auch Honigtopf 2 an,
+        # mit von_report=true. Der Gate dort ueberspringt, wenn der letzte
+        # Erfolg weniger als 170 min her ist -> etwa alle 3 Stunden.
+        # continue-on-error: ein fehlgeschlagener Trigger darf den Report
+        # nicht rot faerben.
+        if: success() && steps.freshness.outputs.proceed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Report abgeschlossen - triggere Honigtopf 2"
+          for i in 1 2 3; do
+            gh workflow run honigtopf2.yml \
+              --repo "${{ github.repository }}" \
+              --ref "${GITHUB_REF_NAME}" \
+              -f von_report=true && exit 0
+            echo "::warning::Trigger Honigtopf 2 Versuch $i fehlgeschlagen"
             sleep $((i * 10))
           done
           exit 1
