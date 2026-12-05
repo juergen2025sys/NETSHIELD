@@ -1,4 +1,4 @@
-﻿name: Auto Feed Discovery
+name: Auto Feed Discovery
 
 on:
   schedule:
@@ -4534,6 +4534,50 @@ jobs:
               "dependency injection", "inversion of control", "ioc container",
               "di container", "service locator",
           )
+          # FIX CODE-VORFILTER (2026-12-05): /search/code liefert kein
+          # pushed_at. Code-Treffer kamen deshalb am 30-Tage-Alters-Vorfilter
+          # vorbei und belegten Eval-Plaetze (Lauf #282: ~85 von 102
+          # Code-Plaetzen "Zu alt", u.a. Rezept-/ML-/Spiele-Repos mit
+          # Push vor Jahren). Das Push-Datum wird jetzt hier parallel per
+          # Core-API nachgeladen (derselbe /repos-Call, den _evaluate_one
+          # sonst spaeter macht). Bekannte/abgelehnte/registrierte Repos
+          # werden gar nicht erst abgefragt. Danach greift der normale
+          # Alters-Vorfilter unten. Deckel 400 Calls.
+          _cs_cands = dict(_all_items_raw)
+          _cs_meta_jobs = [
+              _k for _k, _v in _cs_cands.items()
+              if not TEST_MODE
+              and _v.get("platform", "github") == "github"
+              and not (_v.get("pushed") or "")
+              and any(str(_s).startswith("code:") for _s in _v.get("sources", []))
+              and _k not in rejected_repos and _k not in existing_repo_set
+              and (_v.get("full_name") or _k) not in rejected_repos
+              and (_v.get("full_name") or _k) not in existing_repo_set
+          ][:400]
+          _cs_meta_ok = 0
+          if _cs_meta_jobs and not _check_timeout("Code-Treffer-Metadaten"):
+              _set_live("Code-Treffer", f"Push-Datum fuer {len(_cs_meta_jobs)} Repos nachladen")
+              def _cs_repo_meta(_k):
+                  return _k, gh_api(f"/repos/{_k}", retries=1)
+              with ThreadPoolExecutor(max_workers=6) as _cmx:
+                  for _k, _m in _cmx.map(_cs_repo_meta, _cs_meta_jobs):
+                      if not isinstance(_m, dict) or not _m.get("pushed_at"):
+                          continue
+                      _c = _cs_cands.get(_k)
+                      if _c is None:
+                          continue
+                      _c["pushed"] = _m.get("pushed_at", "")
+                      _c["updated"] = _m.get("updated_at", _c.get("updated", ""))
+                      _c["stars"] = _m.get("stargazers_count", _c.get("stars", 0))
+                      _c["forks"] = _m.get("forks_count", _c.get("forks", 0))
+                      _c["topics"] = _m.get("topics") or _c.get("topics", [])
+                      _c["language"] = _m.get("language") or _c.get("language", "") or ""
+                      if not _c.get("description"):
+                          _c["description"] = _m.get("description") or ""
+                      _cs_meta_ok += 1
+          print(f"Code-Treffer: Push-Datum fuer {_cs_meta_ok} von {len(_cs_meta_jobs)} "
+                f"Repos nachgeladen (30-Tage-Vorfilter greift jetzt auch hier)")
+
           _all_items = []
           for k, v in _all_items_raw:
               # TEST-MODE: Testkandidaten an allen Vorfiltern vorbei direkt
