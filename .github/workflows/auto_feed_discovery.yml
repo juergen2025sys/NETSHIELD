@@ -4670,13 +4670,20 @@ jobs:
           # real 0,5 s je Repo (393 in 3,2 Min). Deshalb 500 -> 800 Plaetze,
           # vor allem Reputation und Fresh (dort landen die Topic-Treffer).
           # Der Dynamic-Cap kappt weiterhin bei Zeitmangel.
-          EVAL_BUDGET   = 800   # 80+280+40+40+40+320
+          # FIX 1400-PRUEFPLAETZE (2026-12-05, Nutzerwunsch "mehr wie 800",
+          # Lauf #289): 751 Repos in 4,3 Min bewertet (0,34 s je Repo), Lauf
+          # nach 13,7 von 21 Min fertig, 1.378 Fresh-Kandidaten warteten.
+          # 800 -> 1400, fast alles in Reputation und Fresh. Damit das
+          # API-Kontingent (GITHUB_TOKEN) nicht reisst, kappt der neue
+          # API-Cap vor der Bewertung zusaetzlich nach Restkontingent, und
+          # ist REST leer, holt die Bewertung den Dateibaum per GraphQL.
+          EVAL_BUDGET   = 1400  # 80+400+40+40+40+800
           QUOTA_CODE    = 80
-          QUOTA_REP     = 280
+          QUOTA_REP     = 400
           QUOTA_GRAPH   = 40
           QUOTA_AWESOME = 40
           QUOTA_GITLAB  = 40
-          QUOTA_FRESH   = 320
+          QUOTA_FRESH   = 800
           # FIX THEMEN-QUOTEN (2026-12-01, Lauf 46697935777): Im Honigtopf-/HQ-
           # Modus fallen Graph und Awesome weg (80 Plaetze leer), der Lauf
           # brauchte nur 15 von 40 Min, aber 821 passende Repos bekamen keinen
@@ -5048,12 +5055,54 @@ jobs:
           # Fresh-Kandidaten, nicht die wertvollen Code-/Rep-Pool-Treffer.
           # 2026-12-05: 1,5 -> 0,8 s. Gemessen in Lauf #285: 393 Repos in
           # 3,2 Min = 0,49 s je Repo; 0,8 s laesst gut 60 % Puffer.
-          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.8
+          # 2026-12-05 abends: 0,8 -> 0,5 s. Lauf #289: 751 Repos in 4,3 Min
+          # = 0,34 s je Repo; 0,5 s laesst knapp 50 % Puffer. Bei 0,8 s war
+          # der Zeit-Cap (~740) die eigentliche Grenze, nicht die 800 Plaetze.
+          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.5
+          # GraphQL-Dateibaum ist im Test 2-5x langsamer als REST (0,5-10 s
+          # statt 0,4-1,9 s) -> Kandidaten jenseits des REST-Kontingents
+          # werden mit 1,0 s gerechnet.
+          _ESTIMATED_SECONDS_PER_GQL_CANDIDATE = 1.0
           _EVAL_PHASE_SAFETY_BUFFER_SECONDS = 90
           _elapsed_before_eval = time.time() - _JOB_START
           _remaining_before_cutoff = _MAX_RUNTIME_SECONDS - _elapsed_before_eval
           _eval_time_budget = max(0, _remaining_before_cutoff - _EVAL_PHASE_SAFETY_BUFFER_SECONDS)
-          _max_candidates_fitting = int(_eval_time_budget / _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE)
+
+          # ── NEU API-CAP (2026-12-05 abends) ──────────────────────────────
+          # GITHUB_TOKEN hat ein festes Stunden-Kontingent je Repo, das sich
+          # alle NETSHIELD-Workflows teilen. Jede Bewertung kostet ~1 REST-
+          # Aufruf (Dateibaum). Vorher: war REST leer, lieferte gh_api None,
+          # der Baum war leer und das Repo bekam faelschlich 30 Tage "Keine
+          # IP-Datei". Jetzt: Restkontingent vor der Bewertung lesen
+          # (/rate_limit zaehlt selbst nicht), REST-Anteil zuteilen, danach
+          # GraphQL (eigenes Kontingent), und was beides nicht schafft,
+          # bekommt keinen Pruefplatz statt einer falschen Ablehnung.
+          _EVAL_REST_RESERVE = 150   # fuer Commit-Daten der Treffer + Rest des Laufs
+          _EVAL_GQL_RESERVE = 50
+          _rl = gh_api("/rate_limit", retries=1) or {}
+          _rl_res = _rl.get("resources") or {}
+          _rest_left = int(((_rl_res.get("core") or {}).get("remaining")) or 0) if _rl_res else None
+          _gql_left = int(((_rl_res.get("graphql") or {}).get("remaining")) or 0) if _rl_res else None
+          if _rest_left is None:
+              # Abfrage gescheitert -> wie bisher nur nach Zeit kappen
+              _EVAL_REST_SLOTS = 10 ** 9
+              _EVAL_GQL_SLOTS = 0
+              print("API-Cap: /rate_limit nicht lesbar - Kappung nur nach Zeit")
+          else:
+              _EVAL_REST_SLOTS = max(0, _rest_left - _EVAL_REST_RESERVE)
+              _EVAL_GQL_SLOTS = max(0, (_gql_left or 0) - _EVAL_GQL_RESERVE) if GH_TOKEN else 0
+              print(f"API-Cap: REST noch {_rest_left} (davon {_EVAL_REST_SLOTS} fuer Dateibaeume), "
+                    f"GraphQL noch {_gql_left} (davon {_EVAL_GQL_SLOTS} als Ersatz)")
+          _EVAL_API_STATS = {"rest": 0, "gql": 0, "gql_offen": 0, "kein_baum": 0, "rest_fehler": 0}
+
+          # Zeit-Cap: erst die REST-Plaetze zu 0,5 s, danach GraphQL zu 1,0 s
+          _rest_time_slots = int(_eval_time_budget / _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE)
+          if _rest_time_slots <= _EVAL_REST_SLOTS:
+              _max_candidates_fitting = _rest_time_slots
+          else:
+              _t_left = _eval_time_budget - _EVAL_REST_SLOTS * _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE
+              _max_candidates_fitting = _EVAL_REST_SLOTS + min(
+                  _EVAL_GQL_SLOTS, int(_t_left / _ESTIMATED_SECONDS_PER_GQL_CANDIDATE))
           _dynamic_cap_applied = False
           if len(_sorted_candidates) > _max_candidates_fitting:
               _dynamic_cap_applied = True
@@ -5062,7 +5111,8 @@ jobs:
                   f"WARNUNG EVAL-BUDGET-DYNAMIC: Nur noch {_remaining_before_cutoff:.0f}s bis "
                   f"internem Cutoff ({_elapsed_before_eval:.0f}s bereits durch Discovery-/"
                   f"Refresh-Phasen verbraucht) - Eval-Liste von {len(_sorted_candidates)} auf "
-                  f"{_capped_at} gekappt, damit Report/State/Commit garantiert noch Zeit haben."
+                  f"{_capped_at} gekappt, damit Report/State/Commit garantiert noch Zeit haben "
+                  f"(Grenze aus Zeit und API-Kontingent)."
               )
               _sorted_candidates = _sorted_candidates[:_capped_at]
 
@@ -5094,6 +5144,69 @@ jobs:
                          else "kein Pruefplatz (Quote der Quelle voll)")
 
           _eval_lock = _threading.Lock()
+
+          # ── NEU GraphQL-Dateibaum (2026-12-05 abends) ─────────────────────
+          # Ersatz, wenn das REST-Kontingent verteilt ist oder der REST-Abruf
+          # scheitert. Live gemessen: ein Repo je Anfrage (mehrere Repos mit
+          # Unterordnern -> HTTP 502 nach 10 s), Wurzel + 3 Ordner-Ebenen.
+          # Tiefere Ordner bleiben offen und werden gezaehlt; findet die
+          # Bewertung dann keine IP-Datei, gibt es KEINE Ablehnung.
+          _GQL_TREE_DEPTH = 3
+
+          def _gql_tree_fields(_d):
+              _blob = "... on Blob { byteSize }"
+              if _d == 0:
+                  return f"entries {{ name type object {{ {_blob} }} }}"
+              return (f"entries {{ name type object {{ {_blob} "
+                      f"... on Tree {{ {_gql_tree_fields(_d - 1)} }} }} }}")
+
+          def _gql_tree(full_name):
+              # -> (Liste {"path","size"}, Anzahl offener Ordner) oder None
+              _parts = (full_name or "").split("/", 1)
+              if len(_parts) != 2:
+                  return None
+              _q = (f"query {{ repository(owner: {json.dumps(_parts[0])}, name: {json.dumps(_parts[1])}) "
+                    f"{{ object(expression: \"HEAD:\") {{ ... on Tree {{ {_gql_tree_fields(_GQL_TREE_DEPTH)} }} }} }} }}")
+              _res = None
+              for _try in range(2):
+                  _res = _gql_post(_q)
+                  if _res and (_res.get("data") or {}).get("repository") is not None:
+                      break
+                  time.sleep(2)
+              _root = (((_res or {}).get("data") or {}).get("repository") or {}).get("object")
+              if not isinstance(_root, dict) or "entries" not in _root:
+                  return None
+              _files, _open = [], 0
+              _stack = [("", _root.get("entries") or [])]
+              while _stack:
+                  _prefix, _entries = _stack.pop()
+                  for _e in _entries:
+                      if not isinstance(_e, dict) or not _e.get("name"):
+                          continue
+                      _p = f"{_prefix}/{_e['name']}" if _prefix else _e["name"]
+                      _obj = _e.get("object") or {}
+                      if _e.get("type") == "blob":
+                          _files.append({"path": _p, "size": int(_obj.get("byteSize") or 0)})
+                      elif _e.get("type") == "tree":
+                          if "entries" in _obj:
+                              _stack.append((_p, _obj.get("entries") or []))
+                          else:
+                              _open += 1
+              return _files, _open
+
+          def _eval_take_slot(_kind):
+              with _eval_lock:
+                  if _kind == "rest" and _EVAL_API_STATS["rest"] < _EVAL_REST_SLOTS:
+                      _EVAL_API_STATS["rest"] += 1
+                      return True
+                  if _kind == "gql" and _EVAL_API_STATS["gql"] < _EVAL_GQL_SLOTS:
+                      _EVAL_API_STATS["gql"] += 1
+                      return True
+                  return False
+
+          def _eval_count(_key):
+              with _eval_lock:
+                  _EVAL_API_STATS[_key] += 1
 
           def _evaluate_one(args):
               full_name, meta = args
@@ -5189,6 +5302,7 @@ jobs:
               # IP-Dateien im Repo suchen (plattformabhängig)
               time.sleep(0.5)
               all_blob_files = []
+              _tree_open_dirs = 0
 
               if _platform == "gitlab" and _gl_id:
                   _gl_tree = gitlab_api(
@@ -5201,13 +5315,36 @@ jobs:
                           if item.get("type") == "blob"
                       ]
               else:
-                  tree = gh_api(f"/repos/{full_name}/git/trees/HEAD?recursive=1")
+                  # API-CAP (2026-12-05 abends): REST solange zugeteilt, sonst
+                  # bzw. bei REST-Fehler GraphQL; ohne Baum keine Ablehnung.
+                  tree = None
+                  if _eval_take_slot("rest"):
+                      tree = gh_api(f"/repos/{full_name}/git/trees/HEAD?recursive=1")
+                      if not tree:
+                          _eval_count("rest_fehler")
                   if tree:
                       all_blob_files = [
                           {"path": item["path"], "size": item.get("size", 0)}
                           for item in tree.get("tree", [])
                           if item.get("type") == "blob"
                       ]
+                      if tree.get("truncated"):
+                          _tree_open_dirs = 1   # REST-Baum gekuerzt (riesiges Repo)
+                  else:
+                      _gt = _gql_tree(full_name) if _eval_take_slot("gql") else None
+                      if _gt is None:
+                          _eval_count("kein_baum")
+                          _log_lines.append("  ⚠ Dateibaum nicht abrufbar (REST und GraphQL) – "
+                                            "keine Bewertung, keine Ablehnung")
+                          print("\n".join(_log_lines))
+                          _trace(full_name, "5-Bewertung", "kein Dateibaum (API-Kontingent/Fehler)")
+                          return None
+                      all_blob_files, _tree_open_dirs = _gt
+                      if _tree_open_dirs:
+                          _eval_count("gql_offen")
+                      _log_lines.append(f"  ℹ Dateibaum per GraphQL: {len(all_blob_files)} Dateien"
+                                        + (f", {_tree_open_dirs} tiefe Ordner nicht gelesen"
+                                           if _tree_open_dirs else ""))
 
               # FIX AUTO-SYNC-SOURCES-FILELEVEL (2026-08-03): Dateien, die
               # bereits exakt manuell in SOURCES/HONEYPOT_SOURCES abgedeckt
@@ -5415,6 +5552,17 @@ jobs:
                                   "sniff_unique_ips": _ext_profile["unique_ips"],
                               })
                               break  # ein Treffer pro README/Config-Datei reicht
+
+              if not ip_files and _tree_open_dirs:
+                  # Baum unvollstaendig (GraphQL-Tiefe/REST gekuerzt): eine IP-
+                  # Datei koennte tiefer liegen -> nicht 30 Tage sperren.
+                  _log_lines.append(
+                      f"  ⚠ Keine IP-Datei gefunden, aber {_tree_open_dirs} Ordner nicht "
+                      f"gelesen – keine Ablehnung, naechster Lauf prueft erneut"
+                  )
+                  print("\n".join(_log_lines))
+                  _trace(full_name, "5-Bewertung", "Dateibaum unvollstaendig - keine Ablehnung")
+                  return None
 
               if not ip_files:
                   _log_lines.append(
@@ -5858,6 +6006,11 @@ jobs:
           print(f"EVAL-Phase: {len(_sorted_candidates)} Kandidaten parallel (6 Worker)...")
           with ThreadPoolExecutor(max_workers=6) as _eval_ex:
               _eval_results = list(_eval_ex.map(_evaluate_one, _sorted_candidates))
+          print(f"Dateibaeume: {_EVAL_API_STATS['rest']} per REST "
+                f"({_EVAL_API_STATS['rest_fehler']} davon fehlgeschlagen), "
+                f"{_EVAL_API_STATS['gql']} per GraphQL "
+                f"({_EVAL_API_STATS['gql_offen']} mit tiefen Ordnern offen), "
+                f"{_EVAL_API_STATS['kein_baum']} ohne Baum (nicht abgelehnt)")
 
           # FIX DOPPEL-NAME (2026-12-01): Ein Repo kann dieselbe Liste in
           # mehreren Formaten liefern (z.B. feeds/blocklist-7d.txt und
