@@ -1,14 +1,29 @@
 {
-  "updated": "2026-12-05 02:45 CET (Europe/Berlin)",
+  "updated": "2026-12-05 10:00 CET (Europe/Berlin)",
   "total": 36,
   "ok": 34,
   "warn": 1,
-  "error": 1,
+  "error": 2,
   "errors": [
     {
       "file": "auto_feed_discovery.yml",
       "check": "Dict-Mutation in Schleife",
       "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+      "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 3.254.173.149, 4.163.8.144, 34.244.58.147, 34.245.102.249, 34.253.181.30\u2026 \u2013 Filterung wirkungslos!"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: active_blacklist_ipv4.txt",
+      "detail": "active_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 185.125.190.77 \u2013 Filterung wirkungslos!"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: blacklist_confidence40_ipv4.txt",
+      "detail": "blacklist_confidence40_ipv4.txt enth\u00e4lt whitelisted IPs: 3.254.173.149, 34.244.58.147, 34.245.102.249, 34.253.181.30, 54.154.251.197\u2026 \u2013 Filterung wirkungslos!"
     }
   ],
   "warnings": [
@@ -25,7 +40,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "b30525a31bda1937404620cef4aa92d99becf971",
+    "sha": "80eedb797c09038d44392116b8960ab8f2665e0f",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -37,17 +52,33 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5789168,
-    "active_blacklist_ipv4.txt": 468373,
-    "blacklist_confidence40_ipv4_part1.txt": 3899601,
-    "cve_exploit_ips.txt": 40246,
-    "honeypot_ips.txt": 2142510,
-    "bot_detector_blacklist_ipv4.txt": 1473946
+    "combined_threat_blacklist_ipv4_part1.txt": 5817356,
+    "active_blacklist_ipv4.txt": 472960,
+    "blacklist_confidence40_ipv4_part1.txt": 3901617,
+    "cve_exploit_ips.txt": 40594,
+    "honeypot_ips.txt": 2133917,
+    "bot_detector_blacklist_ipv4.txt": 1471260
   },
   "production_health": {
-    "critical": 0,
+    "critical": 3,
     "warn": 0,
-    "checks": []
+    "checks": [
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+        "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 3.254.173.149, 4.163.8.144, 34.244.58.147, 34.245.102.249, 34.253.181.30\u2026 \u2013 Filterung wirkungslos!"
+      },
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: active_blacklist_ipv4.txt",
+        "detail": "active_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 185.125.190.77 \u2013 Filterung wirkungslos!"
+      },
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: blacklist_confidence40_ipv4.txt",
+        "detail": "blacklist_confidence40_ipv4.txt enth\u00e4lt whitelisted IPs: 3.254.173.149, 34.244.58.147, 34.245.102.249, 34.253.181.30, 54.154.251.197\u2026 \u2013 Filterung wirkungslos!"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [

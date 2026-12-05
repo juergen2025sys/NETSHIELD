@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-05 02:45 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-05 10:00 CET (Europe/Berlin)
 
-**Workflows:** 36 | ✅ 34 OK | ⚠️ 1 Warnung | ❌ 1 Fehler
+**Workflows:** 36 | ✅ 34 OK | ⚠️ 1 Warnung | ❌ 2 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `b30525a31bda1937404620cef4aa92d99becf971`
+✅ Commit: `80eedb797c09038d44392116b8960ab8f2665e0f`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -17,6 +17,9 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Datei | Check | Detail |
 |---|---|---|
 | `auto_feed_discovery.yml` | Dict-Mutation in Schleife | Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) – RuntimeError bei Dict-Größenänderung |
+| `Production Health` | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 3.254.173.149, 4.163.8.144, 34.244.58.147, 34.245.102.249, 34.253.181.30… – Filterung wirkungslos! |
+| `Production Health` | Whitelist-Leak: active_blacklist_ipv4.txt | active_blacklist_ipv4.txt enthält whitelisted IPs: 185.125.190.77 – Filterung wirkungslos! |
+| `Production Health` | Whitelist-Leak: blacklist_confidence40_ipv4.txt | blacklist_confidence40_ipv4.txt enthält whitelisted IPs: 3.254.173.149, 34.244.58.147, 34.245.102.249, 34.253.181.30, 54.154.251.197… – Filterung wirkungslos! |
 
 ## ⚠️ Warnungen
 
@@ -27,9 +30,13 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 
 ## 🏥 Production Health
 
-**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
+**Status:** 🔴 3 CRITICAL | 🟡 0 WARN
 
-*Alle Production Health Checks bestanden.*
+| Level | Check | Detail |
+|---|---|---|
+| 🔴 CRITICAL | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 3.254.173.149, 4.163.8.144, 34.244.58.147, 34.245.102.249, 34.253.181.30… – Filterung wirkungslos! |
+| 🔴 CRITICAL | Whitelist-Leak: active_blacklist_ipv4.txt | active_blacklist_ipv4.txt enthält whitelisted IPs: 185.125.190.77 – Filterung wirkungslos! |
+| 🔴 CRITICAL | Whitelist-Leak: blacklist_confidence40_ipv4.txt | blacklist_confidence40_ipv4.txt enthält whitelisted IPs: 3.254.173.149, 34.244.58.147, 34.245.102.249, 34.253.181.30, 54.154.251.197… – Filterung wirkungslos! |
 
 ## Übersicht
 
@@ -73,4 +80,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-05 02:45 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
+*Generiert: 2026-12-05 10:00 CET (Europe/Berlin) | 36 Workflow-Dateien geprüft*
