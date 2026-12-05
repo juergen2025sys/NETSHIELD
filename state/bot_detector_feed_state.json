@@ -8,23 +8,23 @@
   "since": "2026-12-05"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
-  "fp": "e32932fbada44f87c8c7d8b2fcdf36e423136f7a",
-  "since": "2026-12-04"
+  "fp": "25315e4a269286f38b6e8a9bd53bf3aa6cbf42de",
+  "since": "2026-12-05"
  },
  "claudiusdecimius_ioc_ipsets_bruteforceblocker": {
-  "fp": "6a19f07432229f9d507ed5e03d40eb49191715d0",
-  "since": "2026-12-04"
+  "fp": "69f083697a77ba999792efb822f02d00d814b6bc",
+  "since": "2026-12-05"
  },
  "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
-  "fp": "ea5fafaddb8fb0a63ccf0dbbd4b0df3451508fc7",
-  "since": "2026-12-04"
+  "fp": "d0543a87390798caa36beb33d6b74175a118b7c1",
+  "since": "2026-12-05"
  },
  "configserverapps_service_blocklists_blocklist_webcrawlers": {
   "fp": "eb00be22c4c730a099da893fcf942a7214e42cd6",
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "08c4db4fd6c83372cfd60bf79610e7b30a8ace14",
+  "fp": "25315e4a269286f38b6e8a9bd53bf3aa6cbf42de",
   "since": "2026-12-05"
  },
  "gitrecon1455_fresh_proxy_list": {
@@ -40,8 +40,8 @@
   "since": "2026-12-05"
  },
  "kraloveckey_ipsets_blocklist_r2_drop2_scanners": {
-  "fp": "f602c869128c9541c37fe1ef18ab6148defbb019",
-  "since": "2026-12-04"
+  "fp": "ea4b4579a4a6de439abbb5b0453b970c02a07cdb",
+  "since": "2026-12-05"
  },
  "kraloveckey_ipsets_blocklist_socks_proxy_30d": {
   "fp": "528eee960cfe84a91c0eb85052aeabb90e8fea68",
@@ -76,11 +76,11 @@
   "since": "2026-12-05"
  },
  "mrmarble_proxy_list": {
-  "fp": "a35148745147fc3a2ca4b04e829273349ee3bd61",
+  "fp": "fc44705d47907b9d2a5b52edfd78661e7e99cbb2",
   "since": "2026-12-05"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "09358ce003b9394113c7826f028b0c2a98552c1b",
+  "fp": "1e4850963722690d54b802f6168d35949cd1ed91",
   "since": "2026-12-05"
  },
  "noctiro_getproxy": {
@@ -112,23 +112,23 @@
   "since": "2026-12-05"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "191581b757c3ffa1db16b995a11287dce40ddbb3",
+  "fp": "e0e9b4f94424b798ce7c8beb500eccfea382ac35",
   "since": "2026-12-05"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "3c33be7947a8604c938543c1c00af6c1b2f61988",
+  "fp": "b986f652c246c6b8b7fce90001e1d4459deb176e",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "45c68bb692ef23690e3f25438ed086ce7eab9423",
+  "fp": "e716fe23b136420c8fef6c18553f3920abaa7e93",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list_all_ssl": {
-  "fp": "a3fc96f53b69fd7f0f8ebbaf52fbebbf9619e337",
+  "fp": "c9fbca890bc38ee3178afbc12d5550c8e5d5a0e9",
   "since": "2026-12-05"
  },
  "vpslabcloud_vpslab_free_proxy_list_socks5_all": {
-  "fp": "242d250d1fc31add3c034189dfca601c1a67200f",
+  "fp": "28c544d8ebf96761eaee4fe73bdbd8a19a687090",
   "since": "2026-12-05"
  }
 }
