@@ -1,5 +1,5 @@
 # TweetFeed Monitor – Report
-**Aktualisiert:** 2026-12-04 04:35 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-05 12:10 CET (Europe/Berlin)  
 **Quelle:** [tweetfeed.live](https://tweetfeed.live) – IOCs aus Twitter/X-Security-Community  
 **Endpoint:** `/v1/year/ip` (letzte 365 Tage, Typ=IP)
 
@@ -8,8 +8,8 @@
 
 | Schritt | Anzahl |
 |---|---:|
-| Response-Format | **csv:95829-rows** |
-| Eindeutige IPs (roh) | **7,816** |
+| Response-Format | **csv:95971-rows** |
+| Eindeutige IPs (roh) | **7,841** |
 | Private/Reserved entfernt | **0** |
 | FP-Filter entfernt | **0** |
 | Whitelist-Filter entfernt | **9** |
@@ -17,9 +17,9 @@
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt TweetFeed-IPs | **7,807** |
-| Neu | **+26** |
-| Entfernt | **-11** |
+| Gesamt TweetFeed-IPs | **7,832** |
+| Neu | **+51** |
+| Entfernt | **-26** |
 
 ---
 > ⚠️ **Confidence-Hinweis (Quelle):** IOCs stammen aus Twitter/X-Posts und sind
@@ -31,4 +31,4 @@
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-04 04:35 CET (Europe/Berlin)*
+*Generiert: 2026-12-05 12:10 CET (Europe/Berlin)*
