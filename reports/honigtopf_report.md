@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-12-05 11:16 CET (Berlin)  
+**Aktualisiert:** 2026-12-05 11:46 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,50 +17,50 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-05 11:16 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-05 11:46 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **16,443** |
-| Bad Hosts – HTTP | **3,248** |
-| Bad Hosts – SIP | **613** |
-| Bad Hosts – RDP | **718** |
-| Bad Hosts – SSH | **4,762** |
-| Bad Hosts – MSSQL | **728** |
-| Bad Hosts – VNC | **452** |
-| Bad Hosts – Telnet | **3,156** |
-| Bad Hosts – SNMP | **361** |
-| Bad Hosts – BitcoinP2P | **769** |
-| Bad Hosts – ProConOs | **64** |
-| Bad Hosts – PostgreSQL | **262** |
-| Bad Hosts – Redis | **840** |
+| Bad Hosts (24h, alle Dienste) | **16,402** |
+| Bad Hosts – HTTP | **3,247** |
+| Bad Hosts – SIP | **615** |
+| Bad Hosts – RDP | **695** |
+| Bad Hosts – SSH | **4,755** |
+| Bad Hosts – MSSQL | **717** |
+| Bad Hosts – VNC | **455** |
+| Bad Hosts – Telnet | **3,148** |
+| Bad Hosts – SNMP | **352** |
+| Bad Hosts – BitcoinP2P | **768** |
+| Bad Hosts – ProConOs | **65** |
+| Bad Hosts – PostgreSQL | **263** |
+| Bad Hosts – Redis | **843** |
 | Bad Hosts – MySQL | **371** |
 | Bad Hosts – FTP | **285** |
-| Bad Hosts – Kubernetes | **455** |
-| Bad Hosts – Docker | **64** |
+| Bad Hosts – Kubernetes | **454** |
+| Bad Hosts – Docker | **65** |
 | Bad Hosts – BitcoinRPC | **7** |
 | Bad Hosts – BitcoinRPC.dash | **7** |
-| Bad Hosts – CouchDB | **281** |
-| Bad Hosts – ClickhouseHTTP | **306** |
-| Bad Hosts – Elasticsearch | **473** |
-| Bad Hosts – Oracle | **163** |
-| Bad Hosts – Modbus | **107** |
+| Bad Hosts – CouchDB | **283** |
+| Bad Hosts – ClickhouseHTTP | **305** |
+| Bad Hosts – Elasticsearch | **466** |
+| Bad Hosts – Oracle | **164** |
+| Bad Hosts – Modbus | **105** |
 | Bad Hosts – RAW | **64** |
-| Bad Hosts – IPP | **78** |
+| Bad Hosts – IPP | **77** |
 | Bad Hosts – LDAP | **135** |
 | Bad Hosts – TFTP | **150** |
-| Bad Hosts – Memcached | **162** |
-| Bad Hosts – MQTT | **128** |
-| Bad Hosts – HashCountRandom | **48** |
+| Bad Hosts – Memcached | **163** |
+| Bad Hosts – MQTT | **134** |
+| Bad Hosts – HashCountRandom | **44** |
 | Bad Hosts – LPD | **31** |
-| Bad Hosts – BeaconAPI.web3signer | **23** |
+| Bad Hosts – BeaconAPI.web3signer | **22** |
 | Bad Hosts – Electrum | **2** |
 | Bad Hosts – MOTD | **6** |
 | Bad Hosts – BitcoinRPC.dogecoin | **2** |
-| Bad Hosts – ClaymoreAPI | **13** |
+| Bad Hosts – ClaymoreAPI | **12** |
 | Bad Hosts – MoneroRPC | **6** |
 | Bad Hosts – SubstrateRPC | **2** |
 | Bad Hosts – BitcoinP2P.litecoin | **1** |
@@ -69,33 +69,33 @@
 | Bad Hosts – XMRigAPI | **2** |
 | Bad Hosts – BitcoinRPC.litecoin | **1** |
 | Bad Hosts – BeaconAPI.keymanager | **0** |
-| Bad Hosts – Echo | **2** |
 | Bad Hosts – CgminerAPI | **2** |
 | Bad Hosts – BeaconAPI | **1** |
+| Bad Hosts – Echo | **2** |
 | Bad Hosts – BitcoinP2P.dogecoin | **1** |
 | Bad Hosts – WebLogic | **1** |
 
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-12-05)**: **8,718** IPs
+Davon **heute (2026-12-05)**: **8,942** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-12-05 | **8,718** |
-| 2026-12-04 | **7,725** |
+| 2026-12-05 | **8,942** |
+| 2026-12-04 | **7,460** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **16,453** |
-| Kandidaten dieses Abrufs | **16,453** |
+| Gesamt Honigtopf-IPs | **16,413** |
+| Kandidaten dieses Abrufs | **16,413** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+884** |
-| Entfernt | **-1,273** |
+| Neu | **+161** |
+| Entfernt | **-201** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-05 11:16 CET (Berlin)*
+*Generiert: 2026-12-05 11:46 CET (Berlin)*
