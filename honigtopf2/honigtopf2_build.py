@@ -27,6 +27,7 @@ import time
 import urllib.error
 import urllib.parse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, "scripts")
@@ -67,6 +68,8 @@ KEEP_DAYS = 7                   # so lange bleibt eine IP nach der letzten Meldu
 FIRST_RUN_DAYS = 7              # Rueckblick ohne Sammelspeicher
 OVERLAP_HOURS = 2               # Ueberlappung zum letzten Lauf (Index-Verzug)
 TIME_BUDGET = 20 * 60           # Sekunden; Rest im naechsten Lauf
+PARALLEL = 4                    # Meldungen gleichzeitig holen (05.12.: 949 Meldungen
+                                # im Erstlauf, einzeln > 20 min)
 MIN_ENTRIES = 500               # Leerungsschutz
 
 # Einreicher mit Alt-Sammlungen oder doppelten Daten. Neue Einreicher sind
@@ -188,7 +191,8 @@ def main():
                 if author.lower() in BLOCKED_AUTHORS:
                     STAT["meldung_gesperrt"] += 1
                     continue
-                meldungen.setdefault(p["id"], {"author": author, "name": p.get("name", "")})
+                meldungen.setdefault(p["id"], {"author": author, "name": p.get("name", ""),
+                                               "mod": mod})
             if older or len(res) < MELD_PER_PAGE or not (data or {}).get("next"):
                 break
     print(f"Honigtopf 2: {len(meldungen)} geaenderte Meldungen gefunden "
@@ -199,13 +203,44 @@ def main():
     neu_heute = 0
     abgelehnt = Counter()
     seen_today = set()
-    for pid, meta in meldungen.items():
+
+    def fetch_meldung(pid):
+        out = []
+        for page in range(1, MAX_EINTRAG_PAGES + 1):
+            if over_budget():
+                return pid, out, False
+            data = api_get(ZUGANG["liste"].replace("{id}", pid) + f"?limit=1000&page={page}", key)
+            res = (data or {}).get("results") or []
+            out.extend(res)
+            if not (data or {}).get("next") or not res:
+                break
+        return pid, out, True
+
+    # Aelteste zuerst, in Paketen zu je PARALLEL*4 Meldungen. Reicht das
+    # Zeitbudget nicht, rueckt der Startpunkt bis zur letzten KOMPLETT
+    # erledigten Meldung vor - der naechste Lauf macht dort weiter, statt
+    # immer wieder dieselben Meldungen zu holen.
+    order = sorted(meldungen, key=lambda _p: meldungen[_p]["mod"])
+    done_until = None
+    chunk = PARALLEL * 4
+    for i in range(0, len(order), chunk):
         if over_budget():
             STAT["budget_erreicht"] += 1
             break
-        for page in range(1, MAX_EINTRAG_PAGES + 1):
-            data = api_get(ZUGANG["liste"].replace("{id}", pid) + f"?limit=1000&page={page}", key)
-            res = (data or {}).get("results") or []
+        part = order[i:i + chunk]
+        with ThreadPoolExecutor(max_workers=PARALLEL) as ex:
+            results = list(ex.map(fetch_meldung, part))
+        if not all(_ok for _pid, _res, _ok in results):
+            STAT["budget_erreicht"] += 1
+            # nur die vollstaendig geholten Meldungen am Paketanfang zaehlen
+            for _pid, _res, _ok in results:
+                if not _ok:
+                    break
+                done_until = meldungen[_pid]["mod"]
+        else:
+            done_until = meldungen[part[-1]]["mod"]
+        for pid, res, _ok in results:
+            meta = meldungen[pid]
             for ind in res:
                 if ind.get("type") != "IPv4":
                     continue
@@ -248,8 +283,10 @@ def main():
                 if ip not in seen_today:
                     seen_today.add(ip)
                     per_author[meta["author"]] += 1
-            if not (data or {}).get("next") or not res:
-                break
+        print(f"  {min(i + chunk, len(order))}/{len(order)} Meldungen, "
+              f"{len(seen_today)} IPs, {time.time() - T0:.0f}s", flush=True)
+        if STAT["budget_erreicht"]:
+            break
 
     # 3) Alte IPs entfernen
     cut = (now - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
@@ -279,11 +316,13 @@ def main():
         *final,
     ]) + "\n")
 
-    # Zeitbudget erreicht -> Startpunkt NICHT vorruecken, damit der naechste
-    # Lauf die uebrigen Meldungen nachholt.
-    next_from = since if STAT["budget_erreicht"] else now
+    # Zeitbudget erreicht -> Startpunkt nur bis zur letzten komplett
+    # erledigten Meldung vorruecken; der naechste Lauf holt den Rest.
     if STAT["budget_erreicht"]:
-        print("::warning ::Zeitbudget erreicht - Rest im naechsten Lauf")
+        next_from = max(since, done_until) if done_until else since
+        print(f"::warning ::Zeitbudget erreicht - weiter ab {next_from:%Y-%m-%d %H:%M} UTC im naechsten Lauf")
+    else:
+        next_from = now
     save_state(next_from, ips)
 
     total_by_author = Counter(v.get("von", "") for v in ips.values())
