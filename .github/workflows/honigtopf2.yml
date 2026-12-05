@@ -16,7 +16,8 @@ name: Honigtopf 2
 #
 # Hauptausloeser ist der NETSHIELD Report Generator (stuendlich, Step
 # "Trigger Honigtopf 2" mit von_report=true). Der Gate unten laesst dann nur
-# durch, wenn der letzte Erfolg >= 170 min her ist -> etwa alle 3 Stunden.
+# durch, wenn das letzte echte Sammeln (Commit der state.tsv) >= 170 min her
+# ist -> etwa alle 3 Stunden. Von Hand: Bremse 12 min.
 # Der Cron ist nur Fallback.
 on:
   schedule:
@@ -24,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       von_report:
-        description: "Vom Report Generator angestossen: nur laufen, wenn der letzte Erfolg >= 170 min her ist."
+        description: "Vom Report Generator angestossen: nur laufen, wenn das letzte echte Sammeln >= 170 min her ist."
         type: boolean
         default: false
 
@@ -60,19 +61,26 @@ jobs:
           else
             FENSTER_MIN=12
           fi
-          cutoff=$(date -u -d "${FENSTER_MIN} min ago" +%s)
-          recent=$(gh run list \
-            --repo "${{ github.repository }}" \
-            --workflow=honigtopf2.yml \
-            --status=success \
-            --limit=15 \
-            --json databaseId,startedAt \
-            --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select((.startedAt|fromdateiso8601) > $cutoff)] | length" 2>/dev/null || echo 0)
-          if [ "$recent" -gt 0 ]; then
-            echo "Honigtopf 2 lief in den letzten ${FENSTER_MIN}min schon - skip"
+          # FIX BREMSE (05.12.2026): Frueher zaehlte jeder "erfolgreiche" Lauf -
+          # auch die uebersprungenen. Jeder stuendliche Skip setzte das
+          # 170-min-Fenster neu, echte Laeufe kamen nur noch per Cron.
+          # Jetzt zaehlt nur, wann ein Lauf WIRKLICH gesammelt hat: der letzte
+          # Commit von honigtopf2/honigtopf2_state.tsv (Skips und Abstuerze
+          # schreiben diese Datei nie).
+          letzter=$(gh api "repos/${{ github.repository }}/commits?path=honigtopf2/honigtopf2_state.tsv&per_page=1" \
+            --jq '.[0].commit.committer.date // empty' 2>/dev/null || true)
+          if [ -z "$letzter" ]; then
+            echo "Letzter Sammel-Lauf unbekannt - fuehre aus"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          alter_min=$(( ( $(date -u +%s) - $(date -u -d "$letzter" +%s) ) / 60 ))
+          bis=$(TZ=Europe/Berlin date -d "$letzter" '+%d.%m.%Y %H:%M')
+          if [ "$alter_min" -lt "$FENSTER_MIN" ]; then
+            echo "Honigtopf 2 hat vor ${alter_min} min gesammelt (${bis} Uhr) - Bremse ${FENSTER_MIN} min - skip"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Kein Honigtopf-2-Lauf in den letzten ${FENSTER_MIN}min - fuehre aus"
+            echo "Letzter Sammel-Lauf vor ${alter_min} min (${bis} Uhr) - Bremse ${FENSTER_MIN} min - fuehre aus"
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
