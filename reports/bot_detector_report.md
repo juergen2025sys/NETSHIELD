@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-05 21:46 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-05 22:40 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,471,571** |
-| Neu (heute) | **+32** |
-| Entfernt | **-40** |
+| Gesamt IPs | **1,471,588** |
+| Neu (heute) | **+47** |
+| Entfernt | **-30** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 33 |
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,838 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,226 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,832 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,418 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,894 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 812 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,017 |
 | ✅ `tuanminpay_live_proxy` | 16,934 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,286 |
 | ✅ `noctiro_getproxy` | 4,762 |
@@ -46,8 +46,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,649 |
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 727 |
 | ✅ `lula73_bot_detector` | 232,238 |
-| ✅ `mrmarble_proxy_list` | 1,193 |
-| ✅ `mrmarble_proxy_list_http` | 339 |
+| ✅ `mrmarble_proxy_list` | 1,184 |
+| ✅ `mrmarble_proxy_list_http` | 302 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 763 |
 | ✅ `xploits3c_vortex` | 348 |
 | ✅ `solproxy_sol_free_proxy_list` | 725 |
@@ -59,4 +59,4 @@
 > Diese 33 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-05 21:46 CET (Europe/Berlin)*
+*Generiert: 2026-12-05 22:40 CET (Europe/Berlin)*
