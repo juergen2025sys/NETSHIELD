@@ -1,67 +1,67 @@
 # Honigtopf 2 - Bericht
 
-Stand: 2026-12-05 17:01 UTC | Gesamturteil: **⚠ Hinweis**
+Stand: 05.12.2026 18:25 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Wert | Anzahl |
 |---|---:|
-| IPs in der Liste (7 Tage) | 101564 |
+| IPs in der Liste (7 Tage) | 101575 |
 | in diesem Lauf gemeldet | 46538 |
-| davon neu | 122 |
+| davon neu | 11 |
 | abgelaufen | 0 |
-| geaenderte Meldungen (erledigt) | 32 (32) |
-| API-Anfragen / Wiederholungen / HTTP 429 | 151 / 0 / 0 |
-| Laufzeit (davon Suche) | 4m49s (3m03s) |
+| geaenderte Meldungen (erledigt) | 29 (29) |
+| API-Anfragen / Wiederholungen / HTTP 429 | 136 / 1 / 0 |
+| Laufzeit (davon Suche) | 1m04s (50s) |
 
 ## Experten
 
 | Experte | Relevanz | aktiv | Urteil | Befunde |
 |---|---:|:---:|---|---|
-| Tempo | 0.39 | ● | ⚠ Hinweis | 1 langsame Meldungen (>= 60s) = 79% der Abrufzeit; langsamste: pr0viehh 1m40s/20 S.<br>1 Meldungen am Seitenlimit (40 x 1000) – evtl. abgeschnitten: conrat45 |
+| Verbindung | 0.30 | ● | ⚠ Hinweis | 1 x Serverfehler (5xx) |
 | Menge | 0.20 | ○ | – | Aenderung 0% |
 | Alter | 0.15 | ○ | – | 15% zu alt |
 | Qualitaet | 0.12 | ○ | – | Weissliste/FP 10 |
-| Verbindung | 0.10 | ○ | – | 0 Fehler/Wiederholungen |
+| Tempo | 0.05 | ○ | – | Laufzeit 5% Budget, 0 langsam |
 | Neuheit | 0.00 | ○ | – | 0 neu, 0 weg |
 
 ## Langsamste Meldungen
 
 | Einreicher | Seiten | Eintraege | Dauer | Wdh |
 |---|---:|---:|---:|---:|
-| pr0viehh | 20 | 19097 | 1m40s | 0 |
-| conrat45 | 40 | 40000 | 8s | 0 |
-| whatda77 | 3 | 2284 | 1s | 0 |
-| tomtomalien | 9 | 8703 | 1s | 0 |
+| whatda77 | 3 | 2934 | 10s | 1 |
+| conrat45 | 40 | 40000 | 4s | 0 |
+| pr0viehh | 20 | 19097 | 2s | 0 |
+| phishdestroy | 7 | 6781 | 1s | 0 |
+| conrat45 | 6 | 5518 | 1s | 0 |
 | phishdestroy | 9 | 8135 | 1s | 0 |
-| phishdestroy | 7 | 6653 | 1s | 0 |
-| conrat45 | 6 | 5528 | 1s | 0 |
-| tomtomalien | 6 | 5129 | 1s | 0 |
-| conrat45 | 5 | 4542 | 1s | 0 |
-| GAS85___ | 2 | 1992 | 0s | 0 |
+| conrat45 | 5 | 4537 | 1s | 0 |
+| whatda77 | 3 | 2284 | 0s | 0 |
+| phishdestroy | 3 | 2938 | 0s | 0 |
+| conrat45 | 2 | 1168 | 0s | 0 |
 
 ## Einreicher
 
 | Einreicher | IPs in der Liste | in diesem Lauf |
 |---|---:|---:|
-| conrat45 | 54142 | 37919 |
-| jamesbrine | 21477 | 0 |
-| whatda77 | 4778 | 3845 |
+| conrat45 | 55375 | 37210 |
+| jamesbrine | 21474 | 0 |
+| whatda77 | 3785 | 4902 |
 | devnull0 | 3592 | 0 |
-| pr0viehh | 3282 | 2049 |
 | CyberHunterAutoFeed | 2985 | 0 |
+| pr0viehh | 2429 | 2475 |
 | aqwabreaksthings | 2121 | 0 |
 | timitfixarna | 1595 | 0 |
 | BotnetExposer | 1320 | 0 |
-| VirtualeXistenZ | 647 | 717 |
+| GAS85___ | 911 | 403 |
+| VirtualeXistenZ | 758 | 626 |
 | AmStaffs | 641 | 0 |
 | jrnetsec | 629 | 0 |
 | escravana | 561 | 558 |
 | Yougow00 | 558 | 0 |
 | BSTS-Nightwire | 540 | 0 |
 | aleinvault | 521 | 0 |
-| ladarrellmiller | 428 | 326 |
+| ladarrellmiller | 406 | 336 |
 | muhd.hadiyahya | 375 | 0 |
-| GAS85___ | 373 | 1096 |
-| TartarusLabs | 184 | 19 |
+| TartarusLabs | 184 | 20 |
 | afokin52 | 140 | 0 |
 | Agency5648 | 85 | 0 |
 | cereal57 | 80 | 0 |
@@ -77,7 +77,7 @@ Stand: 2026-12-05 17:01 UTC | Gesamturteil: **⚠ Hinweis**
 
 | Grund | Anzahl |
 |---|---:|
-| zu alt | 12524 |
+| zu alt | 12516 |
 | Weissliste | 8 |
 | als Fehlalarm markiert | 2 |
 
@@ -85,18 +85,18 @@ Stand: 2026-12-05 17:01 UTC | Gesamturteil: **⚠ Hinweis**
 
 | Begriff | Treffer | neu | Dauer |
 |---|---:|---:|---:|
-| honeypot | 23 | 23 | 11.7s |
-| cowrie | 3 | 0 | 12.2s |
-| t-pot | 15 | 0 | 11.4s |
-| dionaea | 2 | 0 | 11.9s |
-| ssh brute force | 5 | 2 | 14.2s |
-| brute force | 9 | 1 | 12.6s |
-| telnet | 8 | 0 | 11.3s |
-| scanner | 2 | 1 | 12.8s |
-| mass scan | 0 | 0 | 13.3s |
-| attacker ips | 13 | 0 | 11.5s |
-| botnet | 2 | 0 | 12.8s |
-| c2 | 0 | 0 | 11.9s |
-| mirai | 6 | 5 | 11.6s |
-| redis honeypot | 3 | 0 | 11.9s |
-| web honeypot | 9 | 0 | 12.3s |
+| honeypot | 22 | 22 | 11.1s |
+| cowrie | 3 | 0 | 12.3s |
+| t-pot | 14 | 0 | 10.3s |
+| dionaea | 2 | 0 | 13.1s |
+| ssh brute force | 5 | 2 | 10.8s |
+| brute force | 9 | 1 | 13.5s |
+| telnet | 7 | 0 | 13.4s |
+| scanner | 2 | 1 | 13.8s |
+| mass scan | 0 | 0 | 13.9s |
+| attacker ips | 13 | 0 | 12.8s |
+| botnet | 1 | 0 | 12.1s |
+| c2 | 0 | 0 | 12.6s |
+| mirai | 3 | 3 | 9.6s |
+| redis honeypot | 3 | 0 | 12.9s |
+| web honeypot | 8 | 0 | 10.9s |
