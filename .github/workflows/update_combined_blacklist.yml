@@ -1023,7 +1023,8 @@ jobs:
               # einzelne .0-Netzadressen. Ersatz: dshield_daily_sources (Einzel-IPs).
               "firehol_anonymous",
               "urlhaus_agh", "firehol_level2", "firehol_level3",
-              "firehol_webserver", "firehol_abusers_1d",
+              # 2026-12-05: "firehol_webserver" entfernt (eingefroren, siehe SOURCES).
+              "firehol_abusers_1d",
               "et_compromised",
               "blocklist_de_all", "blocklist_de_export", "blocklist_de_strongips",
               "blocklist_de_ssh", "c2_iplist",
@@ -1554,7 +1555,14 @@ jobs:
               # oben (firehol/blocklist-ipsets aus KNOWN_REPOS entfernt, damit
               # auto_feed_discovery.yml diese Datei bei Reaktivierung wieder
               # finden kann).
-              "firehol_webserver":          ("https://iplists.firehol.org/files/firehol_webserver.netset", True),
+              # ENTFERNT (2026-12-05, Nutzerwunsch): firehol_webserver - 25 Tage
+              # unveraendert lt. Stale-Feed-Report. Ursache: myip.ms liefert seit
+              # 09.11.2026 10:31 UTC keine neuen Dateien mehr (myip.ms, www. und
+              # ru.myip.ms gleich eingefroren); firehol_webserver traegt genau
+              # dieses Datum als "Source File Date". Als HQ hielt er ~60.600 IPs
+              # kuenstlich frisch. Bei Reaktivierung von myip.ms wieder eintragen
+              # (auch in HIGH_QUALITY, sonst BUG-DP1).
+              # "firehol_webserver":        ("https://iplists.firehol.org/files/firehol_webserver.netset", True),
               # firehol_proxies entfernt: komplett in firehol_anonymous enthalten
               # (laut FireHOL-Doku: anonymous = anonymous + dm_tor + firehol_proxies + tor_exits)
               "firehol_abusers_1d":         ("https://raw.githubusercontent.com/firehol/blocklist-ipsets/master/firehol_abusers_1d.netset", True),
@@ -1570,7 +1578,11 @@ jobs:
               # UPDATE (2026-11-29): zurueck auf non-HQ - Quelle seit 10.11.2026
               # eingefroren (Stale-Feed-Report 19 Tage). Als HQ haette sie ihre
               # IPs dauerhaft frisch gehalten. HIGH_QUALITY-Eintrag ebenfalls entfernt.
-              "myip_ms":                    ("https://myip.ms/files/blacklist/general/latest_blacklist.txt", False),
+              # ENTFERNT (2026-12-05, Nutzerwunsch): myip_ms - 25 Tage unveraendert
+              # lt. Stale-Feed-Report, alle Download-Dateien von myip.ms (auch
+              # www./ru.myip.ms, CSF-/htaccess-Variante, Voll-Datenbank) stehen
+              # auf 09.11.2026 10:31 UTC; kein frischer Spiegel gefunden.
+              # "myip_ms":                  ("https://myip.ms/files/blacklist/general/latest_blacklist.txt", False),
               # rutgers_drop: akademischer Feed (Rutgers University CS-Department). Plain
               # IP-Liste, Attacker gegen Uni-Netz.
               # UPDATE (2026-08-30, Nutzerwunsch): HQ auf True umgestellt (war
