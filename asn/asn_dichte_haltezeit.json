@@ -900,7 +900,7 @@
 "why": "Honigtopf-Dichte"
 },
 "136180": {
-"density": 0.34,
+"density": 0.29,
 "last_seen": "2026-12-06",
 "name": "Beijing Tiantexin Tech. Co., Ltd.",
 "why": "AbuseIPDB-Dichte"
@@ -1800,7 +1800,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "140869": {
-"density": 0.46,
+"density": 0.47,
 "last_seen": "2026-12-06",
 "name": "Turing Group Limited",
 "why": "ThreatFox C2-Dichte"
@@ -2502,7 +2502,7 @@
 "why": "NERD-Dichte"
 },
 "151330": {
-"density": 1.46,
+"density": 1.43,
 "last_seen": "2026-12-06",
 "name": "PLAY BROADBAND (PRIVATE) LIMITED",
 "why": "Honeypot-Feeds-Dichte"
@@ -2812,6 +2812,12 @@
 "last_seen": "2026-12-06",
 "name": "LIR LLC",
 "why": "Bitwire-Outbound-Dichte"
+},
+"16584": {
+"density": 0.98,
+"last_seen": "2026-12-06",
+"name": "IonSwitch, LLC",
+"why": "ThreatFox C2-Dichte"
 },
 "16628": {
 "density": 0.73,
@@ -4200,7 +4206,7 @@
 "why": "NERD-Dichte"
 },
 "209366": {
-"density": 1.09,
+"density": 2.19,
 "last_seen": "2026-12-06",
 "name": "SEMrush CY LTD",
 "why": "AbuseIPDB-Dichte"
@@ -4860,7 +4866,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "214351": {
-"density": 7.55,
+"density": 7.68,
 "last_seen": "2026-12-06",
 "name": "FEMO IT SOLUTIONS LIMITED",
 "why": "ThreatFox C2-Dichte"
@@ -10953,7 +10959,7 @@
 "density": 0.46,
 "last_seen": "2026-12-06",
 "name": "PP \"Scientific-industrial enterprise 'Leokom'",
-"why": "NERD-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "50751": {
 "density": 0.3,
@@ -11535,7 +11541,7 @@
 "density": 1.95,
 "last_seen": "2026-12-06",
 "name": "L&L Investment Ltd.",
-"why": "Honeypot-Feeds-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "57523": {
 "density": 1.89,
@@ -12192,7 +12198,7 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "63844": {
-"density": 1.03,
+"density": 0.68,
 "last_seen": "2026-12-06",
 "name": "One Net Communication Ltd",
 "why": "Honeypot-Feeds-Dichte"
