@@ -726,6 +726,10 @@ jobs:
               "Y3ll0w/CrowdSec-CAPI-Decisions", "cenk/trcert-malware",
               "Ultimate-Hosts-Blacklist/Ultimate.Hosts.Blacklist",
               "tushroy/bdix-isp-blocks", "jgamblin/Shodan-Malware-Scanning-IPs",
+              # 2026-12-06 (Nutzerwunsch): nrotter-hbs/ASN schreibt DShield-
+              # Rohdaten ungefiltert ab (Google, 1.0.0.1, 0.0.0.0 als "Angreifer")
+              # und hat YouTube/Google gesperrt - nie wieder aufnehmen.
+              "nrotter-hbs/ASN",
               # Awesome-Listen: werden für Link-Extraktion genutzt, nicht als Feed
               "hslatman/awesome-threat-intelligence",
               "paralax/awesome-honeypots",
@@ -831,7 +835,8 @@ jobs:
           # Nie wiederbeleben: keine Bedrohungslisten (Provider-Netze bzw.
           # I-BlockList-Generator, der im Refresh ohnehin ausgeschlossen ist).
           _NEVER_REVIVE = {"tushroy/bdix-isp-blocks",
-                           "actuallymentor/bluetack-ip-blacklist-generator"}
+                           "actuallymentor/bluetack-ip-blacklist-generator",
+                           "nrotter-hbs/asn"}
           if _ref_code_text:
               for _kr in KNOWN_REPOS:
                   _krl = _kr.lower()
