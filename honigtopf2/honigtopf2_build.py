@@ -30,10 +30,22 @@ NEU 2026-12-05 abends (Nutzerwunsch "mehr Infos, was beim Lauf los ist"):
   - Kurzbericht mit Ampel auf der Lauf-Seite (GitHub Step Summary).
 Die Experten aendern NICHTS an der IP-Liste - sie liefern nur Diagnose.
 
+NEU 2026-12-06 (Nutzerwunsch "alle drei"):
+  - Grosse Meldungen (> MAX_EINTRAG_PAGES Seiten) werden ab der NEUESTEN
+    Seite gelesen und enden, sobald eine Seite aelter als das Live-Fenster
+    ist. Vorher fehlten z. B. bei der groessten Meldung die Seiten 41-98 (neueste).
+  - 9 neue Suchbegriffe (rdp, exploit, scanning ...).
+  - Meldungen ohne IPv4 auf erster und letzter Seite (reine Domain-/URL-
+    Listen) werden nach 2 Seiten verworfen.
+  - Leere Einzel-Angriffs-Meldungen ("... Intrusion from <IP>", "...
+    session from <IP>"): Angreifer-IP wird aus dem Titel uebernommen.
+
 Lesetest 05.12.2026 (7 Tage, 8 Begriffe): 50.417 IPs, 0 x HTTP 429,
 91,9 % schon durch die Firewall gesperrt, 4.060 neu, 3 Weisslisten-Treffer.
 """
 import codecs
+import hashlib
+import hmac
 import json
 import os
 import re
@@ -78,10 +90,22 @@ SEARCH_TERMS = [
     "honeypot", "cowrie", "t-pot", "dionaea", "ssh brute force", "brute force",
     "telnet", "scanner", "mass scan", "attacker ips", "botnet", "c2", "mirai",
     "redis honeypot", "web honeypot",
+    # NEU 06.12.2026 (Nutzerwunsch "alle drei", Test 24 h): neue Einreicher
+    # mit echten Angriffs-Meldungen - rdp (RDP-Sensor, ~100 Meldungen/Tag,
+    # je eine Angreifer-IP), exploit/scanning (Honeynet-Mitschnitte),
+    # dazu kleinere Begriffe. "attack" bewusst NICHT (bringt Scraper-
+    # Meldungen von Web-Shops), "bruteforce"/"blocklist" brachten nichts Neues.
+    "rdp", "smb", "exploit", "scanning", "malicious ip", "abuse", "ip list",
+    "iot", "sensor",
+    # NEU 06.12.2026 (Vollabgleich 9 h: Suche fand 99,9 % der IPs, es fehlten
+    # nur Fail2Ban-Sperrlisten und der Honigtopf "propolis", je 1 IP/Meldung)
+    "fail2ban", "propolis",
 ]
 MELD_PER_PAGE = 50
 MAX_PAGES_PER_TERM = 3          # max. 150 Meldungen je Begriff
-MAX_EINTRAG_PAGES = 40        # 40 x 1000 Eintraege je Meldung
+MAX_EINTRAG_PAGES = 100         # 100 x 1000 Eintraege je Meldung (06.12.: 40 -> 100,
+                                # die groesste Meldung braucht ~80 Seiten fuer 30 Tage)
+GROSS_AB_SEITEN = 10            # ab hier: neueste Seite zuerst, Stopp bei zu alten Seiten
 MAX_AGE_DAYS = 7                # Eintrag hoechstens 7 Tage alt ...
 LIVE_MAX_AGE_DAYS = 30          # ... oder bis 30 Tage, wenn noch nicht abgelaufen
 KEEP_DAYS = 7                   # so lange bleibt eine IP nach der letzten Meldung
@@ -96,10 +120,32 @@ LAUF_KEEP = 60                  # so viele Laeufe bleiben im Lauf-Protokoll
 
 # Einreicher mit Alt-Sammlungen oder doppelten Daten. Neue Einreicher sind
 # automatisch erlaubt; hier nur eintragen, wenn einer Muell liefert.
-#   david3     - Alt-Sammlung seit 2018
-#   kotivahdit - ist schon eigene Combined-Quelle (kotivahdit_blocklist);
-#                sonst wuerde sich die Liste ueber Honigtopf 2 selbst bestaetigen.
-BLOCKED_AUTHORS = {"david3", "kotivahdit"}
+# 06.12.2026 (Nutzerwunsch "wer der Uploader ist, will ich nicht"): Namen
+# stehen nur noch als SHA-256-Kurzwert (erste 16 Zeichen, Name klein) im Code.
+#   514f6bf4cb6c15ae - Alt-Sammlung seit 2018 (Upload-Datum statt Angriffsdatum)
+#   7572c9b7039cea72 - ist schon eigene Combined-Quelle;
+#                      sonst wuerde sich die Liste ueber Honigtopf 2 selbst bestaetigen.
+BLOCKED_AUTHORS = {"514f6bf4cb6c15ae", "7572c9b7039cea72"}
+
+
+def _name_hash(name):
+    return hashlib.sha256(str(name or "").strip().lower().encode("utf-8")).hexdigest()[:16]
+
+
+# In ALLEN geschriebenen Dateien und Logs stehen statt Einreicher-Namen und
+# Meldungs-IDs nur Kuerzel (E-xxxxxx / M-xxxxxx). Sie sind mit dem geheimen
+# Schluessel gesalzen (HMAC) -> stabil von Lauf zu Lauf, aber ohne Schluessel
+# nicht auf den Namen zurueckzurechnen. Titel werden nicht mehr gespeichert.
+_SALZ = b""
+
+
+def kuerzel(wert, praefix="E"):
+    w = str(wert or "").strip()
+    if not w:
+        return ""
+    if re.fullmatch(praefix + r"-[0-9a-f]{6}", w):
+        return w
+    return f"{praefix}-" + hmac.new(_SALZ, w.lower().encode("utf-8"), hashlib.sha256).hexdigest()[:6]
 
 STAT = Counter()
 T0 = time.time()
@@ -247,6 +293,22 @@ def parse_dt(s):
         return None
 
 
+_ALT = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+# Angreifer-IP im Titel leerer Einzel-Angriffs-Meldungen (06.12.2026)
+_TITEL_IP_RE = re.compile(r"(?i)\b(?:intrusion|session)\s+from\s+(\d{1,3}(?:\.\d{1,3}){3})\b")
+
+
+def _hat_ipv4(res):
+    return any(i.get("type") == "IPv4" for i in res or [])
+
+
+def _neueste(res):
+    """Juengstes created-Datum einer Ergebnis-Seite (None, wenn keins)."""
+    daten = [d for d in (parse_dt(i.get("created")) for i in res or []) if d]
+    return max(daten) if daten else None
+
+
 def load_state():
     last, ips = None, {}
     if not os.path.exists(STATE_FILE):
@@ -262,7 +324,8 @@ def load_state():
                     continue
                 parts = line.split("\t")
                 if len(parts) >= 2:
-                    ips[parts[0]] = {"seen": parts[1], "von": parts[2] if len(parts) > 2 else ""}
+                    # alte Speicher enthielten Klarnamen -> beim Laden ins Kuerzel
+                    ips[parts[0]] = {"seen": parts[1], "von": kuerzel(parts[2]) if len(parts) > 2 else ""}
     except Exception as ex:
         print(f"WARN: Sammelspeicher unlesbar ({ex}) - starte neu")
         return None, {}
@@ -281,7 +344,16 @@ def save_state(last_run, ips):
 def load_lauf_log():
     try:
         with open(LAUF_FILE, encoding="utf-8") as f:
-            return [json.loads(l) for l in f if l.strip().startswith("{")]
+            eintraege = [json.loads(l) for l in f if l.strip().startswith("{")]
+        # 06.12.2026: Laeufe von vor der Kuerzel-Umstellung enthielten
+        # Einreicher-Klarnamen (langsamste Meldungen, Experten-Befunde) ->
+        # diese Felder fallen weg, die Zahlen bleiben.
+        for e in eintraege:
+            if not e.get("anon"):
+                e.pop("langsam", None)
+                e.pop("experten", None)
+                e["anon"] = 1
+        return eintraege
     except Exception:
         return []
 
@@ -322,10 +394,13 @@ def experte_tempo(L):
         top = sorted(slow, key=lambda m: -m["sek"])[:3]
         b.append(f"{len(slow)} langsame Meldungen (>= {SLOW_SECONDS}s) = {anteil:.0%} der Abrufzeit; "
                  "langsamste: " + ", ".join(f"{m['von']} {fmt_s(m['sek'])}/{m['seiten']} S." for m in top))
-    voll = [m for m in L["meld"] if m["seiten"] >= MAX_EINTRAG_PAGES]
+    # 06.12.2026: Grosse Meldungen werden ab der neuesten Seite gelesen.
+    # Abgeschnitten ist nur noch, was am Seitenlimit stoppte, BEVOR das
+    # Live-Fenster vollstaendig gelesen war.
+    voll = [m for m in L["meld"] if m.get("abgeschnitten")]
     if voll:
         stufe = max(stufe, 1)
-        b.append(f"{len(voll)} Meldungen am Seitenlimit ({MAX_EINTRAG_PAGES} x 1000) – evtl. abgeschnitten: "
+        b.append(f"{len(voll)} Meldungen am Seitenlimit ({MAX_EINTRAG_PAGES} x 1000) – abgeschnitten: "
                  + ", ".join(sorted({m['von'] for m in voll})[:5]))
     if not b:
         b.append(f"Laufzeit {fmt_s(L['laufzeit'])}, {L['meldungen']} Meldungen, "
@@ -493,6 +568,8 @@ def main():
     if not key:
         raise SystemExit("::error ::GitHub-Secret HONIGTOPF2_API_KEY fehlt")
     load_zugang()
+    global _SALZ
+    _SALZ = hashlib.sha256(b"honigtopf2-kuerzel|" + key.encode("utf-8")).digest()
 
     load_whitelist()
     load_fp_set()
@@ -558,13 +635,14 @@ def main():
         treffer = neu_term = 0
         for p, mod in treffer_liste:
             author = (p.get("author_name") or "").strip()
-            if author.lower() in BLOCKED_AUTHORS:
+            if _name_hash(author) in BLOCKED_AUTHORS:
                 STAT["meldung_gesperrt"] += 1
                 continue
             treffer += 1
             if p["id"] not in meldungen:
                 neu_term += 1
-            meldungen.setdefault(p["id"], {"author": author, "name": p.get("name", ""),
+            # Einreicher ab hier NUR als Kuerzel (nie im Klartext in Dateien/Logs)
+            meldungen.setdefault(p["id"], {"author": kuerzel(author), "name": p.get("name", ""),
                                            "mod": mod, "begriff": term})
         such_stat.append({"begriff": term, "treffer": treffer, "neu": neu_term, "sek": round(sek, 1)})
     print("::group::Suche je Begriff (Zusammenfassung)")
@@ -588,7 +666,7 @@ def main():
 
     def fetch_meldung(pid):
         meta = meldungen[pid]
-        rec = {"id": pid, "von": meta["author"], "name": tarn(meta["name"]), "begriff": meta["begriff"],
+        rec = {"id": pid, "mk": kuerzel(pid, "M"), "von": meta["author"], "begriff": meta["begriff"],
                "seiten": 0, "eintraege": 0, "ipv4": 0, "ok": 0, "sek": 0.0,
                "anfragen": 0, "wdh": 0, "fehler": [], "fertig": True}
         _TL.rec = rec
@@ -597,23 +675,109 @@ def main():
         akt = {"text": "", "t0": t}
         with _LOCK:
             AKTIV[pid] = akt
+        def hole(page, seiten_gesamt=None):
+            akt["text"] = (f"{rec['von']} Seite {page}"
+                           + (f"/{seiten_gesamt}" if seiten_gesamt else "")
+                           + f", {len(out):,} Eintraege")
+            data = api_get(ZUGANG["liste"].replace("{id}", pid) + f"?limit=1000&page={page}", key)
+            rec["seiten"] += 1
+            return data, (data or {}).get("results") or []
+
         try:
-            for page in range(1, MAX_EINTRAG_PAGES + 1):
-                if over_budget():
-                    rec["fertig"] = False
-                    break
-                gesamt = rec.get("gesamt")
-                akt["text"] = (f"{rec['von']} Seite {page}"
-                               + (f"/{min(MAX_EINTRAG_PAGES, -(-gesamt // 1000))}" if gesamt else "")
-                               + f", {len(out):,} Eintraege")
-                data = api_get(ZUGANG["liste"].replace("{id}", pid) + f"?limit=1000&page={page}", key)
-                res = (data or {}).get("results") or []
-                if page == 1 and isinstance((data or {}).get("count"), int):
-                    rec["gesamt"] = data["count"]
-                rec["seiten"] = page
+            data, res = hole(1)
+            if isinstance((data or {}).get("count"), int):
+                rec["gesamt"] = data["count"]
+            seiten_gesamt = -(-rec["gesamt"] // 1000) if rec.get("gesamt") else None
+            weiter = bool((data or {}).get("next")) and bool(res)
+            seite_letzte = None
+
+            # NEU 06.12.2026 (Nutzerwunsch "alle drei", Punkt 3): Meldungen,
+            # die nur Domains/URLs enthalten (z. B. Phishing-Listen), kosteten
+            # bis zu 24 Seiten fuer 0 IPv4. Seite 1 ohne IPv4 -> auch die
+            # letzte Seite ansehen (Mischmeldungen); ist dort auch keine,
+            # wird die Meldung nach diesen 2 Seiten verworfen.
+            if weiter and not _hat_ipv4(res) and seiten_gesamt and seiten_gesamt > 1:
+                _d2, res_letzte = hole(seiten_gesamt, seiten_gesamt)
+                if not _hat_ipv4(res_letzte):
+                    rec["ohne_ip"] = True
+                    with _LOCK:
+                        STAT["meldung_ohne_ip"] += 1
+                    weiter = False
+                else:
+                    seite_letzte = res_letzte
+
+            if not weiter:
                 out.extend(res)
-                if not (data or {}).get("next") or not res:
-                    break
+            elif seiten_gesamt and seiten_gesamt > GROSS_AB_SEITEN:
+                # NEU 06.12.2026 (Punkt 1): Grosse Meldungen (z. B. eine
+                # Honigtopf-Monatsmeldung: 97.922 Eintraege, aelteste zuerst) wurden
+                # nur bis Seite 40 gelesen - die NEUESTEN Eintraege fehlten.
+                # Jetzt: erkennen, an welchem Ende die neuen Eintraege liegen
+                # (Datum Seite 1 vs. letzte Seite), von dort lesen und
+                # aufhoeren, sobald eine ganze Seite aelter ist als das
+                # Live-Fenster (LIVE_MAX_AGE_DAYS) - aeltere zaehlen eh nicht.
+                if seite_letzte is None:
+                    _d2, seite_letzte = hole(seiten_gesamt, seiten_gesamt)
+                rueckwaerts = (_neueste(seite_letzte) or _ALT) >= (_neueste(res) or _ALT)
+                rec["richtung"] = "rueckwaerts" if rueckwaerts else "vorwaerts"
+                if rueckwaerts:
+                    start, folge, rest_res = seite_letzte, range(seiten_gesamt - 1, 1, -1), res
+                else:
+                    start, folge, rest_res = res, range(2, seiten_gesamt), seite_letzte
+                out.extend(start)
+                fertig_gelesen = (_neueste(start) or _ALT) < live_min
+                for page in folge:
+                    if fertig_gelesen:
+                        break
+                    if over_budget():
+                        rec["fertig"] = False
+                        break
+                    if rec["seiten"] >= MAX_EINTRAG_PAGES:
+                        rec["abgeschnitten"] = True
+                        break
+                    _d, r_ = hole(page, seiten_gesamt)
+                    if not r_:
+                        break
+                    out.extend(r_)
+                    if (_neueste(r_) or _ALT) < live_min:
+                        fertig_gelesen = True
+                else:
+                    # Alle Zwischenseiten gelesen -> das andere Ende gehoert dazu
+                    if not fertig_gelesen:
+                        out.extend(rest_res)
+            else:
+                # Normale Meldung (<= MAX_EINTRAG_PAGES Seiten): wie bisher
+                # vorwaerts komplett lesen.
+                out.extend(res)
+                page = 1
+                while weiter:
+                    page += 1
+                    if over_budget():
+                        rec["fertig"] = False
+                        break
+                    if page > MAX_EINTRAG_PAGES:
+                        rec["abgeschnitten"] = True
+                        break
+                    if seite_letzte is not None and page == seiten_gesamt:
+                        out.extend(seite_letzte)
+                        break
+                    _d, r_ = hole(page, seiten_gesamt)
+                    out.extend(r_)
+                    weiter = bool((_d or {}).get("next")) and bool(r_)
+            # NEU 06.12.2026 (Nutzerwunsch "einbauen"): Manche Sensoren
+            # melden je Angriff eine eigene Meldung OHNE Eintraege - die
+            # Angreifer-IP steht nur im Titel ("RDP Intrusion from 1.2.3.4
+            # ...", "Honeynet capture: ... session from 1.2.3.4"). Nur dieses feste Muster wird uebernommen; Datum =
+            # Aenderungszeit der Meldung. Weissliste/FP/Plausibilitaet
+            # pruefen danach wie bei jedem anderen Eintrag.
+            if not out and rec["fertig"]:
+                _m = _TITEL_IP_RE.search(meta["name"] or "")
+                if _m:
+                    out.append({"type": "IPv4", "indicator": _m.group(1), "is_active": 1,
+                                "created": meta["mod"].strftime("%Y-%m-%dT%H:%M:%S")})
+                    rec["titel_ip"] = True
+                    with _LOCK:
+                        STAT["titel_ip"] += 1
         finally:
             _TL.rec = None
             rec["sek"] = round(time.time() - t, 1)
@@ -624,10 +788,15 @@ def main():
                 PHASE["fertig"] += 1
                 nr = PHASE["fertig"]
         langsam = rec["sek"] >= SLOW_SECONDS
-        print(f"  {'⏳' if langsam else '✓'} {nr}/{len(meldungen)} {rec['von']} \"{rec['name'][:45]}\" "
+        print(f"  {'⏳' if langsam else '✓'} {nr}/{len(meldungen)} {rec['von']} {rec['mk']} [{rec['begriff']}] "
               f"{rec['seiten']} S., {rec['eintraege']:,} Eintraege, "
               f"{fmt_s(rec['sek']) if rec['sek'] >= 1 else str(rec['sek']) + 's'}"
               + (" – LANGSAM" if langsam else "")
+              + (" – nur Domains/URLs, verworfen" if rec.get("ohne_ip") else "")
+              + (" – IP aus Titel" if rec.get("titel_ip") else "")
+              + (f" – gross ({rec.get('gesamt', 0):,}), {rec['richtung']} ab neuester Seite"
+                 if rec.get("richtung") else "")
+              + (" – ABGESCHNITTEN (Seitenlimit)" if rec.get("abgeschnitten") else "")
               + (f", {rec['wdh']} Wdh" if rec["wdh"] else "")
               + ("" if rec["fertig"] else " – ABGEBROCHEN (Budget)"), flush=True)
         return pid, out, rec["fertig"]
@@ -676,7 +845,7 @@ def main():
                 elif created >= min_created:
                     seen_dt = created
                 elif created >= live_min and expires and expires >= now:
-                    # Live-Feeds (z. B. HoneyAI) legen eine IP einmal an und
+                    # Live-Feeds legen eine IP einmal an und
                     # halten sie ueber das Ablaufdatum aktiv, solange sie
                     # angreift -> zaehlt als heute gesehen.
                     seen_dt = now
@@ -830,10 +999,12 @@ def main():
         print("::warning ::Honigtopf 2: Experten melden ein Problem - siehe Bericht/Step Summary")
 
     # ── Dateien: Meldungs-Protokoll, Lauf-Log, Bericht, Step Summary ─────
-    kopf = "meldung\teinreicher\tbegriff\tseiten\teintraege\tipv4\tsek\tanfragen\twdh\tfehler\tfertig\ttitel"
+    # 06.12.2026: ohne Titel und ohne echte Meldungs-ID (verrieten den Einreicher)
+    kopf = "meldung\teinreicher\tbegriff\tseiten\teintraege\tipv4\tsek\tanfragen\twdh\tfehler\tfertig\ttitel_ip"
     zeilen = [kopf] + [
-        f"{m['id']}\t{m['von']}\t{m['begriff']}\t{m['seiten']}\t{m['eintraege']}\t{m['ipv4']}\t"
-        f"{m['sek']}\t{m['anfragen']}\t{m['wdh']}\t{','.join(m['fehler'])}\t{int(m['fertig'])}\t{m['name']}"
+        f"{m['mk']}\t{m['von']}\t{m['begriff']}\t{m['seiten']}\t{m['eintraege']}\t{m['ipv4']}\t"
+        f"{m['sek']}\t{m['anfragen']}\t{m['wdh']}\t{','.join(m['fehler'])}\t{int(m['fertig'])}\t"
+        f"{int(bool(m.get('titel_ip')))}"
         for m in sorted(meld_list, key=lambda m: -m["sek"])]
     write_text_atomic(MELD_FILE, "\n".join(zeilen) + "\n")
 
@@ -847,7 +1018,7 @@ def main():
                     for m in sorted(meld_list, key=lambda m: -m["sek"])[:5]],
         "aussortiert": dict(abgelehnt), "suche": such_stat,
         "experten": [{k: e[k] for k in ("experte", "score", "aktiv", "stufe", "befunde")} for e in experten],
-        "ereignisse": EVENTS[:30],
+        "ereignisse": EVENTS[:30], "anon": 1,
     }
     lauf_log.append(eintrag)
     write_text_atomic(LAUF_FILE, "\n".join(json.dumps(x, ensure_ascii=False) for x in lauf_log[-LAUF_KEEP:]) + "\n")
