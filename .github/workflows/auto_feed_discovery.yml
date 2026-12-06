@@ -1978,8 +1978,13 @@ jobs:
               "IP-Datei",           # IP-Datei selbst > 30d ("IP-Datei 378d alt")
               "Download-Fehler",    # transient: Netz/CDN-Fehler
               "Keine IP-Datei",     # Repo könnte Liste nachträglich hinzugefügt haben
+              # FIX MERKSPEICHER 2026-12-06: liefen bisher nur ab, weil der
+              # REJECTED-CAP sie zufaellig vergass. Feeds koennen wachsen.
+              "Größe:",
+              "Overlap zu gering",
           )
-          LONG_TTL_SUBSTRINGS = ("Keine IP-Datei",)  # nutzen REJECT_TTL_DAYS_LONG
+          # nutzen REJECT_TTL_DAYS_LONG (30d); "IP-Datei" trifft auch "Keine IP-Datei"
+          LONG_TTL_SUBSTRINGS = ("IP-Datei", "Zu alt:", "Größe:", "Overlap zu gering")
 
           def _is_transient_reject(reason):
               return any(sub in reason for sub in TRANSIENT_REJECT_SUBSTRINGS)
@@ -6988,16 +6993,25 @@ jobs:
 
           new_feeds_count = len(approved_feeds) - len(existing_feeds)
 
-          # FIX REJECTED-CAP: rejected_repos-Set auf max. 3000 begrenzen.
-          MAX_REJECTED = 3000
+          # FIX MERKSPEICHER 2026-12-06: Vorher Deckel 3000, und beim Ueberlauf
+          # wurden alle Rejects vergessen, die in diesem Lauf nicht wieder in der
+          # Suche auftauchten. Folge: bis zu 75 % der Pruefplaetze gingen an schon
+          # abgelehnte Repos. Jetzt Deckel 15000, und es fliegen nur die aeltesten.
+          MAX_REJECTED = 15000
           if len(rejected_repos) > MAX_REJECTED:
-              this_run_rejected = {e["repo"] for e in evaluation_log if e["result"] == "REJECTED"}
-              relevant_rejected = (rejected_repos & set(candidate_repos.keys())) | this_run_rejected | set(KNOWN_REPOS)
-              trimmed = len(rejected_repos) - len(relevant_rejected)
-              rejected_repos = relevant_rejected
+              _before_trim = len(rejected_repos)
+              _keep_always = {e["repo"] for e in evaluation_log if e["result"] == "REJECTED"} | set(KNOWN_REPOS)
+
+              def _reject_day(_r):
+                  _m = rejected_meta.get(_r)
+                  return str(_m.get("rejected_at") or "") if isinstance(_m, dict) else ""
+
+              _by_age = sorted(rejected_repos - _keep_always, key=_reject_day, reverse=True)
+              _room = max(0, MAX_REJECTED - len(rejected_repos & _keep_always))
+              rejected_repos = (rejected_repos & _keep_always) | set(_by_age[:_room])
               # Meta-Dict konsistent halten - nur Eintraege fuer noch aktive Rejects behalten
               rejected_meta = {k: v for k, v in rejected_meta.items() if k in rejected_repos}
-              print(f"rejected_repos getrimmt: {trimmed} veraltete Einträge entfernt, "
+              print(f"rejected_repos getrimmt: {_before_trim - len(rejected_repos)} aelteste Einträge entfernt, "
                     f"{len(rejected_repos)} behalten (MAX_REJECTED={MAX_REJECTED})")
 
           _set_live("Ergebnisse speichern", f"{len(approved_feeds)} aktive Feeds in Registry schreiben")
