@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-06 16:38 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-06 17:02 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,475,500** |
-| Neu (heute) | **+73** |
-| Entfernt | **-58** |
+| Gesamt IPs | **1,475,521** |
+| Neu (heute) | **+47** |
+| Entfernt | **-26** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,833 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,504 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,895 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,661 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,952 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 690 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 672 |
 | ✅ `tuanminpay_live_proxy` | 14,075 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,335 |
 | ✅ `noctiro_getproxy` | 4,679 |
@@ -61,4 +61,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-06 16:38 CET (Europe/Berlin)*
+*Generiert: 2026-12-06 17:02 CET (Europe/Berlin)*
