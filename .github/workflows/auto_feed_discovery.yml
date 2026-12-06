@@ -730,6 +730,9 @@ jobs:
               # Rohdaten ungefiltert ab (Google, 1.0.0.1, 0.0.0.0 als "Angreifer")
               # und hat YouTube/Google gesperrt - nie wieder aufnehmen.
               "nrotter-hbs/ASN",
+              # 2026-12-06 (Nutzerwunsch): listet Adressen offizieller KI-/Such-
+              # Crawler (Google, Amazon, OpenAI, Anthropic), keine Angreifer.
+              "Clownstein/How-To-Help-Protect-Against-AI-Assisted-Attacks",
               # Awesome-Listen: werden für Link-Extraktion genutzt, nicht als Feed
               "hslatman/awesome-threat-intelligence",
               "paralax/awesome-honeypots",
@@ -836,7 +839,8 @@ jobs:
           # I-BlockList-Generator, der im Refresh ohnehin ausgeschlossen ist).
           _NEVER_REVIVE = {"tushroy/bdix-isp-blocks",
                            "actuallymentor/bluetack-ip-blacklist-generator",
-                           "nrotter-hbs/asn"}
+                           "nrotter-hbs/asn",
+                           "clownstein/how-to-help-protect-against-ai-assisted-attacks"}
           if _ref_code_text:
               for _kr in KNOWN_REPOS:
                   _krl = _kr.lower()
