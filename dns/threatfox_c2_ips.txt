@@ -1,7 +1,7 @@
 # Title: ThreatFox C2-IPs (Confidence >= 50) - ASN-Auswertung
 # Quelle: https://threatfox.abuse.ch (Full-Export + Recent-API)
-# Aktualisiert: 2026-12-06 10:47 CET
-# Eintraege: 33451
+# Aktualisiert: 2026-12-06 13:04 CET
+# Eintraege: 33452
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 1.116.73.99
@@ -30124,6 +30124,7 @@
 8.134.158.235
 8.134.166.14
 8.134.166.209
+8.134.167.76
 8.134.174.197
 8.134.183.39
 8.134.185.199
