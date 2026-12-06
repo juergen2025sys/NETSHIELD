@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-06 09:50 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-06 17:21 CET (Europe/Berlin)
 
-**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 2 Fehler
+**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `ad0c70b2f36cd03bbb15ad7ae86692f60f128f63`
+✅ Commit: `66a84e7dab53b0f0f550077e7ca57bb6f2bd8cb4`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -17,25 +17,20 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Datei | Check | Detail |
 |---|---|---|
 | `auto_feed_discovery.yml` | Dict-Mutation in Schleife | Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) – RuntimeError bei Dict-Größenänderung |
-| `Production Health` | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 216.150.1.193, 216.150.16.193, 216.150.1.193, 216.150.16.193 – Filterung wirkungslos! |
-| `Production Health` | Whitelist-Leak: blacklist_confidence40_ipv4.txt | blacklist_confidence40_ipv4.txt enthält whitelisted IPs: 216.150.16.193, 216.150.16.193 – Filterung wirkungslos! |
 
 ## ⚠️ Warnungen
 
 | Datei | Check | Detail |
 |---|---|---|
-| `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(2x), Counter as _Counter(2x) – moeglicherweise Copy-Paste-Artefakt |
-| `update_combined_blacklist.yml` | Untrusted Feed hq=True | 10 Feed(s) mit hq=True ohne bekannten Betreiber – IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: "nawabs11_terrarium" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); "1birdo_lyrebird_intel" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); "jotaqc_fail2ban_ip_observations" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); "kotivahdit_blocklist" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); "tn3w_opendata" (https://raw.githubusercontent.com/tn3w/opendata/HEAD/abuse.t); "trontech_inc_cyberspf_blocklists" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc) |
+| `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(2x), threading as _threading(2x), Counter as _Counter(2x) – moeglicherweise Copy-Paste-Artefakt |
+| `update_combined_blacklist.yml` | Untrusted Feed hq=True | 10 Feed(s) mit hq=True ohne bekannten Betreiber – IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: "nawabs11_terrarium" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); "1birdo_lyrebird_intel" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); "jotaqc_fail2ban_ip_observations" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); "kotivahdit_blocklist" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); "tn3w_opendata" (https://github.com/tn3w/opendata/releases/download/data/abus); "trontech_inc_cyberspf_blocklists" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc) |
 | `Cross-Workflow` | Doppelte Feed-URLs | 1 URL(s) in mehreren Workflows – today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml |
 
 ## 🏥 Production Health
 
-**Status:** 🔴 2 CRITICAL | 🟡 0 WARN
+**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
 
-| Level | Check | Detail |
-|---|---|---|
-| 🔴 CRITICAL | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 216.150.1.193, 216.150.16.193, 216.150.1.193, 216.150.16.193 – Filterung wirkungslos! |
-| 🔴 CRITICAL | Whitelist-Leak: blacklist_confidence40_ipv4.txt | blacklist_confidence40_ipv4.txt enthält whitelisted IPs: 216.150.16.193, 216.150.16.193 – Filterung wirkungslos! |
+*Alle Production Health Checks bestanden.*
 
 ## Übersicht
 
@@ -80,4 +75,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-06 09:50 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-06 17:21 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
