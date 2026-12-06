@@ -31,7 +31,8 @@ env:
 permissions:
   contents: write
   actions: read
-  issues: none
+  # 06.12.2026: write fuer das Erinnerungs-Issue "AFD: Such-Token erneuern"
+  issues: write
   packages: none
   pull-requests: none
   security-events: none
@@ -7046,6 +7047,92 @@ jobs:
         with:
           path: .cache/auto_feed_discovery
           key: netshield-auto-feed-sqlite-v1-${{ runner.os }}-${{ github.run_id }}
+
+      # NEU 06.12.2026 (Nutzerwunsch "Issue statt Log, mit Link"): prueft die
+      # Such-Tokens. Fehlt eines, ist es ungueltig oder laeuft es in <= 14
+      # Tagen ab, wird EIN Issue geoeffnet (mit Links zum Erneuern). Laeuft
+      # wieder alles, wird das Issue automatisch geschlossen.
+      # Repo ist OEFFENTLICH: Issue enthaelt bewusst nichts Verwertbares (kein
+      # Token, kein Datum) - die Links wirken nur fuer den eingeloggten Besitzer.
+      - name: Such-Token pruefen (Issue bei Ablauf/Fehler)
+        if: always() && steps.idempotency.outputs.already_ran != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AFD_SEARCH_TOKEN: ${{ secrets.AFD_SEARCH_TOKEN }}
+          AFD_GITLAB_TOKEN: ${{ secrets.AFD_GITLAB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set +e
+          TITEL="AFD: Such-Token erneuern"
+          probleme=""
+          jetzt=$(date -u +%s)
+          # ── GitHub-Such-Token ──
+          if [ -z "$AFD_SEARCH_TOKEN" ]; then
+            probleme="${probleme}- **AFD_SEARCH_TOKEN fehlt.** Code- und Commit-Suche laufen nur mit dem schwachen GITHUB_TOKEN.\n"
+          else
+            code=$(curl -s -o /dev/null -D /tmp/afd_h.txt -w '%{http_code}' \
+              -H "Authorization: Bearer $AFD_SEARCH_TOKEN" https://api.github.com/rate_limit)
+            if [ "$code" = "401" ]; then
+              probleme="${probleme}- **AFD_SEARCH_TOKEN ist abgelaufen oder ungueltig** (HTTP 401). Die Suche laeuft nur noch mit GITHUB_TOKEN.\n"
+            else
+              ablauf=$(grep -i '^github-authentication-token-expiration:' /tmp/afd_h.txt | cut -d' ' -f2- | tr -d '\r')
+              if [ -n "$ablauf" ]; then
+                tage=$(( ( $(date -u -d "$ablauf" +%s) - jetzt ) / 86400 ))
+                echo "AFD_SEARCH_TOKEN noch $tage Tage gueltig"
+                if [ "$tage" -le 14 ]; then
+                  probleme="${probleme}- **AFD_SEARCH_TOKEN laeuft bald ab** (in $tage Tagen).\n"
+                fi
+              fi
+            fi
+          fi
+          # ── GitLab-Token (optional: fehlt er, ist das kein Problem) ──
+          if [ -n "$AFD_GITLAB_TOKEN" ]; then
+            gl=$(curl -s -w '\n%{http_code}' -H "PRIVATE-TOKEN: $AFD_GITLAB_TOKEN" \
+              https://gitlab.com/api/v4/personal_access_tokens/self)
+            gl_code=$(echo "$gl" | tail -n1)
+            if [ "$gl_code" = "401" ]; then
+              probleme="${probleme}- **AFD_GITLAB_TOKEN ist abgelaufen oder ungueltig** (HTTP 401). GitLab laeuft ohne Login.\n"
+            else
+              gl_ablauf=$(echo "$gl" | head -n -1 | jq -r '.expires_at // empty' 2>/dev/null)
+              if [ -n "$gl_ablauf" ]; then
+                gl_tage=$(( ( $(date -u -d "$gl_ablauf" +%s) - jetzt ) / 86400 ))
+                echo "AFD_GITLAB_TOKEN noch $gl_tage Tage gueltig"
+                if [ "$gl_tage" -le 14 ]; then
+                  probleme="${probleme}- **AFD_GITLAB_TOKEN laeuft bald ab** (in $gl_tage Tagen).\n"
+                fi
+              fi
+            fi
+          fi
+          offen=$(gh issue list --repo "$REPO" --state open --search "in:title \"$TITEL\"" \
+            --json number,title --jq ".[] | select(.title == \"$TITEL\") | .number" | head -n1)
+          if [ -n "$probleme" ]; then
+            if [ -n "$offen" ]; then
+              echo "Issue #$offen ist schon offen - kein neues."
+            else
+              {
+                printf "Die Auto Feed Discovery hat ein Problem mit ihren Such-Tokens:\n\n"
+                printf "$probleme"
+                printf "\n### So erneuern\n"
+                printf "1. **GitHub-Token neu erzeugen:** https://github.com/settings/personal-access-tokens\n"
+                printf "   → **AFD Suche** anklicken → **Regenerate token** (Ablauf 1 Jahr) → Token kopieren.\n"
+                printf "   Falls er fehlt: **Generate new token**, Name \`AFD Suche\`, Repository access **Public repositories**, keine Rechte.\n"
+                printf "2. **Secret ersetzen:** https://github.com/%s/settings/secrets/actions\n" "$REPO"
+                printf "   → beim Secret **AFD_SEARCH_TOKEN** auf den Stift → neuen Token einfuegen → **Update secret**.\n"
+                printf "3. *(nur falls GitLab betroffen)* GitLab-Token: https://gitlab.com/-/user_settings/personal_access_tokens\n"
+                printf "   → neuen Token mit nur **read_api** → Secret **AFD_GITLAB_TOKEN** ersetzen.\n\n"
+                printf "Dieses Issue schliesst sich beim naechsten Auto-Feed-Lauf von selbst, sobald alles wieder passt.\n"
+              } > /tmp/afd_issue.md
+              gh issue create --repo "$REPO" --title "$TITEL" --body-file /tmp/afd_issue.md \
+                && echo "Issue angelegt." || echo "::warning::Issue konnte nicht angelegt werden."
+            fi
+          elif [ -n "$offen" ]; then
+            gh issue close "$offen" --repo "$REPO" \
+              --comment "Such-Token funktioniert wieder und ist noch mehr als 14 Tage gueltig - automatisch geschlossen." \
+              && echo "Issue #$offen geschlossen."
+          else
+            echo "Such-Tokens ok - kein Issue noetig."
+          fi
+          exit 0
 
       # REKORDER (2026-11-29): komplette Aufzeichnung aller Repos und Gruende
       # als Download unter Actions -> Lauf -> Artifacts "afd-trace". Nicht im
