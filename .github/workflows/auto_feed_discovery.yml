@@ -1043,7 +1043,14 @@ jobs:
               r'(?i)(?:^|[/_.-])(?:'
               r'apple[_-]?icloud|icloud|cloudflare|google(?:bot|cloud|services?)?|'
               r'microsoft|azure|amazon(?:aws)?|aws|akamai|fastly|github|'
-              r'facebook|meta|oracle|digitalocean|linode'
+              r'facebook|meta|oracle|digitalocean|linode|'
+              # NEU 06.12.2026 (Nutzerwunsch): Crawler-Listen offizieller
+              # Such-/KI-Bots sind keine Angreifer (Lauf 09:00 nahm
+              # tastydoorian/amazonbot-edl -> amazonbot_ips.txt auf). Greift
+              # auch fuer schon registrierte Feeds (Auto-Prune beim Laden).
+              r'amazonbot|bingbot|applebot|duckduckbot|yandexbot|baiduspider|'
+              r'gptbot|oai[_-]?searchbot|claudebot|perplexitybot|ccbot|petalbot|'
+              r'facebookbot|meta[_-]?externalagent'
               r')(?:$|[/_.-])'
           )
 
@@ -1627,7 +1634,15 @@ jobs:
 
           _CODE_HIT_FILES = {}  # repo (lower) -> Dateinamen der Code-Search-Treffer
 
+          import threading as _thr_cand
+          _CAND_LOCK = _thr_cand.RLock()
+
           def add_repo_candidate(candidate_repos, repo, source_label):
+              # NEU 06.12.2026: Lock, weil Code-/Commit-Suche parallel eintraegt.
+              with _CAND_LOCK:
+                  return _add_repo_candidate_inner(candidate_repos, repo, source_label)
+
+          def _add_repo_candidate_inner(candidate_repos, repo, source_label):
               if not repo:
                   return
               full_name = repo.get("full_name")
@@ -1700,6 +1715,11 @@ jobs:
               }
 
           def add_gitlab_candidate(candidate_repos, project, source_label):
+              # NEU 06.12.2026: Lock, weil Code-/Commit-Suche parallel eintraegt.
+              with _CAND_LOCK:
+                  return _add_gitlab_candidate_inner(candidate_repos, project, source_label)
+
+          def _add_gitlab_candidate_inner(candidate_repos, project, source_label):
               """GitLab-Projekt als Kandidat hinzufügen (analog zu add_repo_candidate)."""
               # Die HQ-Pruefung wertet Datei-Commits auf GitHub aus. GitLab
               # hat hier keine gleichwertige Push-/Datei-Historienpruefung;
@@ -2919,261 +2939,283 @@ jobs:
           print(f"Discovery-Graph: {_graph_checked} Seed-Repos, {_graph_cache_hits} SQLite-Hits, "
                 f"{_graph_added} neue Kandidaten ({GRAPH_WORKERS} Worker)")
           _github_found = 0
-          # NEU 25-MIN-UMBAU (2026-12-05): Code-Suche laeuft jetzt ZUERST.
-          # Vorher kam sie nach ~15 Min Topic-/Recent-/Owner-Suche und bekam
-          # oft sofort HTTP 429. Jetzt frisches Such-Kontingent, eigenes
-          # Phasenbudget, kein Warten mehr.
-          _iso_week = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) or now.isocalendar()[1]
-          # FIX CODE-SEARCH-ALWAYS-ON (2026-07-31): Root-Cause-Befund war, dass
-          # die alte Schwelle (Skip sobald candidate_repos >= 300) die
-          # Code-Search PRAKTISCH BEI JEDEM LAUF verhinderte, weil die
-          # Topic-Suche allein schon tausende Kandidaten liefert. Dabei ist
-          # Code-Search laut Konstruktion (filename:-Queries matchen direkt
-          # IP_FILE_PATTERNS) der treffsicherste Suchpfad und hatte trotzdem
-          # ein eigenes, dadurch staendig leeres Eval-Budget (QUOTA_CODE).
-          #
-          # Fix: Schwelle entfernt, Code-Search laeuft jetzt IMMER, aber mit
-          # wochenweise rotierten Query-Chunks (analog zur Topic-Rotation
-          # oben) statt aller 135 Queries auf einmal - das haelt die Phase
-          # bei ca. 27 Queries * 7s ≈ 3,2 Minuten statt bis zu 15,75 Minuten
-          # bei vollem Durchlauf. Voller Query-Katalog wird alle 5 Wochen
-          # einmal komplett durchsucht.
-          #
-          # FIX CODE-SEARCH-RATELIMIT (unveraendert):
-          #   1. MAX_WAIT_SECONDS für Code-Search = 0 → sofortiger Skip bei 429,
-          #      kein langes Warten das den Timeout auffrisst
-          #   2. Circuit-Breaker auf 2 statt 5 reduziert – beim ersten Doppel-429
-          #      sofort abbrechen statt 5× 65s zu warten
-          #   3. Nur 1 Worker statt 2 – verhindert parallele 429-Bursts
+          # ── NEU 06.12.2026 (Nutzerwunsch "mehr pruefen"): Code- und Commit-
+          # Suche laufen jetzt im HINTERGRUND parallel zu Topic-/GitLab-Suche
+          # und Feed-Refresh. Beide warten fast nur auf Tempo-Pausen und haben
+          # mit AFD_SEARCH_TOKEN ein eigenes Kontingent. Lauf 06.12. 09:26:
+          # ~6 Min Suche vorneweg, die Bewertung bekam nur 5 Min (537 von
+          # 1.497 Kandidaten). Zusammengefuehrt wird vor "Code-Treffer"
+          # (_CODE_COMMIT_THREAD.join). Eintraege in candidate_repos sind per
+          # _CAND_LOCK gesichert (Topic-Suche lief schon vorher parallel).
           import threading as _threading
-          _cs_skip_lock = _threading.Lock()
-          _cs_consecutive_skips = [0]
-          _cs_break_event = _threading.Event()
+          def _code_commit_phase():
+              # NEU 25-MIN-UMBAU (2026-12-05): Code-Suche laeuft jetzt ZUERST.
+              # Vorher kam sie nach ~15 Min Topic-/Recent-/Owner-Suche und bekam
+              # oft sofort HTTP 429. Jetzt frisches Such-Kontingent, eigenes
+              # Phasenbudget, kein Warten mehr.
+              _iso_week = int(os.environ.get("GITHUB_RUN_NUMBER", "0")) or now.isocalendar()[1]
+              # FIX CODE-SEARCH-ALWAYS-ON (2026-07-31): Root-Cause-Befund war, dass
+              # die alte Schwelle (Skip sobald candidate_repos >= 300) die
+              # Code-Search PRAKTISCH BEI JEDEM LAUF verhinderte, weil die
+              # Topic-Suche allein schon tausende Kandidaten liefert. Dabei ist
+              # Code-Search laut Konstruktion (filename:-Queries matchen direkt
+              # IP_FILE_PATTERNS) der treffsicherste Suchpfad und hatte trotzdem
+              # ein eigenes, dadurch staendig leeres Eval-Budget (QUOTA_CODE).
+              #
+              # Fix: Schwelle entfernt, Code-Search laeuft jetzt IMMER, aber mit
+              # wochenweise rotierten Query-Chunks (analog zur Topic-Rotation
+              # oben) statt aller 135 Queries auf einmal - das haelt die Phase
+              # bei ca. 27 Queries * 7s ≈ 3,2 Minuten statt bis zu 15,75 Minuten
+              # bei vollem Durchlauf. Voller Query-Katalog wird alle 5 Wochen
+              # einmal komplett durchsucht.
+              #
+              # FIX CODE-SEARCH-RATELIMIT (unveraendert):
+              #   1. MAX_WAIT_SECONDS für Code-Search = 0 → sofortiger Skip bei 429,
+              #      kein langes Warten das den Timeout auffrisst
+              #   2. Circuit-Breaker auf 2 statt 5 reduziert – beim ersten Doppel-429
+              #      sofort abbrechen statt 5× 65s zu warten
+              #   3. Nur 1 Worker statt 2 – verhindert parallele 429-Bursts
+              import threading as _threading
+              _cs_skip_lock = _threading.Lock()
+              _cs_consecutive_skips = [0]
+              _cs_break_event = _threading.Event()
 
-          # FIX REACH-2026-07-31: Von 5 auf 3 Chunks verkuerzt (45 statt 27
-          # Queries pro Lauf, volle Abdeckung alle 3 statt 5 Wochen). Der
-          # Circuit-Breaker (siehe unten, jetzt 4 statt 2) faengt weiterhin
-          # ab, falls Rate-Limits frueh zuschlagen - im letzten Lauf brach
-          # die Phase nach nur 8 von 27 Queries wegen zweier 429 in Folge ab
-          # und kostete dadurch nur 57s statt der budgetierten ~3 Min.
-          # FIX REACH-40MIN (2026-08-02): Von 3 auf 2 Chunks verkuerzt (mehr
-          # Queries pro Lauf), voller Katalog jetzt alle 2 statt 3 Wochen.
-          # 25-MIN-UMBAU (2026-12-05): 5 Chunks (~34 Queries x 7 s = ~4 Min).
-          _CODE_CHUNK_COUNT = 5
-          _code_chunk_idx = _iso_week % _CODE_CHUNK_COUNT
-          # Pro Lauf reservierte Botnet-/Scanner-/Format-Suchen, gleiches Request-Budget.
-          _code_chunk = prioritized_code_queries(SEARCH_CODE_QUERIES, _iso_week, _CODE_CHUNK_COUNT)
-          if HONEYPOT_MODE:
-              # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
-              _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
+              # FIX REACH-2026-07-31: Von 5 auf 3 Chunks verkuerzt (45 statt 27
+              # Queries pro Lauf, volle Abdeckung alle 3 statt 5 Wochen). Der
+              # Circuit-Breaker (siehe unten, jetzt 4 statt 2) faengt weiterhin
+              # ab, falls Rate-Limits frueh zuschlagen - im letzten Lauf brach
+              # die Phase nach nur 8 von 27 Queries wegen zweier 429 in Folge ab
+              # und kostete dadurch nur 57s statt der budgetierten ~3 Min.
+              # FIX REACH-40MIN (2026-08-02): Von 3 auf 2 Chunks verkuerzt (mehr
+              # Queries pro Lauf), voller Katalog jetzt alle 2 statt 3 Wochen.
+              # 25-MIN-UMBAU (2026-12-05): 5 Chunks (~34 Queries x 7 s = ~4 Min).
+              _CODE_CHUNK_COUNT = 5
+              _code_chunk_idx = _iso_week % _CODE_CHUNK_COUNT
+              # Pro Lauf reservierte Botnet-/Scanner-/Format-Suchen, gleiches Request-Budget.
+              _code_chunk = prioritized_code_queries(SEARCH_CODE_QUERIES, _iso_week, _CODE_CHUNK_COUNT)
+              if HONEYPOT_MODE:
+                  # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
+                  _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
 
-          if _check_timeout("Code-Search-Start"):
-              print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
-          else:
-              print(f"\nCode-Search startet: Lauf #{_iso_week}, Chunk {_code_chunk_idx+1}/"
-                    f"{_CODE_CHUNK_COUNT} ({len(_code_chunk)} von {len(SEARCH_CODE_QUERIES)} Queries)")
+              if _check_timeout("Code-Search-Start"):
+                  print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
+              else:
+                  print(f"\nCode-Search startet: Lauf #{_iso_week}, Chunk {_code_chunk_idx+1}/"
+                        f"{_CODE_CHUNK_COUNT} ({len(_code_chunk)} von {len(SEARCH_CODE_QUERIES)} Queries)")
 
-              # FIX CODE-SEARCH-WAIT (2026-12-05, Nutzerwunsch "mehr Feeds"):
-              # Befund aus allen Laeufen 01.-04.12.: Code-Search bekam schon
-              # bei der ERSTEN Query HTTP 429 (die Topic-/Recent-Suche direkt
-              # davor hat das Such-Kontingent verbraucht). Mit "sofortiger
-              # Skip" griff nach 4 Queries der Circuit-Breaker -> Code-Search
-              # lieferte seit Tagen 0 Kandidaten, obwohl sie der treffsicherste
-              # Suchweg ist (filename:-Queries finden direkt IP-Dateien).
-              # Jetzt: bei 403/429 Retry-After bzw. X-RateLimit-Reset lesen,
-              # EINMAL warten (max. 65 s, Standard 61 s) und erneut versuchen.
-              # Die ganze Phase hat ein eigenes Zeitbudget (_CS_PHASE_MAX),
-              # damit fuer die Bewertung danach genug Laufzeit bleibt.
-              # 25-MIN-UMBAU (2026-12-05): Warten wieder entfernt (kostete bis
-              # zu 65 s je 429). Die Code-Suche laeuft jetzt als ERSTE Suche
-              # mit frischem Kontingent; bei 429 sofort Skip, Phase max. 4 Min.
-              _CS_PHASE_START = time.time()
-              _CS_PHASE_MAX = 4 * 60
+                  # FIX CODE-SEARCH-WAIT (2026-12-05, Nutzerwunsch "mehr Feeds"):
+                  # Befund aus allen Laeufen 01.-04.12.: Code-Search bekam schon
+                  # bei der ERSTEN Query HTTP 429 (die Topic-/Recent-Suche direkt
+                  # davor hat das Such-Kontingent verbraucht). Mit "sofortiger
+                  # Skip" griff nach 4 Queries der Circuit-Breaker -> Code-Search
+                  # lieferte seit Tagen 0 Kandidaten, obwohl sie der treffsicherste
+                  # Suchweg ist (filename:-Queries finden direkt IP-Dateien).
+                  # Jetzt: bei 403/429 Retry-After bzw. X-RateLimit-Reset lesen,
+                  # EINMAL warten (max. 65 s, Standard 61 s) und erneut versuchen.
+                  # Die ganze Phase hat ein eigenes Zeitbudget (_CS_PHASE_MAX),
+                  # damit fuer die Bewertung danach genug Laufzeit bleibt.
+                  # 25-MIN-UMBAU (2026-12-05): Warten wieder entfernt (kostete bis
+                  # zu 65 s je 429). Die Code-Suche laeuft jetzt als ERSTE Suche
+                  # mit frischem Kontingent; bei 429 sofort Skip, Phase max. 4 Min.
+                  _CS_PHASE_START = time.time()
+                  _CS_PHASE_MAX = 4 * 60
 
-              def _gh_code_search(path, _retry401=True):
-                  url = f"https://api.github.com{path}"
-                  headers = {
-                      "Accept": "application/vnd.github+json",
-                      "X-GitHub-Api-Version": "2022-11-28",
-                  }
-                  # NEU 06.12.2026: eigenes Such-Token statt GITHUB_TOKEN.
-                  if SEARCH_TOKEN[0]:
-                      headers["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
-                  try:
-                      with safe_urlopen(url, headers=headers, timeout=15) as r:
-                          return json.loads(r.read().decode("utf-8"))
-                  except urllib.error.HTTPError as e:
-                      if e.code == 401 and _retry401 and _search_token_401():
-                          return _gh_code_search(path, _retry401=False)
-                      if e.code == 422:
-                          print(f"  Code-Search HTTP 422 (Query ungueltig) – Skip")
-                      elif e.code in (403, 429):
-                          print(f"  Code-Search HTTP {e.code} – Skip (kein Warten)")
-                      else:
-                          print(f"  Code-Search HTTP {e.code} für {path}")
-                      return None
-                  except Exception as ex:
-                      print(f"  Code-Search Fehler: {ex}")
-                      return None
-
-              def _search_code_one(query):
-                  if _cs_break_event.is_set():
-                      return None
-                  if _check_timeout("Code-Search-Query"):
-                      _cs_break_event.set()
-                      return None
-                  if time.time() - _CS_PHASE_START > _CS_PHASE_MAX:
-                      print(f"  Code-Search: Phasenbudget {_CS_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
-                      _cs_break_event.set()
-                      return None
-                  print(f"Suche Code: {query}...")
-                  encoded_query = urllib.parse.quote(query, safe=':+*')
-                  # FIX AUDIT-PERF-1 (2026-07-14): per_page von 30 auf den von
-                  # GitHub dokumentierten Maximalwert 100 angehoben
-                  # (docs.github.com/en/rest/search/search - "returns up to
-                  # 100 results per page"). Das Rate-Limit fuer Code-Search
-                  # ist laut GitHub-Doku 9 Requests/Minute PRO TOKEN
-                  # (authentifiziert; docs.github.com/en/rest/search/search,
-                  # Stand 2026-07-18) - der vorherige Kommentar nannte
-                  # faelschlich 10. Bei gleicher Anzahl Requests und gleichem
-                  # sleep liefert jeder Call bis zu 3,3x mehr Treffer, also
-                  # mehr Kandidaten in derselben Laufzeit.
-                  data = _gh_code_search(
-                      f"/search/code?q={encoded_query}&sort=indexed&order=desc&per_page=100"
-                  )
-                  if data is None:
-                      with _cs_skip_lock:
-                          _cs_consecutive_skips[0] += 1
-                          # FIX REACH-2026-07-31: Schwelle von 2 auf 4 erhoeht.
-                          # Der urspruengliche Wert 2 war fuer die ALTE Version
-                          # mit bis zu 65s Wartezeit pro 429 gedacht (5x65s =
-                          # >5 Min Kosten). Seit _gh_code_search bei 429/403/422
-                          # SOFORT ohne Warten skippt (siehe oben), kostet ein
-                          # Fehlschlag nur noch den Requestlauf selbst (~1-2s) -
-                          # 4 statt 2 Versuche kosten also kaum mehr Zeit, ueber-
-                          # stehen aber kurze/transiente Spitzen (wie im Log vom
-                          # 31.07. beobachtet: Abbruch nach nur 8 von 27 Queries).
-                          if _cs_consecutive_skips[0] >= 4:
-                              print(f"  CIRCUIT-BREAKER: 4 Code-Queries in Folge fehlgeschlagen "
-                                    f"– Code-Search abgebrochen, weiter mit vorhandenen Kandidaten")
-                              _cs_break_event.set()
-                  else:
-                      with _cs_skip_lock:
-                          _cs_consecutive_skips[0] = 0
-                      for item in data.get("items", []):
-                          repo = item.get("repository")
-                          add_repo_candidate(candidate_repos, repo, f"code:{query}")
-                          # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
-                          # damit nur echte Feed-Dateien Vorrang bekommen.
-                          _fn = (repo or {}).get("full_name") or ""
-                          if _fn and item.get("name"):
-                              _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
-                  # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
-                  # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
-                  # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
-                  # Bei ca. 27 Queries pro Wochen-Chunk (siehe _CODE_CHUNK_COUNT
-                  # oben) sind das ca. 3,2 Min pro Lauf statt bis zu 15,75 Min
-                  # bei allen 135 Queries auf einmal.
-                  time.sleep(7)
-                  return data
-
-              # 1 Worker statt 2: verhindert parallele 429-Bursts
-              with ThreadPoolExecutor(max_workers=1) as _cs_ex:
-                  list(_cs_ex.map(_search_code_one, _code_chunk))
-
-          # ── NEU 06.12.2026: Commit-Suche (Nutzerwunsch "mehr Feeds") ─────
-          # Befund Lauf #292: 1.352 Repos geprueft, 0 neue Feeds - die Topic-/
-          # Awesome-Treffer sind fast nur Werkzeuge. Aktiv gepflegte Feeds
-          # erkennt man an automatischen Commits ("update blocklist", "auto
-          # update ips" ...) der letzten Tage. Die Commit-Suche findet genau
-          # diese Repos, auch ohne Topics/Sterne. Das Commit-Datum dient als
-          # Push-Datum (kein Extra-API-Call). Eigener Pool QUOTA_COMMIT.
-          COMMIT_SEARCH_DAYS = 3
-          # Begriffe am 06.12.2026 live getestet (3 Tage, ohne Forks): zusammen
-          # ~300 Repos. Nullnummern (honeypot ips, update banned ips, update
-          # malicious ips ...) und Spam ("update feeds", "automated update",
-          # "update attackers" = Spiele/Vorlagen) bewusst NICHT aufgenommen.
-          COMMIT_SEARCH_TERMS = [
-              "update blocklist", "update blacklist", "update ip list",
-              "update ips", "auto update ips", "update threat feed",
-              "update threat intel", "update iocs", "update honeypot",
-              "update ipset", "update c2", "update abuse",
-              "update ip blacklist", "update edl", "blocklist update",
-              "ip list update", "update iplist", "update bruteforce",
-              "update ip reputation", "update botnet",
-          ]
-          if HONEYPOT_MODE:
-              COMMIT_SEARCH_TERMS = [t for t in COMMIT_SEARCH_TERMS if re.search(
-                  r"honeypot|abuse|brute|botnet|c2|ioc|threat", t)]
-          _commit_found = 0
-          _commit_queries_ok = 0
-          if _check_timeout("Commit-Suche"):
-              print("\nCommit-Suche UEBERSPRUNGEN: Laufzeitbudget erschoepft oder Testmodus")
-          else:
-              _CM_PHASE_START = time.time()
-              _CM_PHASE_MAX = 150   # 20 Begriffe x ~6 s
-              _cm_since = (now - timedelta(days=COMMIT_SEARCH_DAYS)).strftime("%Y-%m-%d")
-              print(f"\nCommit-Suche startet: {len(COMMIT_SEARCH_TERMS)} Begriffe, "
-                    f"Commits seit {_cm_since}")
-              _cm_fails = 0
-              for _cterm in COMMIT_SEARCH_TERMS:
-                  if time.time() - _CM_PHASE_START > _CM_PHASE_MAX or _check_timeout("Commit-Suche-Query"):
-                      print("  Commit-Suche: Phasenbudget erreicht - Rest beim naechsten Lauf")
-                      break
-                  _cq = urllib.parse.quote(f'"{_cterm}" committer-date:>{_cm_since}', safe=':')
-                  _cpath = (f"/search/commits?q={_cq}&sort=committer-date"
-                            f"&order=desc&per_page=100")
-                  _cdata = None
-                  _chdr = {"Accept": "application/vnd.github+json",
-                           "X-GitHub-Api-Version": "2022-11-28"}
-                  for _cversuch in range(2):
+                  def _gh_code_search(path, _retry401=True):
+                      url = f"https://api.github.com{path}"
+                      headers = {
+                          "Accept": "application/vnd.github+json",
+                          "X-GitHub-Api-Version": "2022-11-28",
+                      }
+                      # NEU 06.12.2026: eigenes Such-Token statt GITHUB_TOKEN.
                       if SEARCH_TOKEN[0]:
-                          _chdr["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
+                          headers["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
                       try:
-                          with safe_urlopen(f"https://api.github.com{_cpath}",
-                                            headers=_chdr, timeout=20) as _cr:
-                              _cdata = json.loads(_cr.read().decode("utf-8"))
-                          break
-                      except urllib.error.HTTPError as _ce:
-                          if _ce.code == 401 and _cversuch == 0 and _search_token_401():
-                              continue
-                          print(f"  Commit-Suche HTTP {_ce.code} fuer '{_cterm}' - Skip")
-                          break
-                      except Exception as _cex:
-                          print(f"  Commit-Suche Fehler '{_cterm}': {_cex}")
-                          break
-                  if not isinstance(_cdata, dict):
-                      _cm_fails += 1
-                      if _cm_fails >= 4:
-                          print("  CIRCUIT-BREAKER: 4 Commit-Suchen in Folge fehlgeschlagen - abgebrochen")
-                          break
-                      time.sleep(10)
-                      continue
-                  _cm_fails = 0
-                  _commit_queries_ok += 1
-                  _neu_hier = 0
-                  _gesehen_hier = set()
-                  for _citem in _cdata.get("items", []) or []:
-                      _crepo = dict(_citem.get("repository") or {})
-                      _cfn = _crepo.get("full_name") or ""
-                      if not _cfn or _cfn in _gesehen_hier or _crepo.get("fork"):
-                          continue
-                      _gesehen_hier.add(_cfn)
-                      _cdate = (((_citem.get("commit") or {}).get("committer") or {}).get("date") or "")
-                      if _cdate and not _crepo.get("pushed_at"):
-                          _crepo["pushed_at"] = _cdate
-                      _vorher = _cfn in candidate_repos
-                      add_repo_candidate(candidate_repos, _crepo, f"commit:{_cterm}")
-                      if not _vorher and _cfn in candidate_repos:
-                          _neu_hier += 1
-                  _commit_found += _neu_hier
-                  print(f"Suche Commits: '{_cterm}' -> {len(_gesehen_hier)} Repos, {_neu_hier} neu")
-                  # /search/commits: im Test kam bei 2,5 s Pause nach ~15
-                  # Anfragen HTTP 403 (Zweitlimit), mit 4,5 s keiner mehr.
-                  time.sleep(4.5)
-              print(f"Commit-Suche fertig: {_commit_queries_ok} Begriffe ok, "
-                    f"{_commit_found} neue Kandidaten")
+                          with safe_urlopen(url, headers=headers, timeout=15) as r:
+                              return json.loads(r.read().decode("utf-8"))
+                      except urllib.error.HTTPError as e:
+                          if e.code == 401 and _retry401 and _search_token_401():
+                              return _gh_code_search(path, _retry401=False)
+                          if e.code == 422:
+                              print(f"  Code-Search HTTP 422 (Query ungueltig) – Skip")
+                          elif e.code in (403, 429):
+                              print(f"  Code-Search HTTP {e.code} – Skip (kein Warten)")
+                          else:
+                              print(f"  Code-Search HTTP {e.code} für {path}")
+                          return None
+                      except Exception as ex:
+                          print(f"  Code-Search Fehler: {ex}")
+                          return None
 
+                  def _search_code_one(query):
+                      if _cs_break_event.is_set():
+                          return None
+                      if _check_timeout("Code-Search-Query"):
+                          _cs_break_event.set()
+                          return None
+                      if time.time() - _CS_PHASE_START > _CS_PHASE_MAX:
+                          print(f"  Code-Search: Phasenbudget {_CS_PHASE_MAX // 60} Min erreicht – Rest beim naechsten Lauf")
+                          _cs_break_event.set()
+                          return None
+                      print(f"Suche Code: {query}...")
+                      encoded_query = urllib.parse.quote(query, safe=':+*')
+                      # FIX AUDIT-PERF-1 (2026-07-14): per_page von 30 auf den von
+                      # GitHub dokumentierten Maximalwert 100 angehoben
+                      # (docs.github.com/en/rest/search/search - "returns up to
+                      # 100 results per page"). Das Rate-Limit fuer Code-Search
+                      # ist laut GitHub-Doku 9 Requests/Minute PRO TOKEN
+                      # (authentifiziert; docs.github.com/en/rest/search/search,
+                      # Stand 2026-07-18) - der vorherige Kommentar nannte
+                      # faelschlich 10. Bei gleicher Anzahl Requests und gleichem
+                      # sleep liefert jeder Call bis zu 3,3x mehr Treffer, also
+                      # mehr Kandidaten in derselben Laufzeit.
+                      data = _gh_code_search(
+                          f"/search/code?q={encoded_query}&sort=indexed&order=desc&per_page=100"
+                      )
+                      if data is None:
+                          with _cs_skip_lock:
+                              _cs_consecutive_skips[0] += 1
+                              # FIX REACH-2026-07-31: Schwelle von 2 auf 4 erhoeht.
+                              # Der urspruengliche Wert 2 war fuer die ALTE Version
+                              # mit bis zu 65s Wartezeit pro 429 gedacht (5x65s =
+                              # >5 Min Kosten). Seit _gh_code_search bei 429/403/422
+                              # SOFORT ohne Warten skippt (siehe oben), kostet ein
+                              # Fehlschlag nur noch den Requestlauf selbst (~1-2s) -
+                              # 4 statt 2 Versuche kosten also kaum mehr Zeit, ueber-
+                              # stehen aber kurze/transiente Spitzen (wie im Log vom
+                              # 31.07. beobachtet: Abbruch nach nur 8 von 27 Queries).
+                              if _cs_consecutive_skips[0] >= 4:
+                                  print(f"  CIRCUIT-BREAKER: 4 Code-Queries in Folge fehlgeschlagen "
+                                        f"– Code-Search abgebrochen, weiter mit vorhandenen Kandidaten")
+                                  _cs_break_event.set()
+                      else:
+                          with _cs_skip_lock:
+                              _cs_consecutive_skips[0] = 0
+                          for item in data.get("items", []):
+                              repo = item.get("repository")
+                              add_repo_candidate(candidate_repos, repo, f"code:{query}")
+                              # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
+                              # damit nur echte Feed-Dateien Vorrang bekommen.
+                              _fn = (repo or {}).get("full_name") or ""
+                              if _fn and item.get("name"):
+                                  _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
+                      # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
+                      # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
+                      # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
+                      # Bei ca. 27 Queries pro Wochen-Chunk (siehe _CODE_CHUNK_COUNT
+                      # oben) sind das ca. 3,2 Min pro Lauf statt bis zu 15,75 Min
+                      # bei allen 135 Queries auf einmal.
+                      time.sleep(7)
+                      return data
+
+                  # 1 Worker statt 2: verhindert parallele 429-Bursts
+                  with ThreadPoolExecutor(max_workers=1) as _cs_ex:
+                      list(_cs_ex.map(_search_code_one, _code_chunk))
+
+              # ── NEU 06.12.2026: Commit-Suche (Nutzerwunsch "mehr Feeds") ─────
+              # Befund Lauf #292: 1.352 Repos geprueft, 0 neue Feeds - die Topic-/
+              # Awesome-Treffer sind fast nur Werkzeuge. Aktiv gepflegte Feeds
+              # erkennt man an automatischen Commits ("update blocklist", "auto
+              # update ips" ...) der letzten Tage. Die Commit-Suche findet genau
+              # diese Repos, auch ohne Topics/Sterne. Das Commit-Datum dient als
+              # Push-Datum (kein Extra-API-Call). Eigener Pool QUOTA_COMMIT.
+              COMMIT_SEARCH_DAYS = 3
+              # Begriffe am 06.12.2026 live getestet (3 Tage, ohne Forks): zusammen
+              # ~300 Repos. Nullnummern (honeypot ips, update banned ips, update
+              # malicious ips ...) und Spam ("update feeds", "automated update",
+              # "update attackers" = Spiele/Vorlagen) bewusst NICHT aufgenommen.
+              COMMIT_SEARCH_TERMS = [
+                  "update blocklist", "update blacklist", "update ip list",
+                  "update ips", "auto update ips", "update threat feed",
+                  "update threat intel", "update iocs", "update honeypot",
+                  "update ipset", "update c2", "update abuse",
+                  "update ip blacklist", "update edl", "blocklist update",
+                  "ip list update", "update iplist", "update bruteforce",
+                  "update ip reputation", "update botnet",
+              ]
+              if HONEYPOT_MODE:
+                  COMMIT_SEARCH_TERMS = [t for t in COMMIT_SEARCH_TERMS if re.search(
+                      r"honeypot|abuse|brute|botnet|c2|ioc|threat", t)]
+              _commit_found = 0
+              _commit_queries_ok = 0
+              if _check_timeout("Commit-Suche"):
+                  print("\nCommit-Suche UEBERSPRUNGEN: Laufzeitbudget erschoepft oder Testmodus")
+              else:
+                  _CM_PHASE_START = time.time()
+                  _CM_PHASE_MAX = 150   # 20 Begriffe x ~6 s
+                  _cm_since = (now - timedelta(days=COMMIT_SEARCH_DAYS)).strftime("%Y-%m-%d")
+                  print(f"\nCommit-Suche startet: {len(COMMIT_SEARCH_TERMS)} Begriffe, "
+                        f"Commits seit {_cm_since}")
+                  _cm_fails = 0
+                  for _cterm in COMMIT_SEARCH_TERMS:
+                      if time.time() - _CM_PHASE_START > _CM_PHASE_MAX or _check_timeout("Commit-Suche-Query"):
+                          print("  Commit-Suche: Phasenbudget erreicht - Rest beim naechsten Lauf")
+                          break
+                      _cq = urllib.parse.quote(f'"{_cterm}" committer-date:>{_cm_since}', safe=':')
+                      _cpath = (f"/search/commits?q={_cq}&sort=committer-date"
+                                f"&order=desc&per_page=100")
+                      _cdata = None
+                      _chdr = {"Accept": "application/vnd.github+json",
+                               "X-GitHub-Api-Version": "2022-11-28"}
+                      for _cversuch in range(2):
+                          if SEARCH_TOKEN[0]:
+                              _chdr["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
+                          try:
+                              with safe_urlopen(f"https://api.github.com{_cpath}",
+                                                headers=_chdr, timeout=20) as _cr:
+                                  _cdata = json.loads(_cr.read().decode("utf-8"))
+                              break
+                          except urllib.error.HTTPError as _ce:
+                              if _ce.code == 401 and _cversuch == 0 and _search_token_401():
+                                  continue
+                              print(f"  Commit-Suche HTTP {_ce.code} fuer '{_cterm}' - Skip")
+                              break
+                          except Exception as _cex:
+                              print(f"  Commit-Suche Fehler '{_cterm}': {_cex}")
+                              break
+                      if not isinstance(_cdata, dict):
+                          _cm_fails += 1
+                          if _cm_fails >= 4:
+                              print("  CIRCUIT-BREAKER: 4 Commit-Suchen in Folge fehlgeschlagen - abgebrochen")
+                              break
+                          time.sleep(10)
+                          continue
+                      _cm_fails = 0
+                      _commit_queries_ok += 1
+                      _neu_hier = 0
+                      _gesehen_hier = set()
+                      for _citem in _cdata.get("items", []) or []:
+                          _crepo = dict(_citem.get("repository") or {})
+                          _cfn = _crepo.get("full_name") or ""
+                          if not _cfn or _cfn in _gesehen_hier or _crepo.get("fork"):
+                              continue
+                          _gesehen_hier.add(_cfn)
+                          _cdate = (((_citem.get("commit") or {}).get("committer") or {}).get("date") or "")
+                          if _cdate and not _crepo.get("pushed_at"):
+                              _crepo["pushed_at"] = _cdate
+                          _vorher = _cfn in candidate_repos
+                          add_repo_candidate(candidate_repos, _crepo, f"commit:{_cterm}")
+                          if not _vorher and _cfn in candidate_repos:
+                              _neu_hier += 1
+                      _commit_found += _neu_hier
+                      print(f"Suche Commits: '{_cterm}' -> {len(_gesehen_hier)} Repos, {_neu_hier} neu")
+                      # /search/commits: im Test kam bei 2,5 s Pause nach ~15
+                      # Anfragen HTTP 403 (Zweitlimit), mit 4,5 s keiner mehr.
+                      time.sleep(4.5)
+                  print(f"Commit-Suche fertig: {_commit_queries_ok} Begriffe ok, "
+                        f"{_commit_found} neue Kandidaten")
+
+
+
+          def _code_commit_phase_sicher():
+              try:
+                  _code_commit_phase()
+              except Exception as _ccx:
+                  print(f"WARN Code-/Commit-Suche abgebrochen: {_ccx}")
+
+          _CODE_COMMIT_THREAD = _threading.Thread(
+              target=_code_commit_phase_sicher, name="code-commit-suche", daemon=True)
+          _CODE_COMMIT_THREAD.start()
+          print("Code- und Commit-Suche laufen im Hintergrund weiter ...")
 
           # FIX ROTATION-30MIN (2026-07-31): Vorher wurden ALLE 249 Topics
           # JEDEN Lauf mit sort=updated&per_page=100 (nur Seite 1) abgefragt.
@@ -3798,7 +3840,7 @@ jobs:
                   if len(_gl_data) < 50:
                       break
 
-          _gitlab_unique = sum(1 for v in candidate_repos.values() if v.get("platform") == "gitlab")
+          _gitlab_unique = sum(1 for v in list(candidate_repos.values()) if v.get("platform") == "gitlab")
           print(f"GitLab-Suche: {_gitlab_found} Treffer → {_gitlab_unique} GitLab-Kandidaten")
           print(f"Kandidaten gesamt: {len(candidate_repos)}\n")
 
@@ -4991,6 +5033,18 @@ jobs:
               "dependency injection", "inversion of control", "ioc container",
               "di container", "service locator",
           )
+          # NEU 06.12.2026: Hintergrund-Suche (Code/Commit) abwarten. Ihre
+          # Phasenbudgets (4 Min + 2,5 Min) sind zu diesem Zeitpunkt normal
+          # laengst abgelaufen; der Timeout ist nur ein Sicherheitsnetz.
+          if _CODE_COMMIT_THREAD.is_alive():
+              _set_live("Code-/Commit-Suche", "auf Hintergrund-Suche warten")
+              print("Warte auf Code-/Commit-Suche im Hintergrund ...")
+              _cc_wait_start = time.time()
+              _CODE_COMMIT_THREAD.join(timeout=max(5, _MAX_RUNTIME_SECONDS
+                                                   - (time.time() - _JOB_START) - 360))
+              print(f"Hintergrund-Suche: {time.time() - _cc_wait_start:.0f}s gewartet"
+                    + (" (laeuft noch, wird ignoriert)" if _CODE_COMMIT_THREAD.is_alive() else ""))
+
           # FIX CODE-VORFILTER (2026-12-05): /search/code liefert kein
           # pushed_at. Code-Treffer kamen deshalb am 30-Tage-Alters-Vorfilter
           # vorbei und belegten Eval-Plaetze (Lauf #282: ~85 von 102
