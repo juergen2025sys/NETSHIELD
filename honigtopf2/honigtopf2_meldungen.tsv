@@ -1,78 +1,189 @@
-meldung	einreicher	begriff	seiten	eintraege	ipv4	sek	anfragen	wdh	fehler	fertig	titel
-6ae6881330146288cb193a14	conrat45	honeypot	40	40000	38758	34.8	40	0		1	Honeypot Data – T-Pot - Sydney, Australia - November 2026
-6a25eaaa9642df5ba8b23117	devnull0	honeypot	29	28625	28625	17.3	29	0		1	Live Feed HoneyNet
-6a277c2522514f39e437c880	phishdestroy	mass scan	24	23256	0	9.9	24	0		1	PhishDestroy Monthly - All Domains - 2026-03
-6a277c2fcaf96594ee3fc7f5	phishdestroy	mass scan	15	14351	0	5.2	15	0		1	PhishDestroy Monthly - Live Domains - 2026-03
-6ae685b61b69c8540eba582d	conrat45	honeypot	12	11572	11572	3.9	12	0		1	CiscoASA → Attacker IPs – Australia – November 2026
-60ece5998a5b54a5ffe75cb4	pr0viehh	honeypot	19	18558	18558	3.4	19	0		1	SSH Brute-Force Honeypot Live
-69ebf39bde367f38c467c3ea	whatda77	honeypot	3	2979	2976	2.8	3	0		1	HoneyAI — SSH + Web Honeypot Live Feed
-6b0ddd395020f744ca731710	phishdestroy	mirai	9	8212	0	2.5	9	0		1	PhishDestroy - Live phishing domains (last 30 days)
-6b0e043982e5c259809d299e	phishdestroy	mirai	8	7063	0	2.3	8	0		1	PhishDestroy Monthly - All Domains - 2026-12
-6ae68232b767b1cda21d1045	conrat45	honeypot	6	5408	5408	1.5	6	0		1	Dionaea → Attacker IPs – Australia – November 2026
-6ae68487197f0ea2bf0b6607	conrat45	honeypot	5	4438	4438	1.5	5	0		1	SSH & Telnet → Attacker IPs - Australia - November 2026
-6b0e053f25c36e91729281a2	phishdestroy	mirai	4	3087	0	1.1	4	0		1	PhishDestroy Monthly - Live Domains - 2026-12
-6a3407d69c9a31c90e0debe2	whatda77	honeypot	3	2273	2273	1.0	3	0		1	HoneyAI — Network Services Attack Feed (Live)
-6ac13ae75bd5969edd2d1398	GAS85___	honeypot	3	2036	2036	0.7	3	0		1	GAS85/ssh-auth-logger honeypot: SSH/Telnet brute-force sources
-69ebf361c06a57718d0c0838	whatda77	honeypot	2	1511	1511	0.7	2	0		1	HoneyAI — HTTP Honeypot (Live)
-6b14c1e52490bcb9e4de93c4	cereal57	honeypot	1	249	215	0.4	1	0		1	Honeypot: AI agents, SSH/Telnet/ADB intrusions and malware (2026-12-06)
-6ae686e94e87115748deeb8c	conrat45	honeypot	2	1149	1149	0.4	2	0		1	Redishoneypot → Attacker IPs – Australia – November 2026
-6a56028cac008ba8270c3326	BSTS-Nightwire	honeypot	1	837	830	0.4	1	0		1	bsts.au T-Pot Honeypots — Attacker IPs (continuously updated)
-6b0e2b9171f55a6c4075ccbf	conrat45	honeypot	2	1001	1001	0.3	2	0		1	Dionaea → Attacker IPs – Australia – December 2026
-6af7993673e533cb79371c76	VirtualeXistenZ	ssh brute force	1	984	828	0.3	1	0		1	allsafe.house - Brute-Force Blocks on VPS Hosts (Hourly)
-6b0e20fcd2d858ac05ad22c7	conrat45	honeypot	2	1424	1424	0.3	2	0		1	CiscoASA → Attacker IPs – Australia – December 2026
-6aed36f9044642b801975468	oktay.alver	honeypot	1	0	0	0.2	1	0		1	SiberKapan Daily IOCs - 2026-11-06
-6b14c3f949ecc0e3c02849c2	oktay.alver	honeypot	1	118	118	0.2	1	0		1	SiberKapan Daily IOCs - 2026-12-06
-6b0df32176505035c975f525	robertstreahorn	honeypot	1	13	13	0.2	1	0		1	SOPFEU API honeypot
-6aed4b0f3cef3886da74c6c1	BotnetExposer	botnet	1	0	0	0.2	1	0		1	Scan port 81 Skype (S3#)
-6b0e144428b244f71bd47b05	conrat45	honeypot	1	299	299	0.2	1	0		1	Redishoneypot → Attacker IPs – Australia – December 2026
-6b14da77f99636a4b88a69d6	BotnetExposer	botnet	1	127	127	0.2	1	0		1	HTTP Range in small image (S3#)
-6ae6810cc6eed123fbddd85b	conrat45	honeypot	1	905	884	0.2	1	0		1	ADBHoney → Attacker IPs – Australia – November 2026
-6a247f2b5c3e4ae36e66b3d5	escravana	brute force	1	504	504	0.2	1	0		1	Email bruteforce
-6b0e1189bf3a14c9d91abb13	conrat45	honeypot	1	791	791	0.2	1	0		1	SSH & Telnet → Attacker IPs - Australia - December 2026
-6a3407ca50cd890de970f1ba	whatda77	honeypot	1	844	844	0.2	1	0		1	HoneyAI — Database Attack Feed (Live)
-6ae7d7ff3944aeb4ba559683	ladarrellmiller	honeypot	1	3	3	0.1	1	0		1	TSEC Honeypot: General Activity - Week of 2026-11-02
-6aed4b622884d269592255b9	BotnetExposer	telnet	1	0	0	0.1	1	0		1	Scan port 23 Telnet (S3#)
-6aed4c8b9643e865499916de	coresentinel	scanner	1	5	0	0.1	1	0		1	Copycat .shop stores impersonating Tracy Anderson on 194.26.231.98 (INC-DDAFBA43)
-6aed4d56a76ad3b6c7a8c6b7	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 7)
-6aed4d5565de1bf500b9a4bb	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 6)
-6aed4d54532fbefd681131f8	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 5)
-6aed4d527b7f37490d36cecf	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 4)
-6aed4d4fdccd0310dd3bfc5b	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 3)
-6aed4d4d79a5e35bbff245b9	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 2)
-6aed4d4a35a52462decaa7bd	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 1)
-6aed4cca60b19c1e65d5bdd0	BotnetExposer	botnet	1	0	0	0.1	1	0		1	HTTP Range in small image (S3#)
-6aed4c8c7ef7eda9b1cfc4b6	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
-6aed4c62d83482031a292cf9	BotnetExposer	botnet	1	0	0	0.1	1	0		1	SQL Injection attack (S3)
-6aed4cb5bbfde0b4261e7250	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Open an aggressive number of TCP connections (S3#)
-6aed4ca0fd50722967c0487a	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Rogue Robot (S3#)
-6aed4b231e4ff8995c826330	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 3389 RDP (S3#)
-6aed4bf101a88c6990a64d08	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
-6aed4b4da537fc02b5e4cd4c	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 445 SMB (S3#)
-6aed4aa91dacb9c7dc27725b	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
-6aed4abd8181c9b6b80dab5b	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
-6aed4a6b2313ca23cf8184db	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
-6aed4a4285b4c16df26a3a29	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 3306 MYSQL (S3#)
-6b14d7fc2b9be3c8b98c53ea	BotnetExposer	botnet	1	1	1	0.1	1	0		1	Scan port 3306 MYSQL (S3#)
-6b14d82658e40cb2b3cc08d8	BotnetExposer	botnet	1	19	19	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
-6b14d8637d2bc802fdf73eb2	BotnetExposer	botnet	1	3	3	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
-6b14d907d5155ecbb4154cd4	BotnetExposer	botnet	1	10	10	0.1	1	0		1	Scan port 445 SMB (S3#)
-6b14d8c9649b6ecea32941d4	BotnetExposer	botnet	1	3	3	0.1	1	0		1	Scan port 81 Skype (S3#)
-6b14d878a418c9ea76d16dfa	BotnetExposer	botnet	1	2	2	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
-6b14d8decb99d6726e34f4ee	BotnetExposer	botnet	1	16	16	0.1	1	0		1	Scan port 3389 RDP (S3#)
-6b14d91c88db562a22dbc54b	BotnetExposer	telnet	1	36	36	0.1	1	0		1	Scan port 23 Telnet (S3#)
-6b14da258483333a75a6d10f	BotnetExposer	botnet	1	1	1	0.1	1	0		1	DDOS on TCP port (S3#)
-6b14d9abb41eb270c027f3e9	BotnetExposer	botnet	1	8	8	0.1	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
-6b14d98267ab6afd1d753d6e	BotnetExposer	ssh brute force	1	3	3	0.1	1	0		1	Bruteforce SSH port 22 (S3)
-6b14da3a6beb6c13ede668f1	BotnetExposer	botnet	1	1	1	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
-6aed54e0e39c6e798366fad3	Agency5648	honeypot	1	0	0	0.1	1	0		1	Web honeypot attackers 2026-11-05
-6b0e1c3da94142add523a942	conrat45	honeypot	1	222	217	0.1	1	0		1	ADBHoney → Attacker IPs – Australia – December 2026
-6b0e2c98abfd40c72069becd	conrat45	honeypot	1	25	25	0.1	1	0		1	Suricata → High & Medium Alert IPs – Australia – December 2026
-6b14bc136ad07258ae6a4996	TartarusLabs	honeypot	1	2	2	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-12-06
-6ae7e6149f1ee37aedc5ce86	ladarrellmiller	honeypot	1	10	10	0.1	1	0		1	TSEC Honeypot: ICS Targeting - Week of 2026-11-02
-6b14e1debdd58b00c64ea3da	Agency5648	honeypot	1	20	18	0.1	1	0		1	Web honeypot attackers 2026-12-05
-6ae7d7fd58ed35ad0dfdf093	ladarrellmiller	honeypot	1	180	48	0.1	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-02
-6ae7d7fc4d1400d031e4273f	ladarrellmiller	honeypot	1	48	48	0.1	1	0		1	TSEC Honeypot: Brute Force - Week of 2026-11-02
-6aed2ec4d695d3cbf31be480	TartarusLabs	honeypot	1	23	23	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-11-06
-6b14c1ee0e213d6fc3227f07	Whack.sh	scanner	1	129	0	0.1	1	0		1	whack.sh — cloaked malware — 2026-12-06
-6ad3b154801cd6e56515ce86	ebandwagon	ssh brute force	1	10	10	0.1	1	0		1	BeeLine Login Sentinel: confirmed login brute-force sources
-6b0cc04bd4e52e90eb9ff14f	ladarrellmiller	honeypot	1	144	14	0.1	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-30
+meldung	einreicher	begriff	seiten	eintraege	ipv4	sek	anfragen	wdh	fehler	fertig	titel_ip
+M-1db805	E-6b3e6d	honeypot	19	18528	18528	88.7	19	0		1	0
+M-c4f4cb	E-2b36a4	honeypot	86	84788	81337	9.5	86	0		1	0
+M-7cfbdc	E-2b36a4	honeypot	6	5393	5393	1.4	6	0		1	0
+M-783088	E-2b36a4	honeypot	12	11566	11566	1.3	12	0		1	0
+M-87a61d	E-0bb70e	honeypot	3	2270	2270	0.9	3	0		1	0
+M-215f0b	E-7a42bf	mass scan	2	1000	0	0.6	2	0		1	0
+M-40f019	E-f4f8f5	honeypot	3	2035	2035	0.6	3	0		1	0
+M-03055e	E-2b36a4	honeypot	5	4429	4429	0.6	5	0		1	0
+M-d57011	E-9212b3	rdp	1	1	1	0.5	1	0		1	1
+M-99d1e2	E-7a42bf	mass scan	2	1000	0	0.5	2	0		1	0
+M-7cc025	E-0bb70e	honeypot	3	2981	2978	0.5	3	0		1	0
+M-ee591f	E-618ea4	scanner	1	189	0	0.4	1	0		1	0
+M-631693	E-9212b3	rdp	1	1	1	0.2	1	0		1	1
+M-d62609	E-2b36a4	honeypot	1	905	884	0.2	1	0		1	0
+M-cba324	E-a33d80	honeypot	1	837	830	0.2	1	0		1	0
+M-145c7e	E-2b36a4	honeypot	2	1010	1010	0.2	2	0		1	0
+M-bf3355	E-7a42bf	mirai	2	1000	0	0.2	2	0		1	0
+M-211a0c	E-0bb70e	honeypot	2	1514	1514	0.2	2	0		1	0
+M-6bbc41	E-7a42bf	mirai	2	1000	0	0.2	2	0		1	0
+M-08e734	E-2b36a4	honeypot	2	1435	1435	0.2	2	0		1	0
+M-80cc25	E-7a42bf	mirai	2	1000	0	0.2	2	0		1	0
+M-411fb0	E-2b36a4	honeypot	2	1147	1147	0.2	2	0		1	0
+M-e34134	E-91563c	botnet	1	2	2	0.1	1	0		1	0
+M-3a259b	E-91563c	botnet	1	1	1	0.1	1	0		1	0
+M-cc9e80	E-91563c	botnet	1	3	3	0.1	1	0		1	0
+M-3c9c7e	E-91563c	botnet	1	19	19	0.1	1	0		1	0
+M-cf4545	E-91563c	botnet	1	10	10	0.1	1	0		1	0
+M-b15c15	E-91563c	botnet	1	3	3	0.1	1	0		1	0
+M-718399	E-91563c	botnet	1	16	16	0.1	1	0		1	0
+M-c40203	E-91563c	telnet	1	36	36	0.1	1	0		1	0
+M-165846	E-91563c	botnet	1	1	1	0.1	1	0		1	0
+M-284e65	E-91563c	ssh brute force	1	3	3	0.1	1	0		1	0
+M-d3a36c	E-91563c	botnet	1	8	8	0.1	1	0		1	0
+M-58fc00	E-91563c	botnet	1	1	1	0.1	1	0		1	0
+M-558dfc	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e79eb8	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-73f1b9	E-78c513	honeypot	1	0	0	0.1	1	0		1	0
+M-7aa2fc	E-91563c	botnet	1	127	127	0.1	1	0		1	0
+M-04d6aa	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-910b42	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-d4c051	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-4d392d	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-60cc46	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e94918	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-4efaab	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-18163f	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-9154ea	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-2abd62	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e6ce5e	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-081225	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-650f3b	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a82d58	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-8e0180	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-3251de	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-42db5c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-745272	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-05ecc7	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-3d31e7	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-140a7e	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-bb8276	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a67beb	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-d09601	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a78369	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-08442c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-9d7fb8	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-9d3617	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-45202b	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-d13671	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a05840	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-d13b74	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-1c744a	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-1dc17a	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-4d2620	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-2d06ed	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-1180ee	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-657f71	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ba9050	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-2679e0	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-b44bae	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-046a6c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-fd06ed	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-01abc3	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-108f4d	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-899109	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ad9450	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-23f0c0	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-0736be	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-4d2e5c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-886d15	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-272595	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-8c7a72	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-1741dc	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-90eaf3	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a1942e	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ed8f38	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-dd385a	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-cd8055	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-4aa134	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-2307a6	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-8ea406	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-09f18c	E-e6b766	honeypot	1	2	2	0.1	1	0		1	0
+M-71f0be	E-2b36a4	honeypot	1	25	25	0.1	1	0		1	0
+M-2a7a97	E-78c513	honeypot	1	20	18	0.1	1	0		1	0
+M-d124ec	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-8c458c	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-ca5131	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-2af9a4	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-6ec25f	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-e59013	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-d8e690	E-c2c3cd	honeypot	1	10	10	0.1	1	0		1	0
+M-bc3a86	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-bb5fdc	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-4ae7ca	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-bee7af	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-8f4073	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-aa671c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-921fe3	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-30f7a7	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-8a1862	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-faf5a2	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-5ec10e	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-9194a9	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-536f02	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-31ca1c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-fe9e60	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-67e367	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-10532b	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e87189	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-3cb99d	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-b6cc1d	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-66e8e4	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-44a4cc	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-9abdb0	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ec50f2	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-d75e86	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-89d240	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-79849b	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ca6631	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-be898a	E-d1b8a2	malicious ip	1	2	0	0.1	1	0		1	0
+M-1c02a9	E-60f440	propolis	1	1	1	0.1	1	0		1	0
+M-ba6040	E-9212b3	rdp	1	1	1	0.1	1	0		1	0
+M-d08d1f	E-c2c3cd	honeypot	1	144	14	0.1	1	0		1	0
+M-df2f2b	E-78ece0	exploit	1	1	1	0.1	1	0		1	0
+M-9874ae	E-c2c3cd	honeypot	1	176	44	0.1	1	0		1	0
+M-75f570	E-c2c3cd	honeypot	1	47	47	0.1	1	0		1	0
+M-7f90e8	E-756d9f	c2	1	149	30	0.1	1	0		1	0
+M-1475b0	E-756d9f	botnet	1	500	500	0.1	1	0		1	0
+M-891f0d	E-756d9f	botnet	1	500	500	0.1	1	0		1	0
+M-de8a36	E-756d9f	botnet	1	295	295	0.1	1	0		1	0
+M-909433	E-756d9f	botnet	1	500	500	0.1	1	0		1	0
+M-084057	E-1ae690	honeypot	1	66	0	0.1	1	0		1	0
+M-a6a49e	E-2b36a4	honeypot	1	223	218	0.1	1	0		1	0
+M-9f1e33	E-e6b766	honeypot	1	18	18	0.1	1	0		1	0
+M-064975	E-c8d9f1	c2	1	74	14	0.1	1	0		1	0
+M-c3ad6c	E-52fe79	brute force	1	503	503	0.1	1	0		1	0
+M-3d7d19	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-96b944	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-6f79a5	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-39daf3	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-09c3ba	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-ed8670	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-a7acd6	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e77cbd	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-6b19a5	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-3fd792	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-f33953	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-2f49e9	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-5dd150	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-8d5bda	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-51d71d	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-63a20c	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-e0cc47	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-f9ff3f	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-706e42	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-026517	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-ff1e23	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-8b00bc	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-247e7a	E-9212b3	rdp	1	1	1	0.1	1	0		1	1
+M-0c492f	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-248084	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-c09f52	E-78ece0	exploit	1	1	1	0.1	1	0		1	1
+M-90c750	E-fb1f93	ssh brute force	1	985	827	0.1	1	0		1	0
+M-9e2b79	E-16afe4	ssh brute force	1	11	11	0.1	1	0		1	0
+M-01cd5a	E-2b36a4	honeypot	1	795	795	0.1	1	0		1	0
+M-5ac9b0	E-78ece0	exploit	1	1	1	0.1	1	0		1	0
+M-a44e03	E-0bb70e	honeypot	1	844	844	0.1	1	0		1	0
+M-fa98aa	E-2b36a4	honeypot	1	301	301	0.1	1	0		1	0
+M-078d01	E-1ae690	honeypot	1	538	498	0.1	1	0		1	0
