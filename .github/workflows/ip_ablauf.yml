@@ -1188,6 +1188,51 @@ jobs:
               "watchlist_confidence25to39_ipv4.txt",
           ]
 
+          # FIX TIMING-FEHLALARM (2026-12-06, Issue #82, Nutzerwunsch "ja,
+          # anpassen"): Die Confidence-Dateien schreibt ein EIGENER Workflow
+          # ("Confidence Blacklist") einige Minuten NACH dem Combined-Lauf.
+          # Lief diese Pruefung genau dazwischen (06.12.: Combined 01:39,
+          # Pruefung 01:41, Confidence 01:45 MEZ), standen die gerade nach
+          # 180 Tagen eingefrorenen IPs noch im alten Confidence-Stand ->
+          # 29.946 "Rueckfaelle" (genauso #76/#77/#79). Jetzt: jede Datei,
+          # deren Kopfzeile "# Aktualisiert:" AELTER ist als die von
+          # active_blacklist_ipv4.txt (= letzter Combined-Lauf), wird in
+          # diesem Lauf uebersprungen und im Bericht genannt. Ist sie mehr
+          # als STALE_MAX_STUNDEN aelter, wird sie trotzdem geprueft - ein
+          # haengender Confidence-Workflow darf echte Rueckfaelle nicht
+          # dauerhaft verstecken.
+          import re as _re_ts
+          STALE_MAX_STUNDEN = 6
+          def _aktualisiert(fname):
+              try:
+                  with open(fname) as _f:
+                      for _i, _z in enumerate(_f):
+                          if _i > 15 or not _z.startswith("#"):
+                              break
+                          _m = _re_ts.match(r"#\s*Aktualisiert:\s*(\d{4}-\d{2}-\d{2} \d{2}:\d{2})", _z)
+                          if _m:
+                              return datetime.strptime(_m.group(1), "%Y-%m-%d %H:%M")
+              except Exception:
+                  pass
+              return None
+          _ref_stand = _aktualisiert("active_blacklist_ipv4.txt")
+          uebersprungen_veraltet = {}
+          if _ref_stand:
+              for _fn in OUTPUT_DATEIEN:
+                  if _fn == "active_blacklist_ipv4.txt" or not os.path.exists(_fn):
+                      continue
+                  _st = _aktualisiert(_fn)
+                  if _st and _st < _ref_stand:
+                      _diff_h = (_ref_stand - _st).total_seconds() / 3600
+                      if _diff_h <= STALE_MAX_STUNDEN:
+                          uebersprungen_veraltet[_fn] = (_st, _diff_h)
+                          print(f"INFO: {_fn} (Stand {_st:%Y-%m-%d %H:%M}) ist aelter als der "
+                                f"letzte Combined-Lauf ({_ref_stand:%Y-%m-%d %H:%M}) - noch nicht "
+                                f"neu geschrieben, in diesem Lauf uebersprungen.")
+                      else:
+                          print(f"WARNUNG: {_fn} ist {_diff_h:.1f} h aelter als der letzte "
+                                f"Combined-Lauf (> {STALE_MAX_STUNDEN} h) - wird trotzdem geprueft.")
+
           rueckfaelle = {}
           alle_rueckfall_ips_roh = set()
           geprueft_dateien = []
@@ -1195,6 +1240,8 @@ jobs:
           if eingefrorene_ips:
               for fname in OUTPUT_DATEIEN:
                   if not os.path.exists(fname):
+                      continue
+                  if fname in uebersprungen_veraltet:
                       continue
                   geprueft_dateien.append(fname)
                   try:
@@ -2420,6 +2467,14 @@ jobs:
                       f"taucht in {len(geprueft_dateien)} geprueften Output-Dateien auf. "
                       f"Der Fix haelt."
                   )
+          if uebersprungen_veraltet:
+              zeilen.append("")
+              zeilen.append(
+                  "ℹ️ In diesem Lauf übersprungen (noch nicht nach dem letzten "
+                  "Combined-Lauf neu geschrieben, wird beim nächsten Lauf geprüft): " +
+                  ", ".join(f"`{_fn}` (Stand {_st:%d.%m. %H:%M})"
+                            for _fn, (_st, _h) in sorted(uebersprungen_veraltet.items()))
+              )
 
           zeilen += ["", "## Prognose-Genauigkeit (Vorhersage vs. Realität)", ""]
           zeilen.append(
