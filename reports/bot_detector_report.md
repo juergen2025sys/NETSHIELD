@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-06 10:11 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-06 10:55 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,12 +7,12 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,475,884** |
-| Neu (heute) | **+2,782** |
-| Entfernt | **-223** |
+| Gesamt IPs | **1,475,503** |
+| Neu (heute) | **+510** |
+| Entfernt | **-891** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
-| Quellen gesamt | 34 |
+| Quellen gesamt | 35 |
 | Quellen nicht erreichbar | 0 |
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 0 |
 
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,833 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,929 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,468 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,332 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,735 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 768 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 808 |
 | ✅ `tuanminpay_live_proxy` | 14,075 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,335 |
 | ✅ `noctiro_getproxy` | 4,669 |
@@ -46,18 +46,19 @@
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,649 |
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 727 |
 | ✅ `lula73_bot_detector` | 232,660 |
-| ✅ `mrmarble_proxy_list` | 1,211 |
-| ✅ `mrmarble_proxy_list_http` | 297 |
+| ✅ `mrmarble_proxy_list` | 1,232 |
+| ✅ `mrmarble_proxy_list_http` | 335 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 762 |
 | ✅ `dxc_0_malicious_robots` | 82 |
-| ✅ `tastydoorian_amazonbot_edl` | 1,293 |
 | ✅ `zenmorro_scanner_list` | 3,037 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 140 |
+| ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,148 |
+| ✅ `telekom_security_listbot` | 543 |
 | ✅ `td_commits_botnets` | 17,218 |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
-> Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
+> Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-06 10:11 CET (Europe/Berlin)*
+*Generiert: 2026-12-06 10:55 CET (Europe/Berlin)*
