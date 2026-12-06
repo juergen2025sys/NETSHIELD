@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-06 20:47 CET (Europe/Berlin)",
-  "total_feeds": 129,
+  "total_feeds": 128,
   "new_this_run": 2,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
@@ -31470,32 +31470,6 @@
       "file_days_old": 0,
       "search_sources": [
         "code:filename:blacklist.txt malicious ip"
-      ],
-      "hq": false
-    },
-    {
-      "name": "clownstein_how_to_help_protect_against_ai_assisted_attacks",
-      "url": "https://raw.githubusercontent.com/Clownstein/How-To-Help-Protect-Against-AI-Assisted-Attacks/HEAD/rules/palo-alto/ai-crawlers-ip-edl.txt",
-      "repo": "Clownstein/How-To-Help-Protect-Against-AI-Assisted-Attacks",
-      "file": "rules/palo-alto/ai-crawlers-ip-edl.txt",
-      "detected_by": "filename",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-12-06",
-      "last_checked": "2026-12-06",
-      "ip_count": 3170,
-      "ip_fingerprint": "4e94ac0f31e73ba9",
-      "overlap_pct": 13.6,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 2497,
-      "novelty_pct": 78.8,
-      "quality_score": 82.2,
-      "stars": 0,
-      "days_old": 5,
-      "file_days_old": 5,
-      "search_sources": [
-        "code:filename:edl.txt ip"
       ],
       "hq": false
     }
