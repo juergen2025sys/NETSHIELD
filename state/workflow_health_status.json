@@ -1,14 +1,24 @@
 {
-  "updated": "2026-12-06 01:56 CET (Europe/Berlin)",
+  "updated": "2026-12-06 09:50 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 2,
-  "error": 1,
+  "error": 2,
   "errors": [
     {
       "file": "auto_feed_discovery.yml",
       "check": "Dict-Mutation in Schleife",
       "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+      "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 216.150.1.193, 216.150.16.193, 216.150.1.193, 216.150.16.193 \u2013 Filterung wirkungslos!"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: blacklist_confidence40_ipv4.txt",
+      "detail": "blacklist_confidence40_ipv4.txt enth\u00e4lt whitelisted IPs: 216.150.16.193, 216.150.16.193 \u2013 Filterung wirkungslos!"
     }
   ],
   "warnings": [
@@ -30,7 +40,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "aa7234c7b4c6d6888abd6b5ac37b406d0175e157",
+    "sha": "ad0c70b2f36cd03bbb15ad7ae86692f60f128f63",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +52,28 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5786335,
-    "active_blacklist_ipv4.txt": 484000,
-    "blacklist_confidence40_ipv4_part1.txt": 3901656,
-    "cve_exploit_ips.txt": 40595,
-    "honeypot_ips.txt": 2132358,
-    "bot_detector_blacklist_ipv4.txt": 1471578
+    "combined_threat_blacklist_ipv4_part1.txt": 5820489,
+    "active_blacklist_ipv4.txt": 488562,
+    "blacklist_confidence40_ipv4_part1.txt": 3903732,
+    "cve_exploit_ips.txt": 40959,
+    "honeypot_ips.txt": 2133767,
+    "bot_detector_blacklist_ipv4.txt": 1473325
   },
   "production_health": {
-    "critical": 0,
+    "critical": 2,
     "warn": 0,
-    "checks": []
+    "checks": [
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+        "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 216.150.1.193, 216.150.16.193, 216.150.1.193, 216.150.16.193 \u2013 Filterung wirkungslos!"
+      },
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: blacklist_confidence40_ipv4.txt",
+        "detail": "blacklist_confidence40_ipv4.txt enth\u00e4lt whitelisted IPs: 216.150.16.193, 216.150.16.193 \u2013 Filterung wirkungslos!"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
