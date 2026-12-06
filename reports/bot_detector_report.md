@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-06 19:05 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-06 19:51 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,475,402** |
-| Neu (heute) | **+106** |
-| Entfernt | **-120** |
+| Gesamt IPs | **1,475,410** |
+| Neu (heute) | **+48** |
+| Entfernt | **-40** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,833 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,897 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,744 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,171 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,806 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 901 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,251 |
 | ✅ `tuanminpay_live_proxy` | 14,075 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,185 |
 | ✅ `noctiro_getproxy` | 4,679 |
@@ -46,8 +46,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,651 |
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 828 |
 | ✅ `lula73_bot_detector` | 232,660 |
-| ✅ `mrmarble_proxy_list` | 1,224 |
-| ✅ `mrmarble_proxy_list_http` | 359 |
+| ✅ `mrmarble_proxy_list` | 1,215 |
+| ✅ `mrmarble_proxy_list_http` | 355 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 762 |
 | ✅ `dxc_0_malicious_robots` | 82 |
 | ✅ `zenmorro_scanner_list` | 3,037 |
@@ -61,4 +61,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-06 19:05 CET (Europe/Berlin)*
+*Generiert: 2026-12-06 19:51 CET (Europe/Berlin)*
