@@ -569,7 +569,9 @@ def main():
         raise SystemExit("::error ::GitHub-Secret HONIGTOPF2_API_KEY fehlt")
     load_zugang()
     global _SALZ
-    _SALZ = hashlib.sha256(b"honigtopf2-kuerzel|" + key.encode("utf-8")).digest()
+    # 06.12.2026 CodeQL-Fix (#77 "weak hashing on sensitive data"): Der
+    # Schluessel wird per PBKDF2 statt einfachem SHA-256 abgeleitet.
+    _SALZ = hashlib.pbkdf2_hmac("sha256", key.encode("utf-8"), b"honigtopf2-kuerzel", 200_000)
 
     load_whitelist()
     load_fp_set()
