@@ -1,14 +1,19 @@
 {
-  "updated": "2026-12-06 17:21 CET (Europe/Berlin)",
+  "updated": "2026-12-06 22:16 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 2,
-  "error": 1,
+  "error": 2,
   "errors": [
     {
       "file": "auto_feed_discovery.yml",
       "check": "Dict-Mutation in Schleife",
       "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    },
+    {
+      "file": "Production Health",
+      "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+      "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 142.251.144.6, 142.251.145.6, 142.251.146.6, 142.251.147.6, 142.251.148.6\u2026 \u2013 Filterung wirkungslos!"
     }
   ],
   "warnings": [
@@ -30,7 +35,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "66a84e7dab53b0f0f550077e7ca57bb6f2bd8cb4",
+    "sha": "8a5a83f0affafad845eb320a9651fe76cfefe7a1",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +47,23 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5858218,
-    "active_blacklist_ipv4.txt": 499965,
-    "blacklist_confidence40_ipv4_part1.txt": 3908968,
+    "combined_threat_blacklist_ipv4_part1.txt": 5859378,
+    "active_blacklist_ipv4.txt": 501960,
+    "blacklist_confidence40_ipv4_part1.txt": 3909779,
     "cve_exploit_ips.txt": 40959,
-    "honeypot_ips.txt": 2130236,
-    "bot_detector_blacklist_ipv4.txt": 1475521
+    "honeypot_ips.txt": 2134532,
+    "bot_detector_blacklist_ipv4.txt": 1475408
   },
   "production_health": {
-    "critical": 0,
+    "critical": 1,
     "warn": 0,
-    "checks": []
+    "checks": [
+      {
+        "level": "CRITICAL",
+        "check": "Whitelist-Leak: combined_threat_blacklist_ipv4.txt",
+        "detail": "combined_threat_blacklist_ipv4.txt enth\u00e4lt whitelisted IPs: 142.251.144.6, 142.251.145.6, 142.251.146.6, 142.251.147.6, 142.251.148.6\u2026 \u2013 Filterung wirkungslos!"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
