@@ -474,6 +474,7 @@ jobs:
                    if _HONEYPOT_TERM_RE.search(t)
                    or (HQ_SEARCH_MODE and _HQ_EXTRA_TERM_RE.search(t))] + list(extra)))
 
+          _TIMEOUT_GEMELDET = []
           def _check_timeout(label=""):
               if TEST_MODE and label.startswith(_TEST_SKIP_LABELS):
                   return True
@@ -481,6 +482,11 @@ jobs:
                   return True
               elapsed = time.time() - _JOB_START
               if elapsed > _MAX_RUNTIME_SECONDS:
+                  # 06.12.2026: Warnung nur EINMAL je Lauf (vorher 95x, je
+                  # Worker und Phase eine eigene Annotation).
+                  if _TIMEOUT_GEMELDET:
+                      return True
+                  _TIMEOUT_GEMELDET.append(label)
                   print(f"::warning file=auto_feed_discovery.yml::"
                         f"Timeout-Sicherheit ausgelöst ({label}): "
                         f"{elapsed/60:.1f}min elapsed, breche ab um "
@@ -5334,7 +5340,10 @@ jobs:
           # 2026-12-05 spaet: 0,5 -> 0,4 s. Lauf #290: 1.266 Repos in ~7,7 Min
           # = 0,37 s je Repo, Lauf nach 16,7 von 21 Min fertig (4 Min ungenutzt).
           # Der 90-s-Puffer unten bleibt als Sicherheit.
-          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.4
+          # 06.12.2026 (Lauf 10:15, Code-/Commit-Suche im Hintergrund): 1.339
+          # Repos in 684 s = 0,51 s je Repo; mit 0,4 lief die Bewertung in den
+          # 21-Min-Cutoff (89 Repos + Content-Sniff/External-Scan abgebrochen).
+          _ESTIMATED_SECONDS_PER_EVAL_CANDIDATE = 0.5
           # GraphQL-Dateibaum ist im Test 2-5x langsamer als REST (0,5-10 s
           # statt 0,4-1,9 s) -> Kandidaten jenseits des REST-Kontingents
           # werden mit 1,0 s gerechnet.
