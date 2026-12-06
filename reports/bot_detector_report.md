@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-06 23:24 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-07 00:04 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,475,894** |
-| Neu (heute) | **+519** |
-| Entfernt | **-34** |
+| Gesamt IPs | **1,475,835** |
+| Neu (heute) | **+177** |
+| Entfernt | **-236** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -26,13 +26,13 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,833 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,351 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,037 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,277 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,006 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,198 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,217 |
 | ✅ `tuanminpay_live_proxy` | 14,075 |
-| ✅ `gitrecon1455_fresh_proxy_list` | 234,185 |
+| ✅ `gitrecon1455_fresh_proxy_list` | 234,232 |
 | ✅ `noctiro_getproxy` | 4,679 |
 | ✅ `noctiro_getproxy_socks5` | 7,595 |
 | ✅ `mohammedcha_proxripper` | 54,617 |
@@ -46,8 +46,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,651 |
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 828 |
 | ✅ `lula73_bot_detector` | 232,660 |
-| ✅ `mrmarble_proxy_list` | 1,223 |
-| ✅ `mrmarble_proxy_list_http` | 355 |
+| ✅ `mrmarble_proxy_list` | 1,227 |
+| ✅ `mrmarble_proxy_list_http` | 396 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 762 |
 | ✅ `dxc_0_malicious_robots` | 82 |
 | ✅ `zenmorro_scanner_list` | 3,037 |
@@ -61,4 +61,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-06 23:24 CET (Europe/Berlin)*
+*Generiert: 2026-12-07 00:04 CET (Europe/Berlin)*
