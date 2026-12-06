@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-06 01:47 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-06 03:51 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,471,578** |
-| Neu (heute) | **+149** |
-| Entfernt | **-232** |
+| Gesamt IPs | **1,471,693** |
+| Neu (heute) | **+469,084** |
+| Entfernt | **-468,969** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 33 |
@@ -25,12 +25,12 @@
 | ✅ `openprx_prx_sd_signatures` | 182,154 |
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,155 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
-| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,838 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,019 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,677 |
+| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,833 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,523 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,067 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 798 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 877 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 872 |
 | ✅ `tuanminpay_live_proxy` | 14,075 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,266 |
 | ✅ `noctiro_getproxy` | 4,063 |
@@ -46,8 +46,8 @@
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,649 |
 | ✅ `claudiusdecimius_ioc_ipsets_bruteforceblocker` | 727 |
 | ✅ `lula73_bot_detector` | 232,238 |
-| ✅ `mrmarble_proxy_list` | 1,211 |
-| ✅ `mrmarble_proxy_list_http` | 261 |
+| ✅ `mrmarble_proxy_list` | 1,217 |
+| ✅ `mrmarble_proxy_list_http` | 327 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 762 |
 | ✅ `xploits3c_vortex` | 348 |
 | ✅ `solproxy_sol_free_proxy_list` | 725 |
@@ -59,4 +59,4 @@
 > Diese 33 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-06 01:47 CET (Europe/Berlin)*
+*Generiert: 2026-12-06 03:51 CET (Europe/Berlin)*
