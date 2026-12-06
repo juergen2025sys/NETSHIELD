@@ -1,83 +1,77 @@
 meldung	einreicher	begriff	seiten	eintraege	ipv4	sek	anfragen	wdh	fehler	fertig	titel
-63456c2a30b92337ea1670e0	NextRay-AI	honeypot	40	40000	2739	404.1	40	0		1	IOC Records Provided by @NextRayAI
-6ae6881330146288cb193a14	conrat45	honeypot	40	40000	38762	30.8	40	0		1	Honeypot Data – T-Pot - Sydney, Australia - November 2026
-6ae685b61b69c8540eba582d	conrat45	honeypot	12	11574	11574	3.1	12	0		1	CiscoASA → Attacker IPs – Australia – November 2026
-69ebf39bde367f38c467c3ea	whatda77	honeypot	3	2978	2975	2.6	3	0		1	HoneyAI — SSH + Web Honeypot Live Feed
-60ece5998a5b54a5ffe75cb4	pr0viehh	honeypot	19	18677	18677	2.3	19	0		1	SSH Brute-Force Honeypot Live
-6b0ddd395020f744ca731710	phishdestroy	mirai	9	8186	0	2.1	9	0		1	PhishDestroy - Live phishing domains (last 30 days)
-6b0e043982e5c259809d299e	phishdestroy	mirai	7	6980	0	1.7	7	0		1	PhishDestroy Monthly - All Domains - 2026-12
-6ae68232b767b1cda21d1045	conrat45	honeypot	6	5446	5446	1.4	6	0		1	Dionaea → Attacker IPs – Australia – November 2026
-6ae68487197f0ea2bf0b6607	conrat45	honeypot	5	4466	4466	1.0	5	0		1	SSH & Telnet → Attacker IPs - Australia - November 2026
-6b0e053f25c36e91729281a2	phishdestroy	mirai	4	3054	0	0.8	4	0		1	PhishDestroy Monthly - Live Domains - 2026-12
-6a3407d69c9a31c90e0debe2	whatda77	honeypot	3	2278	2278	0.8	3	0		1	HoneyAI — Network Services Attack Feed (Live)
-6ac13ae75bd5969edd2d1398	GAS85___	honeypot	3	2028	2028	0.5	3	0		1	GAS85/ssh-auth-logger honeypot: SSH/Telnet brute-force sources
-6aed1531d7edcdc7bddaec59	BotnetExposer	botnet	1	0	0	0.4	1	0		1	HTTP Range in small image (S3#)
-69ebf361c06a57718d0c0838	whatda77	honeypot	2	1517	1517	0.4	2	0		1	HoneyAI — HTTP Honeypot (Live)
-6b0e20fcd2d858ac05ad22c7	conrat45	honeypot	2	1387	1387	0.3	2	0		1	CiscoASA → Attacker IPs – Australia – December 2026
-6ae686e94e87115748deeb8c	conrat45	honeypot	2	1154	1154	0.3	2	0		1	Redishoneypot → Attacker IPs – Australia – November 2026
-6aed13c03b1ff35d5b4ca1de	BotnetExposer	botnet	1	0	0	0.2	1	0		1	Scan port 445 SMB (S3#)
-6aed146429be8ae509cd8c39	BotnetExposer	botnet	1	0	0	0.2	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
-6b0e144428b244f71bd47b05	conrat45	honeypot	1	294	294	0.2	1	0		1	Redishoneypot → Attacker IPs – Australia – December 2026
-6b14a99c83f706e98d35a3d9	jrnetsec	honeypot	1	439	279	0.2	1	0		1	Honeypot sg1 - SSH/Telnet/Web attackers and malware delivery - 2026-12-05
-6ae7d7fd58ed35ad0dfdf093	ladarrellmiller	honeypot	1	219	86	0.2	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-02
-6b0e2b9171f55a6c4075ccbf	conrat45	honeypot	1	975	975	0.2	1	0		1	Dionaea → Attacker IPs – Australia – December 2026
-6ae6810cc6eed123fbddd85b	conrat45	honeypot	1	909	888	0.2	1	0		1	ADBHoney → Attacker IPs – Australia – November 2026
-6a3407ca50cd890de970f1ba	whatda77	honeypot	1	842	842	0.2	1	0		1	HoneyAI — Database Attack Feed (Live)
-6a247f2b5c3e4ae36e66b3d5	escravana	brute force	1	521	521	0.2	1	0		1	Email bruteforce
-6aebceaec48ea0dacbcf8e0f	TartarusLabs	honeypot	1	0	0	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-11-05
-6aed116cb50f0db7194469c6	staffengineer	honeypot	1	2	0	0.1	1	0		1	Honeypot SSH/service brute-force wave + droppers, 2026-11-05 (TH lab)
-6b137180085b68e777f9f604	Willpower9532	scanner	1	40	3	0.1	1	0		1	Evite e-invite phishing + fake-update RMM (ScreenConnect, Zoho Assist)
-6ae7d7ff3944aeb4ba559683	ladarrellmiller	honeypot	1	4	4	0.1	1	0		1	TSEC Honeypot: General Activity - Week of 2026-11-02
-6aed13d57bd357585c3fcbf0	BotnetExposer	telnet	1	0	0	0.1	1	0		1	Scan port 23 Telnet (S3#)
-6aed151c1a3e5dc682d0c426	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Open an aggressive number of TCP connections (S3#)
-6aed14f37a0ab43b04abf7dc	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
-6aed14cad3402e08c8b7f4e1	BotnetExposer	botnet	1	0	0	0.1	1	0		1	SQL Injection attack (S3)
-6aed1397efa92394d4e75a64	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 3389 RDP (S3#)
-6aed1382e80f134d25967356	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 81 Skype (S3#)
-6aed131c7a0ab43b04abf7db	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
-6aed1331ef574bc0a4575783	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
-6aed12dfd0d7edfa233391e0	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
-6b14a048f6e88d5f4a3ba5c7	BotnetExposer	botnet	1	3	3	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
-6b14a00b6b4a200be5436599	BotnetExposer	botnet	1	17	17	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
-6b13540e7afd0b0e4f5f4e3d	Whack.sh	scanner	1	164	0	0.1	1	0		1	whack.sh — cloaked malware — 2026-12-05
-6b14a05d955650658b7ff04a	BotnetExposer	botnet	1	2	2	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
-6b14a0ae8fa457b417962671	BotnetExposer	botnet	1	2	2	0.1	1	0		1	Scan port 81 Skype (S3#)
-6b14a0c37ec968c7e70bcfac	BotnetExposer	botnet	1	14	14	0.1	1	0		1	Scan port 3389 RDP (S3#)
-6b14a0ecac15d84e8d3713c1	BotnetExposer	botnet	1	8	8	0.1	1	0		1	Scan port 445 SMB (S3#)
-6b14a101e963e5e28fd5ebbe	BotnetExposer	telnet	1	34	34	0.1	1	0		1	Scan port 23 Telnet (S3#)
-6ae7e6149f1ee37aedc5ce86	ladarrellmiller	honeypot	1	18	18	0.1	1	0		1	TSEC Honeypot: ICS Targeting - Week of 2026-11-02
-6b14a153b6cb99b19100b05a	BotnetExposer	brute force	1	14	14	0.1	1	0		1	Bruteforce Simple Authentication and Security Layer - SASL (S3)
-6b14a167f6cd7ba2fe55530b	BotnetExposer	ssh brute force	1	1	1	0.1	1	0		1	Bruteforce SSH port 22 (S3)
-6b14a190da15ebe29c97e383	BotnetExposer	botnet	1	11	11	0.1	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
-6b14a24717618103d49741be	BotnetExposer	botnet	1	1	1	0.1	1	0		1	Open an aggressive number of TCP connections (S3#)
-6b14a21e973791164cbd7263	BotnetExposer	botnet	1	5	5	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
-6b14a25c85824f2308261b4a	BotnetExposer	botnet	1	194	194	0.1	1	0		1	HTTP Range in small image (S3#)
-6aed1898a55ede8d14bcf471	muhd.hadiyahya	honeypot	1	0	0	0.1	1	0		1	Rimba Siber (Malaysia) SSH Attacker Hosts for 2026-11-05
-6aed1c5859d044724076fa52	jrnetsec	honeypot	1	5	0	0.1	1	0		1	Honeypot sg1 - SSH/Telnet/Web attackers and malware delivery - 2026-11-05
-6b14a582552dddeaab876153	muhd.hadiyahya	honeypot	1	177	177	0.1	1	0		1	Rimba Siber (Malaysia) SSH Attacker Hosts for 2026-12-05
-6b13d09bbce05ce90489ccb7	jinghua_dream	ssh brute force	1	4	4	0.1	1	0		1	SSH Brute-Force IPs from fail2ban 2026-12-04
-6b0be0f62a8684b55b485c04	jinghua_dream	ssh brute force	1	0	0	0.1	1	0		1	SSH Brute-Force IPs from fail2ban 2026-11-28
-6a9e21023c65e3c9d55ac02e	redpiranha	ssh brute force	1	0	0	0.1	1	0		1	Automated Threat Intelligence - Brute-force hosts for 2026-09-07
-6aed220d203bac4728737c5f	afokin52	c2	1	94	34	0.1	1	0		1	[FDC] NoName057(16) / DDoSia — Daily Targets 2026-11-06
-6ae6f3dd3b10a16cf454ba61	conrat45	honeypot	1	88	88	0.1	1	0		1	Suricata → High & Medium Alert IPs – Australia – November 2026
-6b13583276f5e3a1be3a2b2e	jrnetsec	honeypot	1	29	3	0.1	1	0		1	Honeypot sg1 campaign - Malware - payload host 151.245.112.24
-6b14a9a8c04a55414fdc7252	jrnetsec	honeypot	1	33	2	0.1	1	0		1	Honeypot sg1 campaign - Mirai - payload host 85.121.148.131
+60ece5998a5b54a5ffe75cb4	pr0viehh	honeypot	19	18650	18650	88.6	19	0		1	SSH Brute-Force Honeypot Live
+6ae6881330146288cb193a14	conrat45	honeypot	40	40000	38760	29.8	40	0		1	Honeypot Data – T-Pot - Sydney, Australia - November 2026
+6b14bc136ad07258ae6a4996	TartarusLabs	honeypot	1	1	1	15.5	2	1	HTTP502	1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-12-06
+6a25eaaa9642df5ba8b23117	devnull0	honeypot	29	28625	28625	12.5	29	0		1	Live Feed HoneyNet
+69ebf39bde367f38c467c3ea	whatda77	honeypot	3	2977	2974	2.6	3	0		1	HoneyAI — SSH + Web Honeypot Live Feed
+6ae685b61b69c8540eba582d	conrat45	honeypot	12	11574	11574	2.5	12	0		1	CiscoASA → Attacker IPs – Australia – November 2026
+6b0ddd395020f744ca731710	phishdestroy	mirai	9	8213	0	1.9	9	0		1	PhishDestroy - Live phishing domains (last 30 days)
+6b0e043982e5c259809d299e	phishdestroy	mirai	8	7060	0	1.3	8	0		1	PhishDestroy Monthly - All Domains - 2026-12
+6ae68232b767b1cda21d1045	conrat45	honeypot	6	5434	5434	1.0	6	0		1	Dionaea → Attacker IPs – Australia – November 2026
+6ae68487197f0ea2bf0b6607	conrat45	honeypot	5	4459	4459	0.9	5	0		1	SSH & Telnet → Attacker IPs - Australia - November 2026
+6a3407d69c9a31c90e0debe2	whatda77	honeypot	3	2277	2277	0.7	3	0		1	HoneyAI — Network Services Attack Feed (Live)
+6ac13ae75bd5969edd2d1398	GAS85___	honeypot	3	2035	2035	0.5	3	0		1	GAS85/ssh-auth-logger honeypot: SSH/Telnet brute-force sources
+6b0e053f25c36e91729281a2	phishdestroy	mirai	4	3081	0	0.5	4	0		1	PhishDestroy Monthly - Live Domains - 2026-12
+6ae686e94e87115748deeb8c	conrat45	honeypot	2	1150	1150	0.4	2	0		1	Redishoneypot → Attacker IPs – Australia – November 2026
+69ebf361c06a57718d0c0838	whatda77	honeypot	2	1519	1519	0.4	2	0		1	HoneyAI — HTTP Honeypot (Live)
+6a3407ca50cd890de970f1ba	whatda77	honeypot	1	841	841	0.2	1	0		1	HoneyAI — Database Attack Feed (Live)
+6af7993673e533cb79371c76	VirtualeXistenZ	ssh brute force	1	984	829	0.2	1	0		1	allsafe.house - Brute-Force Blocks on VPS Hosts (Hourly)
+6b0e2b9171f55a6c4075ccbf	conrat45	honeypot	1	987	987	0.2	1	0		1	Dionaea → Attacker IPs – Australia – December 2026
+6b0e1189bf3a14c9d91abb13	conrat45	honeypot	1	782	782	0.2	1	0		1	SSH & Telnet → Attacker IPs - Australia - December 2026
+6b0e20fcd2d858ac05ad22c7	conrat45	honeypot	2	1397	1397	0.2	2	0		1	CiscoASA → Attacker IPs – Australia – December 2026
 6b14af0522a6e7f06ce21e76	afokin52	c2	1	24	9	0.1	1	0		1	[FDC] NoName057(16) / DDoSia — Daily Targets 2026-12-06
-6b0cc04bd4e52e90eb9ff14f	ladarrellmiller	honeypot	1	138	13	0.1	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-30
+6aed2ec4d695d3cbf31be480	TartarusLabs	honeypot	1	35	35	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-11-06
 6b135e856bb4f9a4a66b4475	aqwabreaksthings	c2	1	54	0	0.1	1	0		1	Multi-Roblox Extension Stealers: 820 Hijacked YouTube Videos Push Cookie, Discord-Token & 
 6b14b15e7e6d672098062760	aqwabreaksthings	c2	1	30	1	0.1	1	0		1	UltraMob Spyware (IPS Intelligence): Fake Italian Carrier Support Sites Push Multi-Stage A
 6aed32c8b1c53b811aaa8bb0	AlienVault	botnet	1	3	0	0.1	1	0		1	A Dish Served Lukewarm: The Refrigerator Botnet
-6aed2ec4d695d3cbf31be480	TartarusLabs	honeypot	1	35	35	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-11-06
-6b14b7a5a635f03ce0f5546b	oppheimer	honeypot	1	17	17	0.1	1	0		1	Cowrie SSH attackers 2026-12-05
 6aefffb7862e5881c695463a	Tr1sa111	botnet	1	3	0	0.1	1	0		1	A Dish Served Lukewarm: The Refrigerator Botnet
-6b14bc136ad07258ae6a4996	TartarusLabs	honeypot	1	1	1	0.1	1	0		1	Tartarus Labs - ICS/SCADA Honeypot - Activity for 2026-12-06
-6ae7d7fc4d1400d031e4273f	ladarrellmiller	honeypot	1	83	83	0.1	1	0		1	TSEC Honeypot: Brute Force - Week of 2026-11-02
-6b0e1c3da94142add523a942	conrat45	honeypot	1	218	213	0.1	1	0		1	ADBHoney → Attacker IPs – Australia – December 2026
-6b14c1e52490bcb9e4de93c4	cereal57	honeypot	1	249	215	0.1	1	0		1	Honeypot: AI agents, SSH/Telnet/ADB intrusions and malware (2026-12-06)
+6b14b7a5a635f03ce0f5546b	oppheimer	honeypot	1	17	17	0.1	1	0		1	Cowrie SSH attackers 2026-12-05
 6aed36f9044642b801975468	oktay.alver	honeypot	1	0	0	0.1	1	0		1	SiberKapan Daily IOCs - 2026-11-06
 6b14c3f949ecc0e3c02849c2	oktay.alver	honeypot	1	118	118	0.1	1	0		1	SiberKapan Daily IOCs - 2026-12-06
-6af7993673e533cb79371c76	VirtualeXistenZ	ssh brute force	1	981	826	0.1	1	0		1	allsafe.house - Brute-Force Blocks on VPS Hosts (Hourly)
-6b0e1189bf3a14c9d91abb13	conrat45	honeypot	1	777	777	0.1	1	0		1	SSH & Telnet → Attacker IPs - Australia - December 2026
-6ad3b154801cd6e56515ce86	ebandwagon	ssh brute force	1	10	10	0.1	1	0		1	BeeLine Login Sentinel: confirmed login brute-force sources
-6b14c1ee0e213d6fc3227f07	Whack.sh	scanner	1	32	0	0.1	1	0		1	whack.sh — cloaked malware — 2026-12-06
+6b14c1e52490bcb9e4de93c4	cereal57	honeypot	1	249	215	0.1	1	0		1	Honeypot: AI agents, SSH/Telnet/ADB intrusions and malware (2026-12-06)
+6ae7d7ff3944aeb4ba559683	ladarrellmiller	honeypot	1	3	3	0.1	1	0		1	TSEC Honeypot: General Activity - Week of 2026-11-02
 6b0df32176505035c975f525	robertstreahorn	honeypot	1	13	13	0.1	1	0		1	SOPFEU API honeypot
+6b0e1c3da94142add523a942	conrat45	honeypot	1	221	216	0.1	1	0		1	ADBHoney → Attacker IPs – Australia – December 2026
+6ae6810cc6eed123fbddd85b	conrat45	honeypot	1	906	885	0.1	1	0		1	ADBHoney → Attacker IPs – Australia – November 2026
+6a247f2b5c3e4ae36e66b3d5	escravana	brute force	1	517	517	0.1	1	0		1	Email bruteforce
+6aed4b622884d269592255b9	BotnetExposer	telnet	1	0	0	0.1	1	0		1	Scan port 23 Telnet (S3#)
+6aed4c8b9643e865499916de	coresentinel	scanner	1	5	0	0.1	1	0		1	Copycat .shop stores impersonating Tracy Anderson on 194.26.231.98 (INC-DDAFBA43)
+6aed4d56a76ad3b6c7a8c6b7	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 7)
+6aed4d5565de1bf500b9a4bb	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 6)
+6aed4d54532fbefd681131f8	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 5)
+6aed4d527b7f37490d36cecf	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 4)
+6aed4d4fdccd0310dd3bfc5b	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 3)
+6aed4d4d79a5e35bbff245b9	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 2)
+6aed4cca60b19c1e65d5bdd0	BotnetExposer	botnet	1	0	0	0.1	1	0		1	HTTP Range in small image (S3#)
+6aed4d4a35a52462decaa7bd	CyberHunterAutoFeed	botnet	1	0	0	0.1	1	0		1	Malware Filter - Botnet List - 05-11-2026 (Part 1)
+6aed4cb5bbfde0b4261e7250	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Open an aggressive number of TCP connections (S3#)
+6aed4ca0fd50722967c0487a	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Rogue Robot (S3#)
+6aed4c8c7ef7eda9b1cfc4b6	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
+6aed4bf101a88c6990a64d08	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
+6aed4c62d83482031a292cf9	BotnetExposer	botnet	1	0	0	0.1	1	0		1	SQL Injection attack (S3)
+6aed4b4da537fc02b5e4cd4c	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 445 SMB (S3#)
+6aed4b231e4ff8995c826330	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 3389 RDP (S3#)
+6aed4b0f3cef3886da74c6c1	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 81 Skype (S3#)
+6aed4abd8181c9b6b80dab5b	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
+6aed4a6b2313ca23cf8184db	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
+6aed4aa91dacb9c7dc27725b	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
+6aed4a4285b4c16df26a3a29	BotnetExposer	botnet	1	0	0	0.1	1	0		1	Scan port 3306 MYSQL (S3#)
+6b0e144428b244f71bd47b05	conrat45	honeypot	1	299	299	0.1	1	0		1	Redishoneypot → Attacker IPs – Australia – December 2026
+6b0cc04bd4e52e90eb9ff14f	ladarrellmiller	honeypot	1	140	13	0.1	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-30
+6b14d7fc2b9be3c8b98c53ea	BotnetExposer	botnet	1	1	1	0.1	1	0		1	Scan port 3306 MYSQL (S3#)
+6b14d82658e40cb2b3cc08d8	BotnetExposer	botnet	1	19	19	0.1	1	0		1	Scan port 8080 HTTP and proxy (S3#)
+6b14d8637d2bc802fdf73eb2	BotnetExposer	botnet	1	3	3	0.1	1	0		1	Scan port 135 DCOM RPC (S3#)
+6b14d878a418c9ea76d16dfa	BotnetExposer	botnet	1	2	2	0.1	1	0		1	Scan port 139 NETBIOS (S3#)
+6b14d8decb99d6726e34f4ee	BotnetExposer	botnet	1	16	16	0.1	1	0		1	Scan port 3389 RDP (S3#)
+6b14d907d5155ecbb4154cd4	BotnetExposer	botnet	1	10	10	0.1	1	0		1	Scan port 445 SMB (S3#)
+6ae7e6149f1ee37aedc5ce86	ladarrellmiller	honeypot	1	16	16	0.1	1	0		1	TSEC Honeypot: ICS Targeting - Week of 2026-11-02
+6ae7d7fc4d1400d031e4273f	ladarrellmiller	honeypot	1	56	56	0.1	1	0		1	TSEC Honeypot: Brute Force - Week of 2026-11-02
+6ae7d7fd58ed35ad0dfdf093	ladarrellmiller	honeypot	1	189	57	0.1	1	0		1	TSEC Honeypot: Malware Delivery - Week of 2026-11-02
+6b14d91c88db562a22dbc54b	BotnetExposer	telnet	1	36	36	0.1	1	0		1	Scan port 23 Telnet (S3#)
+6ad3b154801cd6e56515ce86	ebandwagon	ssh brute force	1	12	12	0.1	1	0		1	BeeLine Login Sentinel: confirmed login brute-force sources
+6b14c1ee0e213d6fc3227f07	Whack.sh	scanner	1	73	0	0.1	1	0		1	whack.sh — cloaked malware — 2026-12-06
+6b14d98267ab6afd1d753d6e	BotnetExposer	ssh brute force	1	3	3	0.1	1	0		1	Bruteforce SSH port 22 (S3)
+6b14d9abb41eb270c027f3e9	BotnetExposer	botnet	1	8	8	0.1	1	0		1	Non Standard HTTP or HTTP/2 Access - Header formation failure: OTHER CASES (S3)
+6b14da3a6beb6c13ede668f1	BotnetExposer	botnet	1	1	1	0.1	1	0		1	Searching for sensitive file or directory - attack (S3#)
+6b14da258483333a75a6d10f	BotnetExposer	botnet	1	1	1	0.1	1	0		1	DDOS on TCP port (S3#)
+6b14d8c9649b6ecea32941d4	BotnetExposer	botnet	1	3	3	0.0	1	0		1	Scan port 81 Skype (S3#)
