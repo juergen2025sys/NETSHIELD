@@ -7,6 +7,10 @@
   "fp": "eedf9be56a402192168af94cf9d0cb6cc22a4a71",
   "since": "2026-12-06"
  },
+ "assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet": {
+  "fp": "182e9dff3b992482d2d470c473565fe3492ce64d",
+  "since": "2026-12-06"
+ },
  "claudiusdecimius_ioc_ipsets_bruteforceblocker": {
   "fp": "69f083697a77ba999792efb822f02d00d814b6bc",
   "since": "2026-12-05"
@@ -32,7 +36,7 @@
   "since": "2026-12-06"
  },
  "hookzof_socks5_list": {
-  "fp": "aaf3b6420ec60a2f7ef6d6f4b4bb85c15c83cb79",
+  "fp": "8704d1024f595a652121d716e26371418bb3b928",
   "since": "2026-12-06"
  },
  "ian_lusule_proxies": {
@@ -60,27 +64,27 @@
   "since": "2026-12-05"
  },
  "mohammedcha_proxripper": {
-  "fp": "87c6ee56c000d6fb4a65f1657f24caf29f877f26",
+  "fp": "292c74e81d314556e232a92cf5b99c148a285213",
   "since": "2026-12-06"
  },
  "mohammedcha_proxripper_http": {
-  "fp": "8e71a761c96593c29dc564d455777e1a79e27aef",
+  "fp": "92509c9f044ee18c3449aa1f2e9748724cdc507f",
   "since": "2026-12-06"
  },
  "mohammedcha_proxripper_socks4": {
-  "fp": "a67ae104a86ef1f516f4272e0205954ada698b26",
+  "fp": "b55280b5a1c1485c63bef7bf276d75d495da5205",
   "since": "2026-12-06"
  },
  "mohammedcha_proxripper_socks5": {
-  "fp": "2507bae65750bb6724159104a36485e87ddca38d",
+  "fp": "dba3a728b3d36bb7e305f42f04537e4f456efb9a",
   "since": "2026-12-06"
  },
  "mrmarble_proxy_list": {
-  "fp": "bb5b2d6b8a05801e8ed599d33f090dfda50d148f",
+  "fp": "22648384d2ec9f16feb736a0244ef017c1d21f9f",
   "since": "2026-12-06"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "4a8dca392f2bf08c8b9620b1eff84b5f1e59ad0a",
+  "fp": "6f489ca6be645b5925a22befce693d86572cc01c",
   "since": "2026-12-06"
  },
  "noctiro_getproxy": {
@@ -99,9 +103,9 @@
   "fp": "b81727c3c5cf08de6b0ad07f366adf4a5e73d0f8",
   "since": "2026-12-05"
  },
- "solproxy_sol_free_proxy_list": {
-  "fp": "b267c5a0084610c5ed9eeec9d7dac569713650f1",
-  "since": "2026-12-05"
+ "tastydoorian_amazonbot_edl": {
+  "fp": "358434f5ce0675166adbd796d2a47befc2341f6b",
+  "since": "2026-12-06"
  },
  "td_commits_botnets": {
   "fp": "a6f49375d5f4085d759aeb16c581d6d2d1104a62",
@@ -116,19 +120,19 @@
   "since": "2026-12-06"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "f10a4b8943af38a651406162c8d4f3744272979c",
+  "fp": "e6182f2264587535b34ab3dfffedb3e86a586114",
   "since": "2026-12-06"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "00b0265c2db2d18297b9a10c364077010c841e66",
+  "fp": "63968f4ceb5ef3cc4cc853013af66421775e1cfb",
   "since": "2026-12-06"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "47fbcecfd1e5ccf1393fccadb2d3b702d9a8e2b8",
+  "fp": "fce2ff7c2d76027b3ddb60a039b9016ab1ab23c4",
   "since": "2026-12-06"
  },
- "xploits3c_vortex": {
-  "fp": "f6626b048a355c744edf0c852a5a293327a19e0e",
-  "since": "2026-12-05"
+ "zenmorro_scanner_list": {
+  "fp": "95b42f865f8c2f363384c47fdf0322f6f7fa382d",
+  "since": "2026-12-06"
  }
 }
