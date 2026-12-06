@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-06 15:45 CET (Europe/Berlin)",
-  "total_feeds": 127,
+  "total_feeds": 126,
   "new_this_run": 2,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
@@ -20646,32 +20646,6 @@
         "recent:c2-infrastructure",
         "recent:honeypot-telemetry",
         "recent:honeypot-threat-feed"
-      ],
-      "hq": false
-    },
-    {
-      "name": "nrotter_hbs_asn",
-      "url": "https://raw.githubusercontent.com/nrotter-hbs/ASN/HEAD/data/ip_reputation_ipv4.csv",
-      "repo": "nrotter-hbs/ASN",
-      "file": "data/ip_reputation_ipv4.csv",
-      "detected_by": "content",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-12-06",
-      "last_checked": "2026-12-06",
-      "ip_count": 156772,
-      "ip_fingerprint": "966d04f64dc8387c",
-      "overlap_pct": 27.4,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 78180,
-      "novelty_pct": 49.9,
-      "quality_score": 84.9,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 0,
-      "search_sources": [
-        "recent:malicious-infrastructure"
       ],
       "hq": false
     }
