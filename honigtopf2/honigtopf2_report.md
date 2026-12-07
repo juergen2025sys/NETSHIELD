@@ -1,84 +1,84 @@
 # Honigtopf 2 - Bericht
 
-Stand: 07.12.2026 00:10 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
+Stand: 07.12.2026 01:36 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Wert | Anzahl |
 |---|---:|
-| IPs in der Liste (7 Tage) | 146479 |
-| in diesem Lauf gemeldet | 87967 |
-| davon neu | 42 |
-| abgelaufen | 0 |
-| geaenderte Meldungen (erledigt) | 78 (78) |
-| API-Anfragen / Wiederholungen / HTTP 429 | 244 / 1 / 0 |
-| Laufzeit (davon Suche) | 4m50s (1m29s) |
+| IPs in der Liste (7 Tage) | 148498 |
+| in diesem Lauf gemeldet | 90770 |
+| davon neu | 3072 |
+| abgelaufen | 1053 |
+| geaenderte Meldungen (erledigt) | 104 (104) |
+| API-Anfragen / Wiederholungen / HTTP 429 | 270 / 0 / 0 |
+| Laufzeit (davon Suche) | 4m42s (1m25s) |
 
 ## Experten
 
 | Experte | Relevanz | aktiv | Urteil | Befunde |
 |---|---:|:---:|---|---|
-| Tempo | 0.54 | ● | ⚠ Hinweis | 2 langsame Meldungen (>= 60s) = 81% der Abrufzeit; langsamste: E-ea0b7a 1m34s/82 S., E-3c36ce 1m27s/18 S. |
-| Verbindung | 0.30 | ● | ⚠ Hinweis | 1 x Serverfehler (5xx) |
-| Qualitaet | 0.23 | ○ | – | Weissliste/FP 19 |
-| Menge | 0.20 | ○ | – | Aenderung 0% |
-| Alter | 0.02 | ○ | – | 2% zu alt |
-| Neuheit | 0.00 | ○ | – | 0 neu, 0 weg |
+| Neuheit | 0.90 | ● | ✅ ok | 6 neue Einreicher: E-1f1a22, E-27f55b, E-52f5bf, E-6f46fe, E-efb650, E-f7e026 |
+| Tempo | 0.53 | ● | ⚠ Hinweis | 2 langsame Meldungen (>= 60s) = 83% der Abrufzeit; langsamste: E-ea0b7a 1m35s/81 S., E-3c36ce 1m28s/18 S. |
+| Menge | 0.23 | ○ | – | Aenderung 1% |
+| Qualitaet | 0.17 | ○ | – | Weissliste/FP 21 |
+| Verbindung | 0.10 | ○ | – | 0 Fehler/Wiederholungen |
+| Alter | 0.04 | ○ | – | 4% zu alt |
 
 ## Langsamste Meldungen
 
 | Einreicher | Seiten | Eintraege | Dauer | Wdh |
 |---|---:|---:|---:|---:|
-| E-ea0b7a | 82 | 80189 | 1m34s | 0 |
-| E-3c36ce | 18 | 17783 | 1m27s | 0 |
-| E-577c56 | 2 | 1000 | 13s | 1 |
-| E-26a606 | 4 | 3066 | 4s | 0 |
-| E-ea0b7a | 12 | 11537 | 3s | 0 |
-| E-ea0b7a | 6 | 5244 | 1s | 0 |
-| E-ab4b7c | 3 | 2140 | 1s | 0 |
-| E-ea0b7a | 5 | 4260 | 1s | 0 |
-| E-26a606 | 3 | 2275 | 1s | 0 |
+| E-ea0b7a | 81 | 79856 | 1m35s | 0 |
+| E-3c36ce | 18 | 17746 | 1m28s | 0 |
+| E-6f46fe | 7 | 6400 | 6s | 0 |
+| E-ea0b7a | 12 | 11536 | 4s | 0 |
+| E-26a606 | 4 | 3087 | 3s | 0 |
+| E-ea0b7a | 6 | 5236 | 1s | 0 |
+| E-ea0b7a | 5 | 4245 | 1s | 0 |
+| E-26a606 | 3 | 2273 | 0s | 0 |
 | E-577c56 | 2 | 1000 | 0s | 0 |
+| E-ab4b7c | 3 | 2142 | 0s | 0 |
 
 ## Einreicher
 
 | Einreicher | IPs in der Liste | in diesem Lauf |
 |---|---:|---:|
-| E-ea0b7a | 81869 | 80095 |
-| E-26a194 | 23104 | 0 |
-| E-2b36a4 | 11155 | 0 |
-| E-756d9f | 4557 | 0 |
-| E-26a606 | 4312 | 3701 |
-| E-aa4ea6 | 3198 | 0 |
-| E-3c36ce | 3175 | 1746 |
-| E-91563c | 2759 | 0 |
-| E-73f636 | 2111 | 0 |
-| E-c546f6 | 991 | 0 |
-| E-d8d93c | 923 | 0 |
-| E-edba6e | 861 | 0 |
-| E-1ae690 | 714 | 0 |
-| E-e71dd6 | 662 | 0 |
-| E-710386 | 581 | 0 |
-| E-e0eb33 | 566 | 738 |
-| E-57ad40 | 542 | 0 |
-| E-73be11 | 453 | 432 |
-| E-ab4b7c | 438 | 846 |
-| E-a33d80 | 412 | 0 |
-| E-65a310 | 405 | 0 |
-| E-3ecca9 | 324 | 0 |
-| E-c2c3cd | 262 | 0 |
+| E-ea0b7a | 81235 | 79868 |
+| E-26a194 | 22109 | 0 |
+| E-2b36a4 | 11100 | 0 |
+| E-26a606 | 5313 | 3011 |
+| E-756d9f | 4428 | 0 |
+| E-aa4ea6 | 3162 | 0 |
+| E-6f46fe | 2847 | 2363 |
+| E-91563c | 2745 | 0 |
+| E-73f636 | 2110 | 0 |
+| E-3c36ce | 2098 | 2127 |
+| E-d8d93c | 1814 | 914 |
+| E-c546f6 | 989 | 0 |
+| E-edba6e | 856 | 0 |
+| E-e0eb33 | 695 | 594 |
+| E-1ae690 | 649 | 0 |
+| E-710386 | 547 | 0 |
+| E-e71dd6 | 541 | 0 |
+| E-57ad40 | 540 | 0 |
+| E-73be11 | 453 | 428 |
+| E-a33d80 | 407 | 0 |
+| E-ab4b7c | 383 | 899 |
+| E-65a310 | 347 | 0 |
+| E-3ecca9 | 292 | 0 |
+| E-f7e026 | 268 | 203 |
+| E-c2c3cd | 259 | 0 |
 | E-c8d9f1 | 172 | 0 |
-| E-e6b766 | 172 | 0 |
-| E-358cde | 152 | 0 |
-| E-041ca4 | 141 | 269 |
-| E-9212b3 | 120 | 0 |
-| E-52fe79 | 97 | 0 |
-| E-78c513 | 91 | 0 |
+| E-e6b766 | 171 | 0 |
+| E-52f5bf | 161 | 77 |
+| E-358cde | 150 | 0 |
+| E-041ca4 | 133 | 0 |
 
 ## Aussortiert
 
 | Grund | Anzahl |
 |---|---:|
-| zu alt | 2890 |
-| Weissliste | 17 |
+| zu alt | 5798 |
+| Weissliste | 19 |
 | als Fehlalarm markiert | 2 |
 | keine oeffentliche IPv4 | 1 |
 
@@ -86,29 +86,29 @@ Stand: 07.12.2026 00:10 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Begriff | Treffer | neu | Dauer |
 |---|---:|---:|---:|
-| honeypot | 23 | 23 | 13.6s |
-| cowrie | 3 | 0 | 11.1s |
-| t-pot | 15 | 0 | 12.5s |
-| dionaea | 2 | 0 | 14.2s |
-| ssh brute force | 6 | 3 | 12.3s |
-| brute force | 11 | 2 | 11.6s |
-| telnet | 8 | 1 | 13.4s |
-| scanner | 1 | 0 | 13.7s |
-| mass scan | 0 | 0 | 12.9s |
-| attacker ips | 15 | 0 | 12.4s |
-| botnet | 21 | 17 | 12.3s |
-| c2 | 5 | 1 | 11.5s |
-| mirai | 1 | 1 | 12.3s |
-| redis honeypot | 3 | 0 | 12.8s |
-| web honeypot | 7 | 0 | 12.6s |
-| rdp | 15 | 11 | 12.0s |
-| smb | 6 | 1 | 12.1s |
-| exploit | 9 | 4 | 13.8s |
-| scanning | 7 | 2 | 13.4s |
-| malicious ip | 2 | 0 | 11.5s |
-| abuse | 2 | 1 | 11.4s |
-| ip list | 4 | 0 | 12.7s |
-| iot | 1 | 1 | 12.7s |
-| sensor | 2 | 0 | 13.7s |
-| fail2ban | 1 | 0 | 13.0s |
-| propolis | 10 | 10 | 13.3s |
+| honeypot | 28 | 28 | 12.8s |
+| cowrie | 7 | 0 | 13.7s |
+| t-pot | 15 | 0 | 12.0s |
+| dionaea | 2 | 0 | 14.3s |
+| ssh brute force | 13 | 7 | 12.2s |
+| brute force | 19 | 3 | 13.3s |
+| telnet | 12 | 2 | 13.4s |
+| scanner | 2 | 1 | 12.4s |
+| mass scan | 0 | 0 | 11.7s |
+| attacker ips | 19 | 0 | 12.3s |
+| botnet | 31 | 24 | 12.8s |
+| c2 | 1 | 1 | 11.9s |
+| mirai | 2 | 2 | 11.9s |
+| redis honeypot | 3 | 0 | 12.1s |
+| web honeypot | 11 | 0 | 12.1s |
+| rdp | 18 | 13 | 11.2s |
+| smb | 6 | 1 | 11.5s |
+| exploit | 10 | 3 | 11.9s |
+| scanning | 9 | 3 | 11.9s |
+| malicious ip | 3 | 0 | 11.2s |
+| abuse | 1 | 0 | 12.2s |
+| ip list | 8 | 1 | 12.8s |
+| iot | 0 | 0 | 11.8s |
+| sensor | 6 | 0 | 10.7s |
+| fail2ban | 9 | 6 | 12.7s |
+| propolis | 9 | 9 | 12.4s |
