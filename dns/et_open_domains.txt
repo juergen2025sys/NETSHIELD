@@ -1,7 +1,7 @@
 # Title: Emerging Threats Open - Domains aus DNS-Regeln (MALWARE, PHISHING, MOBILE_MALWARE, EXPLOIT_KIT, CURRENT_EVENTS)
 # Quelle: https://rules.emergingthreats.net/open/suricata-8.0/emerging.rules.tar.gz
-# Aktualisiert: 2026-12-07 18:09 CET
-# Eintraege: 8773
+# Aktualisiert: 2026-12-08 00:09 CET
+# Eintraege: 8774
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 00704ae865ee.ngrok.app
@@ -1322,6 +1322,7 @@ buhgalteri-uchet.online
 buhgalterov-uchet.online
 buhgalterskiy-uchet.online
 buhuchetss.online
+builaos.fun
 buildit-right.buzz
 buildtoolsrvcore.com
 bulbazaur.com
