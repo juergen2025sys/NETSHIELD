@@ -3143,6 +3143,12 @@ jobs:
               # ~300 Repos. Nullnummern (honeypot ips, update banned ips, update
               # malicious ips ...) und Spam ("update feeds", "automated update",
               # "update attackers" = Spiele/Vorlagen) bewusst NICHT aufgenommen.
+              # AUSBAU 07.12.2026 (Lauf #308: alle 6 neuen Feeds kamen von hier,
+              # 5 von 20 Begriffen fielen aber aus): 14 neue, live gemessene
+              # Begriffe, weitere Ergebnisseiten, Wiederholung nach HTTP 403 und
+              # wechselnder Startpunkt. Gemessen und verworfen (Spam): "update
+              # feed", "update ssh", "update scanners", "update blocked",
+              # "update firewall", "new ips", "update ddos".
               COMMIT_SEARCH_TERMS = [
                   "update blocklist", "update blacklist", "update ip list",
                   "update ips", "auto update ips", "update threat feed",
@@ -3151,7 +3157,21 @@ jobs:
                   "update ip blacklist", "update edl", "blocklist update",
                   "ip list update", "update iplist", "update bruteforce",
                   "update ip reputation", "update botnet",
+                  # neu 07.12.2026
+                  "update banned", "update malicious", "update ip blocklist",
+                  "update blocked ips", "update fail2ban", "update threat",
+                  "refresh blocklist", "sync blocklist", "sync blacklist",
+                  "blacklist update", "daily blocklist", "ioc update",
+                  "threat intel update", "add ips",
               ]
+              # GitHub liefert je Anfrage nur die 100 neuesten Commits. Bei
+              # "update blocklist" sind das nur ~9 Stunden statt 3 Tage, Seite 2
+              # und 3 brachten je ~40 weitere Repos.
+              COMMIT_SEARCH_PAGES = {
+                  "update blocklist": 5, "update blacklist": 4,
+                  "update ip list": 2, "update ips": 2, "update iocs": 2,
+                  "update banned": 2, "update malicious": 2,
+              }
               if HONEYPOT_MODE:
                   COMMIT_SEARCH_TERMS = [t for t in COMMIT_SEARCH_TERMS if re.search(
                       r"honeypot|abuse|brute|botnet|c2|ioc|threat", t)]
@@ -3161,49 +3181,83 @@ jobs:
                   print("\nCommit-Suche UEBERSPRUNGEN: Laufzeitbudget erschoepft oder Testmodus")
               else:
                   _CM_PHASE_START = time.time()
-                  _CM_PHASE_MAX = 150   # 20 Begriffe x ~6 s
+                  # Die Suche laeuft im Hintergrund; der Hauptlauf ist erst nach
+                  # ~11 Min bei der Bewertung, vorher kostet sie keine Zeit.
+                  _CM_PHASE_MAX = 420
+                  _CM_JOB_MAX = 720      # spaetestens 12 Min nach Laufbeginn Schluss
                   _cm_since = (now - timedelta(days=COMMIT_SEARCH_DAYS)).strftime("%Y-%m-%d")
+                  # Startpunkt wechselt je Lauf: reicht die Zeit nicht, fehlen
+                  # nicht immer dieselben Begriffe am Listenende.
+                  _cm_rot = (_iso_week * 11) % max(1, len(COMMIT_SEARCH_TERMS))
+                  # Eintrag: (Begriff, Seite, Versuch)
+                  _cm_queue = [(t, 1, 1) for t in (COMMIT_SEARCH_TERMS[_cm_rot:]
+                                                   + COMMIT_SEARCH_TERMS[:_cm_rot])]
                   print(f"\nCommit-Suche startet: {len(COMMIT_SEARCH_TERMS)} Begriffe, "
                         f"Commits seit {_cm_since}")
                   _cm_fails = 0
-                  for _cterm in COMMIT_SEARCH_TERMS:
-                      if time.time() - _CM_PHASE_START > _CM_PHASE_MAX or _check_timeout("Commit-Suche-Query"):
-                          print("  Commit-Suche: Phasenbudget erreicht - Rest beim naechsten Lauf")
+                  _cm_seiten = 0
+                  while _cm_queue:
+                      if (time.time() - _CM_PHASE_START > _CM_PHASE_MAX
+                              or time.time() - _JOB_START > _CM_JOB_MAX
+                              or _check_timeout("Commit-Suche-Query")):
+                          print(f"  Commit-Suche: Phasenbudget erreicht - {len(_cm_queue)} Anfragen offen: "
+                                + ", ".join(f"{t} S.{p}" for t, p, _ in _cm_queue[:12]))
                           break
+                      _cterm, _cpage, _cversuch = _cm_queue.pop(0)
+                      _cname = f"'{_cterm}'" + (f" Seite {_cpage}" if _cpage > 1 else "")
                       _cq = urllib.parse.quote(f'"{_cterm}" committer-date:>{_cm_since}', safe=':')
                       _cpath = (f"/search/commits?q={_cq}&sort=committer-date"
-                                f"&order=desc&per_page=100")
+                                f"&order=desc&per_page=100&page={_cpage}")
                       _cdata = None
+                      _cwarten = 5
+                      _cnochmal = True
                       _chdr = {"Accept": "application/vnd.github+json",
                                "X-GitHub-Api-Version": "2022-11-28"}
-                      for _cversuch in range(2):
-                          if SEARCH_TOKEN[0]:
-                              _chdr["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
-                          try:
-                              with safe_urlopen(f"https://api.github.com{_cpath}",
-                                                headers=_chdr, timeout=20) as _cr:
-                                  _cdata = json.loads(_cr.read().decode("utf-8"))
-                              break
-                          except urllib.error.HTTPError as _ce:
-                              if _ce.code == 401 and _cversuch == 0 and _search_token_401():
-                                  continue
-                              print(f"  Commit-Suche HTTP {_ce.code} fuer '{_cterm}' - Skip")
-                              break
-                          except Exception as _cex:
-                              print(f"  Commit-Suche Fehler '{_cterm}': {_cex}")
-                              break
+                      if SEARCH_TOKEN[0]:
+                          _chdr["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
+                      try:
+                          with safe_urlopen(f"https://api.github.com{_cpath}",
+                                            headers=_chdr, timeout=20) as _cr:
+                              _cdata = json.loads(_cr.read().decode("utf-8"))
+                          _cgrund = "unerwartete Antwort"
+                      except urllib.error.HTTPError as _ce:
+                          _cgrund = f"HTTP {_ce.code}"
+                          if _ce.code in (403, 429):
+                              # Zweitlimit: im Test nach 40 s immer wieder frei.
+                              try:
+                                  _cwarten = int((_ce.headers or {}).get("Retry-After") or 40)
+                              except (TypeError, ValueError):
+                                  _cwarten = 40
+                              _cwarten = min(60, max(20, _cwarten))
+                          elif _ce.code == 401:
+                              _cnochmal = _search_token_401()
+                          elif _ce.code < 500:
+                              _cnochmal = False
+                      except Exception as _cex:
+                          _cgrund = str(_cex)[:120]
                       if not isinstance(_cdata, dict):
                           _cm_fails += 1
+                          if _cnochmal and _cversuch < 3:
+                              # Hinten anstellen statt verwerfen.
+                              _cm_queue.append((_cterm, _cpage, _cversuch + 1))
+                              print(f"  Commit-Suche {_cname}: {_cgrund} - "
+                                    f"{_cwarten}s warten, kommt spaeter nochmal")
+                          else:
+                              print(f"  Commit-Suche {_cname}: {_cgrund} - Skip")
                           if _cm_fails >= 4:
                               print("  CIRCUIT-BREAKER: 4 Commit-Suchen in Folge fehlgeschlagen - abgebrochen")
                               break
-                          time.sleep(10)
+                          time.sleep(_cwarten)
                           continue
                       _cm_fails = 0
-                      _commit_queries_ok += 1
+                      if _cpage == 1:
+                          _commit_queries_ok += 1
+                      else:
+                          _cm_seiten += 1
                       _neu_hier = 0
                       _gesehen_hier = set()
-                      for _citem in _cdata.get("items", []) or []:
+                      _citems = _cdata.get("items", []) or []
+                      for _citem in _citems:
                           _crepo = dict(_citem.get("repository") or {})
                           _cfn = _crepo.get("full_name") or ""
                           if not _cfn or _cfn in _gesehen_hier or _crepo.get("fork"):
@@ -3217,12 +3271,16 @@ jobs:
                           if not _vorher and _cfn in candidate_repos:
                               _neu_hier += 1
                       _commit_found += _neu_hier
-                      print(f"Suche Commits: '{_cterm}' -> {len(_gesehen_hier)} Repos, {_neu_hier} neu")
-                      # /search/commits: im Test kam bei 2,5 s Pause nach ~15
-                      # Anfragen HTTP 403 (Zweitlimit), mit 4,5 s keiner mehr.
-                      time.sleep(4.5)
-                  print(f"Commit-Suche fertig: {_commit_queries_ok} Begriffe ok, "
-                        f"{_commit_found} neue Kandidaten")
+                      print(f"Suche Commits: {_cname} -> {len(_gesehen_hier)} Repos, {_neu_hier} neu")
+                      # Naechste Seite nur, wenn diese voll war.
+                      if (len(_citems) >= 100
+                              and _cpage < COMMIT_SEARCH_PAGES.get(_cterm, 1)):
+                          _cm_queue.append((_cterm, _cpage + 1, 1))
+                      # /search/commits: im Test kam bei 4,5 s Pause nach ~8
+                      # Anfragen HTTP 403 (Zweitlimit).
+                      time.sleep(6)
+                  print(f"Commit-Suche fertig: {_commit_queries_ok} von {len(COMMIT_SEARCH_TERMS)} "
+                        f"Begriffen ok, {_cm_seiten} Zusatzseiten, {_commit_found} neue Kandidaten")
 
 
 
@@ -5054,7 +5112,7 @@ jobs:
               "di container", "service locator",
           )
           # NEU 06.12.2026: Hintergrund-Suche (Code/Commit) abwarten. Ihre
-          # Phasenbudgets (4 Min + 2,5 Min) sind zu diesem Zeitpunkt normal
+          # Phasenbudgets (4 Min + 7 Min) sind zu diesem Zeitpunkt normal
           # laengst abgelaufen; der Timeout ist nur ein Sicherheitsnetz.
           if _CODE_COMMIT_THREAD.is_alive():
               _set_live("Code-/Commit-Suche", "auf Hintergrund-Suche warten")
