@@ -802,10 +802,17 @@ def parse_et_open_domains(archive_bytes: bytes) -> set[str]:
                 if not match:
                     continue
                 # Nur vollstaendige Namen: Ende der Domain muss festgelegt sein.
+                # FIX 2026-12-07: ET schreibt heute meist "bsize:N; content:..."
+                # (bsize VOR content). Das wurde uebersehen, ueber 5.000 Domains
+                # fehlten. bsize davor gilt nur, wenn N genau der Laenge des
+                # Inhalts entspricht (= ganzer Name, kein Teilstring).
+                raw = re.sub(r"\|[0-9a-fA-F ]+\|", ".", match.group(1))
                 options = part[match.end():match.end() + 120]
-                if not any(opt in options for opt in ("endswith", "bsize:", "isdataat:!1")):
+                bsize_before = re.search(r"bsize:\s*(\d+)\s*;", part[:match.start()])
+                if not (any(opt in options for opt in ("endswith", "bsize:", "isdataat:!1"))
+                        or (bsize_before and int(bsize_before.group(1)) == len(raw))):
                     continue
-                value = re.sub(r"\|[0-9a-fA-F ]+\|", ".", match.group(1)).strip(".").lower()
+                value = raw.strip(".").lower()
                 domain = normalize_domain(value)
                 if not domain or is_protected(domain) or domain in ET_SHARED_APEX:
                     continue
