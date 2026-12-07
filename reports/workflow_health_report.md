@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-06 22:16 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-07 02:09 CET (Europe/Berlin)
 
-**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 2 Fehler
+**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `8a5a83f0affafad845eb320a9651fe76cfefe7a1`
+✅ Commit: `ad6b28c9535ed9d2a30c11d3245b1683f4a3337e`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -17,7 +17,6 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Datei | Check | Detail |
 |---|---|---|
 | `auto_feed_discovery.yml` | Dict-Mutation in Schleife | Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) – RuntimeError bei Dict-Größenänderung |
-| `Production Health` | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 142.251.144.6, 142.251.145.6, 142.251.146.6, 142.251.147.6, 142.251.148.6… – Filterung wirkungslos! |
 
 ## ⚠️ Warnungen
 
@@ -29,11 +28,9 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 
 ## 🏥 Production Health
 
-**Status:** 🔴 1 CRITICAL | 🟡 0 WARN
+**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
 
-| Level | Check | Detail |
-|---|---|---|
-| 🔴 CRITICAL | Whitelist-Leak: combined_threat_blacklist_ipv4.txt | combined_threat_blacklist_ipv4.txt enthält whitelisted IPs: 142.251.144.6, 142.251.145.6, 142.251.146.6, 142.251.147.6, 142.251.148.6… – Filterung wirkungslos! |
+*Alle Production Health Checks bestanden.*
 
 ## Übersicht
 
@@ -78,4 +75,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-06 22:16 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-07 02:09 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
