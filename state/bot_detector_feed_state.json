@@ -8,7 +8,7 @@
   "since": "2026-12-07"
  },
  "assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet": {
-  "fp": "3109f71eec6846797d18f62b98269410b015be35",
+  "fp": "6e5914270a6f7598e4513a088ed8781f446c277b",
   "since": "2026-12-07"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
@@ -80,19 +80,23 @@
   "since": "2026-12-07"
  },
  "mrmarble_proxy_list": {
-  "fp": "ad43f8f67bd8dbe2fa7980a61d8bf13ca36a76fe",
+  "fp": "174198e99fdacbf44b63b1a3100390c07f15f4f8",
   "since": "2026-12-07"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "dc92fcb4c29ffa8a8227a2344215c7d20e2646da",
+  "fp": "477d92245f0afeb04ae937992472c845fe11373a",
+  "since": "2026-12-07"
+ },
+ "nasiadkamaciej_web_abusers": {
+  "fp": "2912e88546585022a3ea31e37286f84ae3fcebef",
   "since": "2026-12-07"
  },
  "noctiro_getproxy": {
-  "fp": "46d6fe5e358b1e4c9ef7879cea52c93168409119",
+  "fp": "6061053ee86cde55f07af50635a0b73a2d8710f8",
   "since": "2026-12-07"
  },
  "noctiro_getproxy_socks5": {
-  "fp": "9d0081b718c09e113cf66ce998926f048cac5632",
+  "fp": "0928d4ebaef7d6bb08d2cd91f8bedcc3910d5ca9",
   "since": "2026-12-07"
  },
  "openprx_prx_sd_signatures": {
@@ -108,8 +112,8 @@
   "since": "2026-11-30"
  },
  "telekom_security_listbot": {
-  "fp": "7f01d14f4daf002a2d6447380e53e9ba14835e65",
-  "since": "2026-12-06"
+  "fp": "de9cbf3212a2c1b788de82781f413d551036e21e",
+  "since": "2026-12-07"
  },
  "tuanminpay_live_proxy": {
   "fp": "1cde171815623260e4de84d8977b17cefc1bee38",
@@ -120,15 +124,15 @@
   "since": "2026-12-07"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "a06fe2becb1f160763a5375125d8e9258e0eebcb",
+  "fp": "89d90bb8a4c1c0c9de1182d23f2f82b8f69bbb82",
   "since": "2026-12-07"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "41301e7a9973274c8c0ac3bd51ef30ae30667785",
+  "fp": "1c684a25346aa02e2ab12062dc22014f2b6771ee",
   "since": "2026-12-07"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "9f1f5519ea21b02a0263be9f805a3dcd392be16a",
+  "fp": "a428c9010f47031c640c1b7b3a1c494d816ab70f",
   "since": "2026-12-07"
  },
  "zenmorro_scanner_list": {
