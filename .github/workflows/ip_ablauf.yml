@@ -1255,8 +1255,7 @@ jobs:
                           _st, (_ledger_stand - _st).total_seconds() / 3600)
               # Ein ausgesetzter Lauf darf ein offenes Alarm-Issue nicht als
               # "behoben" schliessen (siehe letzter Step).
-              with open("/tmp/ip_ablauf_pruefung_ausgesetzt", "w") as _f:
-                  _f.write("1")
+              write_text_atomic("/tmp/ip_ablauf_pruefung_ausgesetzt", "1\n")
           elif _ref_stand:
               for _fn in OUTPUT_DATEIEN:
                   if _fn == "active_blacklist_ipv4.txt" or not os.path.exists(_fn):
