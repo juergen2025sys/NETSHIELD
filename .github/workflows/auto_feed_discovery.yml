@@ -733,6 +733,10 @@ jobs:
               # 2026-12-06 (Nutzerwunsch): listet Adressen offizieller KI-/Such-
               # Crawler (Google, Amazon, OpenAI, Anthropic), keine Angreifer.
               "Clownstein/How-To-Help-Protect-Against-AI-Assisted-Attacks",
+              # 2026-12-07 (Nutzerwunsch): hackip ist ein bitwire-Ableger (75 %
+              # gleiche Eintraege, bitwire ist schon direkt eingebunden).
+              # stoykovstoyk besteht zu 55 % aus Cloudflare-IPs.
+              "mraxu/hackip", "stoykovstoyk/ip-blacklist",
               # Awesome-Listen: werden für Link-Extraktion genutzt, nicht als Feed
               "hslatman/awesome-threat-intelligence",
               "paralax/awesome-honeypots",
@@ -840,7 +844,8 @@ jobs:
           _NEVER_REVIVE = {"tushroy/bdix-isp-blocks",
                            "actuallymentor/bluetack-ip-blacklist-generator",
                            "nrotter-hbs/asn",
-                           "clownstein/how-to-help-protect-against-ai-assisted-attacks"}
+                           "clownstein/how-to-help-protect-against-ai-assisted-attacks",
+                           "mraxu/hackip", "stoykovstoyk/ip-blacklist"}
           if _ref_code_text:
               for _kr in KNOWN_REPOS:
                   _krl = _kr.lower()
