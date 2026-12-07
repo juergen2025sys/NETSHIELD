@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-07 18:08 CET (Europe/Berlin)",
-  "total_feeds": 135,
+  "total_feeds": 133,
   "new_this_run": 5,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
@@ -49569,32 +49569,6 @@
       "consecutive_fails": 0
     },
     {
-      "name": "stoykovstoyk_ip_blacklist",
-      "url": "https://raw.githubusercontent.com/stoykovstoyk/ip-blacklist/HEAD/blacklist.txt",
-      "repo": "stoykovstoyk/ip-blacklist",
-      "file": "blacklist.txt",
-      "detected_by": "filename",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-12-07",
-      "last_checked": "2026-12-07",
-      "ip_count": 471,
-      "ip_fingerprint": "5e2c8febd9f41072",
-      "overlap_pct": 19.5,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 283,
-      "novelty_pct": 60.1,
-      "quality_score": 77.2,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 0,
-      "search_sources": [
-        "commit:update banned"
-      ],
-      "hq": false
-    },
-    {
       "name": "nasiadkamaciej_web_abusers",
       "url": "https://raw.githubusercontent.com/NasiadkaMaciej/Web-Abusers/HEAD/bots.txt",
       "repo": "NasiadkaMaciej/Web-Abusers",
@@ -49695,32 +49669,6 @@
       "file_days_old": 0,
       "search_sources": [
         "commit:blocklist update"
-      ],
-      "hq": false
-    },
-    {
-      "name": "mraxu_hackip",
-      "url": "https://raw.githubusercontent.com/mraxu/hackip/HEAD/ip-list.txt",
-      "repo": "mraxu/hackip",
-      "file": "ip-list.txt",
-      "detected_by": "filename",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-12-07",
-      "last_checked": "2026-12-07",
-      "ip_count": 1248113,
-      "ip_fingerprint": "a919be4f1335d203",
-      "overlap_pct": 13.1,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 596738,
-      "novelty_pct": 47.8,
-      "quality_score": 77.0,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 0,
-      "search_sources": [
-        "commit:update ip blocklist"
       ],
       "hq": false
     }
