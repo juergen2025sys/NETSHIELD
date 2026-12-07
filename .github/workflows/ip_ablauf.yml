@@ -1103,12 +1103,14 @@ jobs:
           # 30tage regel und 180tage regel fehlt das noch"): dasselbe fuer den
           # Active-Ledger.
           ac_eintraege_voll = {}
+          ledger_staende = []  # "updated" der Ledger, siehe FIX TIMING-FEHLALARM-2
           for label, pfad in ABLAUFLISTEN.items():
               if os.path.exists(pfad):
                   try:
                       with open(pfad) as f:
                           daten = json.load(f)
                       eintraege = daten.get("entries", {})
+                      ledger_staende.append(str(daten.get("updated") or ""))
                       listen_groessen[label] = len(eintraege)
                       listen_ips[label] = set(eintraege.keys())
                       eingefrorene_ips.update(eintraege.keys())
@@ -1216,8 +1218,46 @@ jobs:
                   pass
               return None
           _ref_stand = _aktualisiert("active_blacklist_ipv4.txt")
+          # FIX TIMING-FEHLALARM-2 (2026-12-07, Issue #83, Nutzerwunsch "ja,
+          # nachbessern"): Combined laedt die Ablauf-Listen ins Release, BEVOR
+          # es die neuen Sperrlisten pusht (07.12.: Ledger 01:47:43, Push 01:50
+          # MEZ). Lief diese Pruefung dazwischen (01:49), war der Ledger neu,
+          # ALLE Dateien samt active_blacklist aber noch alt -> 23.603
+          # "Rueckfaelle". Der Ledger traegt in "updated" den START seines
+          # Combined-Laufs, die Dateien das ENDE. Ledger neuer als die
+          # active_blacklist heisst also: Push dieses Laufs steht noch aus ->
+          # alle aelteren Dateien diesmal ueberspringen. Nur solange der Ledger
+          # hoechstens LEDGER_FRISCH_STUNDEN alt ist; bleibt der Push dauerhaft
+          # aus, wird wieder normal geprueft.
+          LEDGER_FRISCH_STUNDEN = 2
+          _jetzt_berlin = now.astimezone(ZoneInfo("Europe/Berlin")).replace(tzinfo=None)
+          _ledger_stand = None
+          for _ls in ledger_staende:
+              try:
+                  _lt = datetime.strptime(_ls[:16], "%Y-%m-%d %H:%M")
+              except ValueError:
+                  continue
+              if _ledger_stand is None or _lt > _ledger_stand:
+                  _ledger_stand = _lt
+          push_steht_aus = bool(
+              _ref_stand and _ledger_stand and _ledger_stand > _ref_stand
+              and 0 <= (_jetzt_berlin - _ledger_stand).total_seconds() <= LEDGER_FRISCH_STUNDEN * 3600
+          )
           uebersprungen_veraltet = {}
-          if _ref_stand:
+          if push_steht_aus:
+              print(f"INFO: Ablauf-Listen (Combined-Start {_ledger_stand:%Y-%m-%d %H:%M}) sind neuer als "
+                    f"active_blacklist_ipv4.txt ({_ref_stand:%Y-%m-%d %H:%M}) - Combined hat die neuen "
+                    f"Sperrlisten noch nicht gepusht, aeltere Dateien werden uebersprungen.")
+              for _fn in OUTPUT_DATEIEN:
+                  _st = _aktualisiert(_fn) if os.path.exists(_fn) else None
+                  if _st and _st < _ledger_stand:
+                      uebersprungen_veraltet[_fn] = (
+                          _st, (_ledger_stand - _st).total_seconds() / 3600)
+              # Ein ausgesetzter Lauf darf ein offenes Alarm-Issue nicht als
+              # "behoben" schliessen (siehe letzter Step).
+              with open("/tmp/ip_ablauf_pruefung_ausgesetzt", "w") as _f:
+                  _f.write("1")
+          elif _ref_stand:
               for _fn in OUTPUT_DATEIEN:
                   if _fn == "active_blacklist_ipv4.txt" or not os.path.exists(_fn):
                       continue
@@ -2442,6 +2482,11 @@ jobs:
               for fname, ips in rueckfaelle.items():
                   beispiele = ", ".join(ips[:5]) + (", ..." if len(ips) > 5 else "")
                   zeilen.append(f"| {fname} | {len(ips)} | {beispiele} |")
+          elif push_steht_aus:
+              zeilen.append(
+                  "ℹ️ Prüfung in diesem Lauf ausgesetzt: Combined hat die neuen Sperrlisten "
+                  "noch nicht gepusht. Wird beim nächsten Lauf nachgeholt."
+              )
           else:
               if cap_backlog_ips or active_watchlist_reentry_ips or watchlist_active_promotion_ips:
                   _erklaerungen = []
@@ -2651,7 +2696,7 @@ jobs:
               ]
           else:
               _status_zeilen = [
-                  "# ✅ OK",
+                  "# ℹ️ Prüfung ausgesetzt (Combined-Push steht noch aus)" if push_steht_aus else "# ✅ OK",
                   "",
                   f"0 Rückfälle - keine der {len(eingefrorene_ips):,} eingefrorenen IPs "
                   f"taucht in {len(geprueft_dateien)} geprueften Output-Dateien auf. "
@@ -2821,6 +2866,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if [ -f /tmp/ip_ablauf_pruefung_ausgesetzt ]; then
+            echo "Prüfung war in diesem Lauf ausgesetzt - offenes Alarm-Issue bleibt unverändert."
+            exit 0
+          fi
           TITLE="🔴 IP-Ablauf: Problem erkannt"
           EXISTING=$(gh issue list --repo "${{ github.repository }}" --state open \
             --json number,title --jq ".[] | select(.title == \"$TITLE\") | .number" | head -n1)
