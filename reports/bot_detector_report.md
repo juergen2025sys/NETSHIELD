@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-08 01:11 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-08 02:55 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,455,828** |
-| Neu (heute) | **+32** |
-| Entfernt | **-24** |
+| Gesamt IPs | **1,456,019** |
+| Neu (heute) | **+469,893** |
+| Entfernt | **-469,702** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 36 |
@@ -25,12 +25,12 @@
 | ✅ `openprx_prx_sd_signatures` | 142,770 |
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,186 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
-| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,791 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,116 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,797 |
+| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,805 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,271 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,591 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 785 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 705 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 710 |
 | ✅ `tuanminpay_live_proxy` | 14,980 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,180 |
 | ✅ `noctiro_getproxy` | 4,716 |
@@ -45,12 +45,12 @@
 | ✅ `hookzof_socks5_list` | 5,430 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,673 |
 | ✅ `lula73_bot_detector` | 232,887 |
-| ✅ `mrmarble_proxy_list` | 1,203 |
-| ✅ `mrmarble_proxy_list_http` | 287 |
+| ✅ `mrmarble_proxy_list` | 1,233 |
+| ✅ `mrmarble_proxy_list_http` | 215 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 772 |
 | ✅ `dxc_0_malicious_robots` | 55 |
 | ✅ `zenmorro_scanner_list` | 3,056 |
-| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 367 |
+| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 368 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,105 |
 | ✅ `telekom_security_listbot` | 545 |
 | ✅ `nasiadkamaciej_web_abusers` | 11,009 |
@@ -62,4 +62,4 @@
 > Diese 36 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-08 01:11 CET (Europe/Berlin)*
+*Generiert: 2026-12-08 02:55 CET (Europe/Berlin)*
