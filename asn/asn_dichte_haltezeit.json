@@ -852,7 +852,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "135951": {
-"density": 22.99,
+"density": 23.12,
 "last_seen": "2026-12-08",
 "name": "Webico Company Limited",
 "why": "Honigtopf-Dichte"
@@ -862,6 +862,12 @@
 "last_seen": "2026-12-08",
 "name": "Vietnam Online Network Solution Joint Stock Compnay",
 "why": "USOM-Dichte"
+},
+"136009": {
+"density": 0.49,
+"last_seen": "2026-12-08",
+"name": "SpeedNet",
+"why": "Honeypot-Feeds-Dichte"
 },
 "136014": {
 "density": 0.52,
@@ -2628,7 +2634,7 @@
 "why": "Dataplane-Dichte"
 },
 "151858": {
-"density": 18.56,
+"density": 18.86,
 "last_seen": "2026-12-08",
 "name": "INTERDIGI JOINT STOCK COMPANY",
 "why": "Honigtopf-Dichte"
@@ -2766,7 +2772,7 @@
 "why": "threat.live-Dichte"
 },
 "153656": {
-"density": 0.71,
+"density": 0.73,
 "last_seen": "2026-12-08",
 "name": "OWGELS INTERNATIONAL CO., LIMITED",
 "why": "ThreatFox C2-Dichte"
@@ -6225,7 +6231,7 @@
 "density": 0.29,
 "last_seen": "2026-12-08",
 "name": "NETLATIN S.R.L.",
-"why": "NERD-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "264758": {
 "density": 0.3,
@@ -7110,7 +7116,7 @@
 "why": "threat.live-Dichte"
 },
 "267124": {
-"density": 0.34,
+"density": 0.29,
 "last_seen": "2026-12-08",
 "name": "Paulino Perreira Dos Santos Eireli",
 "why": "Honeypot-Feeds-Dichte"
@@ -10260,7 +10266,7 @@
 "why": "Dataplane-Dichte"
 },
 "42014": {
-"density": 1.76,
+"density": 1.56,
 "last_seen": "2026-12-08",
 "name": "Chumachenko Dmytro Stepanovych",
 "why": "Honeypot-Feeds-Dichte"
@@ -11568,7 +11574,7 @@
 "why": "ThreatFox C2-Dichte"
 },
 "56153": {
-"density": 36.26,
+"density": 36.36,
 "last_seen": "2026-12-08",
 "name": "Digital Storage Company Limited",
 "why": "Honigtopf-Dichte"
@@ -12387,7 +12393,7 @@
 "density": 0.29,
 "last_seen": "2026-12-08",
 "name": "One Net Communication Ltd",
-"why": "Honigtopf-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "63969": {
 "density": 0.55,
@@ -12462,7 +12468,7 @@
 "why": "Dataplane-Dichte"
 },
 "7040": {
-"density": 1.67,
+"density": 1.74,
 "last_seen": "2026-12-08",
 "name": "Netminders Server Hosting",
 "why": "ThreatFox C2-Dichte"
