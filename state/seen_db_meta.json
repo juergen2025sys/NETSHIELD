@@ -1,21 +1,21 @@
 {
   "note": "seen_db.json nur im GitHub Actions Cache (zu gross fuer Repo)",
-  "updated": "2026-12-08 20:15 CET (Europe/Berlin)",
-  "updated_utc_iso": "2026-12-08T19:15:18.940538+00:00",
+  "updated": "2026-12-08 23:30 CET (Europe/Berlin)",
+  "updated_utc_iso": "2026-12-08T22:30:17.002146+00:00",
   "cleanup": {
     "expired_removed": 0,
     "protected_removed_runtime": 0,
-    "cidr_aggr_removed": 108262,
+    "cidr_aggr_removed": 109732,
     "wl_cleanup_count": 0,
-    "aufnahme_removed": 2100107,
-    "aufnahme_cross_bestaetigt": 471,
-    "active_reentry_blocked": 2765537,
+    "aufnahme_removed": 2355960,
+    "aufnahme_cross_bestaetigt": 22361,
+    "active_reentry_blocked": 2883833,
     "active_reentry_purged": 0,
-    "neu_angelegt": 1885174,
+    "neu_angelegt": 2191631,
     "expired_watchlist": 0,
     "expired_active": 0
   },
-  "total_ips": 11299337,
-  "sqlite_size_mb": 5542.6,
-  "size_mb": 4819.7
+  "total_ips": 11363111,
+  "sqlite_size_mb": 5593.5,
+  "size_mb": 4849.8
 }
