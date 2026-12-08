@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08 21:07 CET (Europe/Berlin)",
-  "total_feeds": 152,
-  "new_this_run": 9,
+  "updated": "2026-12-08 21:17 CET (Europe/Berlin)",
+  "total_feeds": 156,
+  "new_this_run": 4,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -158,6 +158,7 @@
     "75ocial/75ocial.github.io",
     "783cc003ed/catalogue01",
     "7bgsbm749g-boop/akdbx",
+    "7c/torfilter",
     "7enlabs/gesta",
     "7nian173/DeepSpaceBadges",
     "7onez/cti-expert",
@@ -2233,6 +2234,7 @@
     "Landfall-ST/landfall",
     "Landing-Pages-Websites/bdc-promotions",
     "LangerSword/netsieve",
+    "LanternOps/breeze",
     "LaoWang-Lab/multi-dimensional-topic-model",
     "Lappy000/lockfile-lint",
     "LarsArtmann/nix-email",
@@ -2561,6 +2563,7 @@
     "Metercedes/soc-triage-toolkit",
     "Metropolis-nexus/OPNsense-Setup",
     "Mezfinance/Tradingbot",
+    "MiChongs/aegis",
     "Mianhassam96/MianTrace",
     "MiaoBuilds/filing-diff",
     "Mic-Sp/Portfolio",
@@ -3516,6 +3519,7 @@
     "SchooiCodes/uxm_r",
     "Schtumpfnagel/officialpost-news-index",
     "ScorpionC2/ScorpionC2",
+    "ScriptTiger/scripttiger.github.io",
     "ScrooLL19/klipper-telegram-bot",
     "SeaBar26/ai-security-incidents-catalog",
     "Seafoam-Labs/devario-os",
@@ -3530,6 +3534,7 @@
     "SecOps-Institute/FacebookIPLists",
     "SecOps-Institute/LinkedInIPLists",
     "SecOps-Institute/SpamhausIPLists",
+    "SecOps-Institute/Tor-IP-Addresses",
     "SecOps-Institute/TwitterIPLists",
     "SecOpsNews/news",
     "Seceo-Knight/seceoknight-collector",
@@ -4244,6 +4249,7 @@
     "WyattAu/contact-miner",
     "X-Delta-Core/xdc-dash.server",
     "X1pheR/asuswrt-mcp-legacy",
+    "X4BNet/lists_torexit",
     "X4yii/Automata",
     "XD-MHLOO/Osintgraph",
     "XD-MHLOO/facebook-gql-scraper",
@@ -5309,6 +5315,7 @@
     "bfcoder/self-hosted-github-runners",
     "bfoon/EasyHotSpot_Network",
     "bfuzzy/auditd-attack",
+    "bgpeer/rules",
     "bhagyeshkumar/Microsoft-365-Phishing-Investigation-Response",
     "bhakareashutosh/denial-of-wallet",
     "bharanidharanrangaraj/homelab",
@@ -5585,6 +5592,7 @@
     "cannies936/Zaltro",
     "caobaohua/insurance-evaluator-agent",
     "caophihung94/tizentube",
+    "capelabs/threatmesh-feed",
     "captainobvious-sec/wazuh-field-notes",
     "captainzonks/spoke",
     "capture0x/redwitness",
@@ -6117,6 +6125,7 @@
     "david3107/squatm3gator",
     "davidalonsod/Dalonso-Security-Repo",
     "daviddao/awful-ai",
+    "davidian-sk/mikrotik-blocklist",
     "davidonzo/Threat-Intel",
     "davidthuong/webserver-ir-toolkit",
     "davielsant/waf_teledata",
@@ -6916,6 +6925,7 @@
     "froogle/review-boss",
     "froziiik/CastMetal",
     "fsantibanezleal/CAOS_BlastFrag",
+    "fschaefer/tor-exits",
     "fschutt/servo_gui_test",
     "ftTony/q-stock",
     "ftnt-dspille/fsr-playbook-framework",
@@ -7021,6 +7031,7 @@
     "georrrgess-jpg/What-Lies-Ahead",
     "geortsam/AI_Hotel_Intelligence_Platform",
     "gerardrecinto/waf-ops",
+    "gerolndnr/connection-guard",
     "gersonsn27-prog/infra-automation-scripts",
     "geseib/awsnetworkshop",
     "geseib/networkshopdev",
@@ -7510,6 +7521,7 @@
     "i-dehghan/exam",
     "i12gocaj/hash-busting-study",
     "i212567-sabeeh/FYP_Footlytics",
+    "i2p/i2p.i2p",
     "i2p/i2p.website",
     "iAm-182/cracksentinel",
     "iBotPeaches/Apktool",
@@ -7743,6 +7755,7 @@
     "its-pickle-rickk/td-agent",
     "its-tujo/Blocklist-for-Far-Right-and-Anti-Semitic-Websites",
     "its0x08/duckduckgo",
+    "itsF4LCON/hive-blocklist",
     "itsaname/bluray-geometry-calibration",
     "itscalledfreefall/honeypot-threat-intelligence-pipeline",
     "itsmanzur/noksha",
@@ -8609,6 +8622,7 @@
     "loikein/stars",
     "lokadns/nux",
     "lokeshkumarpuvvada/hanvikaits",
+    "lonecale/Rules",
     "longa2/CAI-with-FastDownward",
     "longkum/trending-agent-skills",
     "longld/peda",
@@ -9666,6 +9680,7 @@
     "ntars/Webroit",
     "ntavakol/OSS-Intake",
     "ntdai95/ECE592B-Capstone-Project",
+    "ntop/nDPI",
     "ntop/ntopng",
     "nu11secur1ty/CVE-mitre",
     "nu11secur1ty/Windows11Exploits",
@@ -9729,6 +9744,7 @@
     "ohdearapp/ohdear-php-sdk",
     "ojr-projects/weft-scalefree",
     "okamoto53515606/homepage",
+    "okinjp/tor_ips",
     "oktamatija/oktamagenerator",
     "olafhartong/ThreatHunting",
     "olafhartong/sysmon-modular",
@@ -10093,6 +10109,7 @@
     "pjh555/macos-appstore-linux",
     "pjlantz/Hale",
     "pkghaus/packages",
+    "pkjoshisbp/meditative-brains",
     "pkws100/CopyBridge",
     "plabayo/rama",
     "plaloce/cf-ip-merger",
@@ -10475,6 +10492,7 @@
     "rewindinity/ditchddos",
     "reza321/T-Miner",
     "rezg1o/mirror-bot",
+    "rezmoss/cloud-provider-ip-addresses",
     "rezzonance/tuxwall",
     "rezzrlnmy/bountix-reports-2026-11-29",
     "rfunix/Pompem",
@@ -10783,6 +10801,7 @@
     "samir-0-4/Phantom-Trace",
     "samirrahman7020/Linux_Server",
     "samiulislam09/gm-test",
+    "samiux/update-croissants",
     "samizdatproject/chequebook",
     "samrasmail681-sys/solana-pump-fun-sniper-bot",
     "samsec02/tile",
@@ -11299,6 +11318,7 @@
     "sooshie/secrepo",
     "sophoslabs/IoCs",
     "sorsama/wabcut",
+    "sorspetar111/hostresolver",
     "sosakarla2703-cloud/workflow-triaje-phishing",
     "sosusethtornyelikwame-arch/threat-vault-analyzer",
     "soubhagya-behera/Reachloom",
@@ -63514,10 +63534,6 @@
       "reason": "Feed-Datei zu gross",
       "rejected_at": "2026-12-08"
     },
-    "scriptzteam/AbuseIPDB-BlackList": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-08"
-    },
     "TimmiORG/ip-blacklist": {
       "reason": "Kopie einer vorhandenen Quelle (Klon-Test)",
       "rejected_at": "2026-12-08"
@@ -63616,6 +63632,90 @@
     },
     "nanahhlina/Sistema_Gestion_Clinica": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "LanternOps/breeze": {
+      "reason": "IP-Datei 39d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "7c/torfilter": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "SecOps-Institute/Tor-IP-Addresses": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "lonecale/Rules": {
+      "reason": "IP-Datei 46d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "bgpeer/rules": {
+      "reason": "IP-Datei 46d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "okinjp/tor_ips": {
+      "reason": "Kopie einer vorhandenen Quelle (Klon-Test)",
+      "rejected_at": "2026-12-08"
+    },
+    "davidian-sk/mikrotik-blocklist": {
+      "reason": "Kopie einer vorhandenen Quelle (Klon-Test)",
+      "rejected_at": "2026-12-08"
+    },
+    "ntop/nDPI": {
+      "reason": "IP-Datei 558d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "MiChongs/aegis": {
+      "reason": "Klon-Verdacht: 99.4%",
+      "rejected_at": "2026-12-08"
+    },
+    "fschaefer/tor-exits": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "rezmoss/cloud-provider-ip-addresses": {
+      "reason": "Overlap zu gering: 0.0%",
+      "rejected_at": "2026-12-08"
+    },
+    "capelabs/threatmesh-feed": {
+      "reason": "Klon-Verdacht: 98.0%",
+      "rejected_at": "2026-12-08"
+    },
+    "X4BNet/lists_torexit": {
+      "reason": "Klon-Verdacht: 99.5%",
+      "rejected_at": "2026-12-08"
+    },
+    "samiux/update-croissants": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-08"
+    },
+    "itsF4LCON/hive-blocklist": {
+      "reason": "Klon-Verdacht: 98.0%",
+      "rejected_at": "2026-12-08"
+    },
+    "i2p/i2p.i2p": {
+      "reason": "IP-Datei 258d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "gerolndnr/connection-guard": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "ScriptTiger/scripttiger.github.io": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-08"
+    },
+    "pkjoshisbp/meditative-brains": {
+      "reason": "IP-Datei 489d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "sorspetar111/hostresolver": {
+      "reason": "IP-Datei 971d alt",
       "rejected_at": "2026-12-08"
     }
   },
@@ -64117,8 +64217,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 2085,
-      "ip_fingerprint": "8c1273c547015bf4",
+      "ip_count": 3228,
+      "ip_fingerprint": "f0b7c92ef56cd21d",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64139,8 +64239,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 2230,
-      "ip_fingerprint": "41b14e3d1648150e",
+      "ip_count": 3341,
+      "ip_fingerprint": "fbde519301d7f8c3",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64327,8 +64427,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 664,
-      "ip_fingerprint": "e56aa88f494e987c",
+      "ip_count": 893,
+      "ip_fingerprint": "f33a85173e4497d7",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64746,8 +64846,8 @@
       "platform": "github",
       "added": "2026-07-14",
       "last_checked": "2026-12-08",
-      "ip_count": 1456,
-      "ip_fingerprint": "8ad66f1f2f3ba8ba",
+      "ip_count": 1457,
+      "ip_fingerprint": "d50c615858dcd18c",
       "overlap_pct": 31.1,
       "fp_rate": 0.5,
       "rep_score": 2,
@@ -67251,7 +67351,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "socwexler_iocswexler",
@@ -67277,7 +67378,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "socwexler_iocswexler_ioc_no_catalogado",
@@ -67303,7 +67405,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "kpnsec_iplist",
@@ -67329,7 +67432,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "lycosa9527_mindgraph",
@@ -67355,7 +67459,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "tonyliving_ip_blacklist",
@@ -67381,7 +67486,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "l4ys0n_my_public_blacklist",
@@ -67407,7 +67513,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "nasbmss_nasb_ip_blocking_list",
@@ -67433,7 +67540,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "nasbmss_nasb_ip_blocking_list_cidn18171314_ipblocking",
@@ -67456,6 +67564,111 @@
       "stars": 0,
       "days_old": 8,
       "file_days_old": 8,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false,
+      "consecutive_fails": 0
+    },
+    {
+      "name": "bgrimm_github_cybersec_ioc",
+      "url": "https://raw.githubusercontent.com/BGRIMM-GitHub/cybersec-ioc/HEAD/Cyber-IP.txt",
+      "repo": "BGRIMM-GitHub/cybersec-ioc",
+      "file": "Cyber-IP.txt",
+      "detected_by": "content",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 24257,
+      "ip_fingerprint": "388e11e898605500",
+      "overlap_pct": 48.5,
+      "fp_rate": 0.0,
+      "rep_score": 12,
+      "novelty_count": 3357,
+      "novelty_pct": 13.8,
+      "quality_score": 72.9,
+      "stars": 3,
+      "days_old": 0,
+      "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
+    },
+    {
+      "name": "redblue232_threat_feed_publisher",
+      "url": "https://raw.githubusercontent.com/RedBlue232/threat-feed-publisher/main/feeds/feed-all-7d_v4.txt",
+      "repo": "RedBlue232/threat-feed-publisher",
+      "file": "feed-all-7d_v4.txt",
+      "detected_by": "external_url",
+      "external_source_file": "README.md",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 118,
+      "ip_fingerprint": "c5a9d8aa7b33321c",
+      "overlap_pct": 83.9,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 11,
+      "novelty_pct": 9.3,
+      "quality_score": 61.0,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": null,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
+    },
+    {
+      "name": "dhrinkino_honeysec",
+      "url": "https://raw.githubusercontent.com/dhrinkino/honeysec/HEAD/cidr/ip_all.txt",
+      "repo": "dhrinkino/honeysec",
+      "file": "cidr/ip_all.txt",
+      "detected_by": "content",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 58385,
+      "ip_fingerprint": "4865d5cd4a4ec3f7",
+      "overlap_pct": 31.8,
+      "fp_rate": 0.0,
+      "rep_score": 2,
+      "novelty_count": 6632,
+      "novelty_pct": 11.4,
+      "quality_score": 73.5,
+      "stars": 1,
+      "days_old": 0,
+      "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
+    },
+    {
+      "name": "malwareontap_malwareontap_iocs",
+      "url": "https://raw.githubusercontent.com/malwareontap/malwareontap-iocs/HEAD/ips",
+      "repo": "malwareontap/malwareontap-iocs",
+      "file": "ips",
+      "detected_by": "content",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 3160,
+      "ip_fingerprint": "3da5f9e6b3af7c8a",
+      "overlap_pct": 63.6,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 246,
+      "novelty_pct": 7.8,
+      "quality_score": 65.2,
+      "stars": 0,
+      "days_old": 7,
+      "file_days_old": 7,
       "search_sources": [
         "code:angreifer-ip"
       ],
