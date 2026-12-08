@@ -2277,7 +2277,8 @@ jobs:
           print("\nLade HQ-Referenz-Sets für Overlap-Check...")
           hq_ref_ips = set()
           # FIX #5 + ERWEITERT: thematisch verschiedene HQ-Referenzquellen
-          # (seit 2026-11-27 fuenf, DShield block.txt entfernt).
+          # (seit 2026-12-08 sieben: IPsum komplett statt Level 5, dazu
+          # Data-Shield und sefinek, weil viele Feeds daraus kopieren).
           # Ursprünglich 4 Quellen (Feodo, AbuseIPDB, ipsum, Turris).
           # NEU: DShield (generelle Angreifer) + BlockList.de strongips (SSH-Fokus)
           # → bessere Abdeckung für Feeds die spezielle Angriffsvektoren bedienen.
@@ -2288,8 +2289,12 @@ jobs:
               "https://feodotracker.abuse.ch/downloads/ipblocklist_aggressive.txt",
               # AbuseIPDB Score=100 (höchste Konfidenz)
               "https://raw.githubusercontent.com/borestad/blocklist-abuseipdb/main/abuseipdb-s100-30d.ipv4",
-              # Scanning/SSH-Bruteforce
-              "https://raw.githubusercontent.com/stamparm/ipsum/master/levels/5.txt",
+              # IPsum komplett (vorher nur Level 5): oft kopierte Sammelliste
+              "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
+              # Data-Shield (duggytuxy): oft kopiert, z. B. clubcyber und arnsec
+              "https://raw.githubusercontent.com/duggytuxy/Data-Shield_IPv4_Blocklist/refs/heads/main/prod_data-shield_ipv4_blocklist.txt",
+              # sefinek Malicious-IP-Addresses: Botnetz-/DDoS-/Web-Angreifer
+              "https://raw.githubusercontent.com/sefinek/Malicious-IP-Addresses/main/lists/main.txt",
               # Honeypot/Greylist-Abdeckung
               "https://view.sentinel.turris.cz/greylist-data/greylist-latest.csv",
               # ENTFERNT (2026-11-27): DShield block.txt - nur 20 /24-Netze,
@@ -2309,7 +2314,7 @@ jobs:
               print(f"  HQ-Ref {url.split('/')[-1]}: FAIL")
               return set()
 
-          with ThreadPoolExecutor(max_workers=6) as _hq_ex:
+          with ThreadPoolExecutor(max_workers=7) as _hq_ex:
               _hq_results = list(_hq_ex.map(_fetch_hq_ref, hq_ref_urls))
           for _hq_ips in _hq_results:
               hq_ref_ips.update(_hq_ips)
