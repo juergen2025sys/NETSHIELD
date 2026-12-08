@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08 21:31 CET (Europe/Berlin)",
-  "total_feeds": 157,
-  "new_this_run": 1,
+  "updated": "2026-12-08 21:43 CET (Europe/Berlin)",
+  "total_feeds": 160,
+  "new_this_run": 3,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -3538,7 +3538,6 @@
     "SecOps-Institute/FacebookIPLists",
     "SecOps-Institute/LinkedInIPLists",
     "SecOps-Institute/SpamhausIPLists",
-    "SecOps-Institute/Tor-IP-Addresses",
     "SecOps-Institute/TwitterIPLists",
     "SecOpsNews/news",
     "Seceo-Knight/seceoknight-collector",
@@ -5985,6 +5984,7 @@
     "cyberclarities/cruxable",
     "cybercris/VagaPilot",
     "cyberfirepulse/CAMT-Updates",
+    "cyberone-tecnologia/PA-EDL",
     "cybersader/WebsiteTechMiner-py",
     "cybersheepdog/Adversary-Hunter",
     "cybershujin/CTIinaBox",
@@ -63723,16 +63723,8 @@
       "reason": "IP-Datei 971d alt",
       "rejected_at": "2026-12-08"
     },
-    "SecOps-Institute/Tor-IP-Addresses": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-08"
-    },
     "gasserp/probing-batches": {
       "reason": "Größe: 11 IPs",
-      "rejected_at": "2026-12-08"
-    },
-    "scriptzteam/AbuseIPDB-BlackList": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-08"
     },
     "lukemcqueen/steadfaste-fleet": {
@@ -63781,6 +63773,14 @@
     },
     "TLop503/ipcheq2": {
       "reason": "IP-Datei 228d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "cyberone-tecnologia/PA-EDL": {
+      "reason": "Größe: 0 IPs",
       "rejected_at": "2026-12-08"
     }
   },
@@ -64492,8 +64492,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 695,
-      "ip_fingerprint": "1dc7482af75db1cb",
+      "ip_count": 801,
+      "ip_fingerprint": "7385422c7d02be92",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65586,8 +65586,8 @@
       "platform": "github",
       "added": "2026-11-29",
       "last_checked": "2026-12-08",
-      "ip_count": 1091,
-      "ip_fingerprint": "2b8ba8fa0809725a",
+      "ip_count": 1048,
+      "ip_fingerprint": "3cf846b156fa5fec",
       "overlap_pct": 41.2,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -67764,6 +67764,85 @@
       "stars": 8,
       "days_old": 0,
       "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false,
+      "consecutive_fails": 0
+    },
+    {
+      "name": "lffdll_mikrotik",
+      "url": "https://raw.githubusercontent.com/lffdll/mikrotik/HEAD/blacklist/t-pot/t-pot_blacklist.rsc",
+      "repo": "lffdll/mikrotik",
+      "file": "blacklist/t-pot/t-pot_blacklist.rsc",
+      "detected_by": "filename",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 651,
+      "ip_fingerprint": "d75c5b4b67f27779",
+      "overlap_pct": 77.3,
+      "fp_rate": 1.0,
+      "rep_score": 0,
+      "novelty_count": 35,
+      "novelty_pct": 5.4,
+      "quality_score": 62.6,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
+    },
+    {
+      "name": "carebigon_threat_feeds_iocs",
+      "url": "https://raw.githubusercontent.com/Carebigon/Threat_Feeds_IOCs/HEAD/Custom_IOCs",
+      "repo": "Carebigon/Threat_Feeds_IOCs",
+      "file": "Custom_IOCs",
+      "detected_by": "content",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 197,
+      "ip_fingerprint": "77467fb1d53cfe71",
+      "overlap_pct": 74.1,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 22,
+      "novelty_pct": 11.2,
+      "quality_score": 68.4,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
+    },
+    {
+      "name": "goredhell_blacklisted_ips",
+      "url": "https://raw.githubusercontent.com/goredhell/Blacklisted-Ips/HEAD/blockip.txt",
+      "repo": "goredhell/Blacklisted-Ips",
+      "file": "blockip.txt",
+      "detected_by": "filename",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 4323,
+      "ip_fingerprint": "ae375580b7b9d373",
+      "overlap_pct": 72.5,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 202,
+      "novelty_pct": 4.7,
+      "quality_score": 65.6,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": 3,
       "search_sources": [
         "code:angreifer-ip"
       ],

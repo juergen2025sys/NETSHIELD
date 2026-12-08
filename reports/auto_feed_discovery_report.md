@@ -1,5 +1,5 @@
 # Auto Feed Discovery – Report
-**Aktualisiert:** 2026-12-08 21:31 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-08 21:43 CET (Europe/Berlin)
 
 **Suchmodus:** Angreifer-IPs (manueller Lauf)
 
@@ -10,44 +10,42 @@
 |---|---|
 | Discovery-Graph Seed-Repos | 0 |
 | Discovery-Graph neue Kandidaten | 0 |
-| Kandidaten gesamt | **154** |
-| davon GitHub (Topics+Code) | **154** |
+| Kandidaten gesamt | **164** |
+| davon GitHub (Topics+Code) | **164** |
 | davon GitLab | **0** |
 | davon Awesome-Lists | **0** |
-| Tools/Libraries vor Eval gefiltert | **1** |
-| davon Hard-Reject (awesome-Liste etc.) | **1** |
-| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **26** |
+| Tools/Libraries vor Eval gefiltert | **0** |
+| davon Hard-Reject (awesome-Liste etc.) | **0** |
+| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **43** |
 | Vorfilter: DI-/IoC-Bibliotheken | **0** |
-| EVAL-Kandidaten (nach Stratifizierung) | **17** |
+| EVAL-Kandidaten (nach Stratifizierung) | **5** |
 | davon bereits rejected (übersprungen) | **0** |
 | davon bereits approved (übersprungen) | **0** |
-| tatsächlich evaluierte Repositories | **16** |
-| davon angenommene Repositories | **2** |
-| davon abgelehnte Repositories | **14** |
-| Neu angenommene Feed-Dateien | **1** |
+| tatsächlich evaluierte Repositories | **5** |
+| davon angenommene Repositories | **3** |
+| davon abgelehnte Repositories | **2** |
+| Neu angenommene Feed-Dateien | **3** |
 | davon aus GitLab | **0** |
 | davon aus Awesome-Lists | **0** |
-| Bestehende Feed-Dateien aktualisiert | **156** |
-| Abgelehnte Repositories (dieser Run) | **14** |
+| Bestehende Feed-Dateien aktualisiert | **157** |
+| Abgelehnte Repositories (dieser Run) | **2** |
 | davon GitLab abgelehnt | **0** |
-| Feeds gesamt (aktiv) | **157** |
+| Feeds gesamt (aktiv) | **160** |
 | IPs direkt in seen_db geschrieben | **0 (Registry-only)** |
 | Neue seen_db-IP-Eintraege durch AFD | **0** |
 | seen_db | **nicht geoeffnet (bewusste Rollentrennung)** |
 | Ablauf-Kandidaten Watchlist (30d) | **nicht geprueft – Combined ist allein zustaendig** |
 | Ablauf-Kandidaten Active (180d) | **nicht geprueft – Combined ist allein zustaendig** |
-| HQ-Referenz-IPs (7 Quellen) | **469822** |
-| SQLite-Refresh-Cache-Hits | **123/156** |
+| HQ-Referenz-IPs (7 Quellen) | **469870** |
+| SQLite-Refresh-Cache-Hits | **151/157** |
 
 ---
 ## 📊 Reject-Gründe (dieser Run)
 
 | Grund | Anzahl |
 |---|---|
-| Keine IP-Datei im Repo | **6** |
-| Falsche Größe (<30 / >2,000,000 IPs) | **4** |
-| IP-Datei veraltet (>21d, Proxy >5d) | **4** |
-| Sonstige | **4** |
+| Keine IP-Datei im Repo | **1** |
+| Falsche Größe (<30 / >2,000,000 IPs) | **1** |
 
 ---
 ## 🏅 HQ-Prüfung (nur Vorschlag, wird nicht automatisch gesetzt)
@@ -56,38 +54,26 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 
 | Feed | IPs | Overlap | FP | Dateialter | Eigene IPs | Änderungstage | Ergebnis |
 |---|---|---|---|---|---|---|---|
-| `proofsoc_iocs` | 2,418 | 56 % | 0.0 % | 0 T | 169 | 6/14 | ❌ nur an 6 von 14 Tagen geaendert |
+| `goredhell_blacklisted_ips` | 4,323 | 72 % | 0.0 % | 3 T | 202 | – | ❌ Datei 3 Tage alt |
+| `lffdll_mikrotik` | 651 | 77 % | 1.0 % | 0 T | 35 | – | ❌ wirkt wie Kopie (kaum eigene IPs); FP 1.0 % |
+| `carebigon_threat_feeds_iocs` | 197 | 74 % | 0.0 % | 0 T | 22 | – | ❌ wirkt wie Kopie (kaum eigene IPs); nur 197 IPs |
 
 ---
 ## ✅ Angenommene Feeds
 
 | Feed | Repo | Plattform | IPs | Overlap | FP-Rate | Stars | Status |
 |---|---|---|---|---|---|---|---|
-| `proofsoc_iocs` | [proofsoc/IoCs](https://github.com/proofsoc/IoCs) | GITHUB | 2,418 | 55.5% | 0.0% | 8 | 🆕 NEU |
+| `lffdll_mikrotik` | [lffdll/mikrotik](https://github.com/lffdll/mikrotik) | GITHUB | 651 | 77.3% | 1.0% | 0 | 🆕 NEU |
+| `carebigon_threat_feeds_iocs` | [Carebigon/Threat_Feeds_IOCs](https://github.com/Carebigon/Threat_Feeds_IOCs) | GITHUB | 197 | 74.1% | 0.0% | 0 | 🆕 NEU |
+| `goredhell_blacklisted_ips` | [goredhell/Blacklisted-Ips](https://github.com/goredhell/Blacklisted-Ips) | GITHUB | 4,323 | 72.5% | 0.0% | 0 | 🆕 NEU |
 
 ---
 ## ❌ Abgelehnte Repos
 
 | Repo | Plattform | Grund |
 |---|---|---|
-| `SecOps-Institute/Tor-IP-Addresses` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `gasserp/probing-batches` | GITHUB | Größe: 11 IPs |
 | `scriptzteam/AbuseIPDB-BlackList` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `lukemcqueen/steadfaste-fleet` | GITHUB | Größe: 0 IPs |
-| `stathis/ros-tor-exits` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `DFZ-Name-and-Shame/dnas_stats` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Yuu518/Yuu-rules` | GITHUB | Größe: 0 IPs |
-| `Aegispub/thir-ha` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `ceving/hostile` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `fsh-org/Fsh-bot` | GITHUB | IP-Datei 13d alt |
-| `CPlusPatch/infrastructure` | GITHUB | Größe: 0 IPs |
-| `Threat-Intel-Driven-Detection-Platform/threat-intel-project` | GITHUB | Sammel-Kopie: nur 0.0% eigene IPs (min. 2%) |
-| `Threat-Intel-Driven-Detection-Platform/threat-intel-project` | GITHUB | Sammel-Kopie: nur 0.7% eigene IPs (min. 2%) |
-| `Threat-Intel-Driven-Detection-Platform/threat-intel-project` | GITHUB | Sammel-Kopie: nur 0.0% eigene IPs (min. 2%) |
-| `Threat-Intel-Driven-Detection-Platform/threat-intel-project` | GITHUB | Sammel-Kopie: nur 0.0% eigene IPs (min. 2%) |
-| `alejadxr/AEGIS` | GITHUB | IP-Datei 70d alt |
-| `Ali-mehd/CT` | GITHUB | IP-Datei 62d alt |
-| `TLop503/ipcheq2` | GITHUB | IP-Datei 228d alt |
+| `cyberone-tecnologia/PA-EDL` | GITHUB | Größe: 0 IPs |
 
 ---
 ## 📋 Alle aktiven Auto-Feeds
@@ -98,7 +84,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `antoinevastel_avastel_bot_ips_lists` | GITHUB | 499,805 | 0.2% | 120 | 2026-07-04 |
 | `vmheaven_vmheaven_io_free_proxy_list` | GITHUB | 2,537 | 1.9% | 44 | 2026-07-04 |
 | `vmheaven_vmheaven_io_free_proxy_list_https` | GITHUB | 2,992 | 1.9% | 44 | 2026-07-04 |
-| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 695 | 6.2% | 60 | 2026-07-04 |
+| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 801 | 6.2% | 60 | 2026-07-04 |
 | `tuanminpay_live_proxy` | GITHUB | 14,535 | 1.4% | 51 | 2026-07-05 |
 | `gitrecon1455_fresh_proxy_list` | GITHUB | 234,216 | 0.2% | 106 | 2026-07-05 |
 | `noctiro_getproxy` | GITHUB | 4,773 | 1.3% | 116 | 2026-07-05 |
@@ -189,7 +175,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `edanwong_ip_list` | GITHUB | 219 | 93.4% | 0 | 2026-11-29 |
 | `neo_wabow_security_blocklist` | GITHUB | 6,817 | 35.9% | 0 | 2026-11-29 |
 | `kotivahdit_blocklist_ipv4_high_7d` | GITHUB | 9,072 | 56.6% | 0 | 2026-11-29 |
-| `olizimmermann_decoyra_threatfeed` | GITHUB | 1,091 | 41.2% | 0 | 2026-11-29 |
+| `olizimmermann_decoyra_threatfeed` | GITHUB | 1,048 | 41.2% | 0 | 2026-11-29 |
 | `emth361h_honeypot_iocs` | GITHUB | 14,443 | 74.1% | 0 | 2026-11-29 |
 | `mannan_adnan_c2_honeypot` | GITHUB | 152 | 67.1% | 0 | 2026-11-30 |
 | `yanivil_home_threat_feed` | GITHUB | 567 | 55.9% | 0 | 2026-11-30 |
@@ -251,19 +237,21 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `nasbmss_nasb_ip_blocking_list_cidn18171314_ipblocking` | GITHUB | 2,171 | 48.0% | 0 | 2026-12-08 |
 | `redblue232_threat_feed_publisher` | GITHUB | 118 | 83.9% | 0 | 2026-12-08 |
 | `malwareontap_malwareontap_iocs` | GITHUB | 3,160 | 63.6% | 0 | 2026-12-08 |
+| `lffdll_mikrotik` | GITHUB | 651 | 77.3% | 0 | 2026-12-08 |
+| `carebigon_threat_feeds_iocs` | GITHUB | 197 | 74.1% | 0 | 2026-12-08 |
+| `goredhell_blacklisted_ips` | GITHUB | 4,323 | 72.5% | 0 | 2026-12-08 |
 
 ---
-*Generiert: 2026-12-08 21:31 CET (Europe/Berlin)*
+*Generiert: 2026-12-08 21:43 CET (Europe/Berlin)*
 
 ---
 ## ⏱️ Laufzeit je Phase
 
 | Phase | Dauer |
 |---|---:|
-| HQ-Referenz | 0.2 min |
-| Bestehende Feeds refreshen | 2.1 min |
-| Code-/Commit-Suche | 1.9 min |
-| Kandidaten bewerten | 0.5 min |
+| HQ-Referenz | 0.1 min |
+| Bestehende Feeds refreshen | 1.5 min |
+| Code-/Commit-Suche | 2.3 min |
 
 ## 🔎 Trichter (Rekorder)
 
@@ -272,30 +260,27 @@ Jedes gesehene Repo endet in genau einer Stufe. Komplette Liste: Actions-Artifac
 | Stufe | Repos |
 |---|---:|
 | 1-Suche | 23 |
-| 2-Kandidat | 27 |
-| 3-Vorfilter | 110 |
-| 5-Bewertung | 17 |
+| 2-Kandidat | 55 |
+| 3-Vorfilter | 104 |
+| 5-Bewertung | 5 |
 
 **Haeufigste Gruende je Stufe**
 
 | Stufe | Grund | Anzahl |
 |---|---|---:|
 | 1-Suche | KNOWN_REPOS (direkt eingebunden) | 9 |
-| 1-Suche | Ausschluss-Stichwort 'domain' | 4 |
-| 1-Suche | Ausschluss-Stichwort 'adguard' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'vpn' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'cloud-ip' | 1 |
+| 1-Suche | Ausschluss-Stichwort 'domain' | 6 |
+| 1-Suche | Ausschluss-Stichwort 'cdn' | 2 |
+| 1-Suche | Ausschluss-Stichwort 'adguard' | 1 |
+| 1-Suche | Ausschluss-Stichwort 'adblock' | 1 |
 | 1-Suche | Ausschluss-Stichwort 'pihole' | 1 |
-| 2-Kandidat | - | 27 |
-| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 26 |
-| 3-Vorfilter | schon als Feed registriert | 21 |
-| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 20 |
-| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 12 |
-| 3-Vorfilter | frueher abgelehnt: Klon-Verdacht: N.N% (N-N-N) | 10 |
-| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 7 |
-| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 6 |
-| 5-Bewertung | abgelehnt: Größe: N IPs | 4 |
-| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 4 |
-| 5-Bewertung | abgelehnt: Sammel-Kopie: nur N.N% eigene IPs (min. N%) | 1 |
-| 5-Bewertung | ANGENOMMEN | 1 |
-| 5-Bewertung | Dateibaum unvollstaendig - keine Ablehnung | 1 |
+| 2-Kandidat | - | 55 |
+| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 43 |
+| 3-Vorfilter | schon als Feed registriert | 20 |
+| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 12 |
+| 3-Vorfilter | frueher abgelehnt: Klon-Verdacht: N.N% (N-N-N) | 8 |
+| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 6 |
+| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 5 |
+| 5-Bewertung | ANGENOMMEN | 3 |
+| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 1 |
+| 5-Bewertung | abgelehnt: Größe: N IPs | 1 |
