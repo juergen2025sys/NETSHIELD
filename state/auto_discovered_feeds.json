@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08 22:06 CET (Europe/Berlin)",
+  "updated": "2026-12-08 22:12 CET (Europe/Berlin)",
   "total_feeds": 161,
-  "new_this_run": 1,
+  "new_this_run": 0,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -63870,11 +63870,11 @@
       "reason": "IP-Datei 593d alt",
       "rejected_at": "2026-12-08"
     },
-    "scriptzteam/AbuseIPDB-BlackList": {
+    "palmy311322-netizen/Banxiamycm-repo": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-08"
     },
-    "palmy311322-netizen/Banxiamycm-repo": {
+    "scriptzteam/AbuseIPDB-BlackList": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-08"
     }
@@ -64587,8 +64587,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 803,
-      "ip_fingerprint": "124b816de0ec1731",
+      "ip_count": 842,
+      "ip_fingerprint": "78972319cd7c8d76",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65050,8 +65050,8 @@
       "platform": "github",
       "added": "2026-08-02",
       "last_checked": "2026-12-08",
-      "ip_count": 82,
-      "ip_fingerprint": "832a0fe3938646ed",
+      "ip_count": 83,
+      "ip_fingerprint": "1db9d12c2410036e",
       "overlap_pct": 28.1,
       "fp_rate": 0.65,
       "rep_score": 7,
@@ -66581,8 +66581,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-08",
-      "ip_count": 546,
-      "ip_fingerprint": "6e43dace1d224cb8",
+      "ip_count": 547,
+      "ip_fingerprint": "d90415f1956e4d83",
       "overlap_pct": 13.6,
       "fp_rate": 0.0,
       "rep_score": 95,
@@ -66770,8 +66770,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-08",
-      "ip_count": 137,
-      "ip_fingerprint": "8f9da4d6c1f7d2ba",
+      "ip_count": 138,
+      "ip_fingerprint": "547d9c12efff5b6c",
       "overlap_pct": 40.8,
       "fp_rate": 0.77,
       "rep_score": 0,
@@ -66854,8 +66854,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-08",
-      "ip_count": 1949,
-      "ip_fingerprint": "ec95609cac877222",
+      "ip_count": 1979,
+      "ip_fingerprint": "963b1f96a34036e2",
       "overlap_pct": 4.9,
       "fp_rate": 0.5,
       "rep_score": 20,
@@ -67970,7 +67970,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     }
   ]
 }
