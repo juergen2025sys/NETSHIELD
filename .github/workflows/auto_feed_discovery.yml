@@ -16,13 +16,14 @@ on:
         required: false
         default: ""
       suchmodus:
-        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report"
+        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report, 'Angreifer-IPs' = sucht auf GitHub nach Dateien, in denen bekannte Angreifer-IPs stehen"
         required: false
         type: choice
         options:
           - alles
           - nur Honigtöpfe
           - HQ-Kandidaten
+          - Angreifer-IPs
         default: alles
 
 env:
@@ -426,6 +427,16 @@ jobs:
           _SUCHMODUS = (os.environ.get("SUCHMODUS") or "alles").strip().lower()
           HQ_SEARCH_MODE = _SUCHMODUS.startswith("hq") and not TEST_MODE
           HONEYPOT_MODE = (_SUCHMODUS.startswith("nur") or HQ_SEARCH_MODE) and not TEST_MODE
+          # NEU 08.12.2026 (Nutzerwunsch): Suchmodus "Angreifer-IPs", nur von Hand
+          # startbar. Sucht auf GitHub nach Dateien, in denen bekannte Angreifer-
+          # IPs stehen (Honigtopf-IPs, die auch im HQ-Referenz-Set vorkommen).
+          # Findet IP-Listen unabhaengig vom Repo-/Dateinamen. Alle anderen
+          # Suchwege entfallen; Vorfilter und Pruefung bleiben unveraendert.
+          IP_SEARCH_MODE = (_SUCHMODUS.startswith("angreifer") and not TEST_MODE
+                            and os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch")
+          IP_SEARCH_COUNT = 25          # Suchanfragen je Lauf (~8 s je IP)
+          if IP_SEARCH_MODE:
+              print("SUCHMODUS: Angreifer-IPs - alle anderen Suchwege entfallen")
           HQ_FRESH_DAYS = 3
           _HQ_EXTRA_TERM_RE = re.compile(
               r"(?i)scanner|scanning|mass-scan|attack|abuse|bad-?ips?|cinsscore|ci-army|"
@@ -477,6 +488,10 @@ jobs:
           _TIMEOUT_GEMELDET = []
           def _check_timeout(label=""):
               if TEST_MODE and label.startswith(_TEST_SKIP_LABELS):
+                  return True
+              # Angreifer-IPs: wie im Testlauf alles ausser der Code-Suche aus.
+              if (IP_SEARCH_MODE and label.startswith(_TEST_SKIP_LABELS)
+                      and not label.startswith("Code-Search")):
                   return True
               if HONEYPOT_MODE and label.startswith(_HONEYPOT_SKIP_LABELS):
                   return True
@@ -2808,7 +2823,7 @@ jobs:
           # aufnehmen (Tag "revival:"), statt darauf zu hoffen, dass eine
           # Suche sie zufaellig trifft. Sie bekommen in der Eval-Auswahl
           # einen eigenen Vorrang-Pool (siehe Pool R unten).
-          for _rv in sorted(set(TEST_REPOS) if TEST_MODE else (set() if HONEYPOT_MODE else _REVIVED_KNOWN)):
+          for _rv in sorted(set(TEST_REPOS) if TEST_MODE else (set() if (HONEYPOT_MODE or IP_SEARCH_MODE) else _REVIVED_KNOWN)):
               _rv_meta = gh_api(f"/repos/{_rv}")
               if TEST_MODE:
                   if not (isinstance(_rv_meta, dict) and _rv_meta.get("full_name")):
@@ -2978,6 +2993,36 @@ jobs:
           # (_CODE_COMMIT_THREAD.join). Eintraege in candidate_repos sind per
           # _CAND_LOCK gesichert (Topic-Suche lief schon vorher parallel).
           import threading as _threading
+          def _angreifer_ip_queries(ref_ips, pfad="honigtopf_ips.txt"):
+              """Suchanfragen fuer den Modus Angreifer-IPs: zufaellige Honigtopf-
+              IPs, die auch im HQ-Referenz-Set stehen (gemessen 08.12.2026: 7-60
+              Repos je IP, ohne Referenz nur 1-2). Max. eine IP je /16, jeder
+              Lauf zieht andere."""
+              import random as _random
+              try:
+                  with open(pfad, encoding="utf-8", errors="replace") as _hf:
+                      _hip = {m.group(1) for m in (
+                          re.match(r"(\d{1,3}(?:\.\d{1,3}){3})(?:/32)?\s*$", z) for z in _hf) if m}
+              except OSError as _hex:
+                  print(f"::warning::Angreifer-IPs: {pfad} nicht lesbar ({_hex})")
+                  return []
+              _pool = sorted(x for x in _hip & set(ref_ips) if is_valid_public_ipv4(x))
+              _random.Random(f"{os.environ.get('GITHUB_RUN_ID', '')}-"
+                             f"{os.environ.get('GITHUB_RUN_ATTEMPT', '')}").shuffle(_pool)
+              _wahl, _netze = [], set()
+              for _x in _pool:
+                  _netz = _x.rsplit(".", 2)[0]
+                  if _netz in _netze:
+                      continue
+                  _netze.add(_netz)
+                  _wahl.append(f'"{_x}"')
+                  if len(_wahl) >= IP_SEARCH_COUNT:
+                      break
+              print(f"Angreifer-IPs: {len(_pool)} passende Honigtopf-IPs, {len(_wahl)} werden gesucht")
+              if not _wahl:
+                  print("::warning::Angreifer-IPs: keine passenden IPs gefunden, nichts zu suchen")
+              return _wahl
+
           def _code_commit_phase():
               # NEU 25-MIN-UMBAU (2026-12-05): Code-Suche laeuft jetzt ZUERST.
               # Vorher kam sie nach ~15 Min Topic-/Recent-/Owner-Suche und bekam
@@ -3026,6 +3071,8 @@ jobs:
               if HONEYPOT_MODE:
                   # Honigtopf-Modus: alle passenden Code-Queries, keine Rotation.
                   _code_chunk = _honeypot_filter(SEARCH_CODE_QUERIES, HONEYPOT_EXTRA_CODE_QUERIES)
+              if IP_SEARCH_MODE:
+                  _code_chunk = _angreifer_ip_queries(hq_ref_ips)
 
               if _check_timeout("Code-Search-Start"):
                   print("\nCode-Search ÜBERSPRUNGEN: globales Laufzeitbudget bereits ausgeschöpft")
@@ -3120,14 +3167,19 @@ jobs:
                       else:
                           with _cs_skip_lock:
                               _cs_consecutive_skips[0] = 0
+                          _ip_vorher = len(candidate_repos)
                           for item in data.get("items", []):
                               repo = item.get("repository")
-                              add_repo_candidate(candidate_repos, repo, f"code:{query}")
+                              add_repo_candidate(candidate_repos, repo,
+                                                 "code:angreifer-ip" if IP_SEARCH_MODE else f"code:{query}")
                               # FIX CODE-HIT-NAME: Dateiname des Treffers merken,
                               # damit nur echte Feed-Dateien Vorrang bekommen.
                               _fn = (repo or {}).get("full_name") or ""
                               if _fn and item.get("name"):
                                   _CODE_HIT_FILES.setdefault(_fn.lower(), set()).add(item.get("name"))
+                          if IP_SEARCH_MODE:
+                              print(f"  -> {data.get('total_count', 0)} Treffer, "
+                                    f"{len(candidate_repos) - _ip_vorher} neue Repos")
                       # PERF: 10s -> 7s. Bei 9 Req/Min (siehe oben) ist die
                       # minimale sichere Pause 60/9 = 6,67s. 7s haelt mit
                       # kleinem Puffer sicher darunter (~8,6 Req/Min effektiv).
@@ -5024,6 +5076,9 @@ jobs:
               print(f"Themen-Lauf: Pruefplaetze erhoeht auf {EVAL_BUDGET} "
                     f"(Code {QUOTA_CODE}, Reputation {QUOTA_REP}, Fresh {QUOTA_FRESH})")
 
+          if IP_SEARCH_MODE:
+              QUOTA_CODE = 500          # hier kommen alle Kandidaten aus der Code-Suche
+
           def _is_awesome(meta):
               return any(s.startswith("awesome:") for s in meta.get("sources", []))
 
@@ -5152,7 +5207,7 @@ jobs:
               and _k not in rejected_repos and _k not in existing_repo_set
               and (_v.get("full_name") or _k) not in rejected_repos
               and (_v.get("full_name") or _k) not in existing_repo_set
-          ][:400]
+          ][:800 if IP_SEARCH_MODE else 400]
           _cs_meta_ok = 0
           if _cs_meta_jobs and not _check_timeout("Code-Treffer-Metadaten"):
               _set_live("Code-Treffer", f"Push-Datum fuer {len(_cs_meta_jobs)} Repos nachladen")
@@ -5289,7 +5344,7 @@ jobs:
           _code_pool = [
               (k, v) for k, v in _all_items
               if _is_code(v) and not _is_gitlab(v) and not _is_awesome(v)
-              and _list_signal(v)
+              and (_list_signal(v) or IP_SEARCH_MODE)
           ]
           _code_pool.sort(key=lambda x: _pushed_key(x[1]), reverse=True)
           _code_added = 0
@@ -6830,7 +6885,9 @@ jobs:
           lines = []
           lines.append("# Auto Feed Discovery – Report")
           lines.append(f"**Aktualisiert:** {now_str}\n")
-          if HQ_SEARCH_MODE:
+          if IP_SEARCH_MODE:
+              lines.append("**Suchmodus:** Angreifer-IPs (manueller Lauf)\n")
+          elif HQ_SEARCH_MODE:
               lines.append("**Suchmodus:** HQ-Kandidaten (manueller Lauf, nur frisch gepflegte Repos)\n")
           elif HONEYPOT_MODE:
               lines.append("**Suchmodus:** nur Honigtöpfe (manueller Lauf)\n")
