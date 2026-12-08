@@ -1,25 +1,25 @@
 # Honigtopf 2 - Bericht
 
-Stand: 08.12.2026 09:47 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
+Stand: 08.12.2026 12:47 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Wert | Anzahl |
 |---|---:|
 | IPs in der Liste (7 Tage) | 166223 |
 | in diesem Lauf gemeldet | 12919 |
-| davon neu | 39 |
+| davon neu | 0 |
 | abgelaufen | 0 |
-| geaenderte Meldungen (erledigt) | 390 (48) |
-| API-Anfragen / Wiederholungen / HTTP 429 | 132 / 0 / 0 |
-| Laufzeit (davon Suche) | 20m06s (1m50s) |
+| geaenderte Meldungen (erledigt) | 441 (48) |
+| API-Anfragen / Wiederholungen / HTTP 429 | 135 / 1 / 0 |
+| Laufzeit (davon Suche) | 20m23s (1m58s) |
 
 ## Experten
 
 | Experte | Relevanz | aktiv | Urteil | Befunde |
 |---|---:|:---:|---|---|
-| Tempo | 1.00 | ● | ⚠ Hinweis | Zeitbudget (20m00s) erreicht, 48/390 Meldungen geschafft – Startpunkt rueckt vor, naechster Lauf macht weiter<br>1 langsame Meldungen (>= 60s) = 99% der Abrufzeit; langsamste: E-27004a 18m15s/47 S. |
+| Tempo | 1.00 | ● | ⚠ Hinweis | Zeitbudget (20m00s) erreicht, 48/441 Meldungen geschafft – Startpunkt rueckt vor, naechster Lauf macht weiter<br>1 langsame Meldungen (>= 60s) = 99% der Abrufzeit; langsamste: E-27004a 18m23s/46 S. |
 | Qualitaet | 1.00 | ● | ✅ ok | keine auffaelligen Einreicher (Weissliste/FP/ungueltige IPs unauffaellig) |
+| Verbindung | 0.30 | ● | ⚠ Hinweis | 1 x Serverfehler (5xx) |
 | Menge | 0.20 | ○ | – | Aenderung 0% |
-| Verbindung | 0.10 | ○ | – | 0 Fehler/Wiederholungen |
 | Alter | 0.10 | ○ | – | 10% zu alt |
 | Neuheit | 0.00 | ○ | – | 0 neu, 0 weg |
 
@@ -27,16 +27,16 @@ Stand: 08.12.2026 09:47 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Einreicher | Seiten | Eintraege | Dauer | Wdh |
 |---|---:|---:|---:|---:|
-| E-27004a | 47 | 45359 | 18m15s | 0 |
-| E-6f46fe | 7 | 6400 | 5s | 0 |
+| E-27004a | 46 | 44359 | 18m23s | 1 |
+| E-6f46fe | 7 | 6400 | 6s | 0 |
+| E-6dab0c | 1 | 103 | 0s | 0 |
+| E-c136f8 | 1 | 498 | 0s | 0 |
+| E-efb650 | 1 | 587 | 0s | 0 |
+| E-e50be6 | 1 | 399 | 0s | 0 |
+| E-52f5bf | 1 | 169 | 0s | 0 |
+| E-14b85c | 1 | 2 | 0s | 0 |
 | E-d7af14 | 1 | 1 | 0s | 0 |
 | E-f1c137 | 1 | 7 | 0s | 0 |
-| E-c9058e | 1 | 2 | 0s | 0 |
-| E-14b85c | 1 | 2 | 0s | 0 |
-| E-d8d93c | 1 | 0 | 0s | 0 |
-| E-d8d93c | 1 | 0 | 0s | 0 |
-| E-d8d93c | 1 | 0 | 0s | 0 |
-| E-d8d93c | 1 | 0 | 0s | 0 |
 
 ## Einreicher
 
@@ -78,37 +78,37 @@ Stand: 08.12.2026 09:47 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 | Grund | Anzahl |
 |---|---:|
 | zu alt | 3714 |
-| Weissliste | 210 |
-| als Fehlalarm markiert | 139 |
+| Weissliste | 202 |
+| als Fehlalarm markiert | 132 |
 | keine oeffentliche IPv4 | 11 |
 
 ## Suche je Begriff
 
 | Begriff | Treffer | neu | Dauer |
 |---|---:|---:|---:|
-| honeypot | 150 | 150 | 36.5s |
-| cowrie | 11 | 7 | 13.1s |
-| t-pot | 21 | 7 | 12.4s |
-| dionaea | 3 | 0 | 11.8s |
-| ssh brute force | 33 | 12 | 14.2s |
-| brute force | 118 | 7 | 35.4s |
-| telnet | 33 | 6 | 13.6s |
-| scanner | 8 | 4 | 10.6s |
-| mass scan | 1 | 0 | 14.6s |
-| attacker ips | 25 | 5 | 12.3s |
-| botnet | 85 | 68 | 25.0s |
-| c2 | 10 | 7 | 12.8s |
-| mirai | 4 | 0 | 13.6s |
-| redis honeypot | 14 | 0 | 12.1s |
-| web honeypot | 20 | 0 | 11.9s |
-| rdp | 29 | 16 | 11.9s |
-| smb | 11 | 0 | 12.2s |
-| exploit | 45 | 30 | 11.3s |
-| scanning | 44 | 4 | 11.6s |
-| malicious ip | 12 | 4 | 13.2s |
-| abuse | 13 | 7 | 11.6s |
-| ip list | 26 | 1 | 11.9s |
-| iot | 3 | 0 | 11.8s |
-| sensor | 8 | 0 | 12.9s |
-| fail2ban | 11 | 5 | 10.3s |
-| propolis | 50 | 50 | 23.8s |
+| honeypot | 150 | 150 | 35.9s |
+| cowrie | 11 | 7 | 11.8s |
+| t-pot | 21 | 3 | 11.3s |
+| dionaea | 3 | 0 | 12.8s |
+| ssh brute force | 33 | 13 | 11.7s |
+| brute force | 120 | 12 | 36.7s |
+| telnet | 35 | 7 | 12.3s |
+| scanner | 9 | 5 | 11.0s |
+| mass scan | 1 | 0 | 11.9s |
+| attacker ips | 25 | 5 | 13.2s |
+| botnet | 106 | 85 | 33.4s |
+| c2 | 18 | 9 | 11.6s |
+| mirai | 5 | 1 | 10.8s |
+| redis honeypot | 14 | 0 | 12.9s |
+| web honeypot | 20 | 0 | 11.8s |
+| rdp | 34 | 20 | 11.2s |
+| smb | 14 | 1 | 11.3s |
+| exploit | 59 | 44 | 23.3s |
+| scanning | 54 | 6 | 26.1s |
+| malicious ip | 13 | 4 | 12.4s |
+| abuse | 15 | 9 | 13.1s |
+| ip list | 29 | 1 | 12.3s |
+| iot | 5 | 1 | 12.2s |
+| sensor | 9 | 0 | 13.0s |
+| fail2ban | 11 | 5 | 12.1s |
+| propolis | 53 | 53 | 22.9s |
