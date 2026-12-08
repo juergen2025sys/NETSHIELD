@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796761604)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796767004)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-08 20:56 UTC | ASNs: 2657 (Spamhaus 483 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1938 + ASN-Risiko 75, aktiv: 2354)
-# IPv4-Netze: 23970
+# Aktualisiert: 2026-12-08 22:42 UTC | ASNs: 2660 (Spamhaus 483 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 1941 + ASN-Risiko 75, aktiv: 2357)
+# IPv4-Netze: 23976
 
 1.32.192.0/18
 1.247.4.0/24
@@ -4051,6 +4051,7 @@
 46.173.252.0/23
 46.174.120.0/23
 46.174.122.0/24
+46.174.127.0/24
 46.182.172.0/23
 46.182.174.0/24
 46.183.20.0/24
@@ -9447,6 +9448,7 @@
 103.122.223.0/24
 103.122.249.0/24
 103.122.250.0/23
+103.122.252.0/22
 103.123.34.0/24
 103.123.38.0/24
 103.123.60.0/22
@@ -12158,6 +12160,7 @@
 131.161.64.0/22
 131.161.176.0/22
 131.161.228.0/22
+131.161.240.0/22
 131.162.144.0/22
 131.196.0.0/21
 131.196.132.0/22
@@ -17053,6 +17056,7 @@
 176.120.17.0/24
 176.120.22.0/24
 176.120.97.0/24
+176.120.100.0/24
 176.120.104.0/21
 176.121.3.0/24
 176.121.14.0/24
@@ -17182,6 +17186,7 @@
 177.124.64.0/20
 177.124.104.0/22
 177.124.152.0/22
+177.125.16.0/22
 177.125.168.0/21
 177.126.56.0/22
 177.126.144.0/21
@@ -20740,6 +20745,7 @@
 193.56.72.0/22
 193.56.116.0/23
 193.56.135.0/24
+193.56.148.0/22
 193.57.9.0/24
 193.57.33.0/24
 193.57.40.0/24
