@@ -1,10 +1,10 @@
 # NETSHIELD - Honigtopf 2
-# Stand: 08.12.2026 01:32 Uhr (MEZ) | 166089 IPs | Meldungen der letzten 7 Tage
-# Dieser Lauf: 88 geaenderte Meldungen | 88337 IPs gemeldet | 9134 NEU | 1401 abgelaufen
-# Liste: vorher 158356 -> jetzt 166089 (+7733)
-# Neue IPs nach Einreicher: E-27004a 8998, E-efb650 50, E-6dab0c 31, E-c136f8 24, E-1f1a22 15, E-ea0b7a 10, E-ca0a6a 3, E-26a606 2
+# Stand: 08.12.2026 03:15 Uhr (MEZ) | 166091 IPs | Meldungen der letzten 7 Tage
+# Dieser Lauf: 115 geaenderte Meldungen | 10079 IPs gemeldet | 2 NEU | 0 abgelaufen
+# Liste: vorher 166089 -> jetzt 166091 (+2)
+# Neue IPs nach Einreicher: E-ea0b7a 1, E-d8d93c 1
 # Neue IPs einzeln: honigtopf2/honigtopf2_neu.txt | Verlauf: honigtopf2/honigtopf2_report.md
-# Laufzeit 20m15s | Zeitbudget erreicht (24 Meldungen im naechsten Lauf) | Anfragen 249, HTTP-429 0
+# Laufzeit 20m11s | Zeitbudget erreicht (67 Meldungen im naechsten Lauf) | Anfragen 120, HTTP-429 0
 # Community-Honigtopf-/Scanner-/Brute-Force-/C2-Meldungen, Weissliste + FP-Set gefiltert
 
 1.0.0.0
@@ -17842,6 +17842,7 @@
 39.144.124.186
 39.144.129.12
 39.144.182.53
+39.144.227.212
 39.150.97.168
 39.152.5.46
 39.152.6.222
@@ -117867,6 +117868,7 @@
 173.249.14.68
 173.249.16.26
 173.249.30.83
+173.249.33.174
 173.249.39.7
 173.249.46.165
 173.249.50.34
