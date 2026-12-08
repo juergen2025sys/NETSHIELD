@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08 21:59 CET (Europe/Berlin)",
-  "total_feeds": 160,
-  "new_this_run": 0,
+  "updated": "2026-12-08 22:06 CET (Europe/Berlin)",
+  "total_feeds": 161,
+  "new_this_run": 1,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -3541,7 +3541,6 @@
     "SecOps-Institute/FacebookIPLists",
     "SecOps-Institute/LinkedInIPLists",
     "SecOps-Institute/SpamhausIPLists",
-    "SecOps-Institute/Tor-IP-Addresses",
     "SecOps-Institute/TwitterIPLists",
     "SecOpsNews/news",
     "Seceo-Knight/seceoknight-collector",
@@ -9970,6 +9969,7 @@
     "palevian/70-_MK1",
     "paliparsa/Z-E-U-S",
     "pallebone/PersonalBlockListsPAllebone",
+    "palmy311322-netizen/Banxiamycm-repo",
     "pan-unit42/iocs",
     "panel-zeus/Z-E-U-S",
     "panguard-ai/panguard-ai",
@@ -10357,6 +10357,7 @@
     "radegast-edr/radegast-console-web",
     "radesh0726/Cognisafe",
     "radiamahbub/radia-mahbub-portfolio",
+    "radicalsoar/firewall-dynamic-lists",
     "radidim/eblocker-ru-propaganda",
     "radimblaha/omnetic-entry-task",
     "radimkulaviak/linux-hardening-baseline",
@@ -63801,14 +63802,6 @@
       "reason": "Klon-Verdacht: 99.8%",
       "rejected_at": "2026-12-08"
     },
-    "SecOps-Institute/Tor-IP-Addresses": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-08"
-    },
-    "scriptzteam/AbuseIPDB-BlackList": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-08"
-    },
     "doodad-labs/tor-node-tracker": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-08"
@@ -63870,6 +63863,18 @@
       "rejected_at": "2026-12-08"
     },
     "josephgodwinkimani/cyberpanel": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "radicalsoar/firewall-dynamic-lists": {
+      "reason": "IP-Datei 593d alt",
+      "rejected_at": "2026-12-08"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-08"
+    },
+    "palmy311322-netizen/Banxiamycm-repo": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-08"
     }
@@ -64372,8 +64377,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-08",
-      "ip_count": 1817,
-      "ip_fingerprint": "0d0a1693b52b21d9",
+      "ip_count": 2435,
+      "ip_fingerprint": "600a1e7a4da43a75",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65045,8 +65050,8 @@
       "platform": "github",
       "added": "2026-08-02",
       "last_checked": "2026-12-08",
-      "ip_count": 83,
-      "ip_fingerprint": "6d8457f62eb67ff8",
+      "ip_count": 82,
+      "ip_fingerprint": "832a0fe3938646ed",
       "overlap_pct": 28.1,
       "fp_rate": 0.65,
       "rep_score": 7,
@@ -65283,8 +65288,8 @@
       "platform": "github",
       "added": "2026-09-25",
       "last_checked": "2026-12-08",
-      "ip_count": 51613,
-      "ip_fingerprint": "d8fd7816e74b7c1d",
+      "ip_count": 51665,
+      "ip_fingerprint": "19701a666cdf5a01",
       "overlap_pct": 1.5,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -67870,8 +67875,8 @@
       "platform": "github",
       "added": "2026-12-08",
       "last_checked": "2026-12-08",
-      "ip_count": 651,
-      "ip_fingerprint": "d75c5b4b67f27779",
+      "ip_count": 648,
+      "ip_fingerprint": "baeed5c2196a53a7",
       "overlap_pct": 77.3,
       "fp_rate": 1.0,
       "rep_score": 0,
@@ -67940,6 +67945,32 @@
       ],
       "hq": false,
       "consecutive_fails": 0
+    },
+    {
+      "name": "agp_inf_rst_public",
+      "url": "https://raw.githubusercontent.com/agp-inf-rst/public/HEAD/ipbloccati.txt",
+      "repo": "agp-inf-rst/public",
+      "file": "ipbloccati.txt",
+      "detected_by": "content",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-08",
+      "last_checked": "2026-12-08",
+      "ip_count": 22359,
+      "ip_fingerprint": "434b9f20ada9ec5a",
+      "overlap_pct": 49.8,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 5191,
+      "novelty_pct": 23.2,
+      "quality_score": 77.0,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": 0,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false
     }
   ]
 }
