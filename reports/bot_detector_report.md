@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-08 21:54 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-08 23:11 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,464,813** |
-| Neu (heute) | **+73** |
-| Entfernt | **-48** |
+| Gesamt IPs | **1,464,816** |
+| Neu (heute) | **+41** |
+| Entfernt | **-38** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 36 |
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,186 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,805 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 1,817 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,732 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,410 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,158 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 785 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 803 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 642 |
 | ✅ `tuanminpay_live_proxy` | 14,535 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,202 |
 | ✅ `noctiro_getproxy` | 4,773 |
@@ -45,14 +45,14 @@
 | ✅ `hookzof_socks5_list` | 5,459 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,678 |
 | ✅ `lula73_bot_detector` | 233,146 |
-| ✅ `mrmarble_proxy_list` | 1,199 |
-| ✅ `mrmarble_proxy_list_http` | 481 |
+| ✅ `mrmarble_proxy_list` | 1,215 |
+| ✅ `mrmarble_proxy_list_http` | 349 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 772 |
 | ✅ `dxc_0_malicious_robots` | 101 |
 | ✅ `zenmorro_scanner_list` | 3,081 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 373 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,088 |
-| ✅ `telekom_security_listbot` | 546 |
+| ✅ `telekom_security_listbot` | 547 |
 | ✅ `nasiadkamaciej_web_abusers` | 11,360 |
 | ✅ `tazboyz16_unifi_blocklists` | 16,845 |
 | ✅ `td_commits_botnets` | 17,218 |
@@ -62,4 +62,4 @@
 > Diese 36 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-08 21:54 CET (Europe/Berlin)*
+*Generiert: 2026-12-08 23:11 CET (Europe/Berlin)*
