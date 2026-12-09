@@ -193,6 +193,8 @@ jobs:
           # Laeuft einer der beiden gerade, wird dieser Trigger uebersprungen
           # (kein Warten). Ist der Lauf fertig, stoesst der Watchdog
           # (workflow_run auf beide) Combined mit frischen Listen an.
+          # Laeuft keiner der beiden, startet Combined sofort mit den
+          # vorhandenen Listen (Nutzerwunsch 09.12.: kein weiteres Warten).
           # Nur aeltere als 30 min gelten als haengend und blockieren nicht.
           for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
             _lauf=$(gh run list --repo "${{ github.repository }}" --workflow="$_wf" --limit=10 \
@@ -205,37 +207,6 @@ jobs:
               exit 0
             fi
           done
-          # Listen zu alt (>= 75 min, z. B. weil GitHub den Report Generator
-          # nicht gestartet hat)? Dann zuerst den Report Generator anstossen
-          # und diesen Trigger ueberspringen - nach Refresh/Bot stoesst der
-          # Watchdog Combined an. Notfall: Combined seit >= 300 min nicht
-          # gelaufen -> trotzdem starten (falls Refresh/Bot dauerhaft scheitern).
-          _letzt=$(gh run list --repo "${{ github.repository }}" --workflow=update_combined_blacklist.yml \
-            --status=success --limit=50 --json startedAt,updatedAt \
-            --jq "[.[] | select(((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601)) > ${MIN_REAL_RUN_SECONDS})] | sort_by(.startedAt) | reverse | .[0].startedAt // empty" \
-            2>/dev/null || echo "")
-          _seit_min=999999
-          if [ -n "$_letzt" ]; then
-            _seit_min=$(( ($(date -u +%s) - $(date -u -d "$_letzt" +%s)) / 60 ))
-          fi
-          _alt=""
-          for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
-            _fertig=$(gh run list --repo "${{ github.repository }}" --workflow="$_wf" --status=success \
-              --limit=1 --json updatedAt --jq '.[0].updatedAt // empty' 2>/dev/null || echo "")
-            if [ -n "$_fertig" ]; then
-              _a=$(( ($(date -u +%s) - $(date -u -d "$_fertig" +%s)) / 60 ))
-              echo "Frische-Guard: ${_wf} zuletzt fertig vor ${_a}min"
-              if [ "$_a" -ge 75 ]; then _alt="${_alt} ${_wf}(${_a}min)"; fi
-            fi
-          done
-          if [ -n "$_alt" ] && [ "$_seit_min" -lt 300 ]; then
-            echo "already_ran=true" >> "$GITHUB_OUTPUT"
-            echo "Frische-Guard: Listen zu alt:${_alt} - stosse den Report Generator an, Combined folgt nach Refresh/Bot"
-            gh workflow run netshield_report_generator.yml --repo "${{ github.repository }}" --ref main || true
-            exit 0
-          elif [ -n "$_alt" ]; then
-            echo "Frische-Guard: Listen alt:${_alt}, aber Combined seit ${_seit_min}min nicht gelaufen - Notfall, laufe trotzdem"
-          fi
 
           # Schedule nutzt ein 2h-Fenster; Honigtopf-Dispatches 170min.
           # So bleibt die bestehende Backup-Logik erhalten und der

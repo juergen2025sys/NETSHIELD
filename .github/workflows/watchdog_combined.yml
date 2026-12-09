@@ -154,14 +154,6 @@ jobs:
           # raus, damit das Gate dieselbe Bremse noch einmal prueft.
           # Combined laeuft dadurch NICHT oefter, nur puenktlicher.
           FRUEH_TRIGGER_MINUTES: "170"
-          # FIX FRISCHE-GUARD (09.12.2026): Combined soll frische Listen von
-          # Auto-Feed Live Refresh und Bot-Detector bekommen. Aelter als
-          # LISTEN_MAX_ALTER_MINUTES -> erst den Report Generator anstossen
-          # (der startet beide), Combined folgt nach deren Ende. Ist Combined
-          # aber schon NOTFALL_MINUTES nicht mehr gelaufen, startet es trotzdem
-          # (falls Refresh/Bot dauerhaft scheitern).
-          LISTEN_MAX_ALTER_MINUTES: "75"
-          NOTFALL_MINUTES: "300"
           # Mindest-Laufzeit fuer "echten Run". Combined dauert normal ~22min,
           # Idempotenz-Skips 10-15s. 60s trennt sauber.
           MIN_REAL_RUN_SECONDS: "60"
@@ -482,16 +474,14 @@ jobs:
           # 1) Concurrency-Group im Combined verhindert dann eh Doppellauf
           # 2) Zeitfenster ist < 1s, sehr unwahrscheinlich
           # ── 4b. FIX FRISCHE-GUARD (09.12.2026) ────────────────────────
+          # Laufen Auto-Feed Live Refresh oder Bot-Detector gerade, wird
+          # Combined erst nach deren Ende angestossen (dieser Watchdog laeuft
+          # dann per workflow_run erneut). Sonst sofort - kein weiteres Warten.
           # Nicht bei haengendem Combined-Lauf (Cancel + Neustart hat Vorrang).
           if [ "$should_trigger" = "true" ]; then
             case "$reason" in
               Haengender*) ;;
               *)
-                _seit_min=999999
-                if [ -n "$last_real_started" ]; then
-                  _seit_min=$(( (now_epoch - $(date -u -d "$last_real_started" +%s)) / 60 ))
-                fi
-                _alt=""
                 for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
                   _lauf=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow="$_wf" --limit=10 \
                     --json status,createdAt \
@@ -500,32 +490,7 @@ jobs:
                     echo "Frische-Guard: ${_wf} laeuft gerade - Combined wird nach dessen Ende angestossen (Watchdog laeuft dann erneut)"
                     exit 0
                   fi
-                  _fertig=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow="$_wf" --status=success \
-                    --limit=1 --json updatedAt --jq '.[0].updatedAt // empty') || _fertig=""
-                  if [ -z "$_fertig" ]; then
-                    _alt="${_alt} ${_wf}(unbekannt)"
-                  else
-                    _a=$(( (now_epoch - $(date -u -d "$_fertig" +%s)) / 60 ))
-                    echo "Frische-Guard: ${_wf} zuletzt fertig vor ${_a}min"
-                    if [ "$_a" -ge "$LISTEN_MAX_ALTER_MINUTES" ]; then
-                      _alt="${_alt} ${_wf}(${_a}min)"
-                    fi
-                  fi
                 done
-                if [ -n "$_alt" ] && [ "$_seit_min" -lt "$NOTFALL_MINUTES" ]; then
-                  echo "Frische-Guard: Listen zu alt (>= ${LISTEN_MAX_ALTER_MINUTES}min):${_alt}"
-                  _rg=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow=netshield_report_generator.yml --limit=10 \
-                    --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length') || _rg=0
-                  if [ "${_rg:-0}" -gt 0 ]; then
-                    echo "  Report Generator laeuft bereits - warte auf dessen Laeufe"
-                  else
-                    echo "  Stosse zuerst den Report Generator an (startet Auto-Feed Refresh + Bot-Detector); Combined folgt danach"
-                    gh_retry gh workflow run netshield_report_generator.yml --repo "${{ github.repository }}" --ref main || true
-                  fi
-                  exit 0
-                elif [ -n "$_alt" ]; then
-                  echo "Frische-Guard: Listen alt (${_alt} ), aber Combined seit ${_seit_min}min nicht gelaufen (>= ${NOTFALL_MINUTES}) - starte trotzdem"
-                fi
                 ;;
             esac
           fi
