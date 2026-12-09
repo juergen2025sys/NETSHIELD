@@ -1,9 +1,9 @@
 # Combined Threat Blacklist Report
 
-- Aktualisiert: **2026-12-09 19:51 CET (Europe/Berlin)**
+- Aktualisiert: **2026-12-09 21:53 CET (Europe/Berlin)**
 - Feeds gesamt: **124** (davon 6 lokale Sub-Workflow-Feeds)
-- Stufe 1 (combined): **11294651** IPs
-- Stufe 2 (active, 30T + Conf≥60): **468911** IPs | herausgefiltert: 6685609 zu alt, 622667 Score<60
+- Stufe 1 (combined): **11297004** IPs
+- Stufe 2 (active, 30T + Conf≥60): **470338** IPs | herausgefiltert: 6685489 zu alt, 622636 Score<60
 - Abgelaufen & entfernt: **0**
 - Spiegel-Familien (zaehlen als 1 Quelle): **13**
   - `abuseipdb_axllent` = `abuseipdb_s100_30d` = `abuseipdb_s100_7d`
@@ -26,16 +26,17 @@
 |---|---:|
 | `bitwire_ipblocklist` | 3775697 |
 | `firehol_anonymous` ⭐ | 2819563 |
-| `honeypot_ips.txt` | 2072915 |
 | `magicteamc_bad_ips` | 1585155 |
-| `bot_detector_blacklist_ipv4.txt` | 1469966 |
+| `bot_detector_blacklist_ipv4.txt` | 1469992 |
+| `honeypot_ips.txt` | 991392 |
 | `socwexler_iocswexler` | 989329 |
 | `aptwatcher_aptwatch` | 599835 |
 | `ankaboot_source_email_open_data` | 497900 |
 | `isc_webscanner` | 435494 |
-| `nerd_bl_scan` | 419879 |
-| `arnsec_cti_feed_black_list` | 397371 |
+| `nerd_bl_scan` | 419790 |
+| `arnsec_cti_feed_black_list` | 401085 |
 | `risaro_checkrkn` | 375588 |
+| `lokadns_tik` | 349218 |
 | `risaro_checkrkn_blocklist` | 343911 |
 | `gazpitchy92_ip_blocklist` | 339762 |
 | `configserverapps_service_blocklists_http_365d` | 333933 |
@@ -44,57 +45,57 @@
 | `romainmarcoux_ab` | 299981 |
 | `configserverapps_service_blocklists_ftp_365d` | 277701 |
 | `ufukart_blacklist` | 267582 |
-| `threathive_blocklist` | 261905 |
+| `threathive_blocklist` | 262740 |
 | `configserverapps_service_blocklists_telnet_365d` | 250424 |
 | `sefinek_malicious` | 231524 |
-| `stamparm_c2_ips` | 208566 |
+| `stamparm_c2_ips` | 208567 |
 | `blocklist_net_ua` ⭐ | 196543 |
-| `netapi_compromised` | 193467 |
-| `honigtopf_2` | 185812 |
-| `abuseipdb_s100_30d` ⭐ | 178955 |
+| `netapi_compromised` | 193815 |
+| `honigtopf_2` | 186292 |
+| `abuseipdb_s100_30d` ⭐ | 179063 |
 | `configserverapps_service_blocklists_blocklist_full` | 174798 |
 | `configserverapps_service_blocklists_abusers_30d` | 173255 |
 | `armor_64_rosenritter` | 165948 |
 | `configserverapps_service_blocklists_ssh_365d` | 163105 |
 | `firehol_level4` | 160564 |
-| `nuug_pop3gropers` | 157726 |
+| `nuug_pop3gropers` | 157733 |
 | `ipsum_master` | 156459 |
+| `nerd_bad_ips_med_conf` | 152025 |
 | `ultimate_hosts_ips0` | 144539 |
-| `nerd_bl_login` | 138122 |
-| `bsdly_bruteforcers` | 136090 |
-| `nerd_bad_ips_med_conf` | 129065 |
-| `abuseipdb_s100_7d` ⭐ | 119604 |
-| `romainmarcoux_outgoing_aa` | 116650 |
+| `nerd_bl_login` | 140004 |
+| `bsdly_bruteforcers` | 136094 |
+| `abuseipdb_s100_7d` ⭐ | 119760 |
+| `romainmarcoux_outgoing_aa` | 116642 |
 | `voipbl` | 114579 |
 | `cbuijs_accomplist` | 110710 |
 | `bitwire_outbound` ⭐ | 109777 |
-| `data_shield_full` | 107418 |
+| `data_shield_full` | 107527 |
 | `sky_poppy_recent` | 90463 |
-| `abuseipdb_axllent` | 85407 |
-| `shadowwhisperer_threats_uncl` | 84905 |
-| `fadouse_malware` | 77339 |
+| `abuseipdb_axllent` | 85954 |
+| `shadowwhisperer_threats_uncl` | 84946 |
+| `fadouse_malware` | 77344 |
 | `configserverapps_service_blocklists_blacklist_all` | 76543 |
-| `4ip_high_security` | 75784 |
+| `4ip_high_security` | 76000 |
 | `scriptzteam_tor_snowflake_collector` | 73621 |
-| `netmountains_blocklist` | 70626 |
+| `netmountains_blocklist` | 70754 |
 | `shadowwhisperer_scanners` | 70051 |
 | `dhrinkino_honeysec` | 58531 |
-| `threat_live` ⭐ | 55426 |
-| `mead_informatica_ioc` | 54696 |
+| `threat_live` ⭐ | 55461 |
+| `mead_informatica_ioc` | 54699 |
 | `webgenium_blacklist` | 53759 |
-| `claudiusdecimius_threatfox` | 52810 |
-| `dataplane_proto41` ⭐ | 50604 |
-| `sjnhawk_ach` | 46539 |
+| `claudiusdecimius_threatfox` | 52875 |
+| `dataplane_proto41` ⭐ | 50557 |
+| `rtbh_com_tr` ⭐ | 46808 |
 | `cve_exploit_ips.txt` | 45750 |
-| `dataplane_telnetlogin` ⭐ | 43097 |
-| `akedasbt_ioc` | 42313 |
-| `razorlabs_blacklist` | 42250 |
-| `rtbh_com_tr` ⭐ | 41062 |
+| `sjnhawk_ach` | 44266 |
+| `dataplane_telnetlogin` ⭐ | 43003 |
+| `akedasbt_ioc` | 42500 |
+| `razorlabs_blacklist` | 42290 |
 | `romain_marcoux` | 40000 |
 | `threatslist_paloalto_edl` ⭐ | 39942 |
-| `knock_knock_month` | 37489 |
-| `shadowwhisperer_probes` | 36769 |
-| `bancodebogotaint_blacklist` | 35783 |
+| `knock_knock_month` | 37527 |
+| `shadowwhisperer_probes` | 36776 |
+| `bancodebogotaint_blacklist` | 35786 |
 | `oktayalver_siberkapan_list` | 35324 |
 | `hagezi_tif_cdn` | 35308 |
 | `configserverapps_service_blocklists_sip_365d` | 34663 |
@@ -103,29 +104,29 @@
 | `configserverapps_service_blocklists_rdp_365d` | 31734 |
 | `toxyl_ossh_swarm_wordlists` ⭐ | 30614 |
 | `zerof_ipextractor` | 30119 |
-| `blocklist_de_export` ⭐ | 26655 |
-| `blocklist_de_all` ⭐ | 26655 |
-| `bgrimm_github_cybersec_ioc` | 24555 |
-| `freakuency_threatfeed` | 24528 |
-| `dataplane_sshclient` ⭐ | 23473 |
+| `blocklist_de_all` ⭐ | 26629 |
+| `blocklist_de_export` ⭐ | 26629 |
+| `bgrimm_github_cybersec_ioc` | 24574 |
+| `freakuency_threatfeed` | 24530 |
+| `dataplane_sshclient` ⭐ | 23619 |
 | `agent6_6_6_wordpress_login_blocklist` | 23445 |
 | `agp_inf_rst_public` | 22406 |
 | `beartester34_bearbuilds_honeynet` | 22129 |
 | `nawabs11_terrarium` ⭐ | 21838 |
+| `honigtopf_ips.txt` | 21457 |
 | `runtechx_dns_runtech_ao` | 21372 |
-| `honigtopf_ips.txt` | 20055 |
-| `shadowwhisperer_threats` | 19471 |
+| `shadowwhisperer_threats` | 19332 |
 | `fadouse_c2` | 19224 |
 | `claudiusdecimius_ics_ip` | 19137 |
+| `c2intel_unverified_30d` | 18643 |
 | `criticalpathsecurity_public_intelligence_feeds_avanzato_c2` | 18484 |
-| `c2intel_unverified_30d` | 18398 |
-| `dataplane_dnsrd` ⭐ | 18239 |
+| `dataplane_dnsrd` ⭐ | 18241 |
 | `fadouse_botnet` | 17961 |
 | `configserverapps_service_blocklists_vnc_365d` | 17846 |
 | `offensiveaihunter_offensiveaihunter_github_io` | 17756 |
+| `firehol_level2` ⭐ | 17534 |
 | `urlhaus_agh` ⭐ | 17522 |
-| `firehol_level2` ⭐ | 17511 |
-| `usom_ips` | 17140 |
+| `usom_ips` | 17141 |
 | `secopsovl_ioc` | 16821 |
 | `threatview_high_conf` ⭐ | 16769 |
 | `configserverapps_service_blocklists_smtp_365d` | 16244 |
@@ -139,118 +140,123 @@
 | `kotivahdit_blocklist` ⭐ | 12899 |
 | `fontaine_cloud` | 11900 |
 | `tuckernet_blocklists_tor_ip` | 11813 |
-| `dataplane_sshpwauth` ⭐ | 11593 |
-| `cercatrova21_blocklist` | 10723 |
-| `herrbischoff_ipbl` | 10665 |
-| `dataplane_smtpgreet` | 10475 |
-| `socwexler_iocswexler_ioc_no_catalogado` | 10470 |
+| `dataplane_sshpwauth` ⭐ | 11738 |
+| `herrbischoff_ipbl` | 11068 |
+| `cercatrova21_blocklist` | 10881 |
+| `socwexler_iocswexler_ioc_no_catalogado` | 10472 |
+| `dataplane_smtpgreet` | 10459 |
 | `ustc_blacklist` | 10346 |
-| `reputation_blacklist.txt` | 9986 |
+| `reputation_blacklist.txt` | 9987 |
 | `nawabs11_terrarium_ssh_bruteforce` ⭐ | 9602 |
 | `reportedip_reportedip_blacklist` | 9417 |
 | `l4ys0n_my_public_blacklist` | 9350 |
-| `dataplane_dnsversion` ⭐ | 9278 |
+| `dataplane_dnsversion` ⭐ | 9281 |
+| `blu_teams_bloqueos` | 9150 |
 | `kotivahdit_blocklist_ipv4_high_7d` | 9072 |
+| `abuseipdb_score100` ⭐ | 9020 |
 | `lycosa9527_mindgraph` | 8985 |
 | `mutebefehl_honeypot_blocklist` | 8966 |
 | `si_infra_blocklist` | 8805 |
-| `abuseipdb_score100` ⭐ | 8748 |
 | `crowdsec_ssh` ⭐ | 8670 |
 | `pgl_yoyo_adservers` | 8669 |
 | `viriback_c2` | 8136 |
-| `dataplane_sipquery` ⭐ | 8129 |
+| `dataplane_sipquery` ⭐ | 8126 |
 | `serp07_dude_blacklist` | 8030 |
 | `proshiba_research_bench` | 7965 |
 | `cbuijs_accomplist_adblock_ip_v2` | 7890 |
 | `tweetfeed_ips.txt` | 7849 |
 | `dataplane_dnsrdany` ⭐ | 7844 |
-| `kpnsec_iplist` | 7802 |
-| `zikmadol_trapline_ioc` ⭐ | 7661 |
-| `zikmadol_trapline_ioc_indicators` | 7571 |
+| `kpnsec_iplist` | 7805 |
+| `zikmadol_trapline_ioc` ⭐ | 7683 |
+| `zikmadol_trapline_ioc_indicators` | 7609 |
 | `cloudlvadmin_alert_cert_il` | 7055 |
-| `neo_wabow_security_blocklist` | 6818 |
-| `araskargo_ioas` | 6777 |
+| `araskargo_ioas` | 6832 |
+| `neo_wabow_security_blocklist` | 6823 |
 | `1birdo_lyrebird_intel` ⭐ | 6341 |
 | `kraloveckey_ipsets_blocklist_cleantalk_30d` | 6333 |
 | `oneoncologyit_palo_alto___blocklist` | 6074 |
 | `emth361h_honeypot_iocs_blocklist_high` ⭐ | 5877 |
 | `mutebefehl_honeypot_blocklist_medium` | 5843 |
 | `configserverapps_service_blocklists_highrisk` | 5631 |
-| `blawoblowa_blackened_ip_list` | 5209 |
-| `fadouse_rat` | 5005 |
+| `blawoblowa_blackened_ip_list` | 5217 |
+| `fadouse_rat` | 5010 |
 | `ciphercortex_artex_iocs` | 4877 |
-| `blocklist_de_ssh` ⭐ | 4777 |
 | `zcsoc_az_zal_blocklist` | 4773 |
-| `dataplane_ntpmode3` | 4641 |
-| `devil6_badips` | 4415 |
+| `blocklist_de_ssh` ⭐ | 4765 |
+| `dataplane_ntpmode3` | 4648 |
+| `devil6_badips` | 4479 |
+| `bsdly_pop3` | 4445 |
 | `goredhell_blacklisted_ips` | 4321 |
-| `bsdly_pop3` | 4299 |
+| `damascenaluiz_blocklists` | 4210 |
 | `adriyansyah_mf_threat_intel` | 3879 |
 | `dshield_daily_sources` | 3853 |
-| `interserver` | 3736 |
+| `interserver` | 3749 |
 | `firehol_abusers_1d` ⭐ | 3473 |
 | `ipsum_level5` ⭐ | 3238 |
 | `malwareontap_malwareontap_iocs` | 3160 |
-| `tn3w_opendata` ⭐ | 3127 |
-| `f3csystems` | 3002 |
-| `dataplane_vncrfb` ⭐ | 2846 |
+| `tn3w_opendata` ⭐ | 3142 |
+| `f3csystems` | 3001 |
+| `dataplane_vncrfb` ⭐ | 2875 |
 | `nasbmss_nasb_ip_blocking_list` | 2785 |
-| `germanyague_blocklist` | 2584 |
-| `proofsoc_iocs` | 2423 |
+| `germanyague_blocklist` | 2588 |
+| `proofsoc_iocs` | 2425 |
+| `pourih_pfs_servers_list` | 2238 |
 | `nasbmss_nasb_ip_blocking_list_cidn18171314_ipblocking` | 2169 |
 | `tsg_netsec_public_fgt_repo` | 2135 |
-| `pourih_pfs_servers_list` | 2082 |
 | `fadouse_stealer` | 1934 |
 | `cristianmvper_forti_blacklists` | 1932 |
-| `jotaqc_fail2ban_ip_observations` ⭐ | 1928 |
-| `greensnow` ⭐ | 1918 |
-| `rutgers_drop` ⭐ | 1864 |
+| `jotaqc_fail2ban_ip_observations` ⭐ | 1930 |
+| `greensnow` ⭐ | 1893 |
+| `rutgers_drop` ⭐ | 1840 |
 | `axians_support_fw_blocklist` | 1785 |
 | `antanagit_antana_blacklist_ip` | 1726 |
-| `danger_bruteforce` ⭐ | 1723 |
+| `danger_bruteforce` ⭐ | 1725 |
 | `et_compromised` ⭐ | 1598 |
 | `ssgsir_ssgs_zararl__ips` | 1586 |
 | `infosecuniversity_block_list` | 1460 |
-| `dataplane_dnstcp` ⭐ | 1432 |
+| `dataplane_dnstcp` ⭐ | 1437 |
 | `fadouse_loader` | 1427 |
-| `verkombr_block_list_firewalls` | 1163 |
+| `tkolaski_ans_blocked` | 1176 |
+| `verkombr_block_list_firewalls` | 1169 |
 | `raven_gt_ai_agent_attack_signatures` | 1156 |
 | `olizimmermann_decoyra_threatfeed` | 943 |
-| `secarchferraroby00_kimengine_threat_feeds` | 867 |
-| `duesky_blocklist` | 833 |
+| `secarchferraroby00_kimengine_threat_feeds` | 870 |
 | `lelabtechnique_listes` ⭐ | 831 |
-| `dataplane_ntpmode7` ⭐ | 813 |
-| `brandontroidl_blocklist_all_90d_v2` | 751 |
+| `duesky_blocklist` | 820 |
+| `dataplane_ntpmode7` ⭐ | 812 |
+| `brandontroidl_blocklist_all_90d_v2` | 757 |
 | `infra_infinetworks_badip` | 729 |
 | `facialwash_repot` | 722 |
 | `kraloveckey_ipsets_blocklist_php_bad_30d` | 656 |
-| `lffdll_mikrotik` | 648 |
-| `vituperative_i2pplus` | 630 |
+| `vituperative_i2pplus` | 655 |
+| `lffdll_mikrotik` | 644 |
 | `kraloveckey_ipsets_blocklist_php_commenters_30d` | 614 |
 | `dataplane_ntpmode6` ⭐ | 608 |
+| `bsdly_traplist` | 578 |
 | `yanivil_home_threat_feed` | 578 |
-| `bsdly_traplist` | 577 |
 | `kraloveckey_ipsets_blocklist_php_spammers_30d` | 543 |
-| `criticalpathsecurity_zeek_intelligence_feeds` | 481 |
 | `binary_defense` ⭐ | 481 |
+| `criticalpathsecurity_zeek_intelligence_feeds` | 481 |
 | `kraloveckey_ipsets_blocklist_php_dictionary_30d` | 475 |
-| `trontech_inc_cyberspf_blocklists` ⭐ | 467 |
+| `trontech_inc_cyberspf_blocklists` ⭐ | 461 |
 | `configserverapps_service_blocklists_blocklist_v2` | 449 |
-| `dataplane_sipregistration` ⭐ | 408 |
+| `dataplane_sipregistration` ⭐ | 411 |
+| `inversetangent_honeypot_lab` | 404 |
 | `itsecuser1_bmblocklistioa` | 394 |
 | `dataplane_smtpdata` ⭐ | 392 |
 | `chawkr_iocs` | 378 |
-| `pebblehost_hunter` | 364 |
+| `pebblehost_hunter` | 363 |
 | `gennadii75_sml_network_v2` | 359 |
 | `fadouse_ransomware` | 358 |
 | `ddrimus_http_threats` | 355 |
 | `hezhidong_scanguard` ⭐ | 323 |
 | `naravid19_php2shell_ioc` | 294 |
-| `blocklist_de_strongips` ⭐ | 282 |
+| `blocklist_de_strongips` ⭐ | 279 |
 | `ipsum_level7` ⭐ | 254 |
-| `edanwong_ip_list` | 223 |
+| `edanwong_ip_list` | 224 |
+| `yuexuan_hfish` | 216 |
 | `carebigon_threat_feeds_iocs` | 211 |
-| `yuexuan_hfish` | 204 |
+| `monitorapp_aicc_feed_attacker_ip` | 200 |
 | `fadouse_worm` | 191 |
 | `mannan_adnan_c2_honeypot` | 152 |
 | `universalsewingsupply_ip_blocklist` | 147 |
@@ -260,7 +266,7 @@
 | `cbuijs_accomplist_adblock_ip_v3` | 113 |
 | `c2_iplist` ⭐ | 105 |
 | `rohan1252030019_netizen_ram_antivirus` | 100 |
-| `securitylist1568_fortigate` | 78 |
+| `securitylist1568_fortigate` | 77 |
 | `codingwithitrik_itrik_ip_reputation_checking` | 73 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 63 |
 | `dataplane_sipinvitation` ⭐ | 59 |
