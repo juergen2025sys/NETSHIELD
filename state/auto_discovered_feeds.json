@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 20:37 CET (Europe/Berlin)",
+  "updated": "2026-12-09 20:47 CET (Europe/Berlin)",
   "total_feeds": 165,
   "new_this_run": 0,
   "rejected_repos": [
@@ -2845,6 +2845,7 @@
     "Nisha123-eng/project-relay",
     "Nitetraveler/kubernetes-security-admission-supply-chain-runtime",
     "Nithish2102-stark/spendwise_web",
+    "NitinSukthe-G/threat-intelligence-aggregator",
     "Nkovaturient/agentrust-libp2p",
     "NnR2D2/NnR2D2",
     "No1dSwap/No1dSwap.github.io",
@@ -3550,7 +3551,6 @@
     "SecOps-Institute/FacebookIPLists",
     "SecOps-Institute/LinkedInIPLists",
     "SecOps-Institute/SpamhausIPLists",
-    "SecOps-Institute/Tor-IP-Addresses",
     "SecOps-Institute/TwitterIPLists",
     "SecOpsNews/news",
     "Seceo-Knight/seceoknight-collector",
@@ -64010,10 +64010,6 @@
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
     },
-    "SecOps-Institute/Tor-IP-Addresses": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-09"
-    },
     "alex0x90/TI": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
@@ -64042,10 +64038,6 @@
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
     },
-    "scriptzteam/AbuseIPDB-BlackList": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-09"
-    },
     "cbuijs/ut1": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
@@ -64056,6 +64048,14 @@
     },
     "sidneyrma/instalador": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "NitinSukthe-G/threat-intelligence-aggregator": {
+      "reason": "Klon-Verdacht: 99.4%",
       "rejected_at": "2026-12-09"
     }
   },
@@ -64535,8 +64535,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 2721,
-      "ip_fingerprint": "eb7f55ce1a6a0eb0",
+      "ip_count": 2222,
+      "ip_fingerprint": "d8fdd8c4c855757e",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64557,8 +64557,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 2287,
-      "ip_fingerprint": "6455fa662ad73d02",
+      "ip_count": 2727,
+      "ip_fingerprint": "8bce77dcfe0f6241",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64745,8 +64745,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 825,
-      "ip_fingerprint": "586573a07cccade0",
+      "ip_count": 850,
+      "ip_fingerprint": "aab69da9d31f4d21",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64878,8 +64878,8 @@
       "platform": "github",
       "added": "2026-07-05",
       "last_checked": "2026-12-09",
-      "ip_count": 4207,
-      "ip_fingerprint": "2af88b8b3e0d4fb6",
+      "ip_count": 3992,
+      "ip_fingerprint": "e8f42baa17338501",
       "overlap_pct": 1.3,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64900,8 +64900,8 @@
       "platform": "github",
       "added": "2026-07-05",
       "last_checked": "2026-12-09",
-      "ip_count": 7129,
-      "ip_fingerprint": "605eb4afb5741de7",
+      "ip_count": 7165,
+      "ip_fingerprint": "78ca1155d693b4a9",
       "overlap_pct": 2.6,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -66963,8 +66963,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 2186,
-      "ip_fingerprint": "574c86d9666d4da3",
+      "ip_count": 2243,
+      "ip_fingerprint": "8c276d25bb946382",
       "overlap_pct": 4.9,
       "fp_rate": 0.5,
       "rep_score": 20,
@@ -67930,8 +67930,8 @@
       "platform": "github",
       "added": "2026-12-08",
       "last_checked": "2026-12-09",
-      "ip_count": 652,
-      "ip_fingerprint": "e2a76810c8ac8142",
+      "ip_count": 646,
+      "ip_fingerprint": "db47b9528aafe1cd",
       "overlap_pct": 77.3,
       "fp_rate": 1.0,
       "rep_score": 0,
@@ -68200,8 +68200,8 @@
       "platform": "github",
       "added": "2026-12-09",
       "last_checked": "2026-12-09",
-      "ip_count": 1175,
-      "ip_fingerprint": "f6133beec5194b57",
+      "ip_count": 1176,
+      "ip_fingerprint": "8f718e6fa867dd11",
       "overlap_pct": 41.7,
       "fp_rate": 0.0,
       "rep_score": 0,
