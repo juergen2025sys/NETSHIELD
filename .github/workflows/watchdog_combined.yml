@@ -96,6 +96,24 @@ on:
       - "False Positive Checker"
       - "Workflow Health Checker"
       - "DNS List Mirror"
+      # FIX MEHR-ANSTOESSE (09.12.2026, Nutzer: "Auto-Feed Live Refresh
+      # haette ja Combined anstossen koennen"): Am 09.12. kam von 07:57 bis
+      # 11:05 UTC kein einziger geplanter Start, bis 12:00 UTC nur einer;
+      # Combined lief 06:18 -> 12:00 UTC nicht. Jeder weitere regelmaessig
+      # laufende Workflow ist eine zusaetzliche Chance fuer den Watchdog.
+      - "Auto-Feed Live Refresh"
+      - "Honigtopf"
+      - "Honigtopf 2"
+      - "Offene Proxies"
+      - "Bot-Detector Blacklist (Proxy-Feeds)"
+      - "Auto Feed Discovery"
+      - "ASN-DROP"
+      - "CVE-to-IP Mapper"
+      - "Feed Health Monitor"
+      - "Workflow Health Dashboard"
+      - "Score Decay Monitor"
+      - "TweetFeed Monitor"
+      - "Update All Countries IPv4 Blocklist"
     types: [completed]
 
 env:
@@ -128,6 +146,22 @@ jobs:
           # oefter als alle 3h). Vollstaendig schliessen laesst sich die Luecke
           # rein intern nicht - dafuer braeuchte es den externen Tick.
           STALE_THRESHOLD_MINUTES: "190"
+          # FIX MEHR-ANSTOESSE (09.12.2026): Ist der letzte echte Combined-Lauf
+          # mindestens so lange her (gezaehlt ab START), stoesst der Watchdog
+          # Combined an - unabhaengig vom 3h-Slot-Raster. Gleicher Wert wie
+          # RUN_WINDOW_MINUTES im Combined-Gate (Honigtopf-Bremse, Nutzer-
+          # wunsch "etwa alle 3 h"); der Dispatch geht mit from_honigtopf=true
+          # raus, damit das Gate dieselbe Bremse noch einmal prueft.
+          # Combined laeuft dadurch NICHT oefter, nur puenktlicher.
+          FRUEH_TRIGGER_MINUTES: "170"
+          # FIX FRISCHE-GUARD (09.12.2026): Combined soll frische Listen von
+          # Auto-Feed Live Refresh und Bot-Detector bekommen. Aelter als
+          # LISTEN_MAX_ALTER_MINUTES -> erst den Report Generator anstossen
+          # (der startet beide), Combined folgt nach deren Ende. Ist Combined
+          # aber schon NOTFALL_MINUTES nicht mehr gelaufen, startet es trotzdem
+          # (falls Refresh/Bot dauerhaft scheitern).
+          LISTEN_MAX_ALTER_MINUTES: "75"
+          NOTFALL_MINUTES: "300"
           # Mindest-Laufzeit fuer "echten Run". Combined dauert normal ~22min,
           # Idempotenz-Skips 10-15s. 60s trennt sauber.
           MIN_REAL_RUN_SECONDS: "60"
@@ -302,6 +336,7 @@ jobs:
           # mehr als Entwarnung - stattdessen Cancel-Versuch + Neu-Trigger.
           should_trigger=false
           reason=""
+          dispatch_extra=""
 
           active_json=$(gh_retry gh run list \
             --repo "${{ github.repository }}" \
@@ -423,6 +458,11 @@ jobs:
                 # wenn Slot-Logik funktioniert, aber als Sicherheitsnetz da.
                 should_trigger=true
                 reason="Fallback: letzter echter Run vor ${stale_min}min (Schwelle ${STALE_THRESHOLD_MINUTES}min)"
+              elif [ $(( (now_epoch - last_started_epoch) / 60 )) -ge "$FRUEH_TRIGGER_MINUTES" ]; then
+                # FIX MEHR-ANSTOESSE (09.12.2026): 170-min-Regel, siehe oben.
+                should_trigger=true
+                dispatch_extra="--field from_honigtopf=true"
+                reason="Letzter echter Run startete vor $(( (now_epoch - last_started_epoch) / 60 ))min (>= ${FRUEH_TRIGGER_MINUTES}min, gleiche Bremse wie Honigtopf) - stosse an"
               else
                 if [ "$slot_served" = "true" ]; then
                   echo "Slot $slot_iso wurde bedient (Run startete $last_real_started, fertig $last_real_updated) - kein Eingriff"
@@ -441,13 +481,63 @@ jobs:
           # (z.B. durch parallelen scheduled Trigger), aber:
           # 1) Concurrency-Group im Combined verhindert dann eh Doppellauf
           # 2) Zeitfenster ist < 1s, sehr unwahrscheinlich
+          # ── 4b. FIX FRISCHE-GUARD (09.12.2026) ────────────────────────
+          # Nicht bei haengendem Combined-Lauf (Cancel + Neustart hat Vorrang).
+          if [ "$should_trigger" = "true" ]; then
+            case "$reason" in
+              Haengender*) ;;
+              *)
+                _seit_min=999999
+                if [ -n "$last_real_started" ]; then
+                  _seit_min=$(( (now_epoch - $(date -u -d "$last_real_started" +%s)) / 60 ))
+                fi
+                _alt=""
+                for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
+                  _lauf=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow="$_wf" --limit=10 \
+                    --json status,createdAt \
+                    --jq '[.[] | select(.status=="in_progress" or .status=="queued") | select((now - (.createdAt | fromdateiso8601)) < 1800)] | length') || _lauf=0
+                  if [ "${_lauf:-0}" -gt 0 ]; then
+                    echo "Frische-Guard: ${_wf} laeuft gerade - Combined wird nach dessen Ende angestossen (Watchdog laeuft dann erneut)"
+                    exit 0
+                  fi
+                  _fertig=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow="$_wf" --status=success \
+                    --limit=1 --json updatedAt --jq '.[0].updatedAt // empty') || _fertig=""
+                  if [ -z "$_fertig" ]; then
+                    _alt="${_alt} ${_wf}(unbekannt)"
+                  else
+                    _a=$(( (now_epoch - $(date -u -d "$_fertig" +%s)) / 60 ))
+                    echo "Frische-Guard: ${_wf} zuletzt fertig vor ${_a}min"
+                    if [ "$_a" -ge "$LISTEN_MAX_ALTER_MINUTES" ]; then
+                      _alt="${_alt} ${_wf}(${_a}min)"
+                    fi
+                  fi
+                done
+                if [ -n "$_alt" ] && [ "$_seit_min" -lt "$NOTFALL_MINUTES" ]; then
+                  echo "Frische-Guard: Listen zu alt (>= ${LISTEN_MAX_ALTER_MINUTES}min):${_alt}"
+                  _rg=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow=netshield_report_generator.yml --limit=10 \
+                    --json status --jq '[.[] | select(.status=="in_progress" or .status=="queued")] | length') || _rg=0
+                  if [ "${_rg:-0}" -gt 0 ]; then
+                    echo "  Report Generator laeuft bereits - warte auf dessen Laeufe"
+                  else
+                    echo "  Stosse zuerst den Report Generator an (startet Auto-Feed Refresh + Bot-Detector); Combined folgt danach"
+                    gh_retry gh workflow run netshield_report_generator.yml --repo "${{ github.repository }}" --ref main || true
+                  fi
+                  exit 0
+                elif [ -n "$_alt" ]; then
+                  echo "Frische-Guard: Listen alt (${_alt} ), aber Combined seit ${_seit_min}min nicht gelaufen (>= ${NOTFALL_MINUTES}) - starte trotzdem"
+                fi
+                ;;
+            esac
+          fi
+
           if [ "$should_trigger" = "true" ]; then
             echo "Trigger-Grund: $reason"
             echo "Triggere update_combined_blacklist.yml via workflow_dispatch"
+            # shellcheck disable=SC2086
             gh_retry gh workflow run update_combined_blacklist.yml \
               --repo "${{ github.repository }}" \
-              --ref main
-            echo "Triggered."
+              --ref main $dispatch_extra
+            echo "Triggered${dispatch_extra:+ ($dispatch_extra)}."
           fi
 
       # ══════════════════════════════════════════════════════════════
