@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08 20:30 CET (Europe/Berlin)",
+  "updated": "2026-12-09 01:03 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 2,
@@ -15,7 +15,7 @@
     {
       "file": "auto_feed_discovery.yml",
       "check": "Doppelter Import",
-      "detail": "Block 0: Doppelte Imports: random as _random(2x), threading as _threading(2x), Counter as _Counter(2x) \u2013 moeglicherweise Copy-Paste-Artefakt"
+      "detail": "Block 0: Doppelte Imports: random as _random(3x), threading as _threading(2x), Counter as _Counter(2x) \u2013 moeglicherweise Copy-Paste-Artefakt"
     },
     {
       "file": "update_combined_blacklist.yml",
@@ -30,7 +30,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "3ee47998e1b394ee1224c29bd1eafc62d72a8ed2",
+    "sha": "269a7b7b5e65ebf62fa558fc32434fb0a3e6cf50",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,12 +42,12 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5817021,
-    "active_blacklist_ipv4.txt": 474895,
-    "blacklist_confidence40_ipv4_part1.txt": 3904854,
-    "cve_exploit_ips.txt": 44402,
-    "honeypot_ips.txt": 2113139,
-    "bot_detector_blacklist_ipv4.txt": 1464790
+    "combined_threat_blacklist_ipv4_part1.txt": 5850105,
+    "active_blacklist_ipv4.txt": 476748,
+    "blacklist_confidence40_ipv4_part1.txt": 3905636,
+    "cve_exploit_ips.txt": 44736,
+    "honeypot_ips.txt": 2099816,
+    "bot_detector_blacklist_ipv4.txt": 1464797
   },
   "production_health": {
     "critical": 0,
