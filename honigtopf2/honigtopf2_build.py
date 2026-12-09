@@ -116,6 +116,14 @@ PARALLEL = 4                    # Meldungen gleichzeitig holen (05.12.: 949 Meld
                                 # im Erstlauf, einzeln > 20 min)
 MIN_ENTRIES = 500               # Leerungsschutz
 SLOW_SECONDS = 60               # Meldung langsamer -> sofort im Log melden
+# FIX 09.12.2026 (Nutzerwunsch "honigtopf2 muss gefixt werden"): Eine Meldung
+# mit 1.269 Seiten (~23 s je Seite) las in JEDEM Lauf ~47 Seiten, bis das
+# Zeitbudget leer war. Sie galt dann als unfertig, der Startpunkt rueckte nie
+# vor -> seit 09.12. frueh nur noch 64 von bis zu 485 Meldungen, 0 neue IPs.
+# Jetzt: hoechstens MELDUNG_MAX_SEK je Meldung. Gelesen wird ab der neuesten
+# Seite, die neuesten Eintraege sind also drin; die Meldung zaehlt als
+# erledigt (gekappt), und der Lauf macht mit den naechsten weiter.
+MELDUNG_MAX_SEK = 60          # 09.12.2026 Nutzerwunsch: 1 min statt 4 min
 LAUF_KEEP = 60                  # so viele Laeufe bleiben im Lauf-Protokoll
 
 # Einreicher mit Alt-Sammlungen oder doppelten Daten. Neue Einreicher sind
@@ -402,6 +410,11 @@ def experte_tempo(L):
         stufe = max(stufe, 1)
         b.append(f"{len(voll)} Meldungen am Seitenlimit ({MAX_EINTRAG_PAGES} x 1000) – abgeschnitten: "
                  + ", ".join(sorted({m['von'] for m in voll})[:5]))
+    gek = [m for m in L["meld"] if m.get("gekappt")]
+    if gek:
+        stufe = max(stufe, 1)
+        b.append(f"{len(gek)} Meldungen nach {fmt_s(MELDUNG_MAX_SEK)} gekappt (nur neueste Seiten): "
+                 + ", ".join(f"{m['von']} {m['seiten']} S." for m in gek[:5]))
     if not b:
         b.append(f"Laufzeit {fmt_s(L['laufzeit'])}, {L['meldungen']} Meldungen, "
                  f"Schnitt {L['sek_pro_meldung']:.1f}s je Meldung")
@@ -737,6 +750,9 @@ def main():
                     if rec["seiten"] >= MAX_EINTRAG_PAGES:
                         rec["abgeschnitten"] = True
                         break
+                    if time.time() - t > MELDUNG_MAX_SEK:
+                        rec["gekappt"] = True
+                        break
                     _d, r_ = hole(page, seiten_gesamt)
                     if not r_:
                         break
@@ -759,6 +775,9 @@ def main():
                         break
                     if page > MAX_EINTRAG_PAGES:
                         rec["abgeschnitten"] = True
+                        break
+                    if time.time() - t > MELDUNG_MAX_SEK:
+                        rec["gekappt"] = True
                         break
                     if seite_letzte is not None and page == seiten_gesamt:
                         out.extend(seite_letzte)
@@ -799,6 +818,8 @@ def main():
               + (f" – gross ({rec.get('gesamt', 0):,}), {rec['richtung']} ab neuester Seite"
                  if rec.get("richtung") else "")
               + (" – ABGESCHNITTEN (Seitenlimit)" if rec.get("abgeschnitten") else "")
+              + (f" – GEKAPPT nach {fmt_s(MELDUNG_MAX_SEK)} (neueste Seiten gelesen, zaehlt als erledigt)"
+                 if rec.get("gekappt") else "")
               + (f", {rec['wdh']} Wdh" if rec["wdh"] else "")
               + ("" if rec["fertig"] else " – ABGEBROCHEN (Budget)"), flush=True)
         return pid, out, rec["fertig"]
