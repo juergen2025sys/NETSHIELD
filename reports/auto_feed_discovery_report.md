@@ -1,5 +1,5 @@
 # Auto Feed Discovery – Report
-**Aktualisiert:** 2026-12-09 20:47 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-09 21:31 CET (Europe/Berlin)
 
 **Suchmodus:** Angreifer-IPs (manueller Lauf)
 
@@ -10,25 +10,25 @@
 |---|---|
 | Discovery-Graph Seed-Repos | 0 |
 | Discovery-Graph neue Kandidaten | 0 |
-| Kandidaten gesamt | **151** |
-| davon GitHub (Topics+Code) | **151** |
+| Kandidaten gesamt | **251** |
+| davon GitHub (Topics+Code) | **251** |
 | davon GitLab | **0** |
 | davon Awesome-Lists | **0** |
 | Tools/Libraries vor Eval gefiltert | **0** |
 | davon Hard-Reject (awesome-Liste etc.) | **0** |
-| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **35** |
+| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **37** |
 | Vorfilter: DI-/IoC-Bibliotheken | **0** |
-| EVAL-Kandidaten (nach Stratifizierung) | **3** |
+| EVAL-Kandidaten (nach Stratifizierung) | **5** |
 | davon bereits rejected (übersprungen) | **0** |
 | davon bereits approved (übersprungen) | **0** |
-| tatsächlich evaluierte Repositories | **2** |
+| tatsächlich evaluierte Repositories | **4** |
 | davon angenommene Repositories | **0** |
-| davon abgelehnte Repositories | **2** |
+| davon abgelehnte Repositories | **4** |
 | Neu angenommene Feed-Dateien | **0** |
 | davon aus GitLab | **0** |
 | davon aus Awesome-Lists | **0** |
 | Bestehende Feed-Dateien aktualisiert | **165** |
-| Abgelehnte Repositories (dieser Run) | **2** |
+| Abgelehnte Repositories (dieser Run) | **4** |
 | davon GitLab abgelehnt | **0** |
 | Feeds gesamt (aktiv) | **165** |
 | IPs direkt in seen_db geschrieben | **0 (Registry-only)** |
@@ -36,16 +36,16 @@
 | seen_db | **nicht geoeffnet (bewusste Rollentrennung)** |
 | Ablauf-Kandidaten Watchlist (30d) | **nicht geprueft – Combined ist allein zustaendig** |
 | Ablauf-Kandidaten Active (180d) | **nicht geprueft – Combined ist allein zustaendig** |
-| HQ-Referenz-IPs (7 Quellen) | **473306** |
-| SQLite-Refresh-Cache-Hits | **154/165** |
+| HQ-Referenz-IPs (7 Quellen) | **473477** |
+| SQLite-Refresh-Cache-Hits | **137/165** |
 
 ---
 ## 📊 Reject-Gründe (dieser Run)
 
 | Grund | Anzahl |
 |---|---|
-| Keine IP-Datei im Repo | **1** |
-| Klon-Verdacht (Overlap >95%) | **1** |
+| Keine IP-Datei im Repo | **3** |
+| IP-Datei veraltet (>21d, Proxy >5d) | **1** |
 
 ---
 ## ❌ Abgelehnte Repos
@@ -53,7 +53,9 @@
 | Repo | Plattform | Grund |
 |---|---|---|
 | `scriptzteam/AbuseIPDB-BlackList` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `NitinSukthe-G/threat-intelligence-aggregator` | GITHUB | Klon-Verdacht: 99.4% |
+| `abuturabofficial/dotfiles` | GITHUB | IP-Datei 440d alt |
+| `Xinghe-0203/SelfBlog` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `claudioguareschi/opnsense-dashboard-plus` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
 
 ---
 ## 📋 Alle aktiven Auto-Feeds
@@ -62,9 +64,9 @@
 |---|---|---|---|---|---|
 | `alsyundawy_mikrotik_blacklist` | GITHUB | 48,653 | 1.8% | 49 | 2026-07-04 |
 | `antoinevastel_avastel_bot_ips_lists` | GITHUB | 499,800 | 0.2% | 120 | 2026-07-04 |
-| `vmheaven_vmheaven_io_free_proxy_list` | GITHUB | 2,222 | 1.9% | 44 | 2026-07-04 |
-| `vmheaven_vmheaven_io_free_proxy_list_https` | GITHUB | 2,727 | 1.9% | 44 | 2026-07-04 |
-| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 850 | 6.2% | 60 | 2026-07-04 |
+| `vmheaven_vmheaven_io_free_proxy_list` | GITHUB | 2,791 | 1.9% | 44 | 2026-07-04 |
+| `vmheaven_vmheaven_io_free_proxy_list_https` | GITHUB | 3,176 | 1.9% | 44 | 2026-07-04 |
+| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 1,063 | 6.2% | 60 | 2026-07-04 |
 | `tuanminpay_live_proxy` | GITHUB | 14,535 | 1.4% | 51 | 2026-07-05 |
 | `gitrecon1455_fresh_proxy_list` | GITHUB | 234,076 | 0.2% | 106 | 2026-07-05 |
 | `noctiro_getproxy` | GITHUB | 3,992 | 1.3% | 116 | 2026-07-05 |
@@ -72,8 +74,8 @@
 | `mitchellkrogza_nginx_ultimate_bad_bot_blocker` | GITHUB | 10,640 | 93.4% | 4764 | 2026-07-22 |
 | `hookzof_socks5_list` | GITHUB | 5,532 | 22.1% | 1030 | 2026-08-04 |
 | `criticalpathsecurity_public_intelligence_feeds` | GITHUB | 32,778 | 3.8% | 133 | 2026-09-04 |
-| `mrmarble_proxy_list` | GITHUB | 1,202 | 79.4% | 109 | 2026-11-29 |
-| `mrmarble_proxy_list_http` | GITHUB | 147 | 12.8% | 109 | 2026-11-29 |
+| `mrmarble_proxy_list` | GITHUB | 1,217 | 79.4% | 109 | 2026-11-29 |
+| `mrmarble_proxy_list_http` | GITHUB | 214 | 12.8% | 109 | 2026-11-29 |
 | `criticalpathsecurity_zeek_intelligence_feeds` | GITHUB | 481 | 73.4% | 408 | 2026-12-01 |
 | `raven_gt_ai_agent_attack_signatures` | GITHUB | 1,156 | 36.7% | 46 | 2026-12-03 |
 | `criticalpathsecurity_public_intelligence_feeds_avanzato_c2` | GITHUB | 18,485 | 0.4% | 133 | 2026-12-08 |
@@ -109,7 +111,7 @@
 | `lula73_bot_detector` | GITHUB | 233,630 | 1.9% | 7 | 2026-11-29 |
 | `sky_poppy_fwfeed` | GITHUB | 315,717 | 11.7% | 5 | 2026-11-29 |
 | `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | GITHUB | 772 | 14.1% | 5 | 2026-11-29 |
-| `bgrimm_github_cybersec_ioc` | GITHUB | 24,571 | 48.5% | 3 | 2026-12-08 |
+| `bgrimm_github_cybersec_ioc` | GITHUB | 24,582 | 48.5% | 3 | 2026-12-08 |
 | `blu_teams_bloqueos` | GITHUB | 9,203 | 24.9% | 1 | 2026-12-09 |
 | `aptwatcher_aptwatch` | GITHUB | 599,835 | 4.5% | 5 | 2026-11-29 |
 | `aptwatcher_aptwatch_aptw_apt_ips_all` | GITHUB | 13,896 | 1.1% | 5 | 2026-11-29 |
@@ -146,14 +148,14 @@
 | `kraloveckey_ipsets_blocklist_php_commenters_30d` | GITHUB | 614 | 13.1% | 0 | 2026-07-03 |
 | `kraloveckey_ipsets_blocklist_php_dictionary_30d` | GITHUB | 475 | 13.1% | 0 | 2026-07-04 |
 | `kraloveckey_ipsets_blocklist_sslproxies_30d` | GITHUB | 785 | 6.0% | 0 | 2026-07-04 |
-| `cercatrova21_blocklist` | GITHUB | 10,833 | 44.4% | 0 | 2026-08-08 |
+| `cercatrova21_blocklist` | GITHUB | 10,881 | 44.4% | 0 | 2026-08-08 |
 | `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | GITHUB | 3,680 | 2.7% | 0 | 2026-08-10 |
 | `oktayalver_siberkapan_list` | GITHUB | 35,324 | 23.4% | 0 | 2026-08-12 |
 | `claudiusdecimius_ics_ip` | GITHUB | 19,148 | 9.3% | 0 | 2026-09-13 |
-| `claudiusdecimius_threatfox` | GITHUB | 52,827 | 1.5% | 0 | 2026-09-25 |
-| `zikmadol_trapline_ioc_indicators` | GITHUB | 7,594 | 84.4% | 0 | 2026-09-25 |
+| `claudiusdecimius_threatfox` | GITHUB | 52,891 | 1.5% | 0 | 2026-09-25 |
+| `zikmadol_trapline_ioc_indicators` | GITHUB | 7,609 | 84.4% | 0 | 2026-09-25 |
 | `verkombr_block_list_firewalls` | GITHUB | 1,169 | 46.9% | 0 | 2026-10-25 |
-| `edanwong_ip_list` | GITHUB | 223 | 93.4% | 0 | 2026-11-29 |
+| `edanwong_ip_list` | GITHUB | 224 | 93.4% | 0 | 2026-11-29 |
 | `neo_wabow_security_blocklist` | GITHUB | 6,823 | 35.9% | 0 | 2026-11-29 |
 | `kotivahdit_blocklist_ipv4_high_7d` | GITHUB | 9,072 | 56.6% | 0 | 2026-11-29 |
 | `olizimmermann_decoyra_threatfeed` | GITHUB | 943 | 41.2% | 0 | 2026-11-29 |
@@ -164,12 +166,12 @@
 | `inversetangent_honeypot_lab` | GITHUB | 409 | 30.6% | 0 | 2026-12-01 |
 | `offensiveaihunter_offensiveaihunter_github_io` | GITHUB | 17,765 | 0.9% | 0 | 2026-12-01 |
 | `brandontroidl_blocklist_all_90d_v2` | GITHUB | 757 | 46.7% | 0 | 2026-12-01 |
-| `blawoblowa_blackened_ip_list` | GITHUB | 5,213 | 37.2% | 0 | 2026-12-01 |
+| `blawoblowa_blackened_ip_list` | GITHUB | 5,216 | 37.2% | 0 | 2026-12-01 |
 | `gennadii75_sml_network_v2` | GITHUB | 359 | 62.0% | 0 | 2026-12-04 |
 | `codingwithitrik_itrik_ip_reputation_checking` | GITHUB | 73 | 72.6% | 0 | 2026-12-05 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | GITHUB | 63 | 100.0% | 0 | 2026-12-05 |
-| `akedasbt_ioc` | GITHUB | 42,437 | 8.0% | 0 | 2026-12-06 |
-| `mead_informatica_ioc` | GITHUB | 54,701 | 37.4% | 0 | 2026-12-06 |
+| `akedasbt_ioc` | GITHUB | 42,504 | 8.0% | 0 | 2026-12-06 |
+| `mead_informatica_ioc` | GITHUB | 54,702 | 37.4% | 0 | 2026-12-06 |
 | `journeyover_ip_blacklists_projecthoneypot_blacklist_ip` | GITHUB | 49 | 20.4% | 0 | 2026-12-06 |
 | `reportedip_reportedip_blacklist` | GITHUB | 9,417 | 88.2% | 0 | 2026-12-06 |
 | `zenmorro_scanner_list` | GITHUB | 3,110 | 33.3% | 0 | 2026-12-06 |
@@ -185,9 +187,9 @@
 | `jmobastos_bug_free_broccoli` | GITHUB | 14,498 | 2.4% | 0 | 2026-12-06 |
 | `sjnhawk_ach` | GITHUB | 44,267 | 14.8% | 0 | 2026-12-06 |
 | `itorizinsumit01_spec_malicious_ip` | GITHUB | 141 | 40.8% | 0 | 2026-12-06 |
-| `secarchferraroby00_kimengine_threat_feeds` | GITHUB | 869 | 55.0% | 0 | 2026-12-06 |
+| `secarchferraroby00_kimengine_threat_feeds` | GITHUB | 870 | 55.0% | 0 | 2026-12-06 |
 | `ciphercortex_artex_iocs` | GITHUB | 4,877 | 1.4% | 0 | 2026-12-06 |
-| `devil6_badips` | GITHUB | 4,415 | 64.0% | 0 | 2026-12-06 |
+| `devil6_badips` | GITHUB | 4,479 | 64.0% | 0 | 2026-12-06 |
 | `zcsoc_az_zal_blocklist` | GITHUB | 4,773 | 4.4% | 0 | 2026-12-07 |
 | `antanagit_antana_blacklist_ip` | GITHUB | 1,726 | 3.8% | 0 | 2026-12-07 |
 | `zabbixsti_ips` | GITHUB | 124 | 67.7% | 0 | 2026-12-07 |
@@ -195,12 +197,12 @@
 | `universalsewingsupply_ip_blocklist` | GITHUB | 147 | 63.3% | 0 | 2026-12-07 |
 | `chawkr_iocs` | GITHUB | 378 | 17.7% | 0 | 2026-12-07 |
 | `nasiadkamaciej_web_abusers` | GITHUB | 10,614 | 44.6% | 0 | 2026-12-07 |
-| `razorlabs_blacklist` | GITHUB | 42,289 | 19.9% | 0 | 2026-12-07 |
+| `razorlabs_blacklist` | GITHUB | 42,293 | 19.9% | 0 | 2026-12-07 |
 | `itsecuser1_bmblocklistioa` | GITHUB | 394 | 13.7% | 0 | 2026-12-07 |
-| `vituperative_i2pplus` | GITHUB | 630 | 53.0% | 0 | 2026-12-07 |
+| `vituperative_i2pplus` | GITHUB | 655 | 53.0% | 0 | 2026-12-07 |
 | `ssgsir_ssgs_zararl__ips` | GITHUB | 1,587 | 54.5% | 0 | 2026-12-07 |
 | `webgenium_blacklist` | GITHUB | 53,759 | 39.6% | 0 | 2026-12-07 |
-| `duesky_blocklist` | GITHUB | 833 | 81.3% | 0 | 2026-12-07 |
+| `duesky_blocklist` | GITHUB | 820 | 81.3% | 0 | 2026-12-07 |
 | `pebblehost_hunter` | GITHUB | 363 | 58.1% | 0 | 2026-12-07 |
 | `tazboyz16_unifi_blocklists` | GITHUB | 16,845 | 13.4% | 0 | 2026-12-07 |
 | `axians_support_fw_blocklist` | GITHUB | 1,785 | 11.3% | 0 | 2026-12-08 |
@@ -209,8 +211,8 @@
 | `germanyague_blocklist` | GITHUB | 2,588 | 39.0% | 0 | 2026-12-08 |
 | `araskargo_ioas` | GITHUB | 6,832 | 80.6% | 0 | 2026-12-08 |
 | `socwexler_iocswexler` | GITHUB | 989,340 | 11.1% | 0 | 2026-12-08 |
-| `socwexler_iocswexler_ioc_no_catalogado` | GITHUB | 10,476 | 58.0% | 0 | 2026-12-08 |
-| `kpnsec_iplist` | GITHUB | 7,804 | 26.7% | 0 | 2026-12-08 |
+| `socwexler_iocswexler_ioc_no_catalogado` | GITHUB | 10,477 | 58.0% | 0 | 2026-12-08 |
+| `kpnsec_iplist` | GITHUB | 7,805 | 26.7% | 0 | 2026-12-08 |
 | `l4ys0n_my_public_blacklist` | GITHUB | 9,350 | 18.7% | 0 | 2026-12-08 |
 | `nasbmss_nasb_ip_blocking_list` | GITHUB | 2,785 | 40.9% | 0 | 2026-12-08 |
 | `nasbmss_nasb_ip_blocking_list_cidn18171314_ipblocking` | GITHUB | 2,171 | 48.0% | 0 | 2026-12-08 |
@@ -227,7 +229,7 @@
 | `tkolaski_ans_blocked` | GITHUB | 1,176 | 41.7% | 0 | 2026-12-09 |
 
 ---
-*Generiert: 2026-12-09 20:47 CET (Europe/Berlin)*
+*Generiert: 2026-12-09 21:31 CET (Europe/Berlin)*
 
 ---
 ## ⏱️ Laufzeit je Phase
@@ -235,8 +237,8 @@
 | Phase | Dauer |
 |---|---:|
 | HQ-Referenz | 0.1 min |
-| Bestehende Feeds refreshen | 1.2 min |
-| Code-/Commit-Suche | 2.4 min |
+| Bestehende Feeds refreshen | 1.4 min |
+| Code-/Commit-Suche | 2.3 min |
 | Kandidaten bewerten | 0.1 min |
 
 ## 🔎 Trichter (Rekorder)
@@ -246,27 +248,27 @@ Jedes gesehene Repo endet in genau einer Stufe. Komplette Liste: Actions-Artifac
 | Stufe | Repos |
 |---|---:|
 | 1-Suche | 24 |
-| 2-Kandidat | 50 |
-| 3-Vorfilter | 98 |
-| 5-Bewertung | 3 |
+| 2-Kandidat | 141 |
+| 3-Vorfilter | 105 |
+| 5-Bewertung | 5 |
 
 **Haeufigste Gruende je Stufe**
 
 | Stufe | Grund | Anzahl |
 |---|---|---:|
-| 1-Suche | KNOWN_REPOS (direkt eingebunden) | 10 |
-| 1-Suche | Ausschluss-Stichwort 'geoip' | 3 |
+| 1-Suche | KNOWN_REPOS (direkt eingebunden) | 8 |
+| 1-Suche | Ausschluss-Stichwort 'domain' | 5 |
+| 1-Suche | Ausschluss-Stichwort 'cdn' | 2 |
 | 1-Suche | Ausschluss-Stichwort 'ads' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'cloud-ip' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'adguard' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'pihole' | 1 |
-| 2-Kandidat | - | 50 |
-| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 35 |
-| 3-Vorfilter | schon als Feed registriert | 19 |
+| 1-Suche | Ausschluss-Stichwort 'geoip' | 2 |
+| 1-Suche | Ausschluss-Stichwort 'adguard' | 1 |
+| 2-Kandidat | - | 141 |
+| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 37 |
+| 3-Vorfilter | schon als Feed registriert | 22 |
 | 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 11 |
-| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 8 |
-| 3-Vorfilter | frueher abgelehnt: Größe: N IPs (N-N-N) | 7 |
-| 3-Vorfilter | frueher abgelehnt: Klon-Verdacht: N.N% (N-N-N) | 7 |
+| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 10 |
+| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 7 |
+| 3-Vorfilter | frueher abgelehnt: Größe: N IPs (N-N-N) | 6 |
+| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 3 |
 | 5-Bewertung | Dateibaum unvollstaendig - keine Ablehnung | 1 |
-| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 1 |
-| 5-Bewertung | abgelehnt: Klon-Verdacht: N.N% | 1 |
+| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 1 |
