@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09 17:28 CET (Europe/Berlin)",
-  "total_feeds": 162,
-  "new_this_run": 1,
+  "updated": "2026-12-09 17:47 CET (Europe/Berlin)",
+  "total_feeds": 161,
+  "new_this_run": -1,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -715,6 +715,7 @@
     "Blackleets/aegis",
     "Blackstarproject/Repos",
     "Bleiglanz/ghostframe",
+    "BlessedRebuS/Krawl",
     "Bli1-95CHIB/WebHackingTutorial",
     "Blitzshark/slopthing",
     "BloodMoonMC/CommandItems",
@@ -3549,6 +3550,7 @@
     "Sectumsempra-1/YearlyReportAgent",
     "SecureBytez/PurplePi",
     "SecureDataSolutions/artex-hunting-pack",
+    "SecureEU/secureu-platform",
     "SecureWithUmer/Exploit-Index",
     "Security-Onion-Solutions/security-onion",
     "Security-Onion-Solutions/securityonion",
@@ -8268,6 +8270,7 @@
     "katkad/Glastopf-Analytics",
     "kauakirk/SD",
     "kaushalkrishnax/flexiyo",
+    "kavat/anubi-signatures",
     "kavopdf/app",
     "kavyanshshakya/jlens-readwrite",
     "kavymakhesana07-droid/kavymakhesana07-droid",
@@ -10421,6 +10424,7 @@
     "raoatifshad/cmssw-aiassistant",
     "rap1p1/ld-cd-writeups",
     "rapaglaz/uptools",
+    "raphael-attias/clubcyber",
     "raphntc/VEXZORD-M5STICK-S3",
     "rapid7/metasploit-framework",
     "rapid7/recog",
@@ -10943,6 +10947,7 @@
     "scottskying917-spec/claude_pixel_mcp",
     "scottsturrock/open-suite",
     "screemix/Wikontic",
+    "scriptzteam/AbuseIPDB-BlackList",
     "scriptzteam/BitTorrent-Tracker-List",
     "scriptzteam/Bitcoin-Linux-Build",
     "scriptzteam/BogonWatch",
@@ -63902,6 +63907,26 @@
     "you-oops-dev/ipdeny-action": {
       "reason": "IP-Datei 36d alt",
       "rejected_at": "2026-12-09"
+    },
+    "raphael-attias/clubcyber": {
+      "reason": "Sammel-Kopie: nur 1.7% eigene IPs (min. 2%)",
+      "rejected_at": "2026-12-09"
+    },
+    "BlessedRebuS/Krawl": {
+      "reason": "Sammel-Kopie: nur 2.0% eigene IPs (min. 2%)",
+      "rejected_at": "2026-12-09"
+    },
+    "kavat/anubi-signatures": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-09"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "SecureEU/secureu-platform": {
+      "reason": "IP-Datei 278d alt",
+      "rejected_at": "2026-12-09"
     }
   },
   "content_sniff_state_version": 3,
@@ -64380,8 +64405,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 2539,
-      "ip_fingerprint": "12816cbfa059090b",
+      "ip_count": 1759,
+      "ip_fingerprint": "61bee95e1d6a0ca8",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64402,8 +64427,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 2745,
-      "ip_fingerprint": "d8ff8ee7debd914b",
+      "ip_count": 1788,
+      "ip_fingerprint": "5eaef2f434fd0d01",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64590,8 +64615,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 686,
-      "ip_fingerprint": "4bcfcfb6cd2a1028",
+      "ip_count": 665,
+      "ip_fingerprint": "f0edb2c1ca08bbce",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65233,33 +65258,6 @@
       "consecutive_fails": 0
     },
     {
-      "name": "blessedrebus_krawl",
-      "url": "https://raw.githubusercontent.com/BlessedRebuS/Krawl/HEAD/banlist.txt",
-      "repo": "BlessedRebuS/Krawl",
-      "file": "banlist.txt",
-      "detected_by": "filename",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-09-24",
-      "last_checked": "2026-12-09",
-      "ip_count": 23984,
-      "ip_fingerprint": "0873af67f8c784e4",
-      "overlap_pct": 20.6,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 1918,
-      "novelty_pct": 32.4,
-      "quality_score": 75.6,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 4,
-      "search_sources": [
-        "awesome:master"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
       "name": "claudiusdecimius_threatfox",
       "url": "https://raw.githubusercontent.com/ClaudiusDecimius/ThreatFox/HEAD/IPs",
       "repo": "ClaudiusDecimius/ThreatFox",
@@ -65269,8 +65267,8 @@
       "platform": "github",
       "added": "2026-09-25",
       "last_checked": "2026-12-09",
-      "ip_count": 52770,
-      "ip_fingerprint": "881f23ee3e342a29",
+      "ip_count": 52826,
+      "ip_fingerprint": "9521c686d6091c77",
       "overlap_pct": 1.5,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -65441,8 +65439,8 @@
       "platform": "github",
       "added": "2026-11-29",
       "last_checked": "2026-12-09",
-      "ip_count": 1172,
-      "ip_fingerprint": "a679ae1cb8ebfe39",
+      "ip_count": 1200,
+      "ip_fingerprint": "686b348f95330bda",
       "overlap_pct": 79.4,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65468,8 +65466,8 @@
       "platform": "github",
       "added": "2026-11-29",
       "last_checked": "2026-12-09",
-      "ip_count": 124,
-      "ip_fingerprint": "da7e9be81cc146da",
+      "ip_count": 157,
+      "ip_fingerprint": "37c0ef3b5e60aec8",
       "overlap_pct": 12.8,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65956,8 +65954,8 @@
       "platform": "github",
       "added": "2026-12-01",
       "last_checked": "2026-12-09",
-      "ip_count": 719,
-      "ip_fingerprint": "2fef3fc3666ed962",
+      "ip_count": 751,
+      "ip_fingerprint": "c6d6bd6f6d828a19",
       "overlap_pct": 46.7,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -66216,8 +66214,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 42282,
-      "ip_fingerprint": "e98491a0155a5f8f",
+      "ip_count": 42317,
+      "ip_fingerprint": "87fca35460ba42b1",
       "overlap_pct": 8.0,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -66432,8 +66430,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 376,
-      "ip_fingerprint": "2789c6b4fa8cfbb8",
+      "ip_count": 377,
+      "ip_fingerprint": "8f788f2cb1d2acb9",
       "overlap_pct": 34.8,
       "fp_rate": 0.71,
       "rep_score": 0,
@@ -67082,8 +67080,8 @@
       "platform": "github",
       "added": "2026-12-07",
       "last_checked": "2026-12-09",
-      "ip_count": 42251,
-      "ip_fingerprint": "494b0b286ddf2b36",
+      "ip_count": 42254,
+      "ip_fingerprint": "dcd705307960d231",
       "overlap_pct": 19.9,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -67203,33 +67201,6 @@
       "file_days_old": 0,
       "search_sources": [
         "commit:blacklist update"
-      ],
-      "hq": false,
-      "consecutive_fails": 0
-    },
-    {
-      "name": "raphael_attias_clubcyber",
-      "url": "https://raw.githubusercontent.com/raphael-attias/clubcyber/HEAD/Map-bad-ip/data/ips.csv",
-      "repo": "raphael-attias/clubcyber",
-      "file": "Map-bad-ip/data/ips.csv",
-      "detected_by": "content",
-      "external_source_file": "",
-      "platform": "github",
-      "added": "2026-12-07",
-      "last_checked": "2026-12-09",
-      "ip_count": 470665,
-      "ip_fingerprint": "a60820805095e5b3",
-      "overlap_pct": 30.3,
-      "fp_rate": 0.0,
-      "rep_score": 0,
-      "novelty_count": 105309,
-      "novelty_pct": 22.6,
-      "quality_score": 76.8,
-      "stars": 0,
-      "days_old": 0,
-      "file_days_old": 1,
-      "search_sources": [
-        "commit:update threat"
       ],
       "hq": false,
       "consecutive_fails": 0
@@ -67694,8 +67665,8 @@
       "platform": "github",
       "added": "2026-12-08",
       "last_checked": "2026-12-09",
-      "ip_count": 24559,
-      "ip_fingerprint": "02c6feb168cb1e14",
+      "ip_count": 24560,
+      "ip_fingerprint": "250175103f7e96fc",
       "overlap_pct": 48.5,
       "fp_rate": 0.0,
       "rep_score": 12,
@@ -67829,8 +67800,8 @@
       "platform": "github",
       "added": "2026-12-08",
       "last_checked": "2026-12-09",
-      "ip_count": 653,
-      "ip_fingerprint": "189803d796abe104",
+      "ip_count": 650,
+      "ip_fingerprint": "02bcf9ab0d1d1e41",
       "overlap_pct": 77.3,
       "fp_rate": 1.0,
       "rep_score": 0,
@@ -67951,7 +67922,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "proshiba_research_bench",
@@ -67977,7 +67949,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "lokadns_tik",
@@ -68003,7 +67976,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "si_infra_blocklist",
@@ -68026,6 +68000,33 @@
       "stars": 0,
       "days_old": 6,
       "file_days_old": 6,
+      "search_sources": [
+        "code:angreifer-ip"
+      ],
+      "hq": false,
+      "consecutive_fails": 0
+    },
+    {
+      "name": "infra_infinetworks_badip",
+      "url": "https://raw.githubusercontent.com/infra-infinetworks/BadIP/HEAD/listBadIP.txt",
+      "repo": "infra-infinetworks/BadIP",
+      "file": "listBadIP.txt",
+      "detected_by": "filename",
+      "external_source_file": "",
+      "platform": "github",
+      "added": "2026-12-09",
+      "last_checked": "2026-12-09",
+      "ip_count": 729,
+      "ip_fingerprint": "7d82a7bec68961cb",
+      "overlap_pct": 21.1,
+      "fp_rate": 0.0,
+      "rep_score": 0,
+      "novelty_count": 309,
+      "novelty_pct": 42.4,
+      "quality_score": 78.0,
+      "stars": 0,
+      "days_old": 0,
+      "file_days_old": 0,
       "search_sources": [
         "code:angreifer-ip"
       ],
