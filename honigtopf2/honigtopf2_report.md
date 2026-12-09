@@ -1,6 +1,6 @@
 # Honigtopf 2 - Bericht
 
-Stand: 09.12.2026 15:07 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
+Stand: 09.12.2026 16:28 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Wert | Anzahl |
 |---|---:|
@@ -8,15 +8,15 @@ Stand: 09.12.2026 15:07 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 | in diesem Lauf gemeldet | 14100 |
 | davon neu | 0 |
 | abgelaufen | 0 |
-| geaenderte Meldungen (erledigt) | 456 (64) |
+| geaenderte Meldungen (erledigt) | 485 (64) |
 | API-Anfragen / Wiederholungen / HTTP 429 | 158 / 0 / 0 |
-| Laufzeit (davon Suche) | 20m04s (1m59s) |
+| Laufzeit (davon Suche) | 20m14s (2m05s) |
 
 ## Experten
 
 | Experte | Relevanz | aktiv | Urteil | Befunde |
 |---|---:|:---:|---|---|
-| Tempo | 1.00 | ● | ⚠ Hinweis | Zeitbudget (20m00s) erreicht, 64/456 Meldungen geschafft – Startpunkt rueckt vor, naechster Lauf macht weiter<br>1 langsame Meldungen (>= 60s) = 99% der Abrufzeit; langsamste: E-27004a 18m02s/46 S. |
+| Tempo | 1.00 | ● | ⚠ Hinweis | Zeitbudget (20m00s) erreicht, 64/485 Meldungen geschafft – Startpunkt rueckt vor, naechster Lauf macht weiter<br>1 langsame Meldungen (>= 60s) = 98% der Abrufzeit; langsamste: E-27004a 18m05s/46 S. |
 | Qualitaet | 1.00 | ● | ✅ ok | keine auffaelligen Einreicher (Weissliste/FP/ungueltige IPs unauffaellig) |
 | Menge | 0.20 | ○ | – | Aenderung 0% |
 | Verbindung | 0.10 | ○ | – | 0 Fehler/Wiederholungen |
@@ -27,16 +27,16 @@ Stand: 09.12.2026 15:07 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Einreicher | Seiten | Eintraege | Dauer | Wdh |
 |---|---:|---:|---:|---:|
-| E-27004a | 46 | 44343 | 18m02s | 0 |
+| E-27004a | 46 | 44343 | 18m05s | 0 |
 | E-6f46fe | 7 | 6400 | 6s | 0 |
-| E-656f0e | 5 | 4550 | 1s | 0 |
+| E-656f0e | 5 | 4550 | 2s | 0 |
 | E-93cf44 | 2 | 1000 | 1s | 0 |
-| E-566781 | 3 | 2070 | 0s | 0 |
+| E-566781 | 3 | 2070 | 1s | 0 |
 | E-d8d93c | 2 | 1097 | 0s | 0 |
-| E-a6047d | 1 | 1 | 0s | 0 |
-| E-a6047d | 1 | 1 | 0s | 0 |
-| E-a6047d | 1 | 1 | 0s | 0 |
-| E-d7af14 | 1 | 1 | 0s | 0 |
+| E-e50be6 | 1 | 400 | 0s | 0 |
+| E-4cc29d | 1 | 75 | 0s | 0 |
+| E-d8d93c | 1 | 5 | 0s | 0 |
+| E-1b683a | 1 | 29 | 0s | 0 |
 
 ## Einreicher
 
@@ -86,29 +86,29 @@ Stand: 09.12.2026 15:07 Uhr (MEZ) | Gesamturteil: **⚠ Hinweis**
 
 | Begriff | Treffer | neu | Dauer |
 |---|---:|---:|---:|
-| honeypot | 150 | 150 | 36.6s |
-| cowrie | 10 | 7 | 11.4s |
-| t-pot | 21 | 5 | 11.7s |
-| dionaea | 3 | 0 | 12.6s |
-| ssh brute force | 38 | 17 | 12.4s |
-| brute force | 134 | 14 | 36.4s |
-| telnet | 35 | 7 | 12.0s |
-| scanner | 10 | 7 | 12.1s |
-| mass scan | 1 | 0 | 12.1s |
-| attacker ips | 28 | 6 | 12.3s |
-| botnet | 115 | 93 | 36.6s |
-| c2 | 17 | 11 | 10.4s |
-| mirai | 7 | 2 | 12.4s |
-| redis honeypot | 17 | 0 | 12.5s |
-| web honeypot | 23 | 1 | 12.0s |
-| rdp | 36 | 22 | 12.7s |
-| smb | 15 | 2 | 13.9s |
-| exploit | 54 | 34 | 22.4s |
-| scanning | 56 | 7 | 23.8s |
-| malicious ip | 20 | 7 | 12.9s |
-| abuse | 11 | 4 | 12.1s |
-| ip list | 30 | 1 | 12.4s |
-| iot | 5 | 1 | 11.8s |
-| sensor | 9 | 1 | 12.8s |
-| fail2ban | 12 | 6 | 11.2s |
-| propolis | 51 | 51 | 23.2s |
+| honeypot | 150 | 150 | 38.8s |
+| cowrie | 10 | 7 | 12.8s |
+| t-pot | 21 | 5 | 12.9s |
+| dionaea | 3 | 0 | 13.3s |
+| ssh brute force | 39 | 18 | 12.8s |
+| brute force | 136 | 15 | 37.7s |
+| telnet | 36 | 8 | 12.5s |
+| scanner | 10 | 7 | 11.0s |
+| mass scan | 1 | 0 | 14.4s |
+| attacker ips | 28 | 6 | 12.4s |
+| botnet | 132 | 107 | 33.5s |
+| c2 | 19 | 12 | 11.2s |
+| mirai | 7 | 2 | 12.3s |
+| redis honeypot | 17 | 0 | 13.6s |
+| web honeypot | 23 | 1 | 11.5s |
+| rdp | 40 | 25 | 13.1s |
+| smb | 16 | 2 | 13.4s |
+| exploit | 57 | 36 | 26.0s |
+| scanning | 57 | 7 | 26.7s |
+| malicious ip | 20 | 7 | 12.8s |
+| abuse | 14 | 7 | 12.7s |
+| ip list | 31 | 1 | 13.6s |
+| iot | 6 | 1 | 12.2s |
+| sensor | 9 | 1 | 13.2s |
+| fail2ban | 12 | 6 | 13.7s |
+| propolis | 54 | 54 | 24.0s |
