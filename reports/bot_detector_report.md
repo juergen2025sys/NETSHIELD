@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-09 17:59 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-09 19:36 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,469,966** |
-| Neu (heute) | **+53** |
-| Entfernt | **-97** |
+| Gesamt IPs | **1,469,965** |
+| Neu (heute) | **+80** |
+| Entfernt | **-81** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -26,11 +26,11 @@
 | ✅ `kraloveckey_ipsets_blocklist_socks_proxy_30d` | 2,186 |
 | ✅ `alsyundawy_mikrotik_blacklist` | 48,653 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,800 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 1,759 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 1,788 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 1,491 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 1,401 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 785 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 627 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 609 |
 | ✅ `tuanminpay_live_proxy` | 14,535 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 234,062 |
 | ✅ `noctiro_getproxy` | 4,207 |
@@ -44,12 +44,12 @@
 | ✅ `hookzof_socks5_list` | 5,532 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,680 |
 | ✅ `lula73_bot_detector` | 233,630 |
-| ✅ `mrmarble_proxy_list` | 1,200 |
-| ✅ `mrmarble_proxy_list_http` | 157 |
+| ✅ `mrmarble_proxy_list` | 1,202 |
+| ✅ `mrmarble_proxy_list_http` | 147 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 772 |
 | ✅ `dxc_0_malicious_robots` | 57 |
 | ✅ `zenmorro_scanner_list` | 3,110 |
-| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 376 |
+| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 382 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 3,077 |
 | ✅ `telekom_security_listbot` | 547 |
 | ✅ `nasiadkamaciej_web_abusers` | 10,614 |
@@ -61,4 +61,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-09 17:59 CET (Europe/Berlin)*
+*Generiert: 2026-12-09 19:36 CET (Europe/Berlin)*
