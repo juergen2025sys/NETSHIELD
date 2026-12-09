@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-09 20:16 CET (Europe/Berlin)",
+  "updated": "2026-12-09 20:37 CET (Europe/Berlin)",
   "total_feeds": 165,
-  "new_this_run": 4,
+  "new_this_run": 0,
   "rejected_repos": [
     "0-draft/php2shell-anatomy",
     "00112244/Phishin_URL_detection",
@@ -1822,6 +1822,7 @@
     "IOCoin/DIONS",
     "IRL4YOU/srtla-receiver",
     "IT-Space-ltd/SpaceNetMon",
+    "IT-luo/NiuBWAF",
     "ITArtGuy/Security-Ops-Center-HomeLab",
     "ITConnectGE/netfleet",
     "ITHilbert/thunderbird-senderguard",
@@ -4175,6 +4176,7 @@
     "ViktorJp/IOCMON",
     "Vimal-Mudalagi/IoT-Security-Assessment-and-Lateral-Movement-Prevention",
     "VincenSanjaya/phishing-email-analysis-lab",
+    "Vineyard-Intelligence/ip-observation-history",
     "VinitRami/LinkEye",
     "Vinod123456183/CSE-Placement-Core-Subjects",
     "VioZeroZahar/firewall-for-industrial-system",
@@ -4697,6 +4699,7 @@
     "alestanalves/guia-ackercode",
     "alex-llm-infra/llm-stream-benchmark",
     "alex-matthews/home-ops",
+    "alex0x90/TI",
     "alex193a/Root-My-Pixel",
     "alex27riva/soc-cli",
     "alexalxandrov/AEGIS",
@@ -5367,6 +5370,7 @@
     "bigvibesbranchofficesrinager-arch/bigvibes",
     "bijanbijane/Audiocode",
     "bilawalsidhu/gods-eye-view",
+    "bilsectr/sgb-api-bridge",
     "binaryn3xus/HomeOps",
     "binaryninja/Malware-Knowledge-Graph",
     "binbandit/HacktoberSentinel",
@@ -5652,6 +5656,7 @@
     "cbuijs/ipsets",
     "cbuijs/oisd",
     "cbuijs/routedns-binaries",
+    "cbuijs/ut1",
     "ccclosed/Pagh-OS",
     "ccollicutt/mpls-networking",
     "ccpk1/firewalla-local-ha",
@@ -6568,6 +6573,7 @@
     "elliotwutingfeng/2fas-backup-decryptor",
     "elliotwutingfeng/BalloonHashing.jl",
     "elliotwutingfeng/ThreatFox-IOC-IPs",
+    "elliotwutingfeng/USOM-Blocklists",
     "elliotwutingfeng/Ukrainian-EMA-blocklist",
     "elliotwutingfeng/aegis-backup-decryptor",
     "elliotwutingfeng/balloon-hashing",
@@ -7201,6 +7207,7 @@
     "googlesky/CVE-2026-61832",
     "gopalaakkrishna/sports-model",
     "gorhill/uBlock",
+    "gorkemgun/sgb-blocklist",
     "gosecure/pyrdp",
     "gotigues-sys/cs7050-fraud-warehouse-guesgo-sankara",
     "gottschalkfelix4-source/easyradius",
@@ -7578,6 +7585,7 @@
     "iam-prasannparab/simple-jenkins",
     "iam-py-test/cloudflare-usage",
     "iam-py-test/my_filters_001",
+    "iam-py-test/vxvault_filter",
     "iam-yshnav/Sentinel-ilahia",
     "iamNCJ/Openwrt-NanoPi-R2S",
     "iamcino/Yeager",
@@ -9591,6 +9599,7 @@
     "nicolasva/solid-engine",
     "nicolorisitano82/DuePassiQui",
     "nicowher/AppGate-Multi-Collective-Toolkit",
+    "nictc-csg/Threat-Feed",
     "nidr0x/k8s-gitops",
     "nigelhorne/CGI-Info",
     "nigelhorne/blacklist-milter",
@@ -11195,6 +11204,7 @@
     "siddheart07/CyberEye-Threat-Detection-System",
     "siddhushete/rapid-fire-broadcast",
     "siddiquiamir/model-tracker",
+    "sidneyrma/instalador",
     "siedelweber/descriptor-wallet",
     "sifen-Tech/GBV-Hackathon-2026",
     "sigchain-dev/sigseek",
@@ -63944,10 +63954,6 @@
       "reason": "Größe: 2 IPs",
       "rejected_at": "2026-12-09"
     },
-    "SecOps-Institute/Tor-IP-Addresses": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-09"
-    },
     "Davidi792/WF_D": {
       "reason": "IP-Datei 41d alt",
       "rejected_at": "2026-12-09"
@@ -63969,10 +63975,6 @@
       "rejected_at": "2026-12-09"
     },
     "gwannon/1001Ghules": {
-      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
-      "rejected_at": "2026-12-09"
-    },
-    "scriptzteam/AbuseIPDB-BlackList": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
     },
@@ -64005,6 +64007,54 @@
       "rejected_at": "2026-12-09"
     },
     "webguyio/dam-spam": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "SecOps-Institute/Tor-IP-Addresses": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "alex0x90/TI": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "IT-luo/NiuBWAF": {
+      "reason": "IP-Datei 11d alt",
+      "rejected_at": "2026-12-09"
+    },
+    "Vineyard-Intelligence/ip-observation-history": {
+      "reason": "Größe: 0 IPs",
+      "rejected_at": "2026-12-09"
+    },
+    "gorkemgun/sgb-blocklist": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "elliotwutingfeng/USOM-Blocklists": {
+      "reason": "Kopie einer vorhandenen Quelle (Klon-Test)",
+      "rejected_at": "2026-12-09"
+    },
+    "bilsectr/sgb-api-bridge": {
+      "reason": "Bekannter Mirror-/Klon-Feed",
+      "rejected_at": "2026-12-09"
+    },
+    "iam-py-test/vxvault_filter": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "scriptzteam/AbuseIPDB-BlackList": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "cbuijs/ut1": {
+      "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
+      "rejected_at": "2026-12-09"
+    },
+    "nictc-csg/Threat-Feed": {
+      "reason": "IP-Datei 153d alt",
+      "rejected_at": "2026-12-09"
+    },
+    "sidneyrma/instalador": {
       "reason": "Keine IP-Datei (Name/Inhalt/Extern)",
       "rejected_at": "2026-12-09"
     }
@@ -64485,8 +64535,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 1573,
-      "ip_fingerprint": "e438783177b455ab",
+      "ip_count": 2721,
+      "ip_fingerprint": "eb7f55ce1a6a0eb0",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64507,8 +64557,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 1735,
-      "ip_fingerprint": "cf7eeaefb97c0ab0",
+      "ip_count": 2287,
+      "ip_fingerprint": "6455fa662ad73d02",
       "overlap_pct": 1.9,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -64695,8 +64745,8 @@
       "platform": "github",
       "added": "2026-07-04",
       "last_checked": "2026-12-09",
-      "ip_count": 693,
-      "ip_fingerprint": "48c49e8bac946391",
+      "ip_count": 825,
+      "ip_fingerprint": "586573a07cccade0",
       "overlap_pct": 6.2,
       "fp_rate": 0.0,
       "rep_score": 100,
@@ -65136,8 +65186,8 @@
       "platform": "github",
       "added": "2026-08-02",
       "last_checked": "2026-12-09",
-      "ip_count": 75,
-      "ip_fingerprint": "1b3067a8e0331436",
+      "ip_count": 76,
+      "ip_fingerprint": "f96641c93e172c44",
       "overlap_pct": 28.1,
       "fp_rate": 0.65,
       "rep_score": 7,
@@ -65374,8 +65424,8 @@
       "platform": "github",
       "added": "2026-09-25",
       "last_checked": "2026-12-09",
-      "ip_count": 7587,
-      "ip_fingerprint": "a00d606dd42c42c3",
+      "ip_count": 7594,
+      "ip_fingerprint": "ae2c93da44826ebc",
       "overlap_pct": 84.4,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -66294,8 +66344,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 42378,
-      "ip_fingerprint": "342272604878c7ee",
+      "ip_count": 42437,
+      "ip_fingerprint": "a1d0784b6be57e0e",
       "overlap_pct": 8.0,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -66321,8 +66371,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 54700,
-      "ip_fingerprint": "c591e8cbba4dce9a",
+      "ip_count": 54701,
+      "ip_fingerprint": "d071c7a70a498b8e",
       "overlap_pct": 37.4,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -66802,8 +66852,8 @@
       "platform": "github",
       "added": "2026-12-06",
       "last_checked": "2026-12-09",
-      "ip_count": 46540,
-      "ip_fingerprint": "6c98477a32accb5d",
+      "ip_count": 44267,
+      "ip_fingerprint": "8d87357aa15d4509",
       "overlap_pct": 14.8,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -67160,8 +67210,8 @@
       "platform": "github",
       "added": "2026-12-07",
       "last_checked": "2026-12-09",
-      "ip_count": 42288,
-      "ip_fingerprint": "128c9f8c325d2732",
+      "ip_count": 42289,
+      "ip_fingerprint": "45102224f3a274c6",
       "overlap_pct": 19.9,
       "fp_rate": 0.0,
       "rep_score": 0,
@@ -68137,7 +68187,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "tkolaski_ans_blocked",
@@ -68163,7 +68214,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "blu_teams_bloqueos",
@@ -68189,7 +68241,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     },
     {
       "name": "damascenaluiz_blocklists",
@@ -68215,7 +68268,8 @@
       "search_sources": [
         "code:angreifer-ip"
       ],
-      "hq": false
+      "hq": false,
+      "consecutive_fails": 0
     }
   ]
 }

@@ -1,5 +1,5 @@
 # Auto Feed Discovery – Report
-**Aktualisiert:** 2026-12-09 20:16 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-09 20:37 CET (Europe/Berlin)
 
 **Suchmodus:** Angreifer-IPs (manueller Lauf)
 
@@ -10,25 +10,25 @@
 |---|---|
 | Discovery-Graph Seed-Repos | 0 |
 | Discovery-Graph neue Kandidaten | 0 |
-| Kandidaten gesamt | **240** |
-| davon GitHub (Topics+Code) | **240** |
+| Kandidaten gesamt | **231** |
+| davon GitHub (Topics+Code) | **231** |
 | davon GitLab | **0** |
 | davon Awesome-Lists | **0** |
-| Tools/Libraries vor Eval gefiltert | **0** |
-| davon Hard-Reject (awesome-Liste etc.) | **0** |
-| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **90** |
+| Tools/Libraries vor Eval gefiltert | **1** |
+| davon Hard-Reject (awesome-Liste etc.) | **1** |
+| Vorfilter: Push > 30 Tage (ohne Eval-Slot) | **31** |
 | Vorfilter: DI-/IoC-Bibliotheken | **0** |
-| EVAL-Kandidaten (nach Stratifizierung) | **22** |
+| EVAL-Kandidaten (nach Stratifizierung) | **13** |
 | davon bereits rejected (übersprungen) | **0** |
 | davon bereits approved (übersprungen) | **0** |
-| tatsächlich evaluierte Repositories | **21** |
-| davon angenommene Repositories | **4** |
-| davon abgelehnte Repositories | **17** |
-| Neu angenommene Feed-Dateien | **4** |
+| tatsächlich evaluierte Repositories | **12** |
+| davon angenommene Repositories | **1** |
+| davon abgelehnte Repositories | **11** |
+| Neu angenommene Feed-Dateien | **0** |
 | davon aus GitLab | **0** |
 | davon aus Awesome-Lists | **0** |
-| Bestehende Feed-Dateien aktualisiert | **161** |
-| Abgelehnte Repositories (dieser Run) | **17** |
+| Bestehende Feed-Dateien aktualisiert | **165** |
+| Abgelehnte Repositories (dieser Run) | **11** |
 | davon GitLab abgelehnt | **0** |
 | Feeds gesamt (aktiv) | **165** |
 | IPs direkt in seen_db geschrieben | **0 (Registry-only)** |
@@ -37,63 +37,35 @@
 | Ablauf-Kandidaten Watchlist (30d) | **nicht geprueft – Combined ist allein zustaendig** |
 | Ablauf-Kandidaten Active (180d) | **nicht geprueft – Combined ist allein zustaendig** |
 | HQ-Referenz-IPs (7 Quellen) | **473306** |
-| SQLite-Refresh-Cache-Hits | **122/161** |
+| SQLite-Refresh-Cache-Hits | **149/165** |
 
 ---
 ## 📊 Reject-Gründe (dieser Run)
 
 | Grund | Anzahl |
 |---|---|
-| Keine IP-Datei im Repo | **8** |
-| IP-Datei veraltet (>21d, Proxy >5d) | **8** |
+| Keine IP-Datei im Repo | **7** |
+| IP-Datei veraltet (>21d, Proxy >5d) | **2** |
+| Sonstige | **2** |
 | Falsche Größe (<30 / >2,000,000 IPs) | **1** |
-| Sonstige | **1** |
-
----
-## 🏅 HQ-Prüfung (nur Vorschlag, wird nicht automatisch gesetzt)
-
-Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (keine Kopie), kein Proxy-/Bot-Feed, in 14 Tagen an ≥ 7 Tagen geändert.
-
-| Feed | IPs | Overlap | FP | Dateialter | Eigene IPs | Änderungstage | Ergebnis |
-|---|---|---|---|---|---|---|---|
-| `blu_teams_bloqueos` | 9,203 | 25 % | 1.0 % | 2 T | 3,539 | – | ❌ Overlap 25 % < 55 %; FP 1.0 % |
-| `damascenaluiz_blocklists` | 4,212 | 2 % | 0.0 % | 20 T | 3,416 | – | ❌ Overlap 2 % < 55 %; Datei 20 Tage alt |
-| `tkolaski_ans_blocked` | 1,175 | 42 % | 0.0 % | 0 T | 470 | – | ❌ Overlap 42 % < 55 % |
-| `monitorapp_aicc_feed_attacker_ip` | 200 | 36 % | 0.0 % | 0 T | 102 | – | ❌ Overlap 36 % < 55 %; nur 200 IPs |
-
----
-## ✅ Angenommene Feeds
-
-| Feed | Repo | Plattform | IPs | Overlap | FP-Rate | Stars | Status |
-|---|---|---|---|---|---|---|---|
-| `monitorapp_aicc_feed_attacker_ip` | [monitorapp-aicc/feed](https://github.com/monitorapp-aicc/feed) | GITHUB | 200 | 36.0% | 0.0% | 0 | 🆕 NEU |
-| `tkolaski_ans_blocked` | [tkolaski/ans-blocked](https://github.com/tkolaski/ans-blocked) | GITHUB | 1,175 | 41.7% | 0.0% | 0 | 🆕 NEU |
-| `blu_teams_bloqueos` | [Blu-Teams/Bloqueos](https://github.com/Blu-Teams/Bloqueos) | GITHUB | 9,203 | 24.9% | 1.0% | 1 | 🆕 NEU |
-| `damascenaluiz_blocklists` | [damascenaluiz/blocklists](https://github.com/damascenaluiz/blocklists) | GITHUB | 4,212 | 2.2% | 0.0% | 1 | 🆕 NEU |
 
 ---
 ## ❌ Abgelehnte Repos
 
 | Repo | Plattform | Grund |
 |---|---|---|
-| `didikw/hashbd` | GITHUB | Größe: 2 IPs |
 | `SecOps-Institute/Tor-IP-Addresses` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `monitorapp-aicc/feed` | GITHUB | Sammel-Kopie: nur 0.0% eigene IPs (min. 2%) |
-| `Davidi792/WF_D` | GITHUB | IP-Datei 41d alt |
-| `Github-Aiko/seobot` | GITHUB | IP-Datei 34d alt |
-| `BiglySoftware/BiglyBT-plugin-azneti2phelper` | GITHUB | IP-Datei 232d alt |
-| `GroupPortalOkta/Monitor_Okta_IP` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `bukaleyang/zhongkui-waf` | GITHUB | IP-Datei 846d alt |
-| `gwannon/1001Ghules` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `alex0x90/TI` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `IT-luo/NiuBWAF` | GITHUB | IP-Datei 11d alt |
+| `Vineyard-Intelligence/ip-observation-history` | GITHUB | Größe: 0 IPs |
+| `gorkemgun/sgb-blocklist` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `elliotwutingfeng/USOM-Blocklists` | GITHUB | Kopie einer vorhandenen Quelle (Klon-Test) |
+| `bilsectr/sgb-api-bridge` | GITHUB | Bekannter Mirror-/Klon-Feed |
+| `iam-py-test/vxvault_filter` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
 | `scriptzteam/AbuseIPDB-BlackList` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `urveesh09/trading-sentinel` | GITHUB | IP-Datei 212d alt |
-| `Tokukarin/honeypotData` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `hardikghimire/Trinetra` | GITHUB | IP-Datei 32d alt |
-| `eshlomo1/CloudSec` | GITHUB | IP-Datei 171d alt |
-| `demozoo/demozoo` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `SuvroMukherjee/doce-backend-dia` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
-| `Elfish-beaker/object-list` | GITHUB | IP-Datei 159d alt |
-| `webguyio/dam-spam` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `cbuijs/ut1` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
+| `nictc-csg/Threat-Feed` | GITHUB | IP-Datei 153d alt |
+| `sidneyrma/instalador` | GITHUB | Keine IP-Datei (Name/Inhalt/Extern) |
 
 ---
 ## 📋 Alle aktiven Auto-Feeds
@@ -102,9 +74,9 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 |---|---|---|---|---|---|
 | `alsyundawy_mikrotik_blacklist` | GITHUB | 48,653 | 1.8% | 49 | 2026-07-04 |
 | `antoinevastel_avastel_bot_ips_lists` | GITHUB | 499,800 | 0.2% | 120 | 2026-07-04 |
-| `vmheaven_vmheaven_io_free_proxy_list` | GITHUB | 1,573 | 1.9% | 44 | 2026-07-04 |
-| `vmheaven_vmheaven_io_free_proxy_list_https` | GITHUB | 1,735 | 1.9% | 44 | 2026-07-04 |
-| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 693 | 6.2% | 60 | 2026-07-04 |
+| `vmheaven_vmheaven_io_free_proxy_list` | GITHUB | 2,721 | 1.9% | 44 | 2026-07-04 |
+| `vmheaven_vmheaven_io_free_proxy_list_https` | GITHUB | 2,287 | 1.9% | 44 | 2026-07-04 |
+| `vpslabcloud_vpslab_free_proxy_list` | GITHUB | 825 | 6.2% | 60 | 2026-07-04 |
 | `tuanminpay_live_proxy` | GITHUB | 14,535 | 1.4% | 51 | 2026-07-05 |
 | `gitrecon1455_fresh_proxy_list` | GITHUB | 234,076 | 0.2% | 106 | 2026-07-05 |
 | `noctiro_getproxy` | GITHUB | 4,207 | 1.3% | 116 | 2026-07-05 |
@@ -156,7 +128,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `turntuptechnologies_iocs` | GITHUB | 13 | 97.4% | 4 | 2026-03-29 |
 | `agent6_6_6_wordpress_login_blocklist` | GITHUB | 23,445 | 1.4% | 4 | 2026-03-29 |
 | `turntuptechnologies_iocs_scanner` | GITHUB | 103 | 97.4% | 4 | 2026-05-24 |
-| `securitylist1568_fortigate` | GITHUB | 75 | 28.1% | 2 | 2026-08-02 |
+| `securitylist1568_fortigate` | GITHUB | 76 | 28.1% | 2 | 2026-08-02 |
 | `runtechx_dns_runtech_ao` | GITHUB | 21,372 | 76.5% | 3 | 2026-08-09 |
 | `dxc_0_malicious_robots` | GITHUB | 57 | 71.2% | 3 | 2026-12-05 |
 | `naravid19_php2shell_ioc` | GITHUB | 294 | 30.6% | 3 | 2026-12-05 |
@@ -191,7 +163,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `oktayalver_siberkapan_list` | GITHUB | 35,324 | 23.4% | 0 | 2026-08-12 |
 | `claudiusdecimius_ics_ip` | GITHUB | 19,148 | 9.3% | 0 | 2026-09-13 |
 | `claudiusdecimius_threatfox` | GITHUB | 52,827 | 1.5% | 0 | 2026-09-25 |
-| `zikmadol_trapline_ioc_indicators` | GITHUB | 7,587 | 84.4% | 0 | 2026-09-25 |
+| `zikmadol_trapline_ioc_indicators` | GITHUB | 7,594 | 84.4% | 0 | 2026-09-25 |
 | `verkombr_block_list_firewalls` | GITHUB | 1,169 | 46.9% | 0 | 2026-10-25 |
 | `edanwong_ip_list` | GITHUB | 223 | 93.4% | 0 | 2026-11-29 |
 | `neo_wabow_security_blocklist` | GITHUB | 6,823 | 35.9% | 0 | 2026-11-29 |
@@ -208,8 +180,8 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `gennadii75_sml_network_v2` | GITHUB | 359 | 62.0% | 0 | 2026-12-04 |
 | `codingwithitrik_itrik_ip_reputation_checking` | GITHUB | 73 | 72.6% | 0 | 2026-12-05 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | GITHUB | 63 | 100.0% | 0 | 2026-12-05 |
-| `akedasbt_ioc` | GITHUB | 42,378 | 8.0% | 0 | 2026-12-06 |
-| `mead_informatica_ioc` | GITHUB | 54,700 | 37.4% | 0 | 2026-12-06 |
+| `akedasbt_ioc` | GITHUB | 42,437 | 8.0% | 0 | 2026-12-06 |
+| `mead_informatica_ioc` | GITHUB | 54,701 | 37.4% | 0 | 2026-12-06 |
 | `journeyover_ip_blacklists_projecthoneypot_blacklist_ip` | GITHUB | 49 | 20.4% | 0 | 2026-12-06 |
 | `reportedip_reportedip_blacklist` | GITHUB | 9,417 | 88.2% | 0 | 2026-12-06 |
 | `zenmorro_scanner_list` | GITHUB | 3,110 | 33.3% | 0 | 2026-12-06 |
@@ -223,7 +195,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `dkt69_storage` | GITHUB | 57 | 35.1% | 0 | 2026-12-06 |
 | `cloudlvadmin_alert_cert_il` | GITHUB | 7,058 | 4.5% | 0 | 2026-12-06 |
 | `jmobastos_bug_free_broccoli` | GITHUB | 14,498 | 2.4% | 0 | 2026-12-06 |
-| `sjnhawk_ach` | GITHUB | 46,540 | 14.8% | 0 | 2026-12-06 |
+| `sjnhawk_ach` | GITHUB | 44,267 | 14.8% | 0 | 2026-12-06 |
 | `itorizinsumit01_spec_malicious_ip` | GITHUB | 141 | 40.8% | 0 | 2026-12-06 |
 | `secarchferraroby00_kimengine_threat_feeds` | GITHUB | 869 | 55.0% | 0 | 2026-12-06 |
 | `ciphercortex_artex_iocs` | GITHUB | 4,877 | 1.4% | 0 | 2026-12-06 |
@@ -235,7 +207,7 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `universalsewingsupply_ip_blocklist` | GITHUB | 147 | 63.3% | 0 | 2026-12-07 |
 | `chawkr_iocs` | GITHUB | 378 | 17.7% | 0 | 2026-12-07 |
 | `nasiadkamaciej_web_abusers` | GITHUB | 10,614 | 44.6% | 0 | 2026-12-07 |
-| `razorlabs_blacklist` | GITHUB | 42,288 | 19.9% | 0 | 2026-12-07 |
+| `razorlabs_blacklist` | GITHUB | 42,289 | 19.9% | 0 | 2026-12-07 |
 | `itsecuser1_bmblocklistioa` | GITHUB | 394 | 13.7% | 0 | 2026-12-07 |
 | `vituperative_i2pplus` | GITHUB | 630 | 53.0% | 0 | 2026-12-07 |
 | `ssgsir_ssgs_zararl__ips` | GITHUB | 1,587 | 54.5% | 0 | 2026-12-07 |
@@ -267,18 +239,17 @@ Kriterien: Overlap ≥ 55 %, FP 0 %, Datei ≤ 2 Tage, ≥ 500 IPs, eigene IPs (
 | `tkolaski_ans_blocked` | GITHUB | 1,175 | 41.7% | 0 | 2026-12-09 |
 
 ---
-*Generiert: 2026-12-09 20:16 CET (Europe/Berlin)*
+*Generiert: 2026-12-09 20:37 CET (Europe/Berlin)*
 
 ---
 ## ⏱️ Laufzeit je Phase
 
 | Phase | Dauer |
 |---|---:|
-| HQ-Referenz | 0.2 min |
-| Bestehende Feeds refreshen | 2.5 min |
-| Code-/Commit-Suche | 1.4 min |
-| Code-Treffer | 0.1 min |
-| Kandidaten bewerten | 0.3 min |
+| HQ-Referenz | 0.1 min |
+| Bestehende Feeds refreshen | 1.3 min |
+| Code-/Commit-Suche | 2.1 min |
+| Kandidaten bewerten | 0.2 min |
 
 ## 🔎 Trichter (Rekorder)
 
@@ -286,30 +257,31 @@ Jedes gesehene Repo endet in genau einer Stufe. Komplette Liste: Actions-Artifac
 
 | Stufe | Repos |
 |---|---:|
-| 1-Suche | 30 |
-| 2-Kandidat | 34 |
-| 3-Vorfilter | 184 |
-| 5-Bewertung | 22 |
+| 1-Suche | 28 |
+| 2-Kandidat | 107 |
+| 3-Vorfilter | 111 |
+| 5-Bewertung | 13 |
 
 **Haeufigste Gruende je Stufe**
 
 | Stufe | Grund | Anzahl |
 |---|---|---:|
-| 1-Suche | KNOWN_REPOS (direkt eingebunden) | 10 |
-| 1-Suche | Ausschluss-Stichwort 'domain' | 6 |
-| 1-Suche | Ausschluss-Stichwort 'vpn' | 4 |
-| 1-Suche | Ausschluss-Stichwort 'geoip' | 2 |
-| 1-Suche | Ausschluss-Stichwort 'adblock' | 1 |
-| 1-Suche | Ausschluss-Stichwort 'datacenter' | 1 |
-| 2-Kandidat | - | 34 |
-| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 90 |
-| 3-Vorfilter | schon als Feed registriert | 22 |
-| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 21 |
-| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 16 |
-| 3-Vorfilter | frueher abgelehnt: Größe: N IPs (N-N-N) | 9 |
-| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 7 |
-| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 8 |
-| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 8 |
-| 5-Bewertung | ANGENOMMEN | 4 |
-| 5-Bewertung | abgelehnt: Größe: N IPs | 1 |
+| 1-Suche | KNOWN_REPOS (direkt eingebunden) | 9 |
+| 1-Suche | Ausschluss-Stichwort 'domain' | 8 |
+| 1-Suche | Ausschluss-Stichwort 'geoip' | 4 |
+| 1-Suche | Ausschluss-Stichwort 'cloud-ip' | 2 |
+| 1-Suche | Ausschluss-Stichwort 'adguard' | 2 |
+| 1-Suche | Ausschluss-Stichwort 'pihole' | 1 |
+| 2-Kandidat | - | 107 |
+| 3-Vorfilter | Repo seit N Tagen ohne Push (max. N) | 31 |
+| 3-Vorfilter | schon als Feed registriert | 24 |
+| 3-Vorfilter | frueher abgelehnt: IP-Datei Nd alt (N-N-N) | 17 |
+| 3-Vorfilter | frueher abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) (N-N-N) | 9 |
+| 3-Vorfilter | frueher abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) (N-N-N) | 8 |
+| 3-Vorfilter | frueher abgelehnt: Klon-Verdacht: N.N% (N-N-N) | 7 |
+| 5-Bewertung | abgelehnt: Keine IP-Datei (Name/Inhalt/Extern) | 7 |
+| 5-Bewertung | abgelehnt: IP-Datei Nd alt | 2 |
 | 5-Bewertung | Dateibaum unvollstaendig - keine Ablehnung | 1 |
+| 5-Bewertung | abgelehnt: Größe: N IPs | 1 |
+| 5-Bewertung | abgelehnt: Kopie einer vorhandenen Quelle (Klon-Test) | 1 |
+| 5-Bewertung | abgelehnt: Bekannter Mirror-/Klon-Feed | 1 |
