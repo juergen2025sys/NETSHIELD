@@ -12,12 +12,12 @@
   "since": "2026-12-08"
  },
  "claudiusdecimius_ioc_ipsets_botscout_30d": {
-  "fp": "fe53e7951b5309d8f9892cb91e515a1970c9dcca",
-  "since": "2026-12-08"
+  "fp": "568ec581120318a803ee3ba9ab94c182055aa922",
+  "since": "2026-12-09"
  },
  "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
-  "fp": "aa303b6fcab252dd629a5a1d456ba835d61e5645",
-  "since": "2026-12-08"
+  "fp": "ea20ac3a6d6a7245616f2208ec12174a13dd944e",
+  "since": "2026-12-09"
  },
  "configserverapps_service_blocklists_blocklist_webcrawlers": {
   "fp": "eb00be22c4c730a099da893fcf942a7214e42cd6",
@@ -40,7 +40,7 @@
   "since": "2026-12-09"
  },
  "ian_lusule_proxies": {
-  "fp": "7760050e346805edf98b13911bb20dfc92b212d4",
+  "fp": "f416bba1b838bb79bf524789b3660c9ec2e7ae68",
   "since": "2026-12-09"
  },
  "kraloveckey_ipsets_blocklist_r2_drop2_scanners": {
@@ -60,8 +60,8 @@
   "since": "2026-12-09"
  },
  "mitchellkrogza_nginx_ultimate_bad_bot_blocker": {
-  "fp": "52be4d29ad21999e56676f6c667dfd1aa0f9f7b6",
-  "since": "2026-12-08"
+  "fp": "a5380c05550e62f2c1fbaaec470fafd98206c3fc",
+  "since": "2026-12-09"
  },
  "mohammedcha_proxripper": {
   "fp": "cd327374e5bb96a1a165a95dfab7898b7c29ba9e",
@@ -80,11 +80,11 @@
   "since": "2026-12-09"
  },
  "mrmarble_proxy_list": {
-  "fp": "4c40dd3ef04ae81a50e1089c649974b13a61a473",
+  "fp": "c722655976404d852343a147621134104577016f",
   "since": "2026-12-09"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "e9a66767a72e8aee426f549c534fc098612e6fd3",
+  "fp": "0c39da4ccfebb4fc8c795130bf46b5d55f311e60",
   "since": "2026-12-09"
  },
  "nasiadkamaciej_web_abusers": {
@@ -128,15 +128,15 @@
   "since": "2026-12-09"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "289df96eb2f48eb949993a3d16357171f05552af",
+  "fp": "339c7136c0bc302fe812b9da08f961f694104abb",
   "since": "2026-12-09"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "9a3bc06b1c6a8c5c6c58aaa0a153bfbfca6fcde4",
+  "fp": "eedd9e4d871aed9dc4800756fad32dccbd2afb46",
   "since": "2026-12-09"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "aa9baa693349981a3c3850d0dcf313e81c5d2d39",
+  "fp": "2329052c491d43d599bf8699ac6361ae83bdff02",
   "since": "2026-12-09"
  },
  "zenmorro_scanner_list": {
