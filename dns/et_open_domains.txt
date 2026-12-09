@@ -1,7 +1,7 @@
 # Title: Emerging Threats Open - Domains aus DNS-Regeln (MALWARE, PHISHING, MOBILE_MALWARE, EXPLOIT_KIT, CURRENT_EVENTS)
 # Quelle: https://rules.emergingthreats.net/open/suricata-8.0/emerging.rules.tar.gz
-# Aktualisiert: 2026-12-08 00:09 CET
-# Eintraege: 8774
+# Aktualisiert: 2026-12-09 01:00 CET
+# Eintraege: 8775
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 00704ae865ee.ngrok.app
@@ -6371,6 +6371,7 @@ relalingj.sbs
 relatedsinsportycreiwer.site
 relaxparadisetop.top
 relaxtionflouwerwi.shop
+relayhost.stream
 relays-cf.workersp.dev
 relays-connects.com
 releaswrlf.run
