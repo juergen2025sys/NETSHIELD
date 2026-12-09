@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2026-12-09 00:52 CET (Europe/Berlin)
+Lauf: 2026-12-09 03:56 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -30,10 +30,10 @@ Beim Active-Pfad ist die Prognose die regulaer fuer diesen Tag erwartete Faellig
 
 | Datum | Prognose regulaer faellig | Heute eindeutig neu eingefroren | Letzter Combined-Cleanup | Einordnung |
 |---|---:|---:|---:|---|
-| 2026-12-09 (heute) | 54,456 | 0 | – | regulaerer Tagesstand |
-| 2026-12-10 | 24,942 | 0 | – | noch nicht faellig |
-| 2026-12-11 | 27,592 | 0 | – | noch nicht faellig |
-| 2026-12-12 | 24,223 | 0 | – | noch nicht faellig |
+| 2026-12-09 (heute) | 54,452 | 0 | – | regulaerer Tagesstand |
+| 2026-12-10 | 24,941 | 0 | – | noch nicht faellig |
+| 2026-12-11 | 27,591 | 0 | – | noch nicht faellig |
+| 2026-12-12 | 24,222 | 0 | – | noch nicht faellig |
 
 **Active heute:** 0 eindeutige IPs neu im 180T-Ledger eingefroren; letzter Combined-Lauf: 0 Active-IP(s) als Ablauf entfernt.
 
@@ -70,7 +70,7 @@ Gleicht die Tages-Vorhersagen aus reports/ip_ablauf.md (Job "prognose") gegen di
 | 2026-12-07 | 100,000 | 100,000 | – (Tagesdeckel) | – |
 | 2026-12-08 | 100,000 | 100,000 | – (Tagesdeckel) | – |
 
-_30 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
+_31 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 **Active (180-Tage-Pfad):**
 
@@ -91,25 +91,24 @@ _30 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-07 | 23,603 | 23,600 | 3 | 0.0% |
 | 2026-12-08 | 39,175 | 39,171 | 4 | 0.0% |
 
-_60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
+_61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: 📈 +73,036 (Anstieg) (jetzt 11,363,111 IPs)
+- Seit letztem Lauf: ➡️ unverändert (jetzt 11,363,111 IPs)
 - Seit Zyklus-Start (2026-11-21): 📈 +90,901 (Anstieg)
 - Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 2,191,631 neue IPs hinzugekommen (davon 2,355,960 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 22,361 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 109,732 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 16,011,640 (Summe 8 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
-- Entfernte IPs (abgelaufen): heute 0 | gestern 139,171 (Kalendertag, aus Ablauf-Ledgern)
-  - davon Watchlist/30 Tage: heute 0 | gestern 100,000
+- Neue IPs (Summe letzter Läufe): 13,929,289 (Summe 7 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
+- Entfernte IPs (abgelaufen): heute 0 | gestern 139,167 (Kalendertag, aus Ablauf-Ledgern)
+  - davon Watchlist/30 Tage: heute 0 | gestern 99,996
   - davon Active/180 Tage: heute 0 | gestern 39,171
-- Netto-Wachstum (~24h): 📈 +40,853 (~24h)
-- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2026-12-08T04:48 bis 2026-12-08T23:47 UTC
+- Netto-Wachstum (~24h): 📈 +37,155 (~24h)
+- Erfolgsquote letzte 16 combined-Läufe: 15/15 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt) | 1 sonstige, Zeitraum 2026-12-08T06:27 bis 2026-12-09T02:52 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
 | Zeitpunkt | seen_db gesamt | Watchlist-Liste | Active-Liste | Rückfälle |
 |---|---:|---:|---:|---:|
-| 2026-12-04 23:56 CET (Europe/Berlin) | 11,365,616 | 401526 | 4715539 | 0 |
 | 2026-12-05 09:40 CET (Europe/Berlin) | 11,297,955 | 496907 | 4741238 | 0 |
 | 2026-12-05 18:58 CET (Europe/Berlin) | 11,341,641 | 496901 | 4741106 | 0 |
 | 2026-12-05 19:32 CET (Europe/Berlin) | 11,341,641 | 496901 | 4741106 | 0 |
@@ -129,3 +128,4 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-08 12:32 CET (Europe/Berlin) | 11,272,363 | 782912 | 4832835 | 0 |
 | 2026-12-08 18:07 CET (Europe/Berlin) | 11,290,075 | 782887 | 4832596 | 0 |
 | 2026-12-09 00:52 CET (Europe/Berlin) | 11,363,111 | 782879 | 4832476 | 0 |
+| 2026-12-09 03:56 CET (Europe/Berlin) | 11,363,111 | 782879 | 4832476 | 0 |
