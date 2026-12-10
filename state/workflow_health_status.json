@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-10 09:15 CET (Europe/Berlin)",
+  "updated": "2026-12-10 16:20 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
-  "warn": 2,
+  "warn": 3,
   "error": 1,
   "errors": [
     {
@@ -26,11 +26,16 @@
       "file": "Cross-Workflow",
       "check": "Doppelte Feed-URLs",
       "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
+    },
+    {
+      "file": "Production Health",
+      "check": "Feed-Ausf\u00e4lle",
+      "detail": "3 von 118 Feeds ausgefallen: nerd_bad_ips_med_conf, nerd_bl_login, nerd_bl_scan"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "deeed9b71d7289fdd8e1ad7cd8b42f2e450fc003",
+    "sha": "bed109ddac148954801ff854a39f92f940d08510",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +47,23 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5767003,
-    "active_blacklist_ipv4.txt": 452600,
-    "blacklist_confidence40_ipv4_part1.txt": 3879572,
-    "cve_exploit_ips.txt": 45750,
-    "honeypot_ips.txt": 2100975,
-    "bot_detector_blacklist_ipv4.txt": 1470727
+    "combined_threat_blacklist_ipv4_part1.txt": 5790040,
+    "active_blacklist_ipv4.txt": 465886,
+    "blacklist_confidence40_ipv4_part1.txt": 3885834,
+    "cve_exploit_ips.txt": 46435,
+    "honeypot_ips.txt": 2102767,
+    "bot_detector_blacklist_ipv4.txt": 1469802
   },
   "production_health": {
     "critical": 0,
-    "warn": 0,
-    "checks": []
+    "warn": 1,
+    "checks": [
+      {
+        "level": "WARN",
+        "check": "Feed-Ausf\u00e4lle",
+        "detail": "3 von 118 Feeds ausgefallen: nerd_bad_ips_med_conf, nerd_bl_login, nerd_bl_scan"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
