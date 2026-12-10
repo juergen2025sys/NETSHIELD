@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-09 22:36 CET
-# Eintraege: 232107
+# Aktualisiert: 2026-12-10 16:00 CET
+# Eintraege: 232108
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -185589,6 +185589,7 @@ softglade.ru
 softgui.stoppit.in.net
 softgust.quietwind.in.net
 softhes.space
+softify.lat
 softify.space
 softifybitmixfile.monster
 softit.site
