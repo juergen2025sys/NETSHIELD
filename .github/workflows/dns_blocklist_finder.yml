@@ -2,6 +2,18 @@ name: DNS Blocklist Finder
 
 on:
   workflow_dispatch:
+    # NEU 10.12.2026 (Nutzerwunsch): Suchmodus "Schad-Domains", nur von Hand
+    # startbar (wie "Angreifer-IPs" in Auto Feed Discovery). Der taegliche
+    # Zeitplan sucht weiter nur nach Stichworten.
+    inputs:
+      suchmodus:
+        description: "Was soll gesucht werden? 'Stichworte' = normaler Lauf, 'Schad-Domains' = bekannte Schad-Domains aus den eigenen Listen auf GitHub suchen (eigener Bericht)"
+        type: choice
+        required: false
+        default: Stichworte
+        options:
+          - Stichworte
+          - Schad-Domains
   schedule:
     # GitHub Actions nutzt UTC. Laeuft jeden Tag um 04:40 UTC.
     # 2026-11-26: von 04:15 verschoben (Cron-Kollision mit asn_drop.yml).
@@ -36,12 +48,20 @@ jobs:
             /.github/
             /scripts/
             /reports/
+            /dns/threatfox_domains.txt
+            /dns/et_open_domains.txt
+            /dns/antimalware_domains.txt
           sparse-checkout-cone-mode: false
 
       - name: Aktuelle DNS-Blocklisten auf GitHub suchen
         env:
           GH_TOKEN: ${{ github.token }}
           CURRENT_REPO: ${{ github.repository }}
+          # Zeitplan-Laeufe haben keine Eingabe -> Stichworte.
+          SUCHMODUS: ${{ inputs.suchmodus || 'Stichworte' }}
+          # Eigenes Such-Token (dasselbe wie in Auto Feed Discovery), damit die
+          # Code-Suche ein eigenes Kontingent hat. Fehlt es -> GITHUB_TOKEN.
+          AFD_SEARCH_TOKEN: ${{ secrets.AFD_SEARCH_TOKEN }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -50,6 +70,7 @@ jobs:
           import json
           import time
           import io
+          import urllib.error
           import urllib.parse
           import urllib.request
           import zipfile
@@ -72,6 +93,32 @@ jobs:
           # API-Ausfall) zu wenige Treffer, wird der bestehende Report NICHT
           # mit einer leeren Tabelle ueberschrieben.
           MIN_RESULTS = 3
+
+          # ── NEU 10.12.2026: Suchmodus "Schad-Domains" (nur manuell) ─────────
+          # Sucht per GitHub-Code-Suche nach Dateien, in denen bekannte Schad-
+          # Domains stehen. Gemessen 10.12.2026: Domains, die in mindestens
+          # ZWEI eigenen Listen stehen, bringen 3-45 Repos je Domain (8 Domains
+          # -> 76 Repos); Domains aus nur einer Liste meist 0-1.
+          # Ergebnis kommt in einen EIGENEN Bericht, der taegliche bleibt.
+          DOMAIN_MODE = os.environ.get("SUCHMODUS", "").strip().lower().startswith("schad")
+          DOMAIN_SEARCH_COUNT = 20
+          DOMAIN_SOURCES = (
+              "dns/threatfox_domains.txt",
+              "dns/et_open_domains.txt",
+              "dns/antimalware_domains.txt",
+          )
+          SEARCH_TOKEN = [os.environ.get("AFD_SEARCH_TOKEN", "").strip() or TOKEN]
+          if DOMAIN_MODE:
+              MIN_RESULTS = 1
+              REPORT_BASE = "dns_blocklists_schaddomains"
+              print("SUCHMODUS: Schad-Domains - Stichwortsuche entfaellt, eigener Bericht")
+              print("Such-Token: " + ("eigenes AFD_SEARCH_TOKEN" if SEARCH_TOKEN[0] != TOKEN
+                                      else "GITHUB_TOKEN (kein AFD_SEARCH_TOKEN gesetzt)"))
+          else:
+              REPORT_BASE = "dns_blocklists_current"
+          DOMAIN_HITS = {}       # repo (klein) -> Anzahl gefundener Schad-Domains
+          DOMAIN_HIT_FILES = {}  # repo (klein) -> Dateipfade der Treffer
+          DOMAIN_STATS = {}
 
           # Stichprobe reicht fuer die Formaterkennung.
           SAMPLE_BYTES = 1024 * 1024
@@ -481,6 +528,105 @@ jobs:
               )
               return ordered[:MAX_REPOS]
 
+          def pick_search_domains():
+              """Zufaellige Schad-Domains, die in mind. 2 eigenen Listen stehen.
+              Max. eine je Hauptdomain, jeder Lauf zieht andere."""
+              import random
+              sets = []
+              for p in DOMAIN_SOURCES:
+                  try:
+                      txt = Path(p).read_text(encoding="utf-8", errors="replace")
+                  except OSError as exc:
+                      print(f"::warning::Schad-Domains: {p} nicht lesbar ({exc})")
+                      continue
+                  sets.append(set(extract_domains(txt)))
+              count = {}
+              for s in sets:
+                  for d in s:
+                      count[d] = count.get(d, 0) + 1
+              pool = sorted(d for d, n in count.items() if n >= 2)
+              DOMAIN_STATS["pool"] = len(pool)
+              print(f"Schad-Domains: {len(pool)} Domains in mind. 2 eigenen Listen")
+              random.Random(f"{os.environ.get('GITHUB_RUN_ID', '')}-"
+                            f"{os.environ.get('GITHUB_RUN_ATTEMPT', '')}").shuffle(pool)
+              pick, mains = [], set()
+              for d in pool:
+                  main = ".".join(d.split(".")[-2:])
+                  if main in mains:
+                      continue
+                  mains.add(main)
+                  pick.append(d)
+                  if len(pick) >= DOMAIN_SEARCH_COUNT:
+                      break
+              return pick
+
+          def code_search(query):
+              url = f"{API}/search/code?" + urllib.parse.urlencode({"q": query, "per_page": 100})
+              h = headers()
+              h["Authorization"] = f"Bearer {SEARCH_TOKEN[0]}"
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=TIMEOUT) as r:
+                      return json.loads(r.read().decode("utf-8", "replace"))
+              except urllib.error.HTTPError as exc:
+                  if exc.code == 401 and SEARCH_TOKEN[0] != TOKEN:
+                      print("::warning::AFD_SEARCH_TOKEN abgelehnt (HTTP 401, abgelaufen?) - weiter mit GITHUB_TOKEN")
+                      SEARCH_TOKEN[0] = TOKEN
+                      return code_search(query)
+                  print(f"  Code-Suche HTTP {exc.code} - uebersprungen")
+              except Exception as exc:
+                  print(f"  Code-Suche Fehler: {str(exc)[:80]}")
+              return None
+
+          def search_by_domains():
+              doms = pick_search_domains()
+              DOMAIN_STATS["searched"] = len(doms)
+              if not doms:
+                  print("::warning::Schad-Domains: keine passenden Domains gefunden, nichts zu suchen")
+                  return []
+              fails = 0
+              for d in doms:
+                  data = code_search(f'"{d}"')
+                  if data is None:
+                      fails += 1
+                      if fails >= 4:
+                          print("::warning::Code-Suche: 4 Fehler in Folge - Suche abgebrochen")
+                          break
+                  else:
+                      fails = 0
+                      found = set()
+                      for it in data.get("items", []):
+                          full = ((it.get("repository") or {}).get("full_name") or "").lower()
+                          if not full or full == CURRENT_REPO:
+                              continue
+                          found.add(full)
+                          if it.get("path"):
+                              DOMAIN_HIT_FILES.setdefault(full, set()).add(it["path"])
+                      for full in found:
+                          DOMAIN_HITS[full] = DOMAIN_HITS.get(full, 0) + 1
+                      print(f"  Domain {len(DOMAIN_STATS.setdefault('done', [])) + 1}/{len(doms)}: "
+                            f"{data.get('total_count', 0)} Treffer, {len(found)} Repos")
+                  DOMAIN_STATS.setdefault("done", []).append(d)
+                  # Code-Suche: max. 10 Anfragen/Minute -> 7 s Pause.
+                  time.sleep(7)
+              DOMAIN_STATS["repos_found"] = len(DOMAIN_HITS)
+              print(f"Schad-Domains: {len(DOMAIN_HITS)} Repos mit Treffern")
+              # Repo-Daten (Sterne, Push-Datum, Branch) nachladen. Meiste Treffer
+              # zuerst; Repos ohne Push in den letzten 7 Tagen fallen raus.
+              repos = []
+              for full, _n in sorted(DOMAIN_HITS.items(), key=lambda kv: (-kv[1], kv[0])):
+                  if len(repos) >= MAX_REPOS:
+                      break
+                  try:
+                      repo = gh_json(f"{API}/repos/{full}")
+                  except Exception as exc:
+                      print(f"::warning::Repo {full} nicht ladbar: {str(exc)[:60]}")
+                      continue
+                  if repo.get("archived") or age_days(repo.get("pushed_at")) > MAX_FILE_AGE_DAYS:
+                      continue
+                  repos.append(repo)
+              DOMAIN_STATS["repos_checked"] = len(repos)
+              return repos
+
           def candidate_files(repo):
               full = repo["full_name"]
               branch = repo.get("default_branch") or "main"
@@ -511,6 +657,15 @@ jobs:
                   candidates.append((ps, path, size))
 
               candidates.sort(key=lambda x: (-x[0], -x[2]))
+              if DOMAIN_MODE:
+                  # Schad-Domains: die Dateien mit Treffer zuerst, auch wenn ihr
+                  # Name nicht typisch ist (nur Text-/Listen-Dateien).
+                  sizes = {e.get("path"): e.get("size") or 0 for e in tree.get("tree", [])}
+                  hits = [(100, p, sizes.get(p, 0))
+                          for p in sorted(DOMAIN_HIT_FILES.get(full.lower(), ()))
+                          if p in sizes and path_score(p) > -100]
+                  seen = {p for _, p, _ in hits}
+                  candidates = hits + [c for c in candidates if c[1] not in seen]
               return candidates[:MAX_FILES_PER_REPO]
 
           # ── Bekannte Quellen (Unbound + NETSHIELD-Workflows/Skripte) ─────────
@@ -732,7 +887,7 @@ jobs:
                   item["popular_examples"] = hits[:8]
               return doms
 
-          repos = search_repositories()
+          repos = search_by_domains() if DOMAIN_MODE else search_repositories()
           print(f"{len(repos)} aktuelle Repository-Kandidaten gefunden.")
 
           results = []
@@ -742,6 +897,9 @@ jobs:
               print(f"[{i}/{len(repos)}] Pruefe {full}")
 
               base_rel = relevance(repo)
+              # Schad-Domains: jeder Treffer zaehlt wie ein Sicherheits-Begriff.
+              domain_hits = DOMAIN_HITS.get(full.lower(), 0) if DOMAIN_MODE else 0
+              base_rel += domain_hits
               if base_rel == 0:
                   continue
 
@@ -784,6 +942,7 @@ jobs:
                       "license": (repo.get("license") or {}).get("spdx_id"),
                       "fork": bool(repo.get("fork")),
                       "relevance": base_rel + relevance(repo, path),
+                      "domain_hits": domain_hits,
                       **fmt,
                   }
 
@@ -855,7 +1014,8 @@ jobs:
                   f"{len(results)} Treffer (Minimum {MIN_RESULTS}). "
                   "Bestehender Report bleibt unveraendert."
               )
-              raise SystemExit(1)
+              # Schad-Domains: nichts gefunden ist kein Fehler (eigener Bericht).
+              raise SystemExit(0 if DOMAIN_MODE else 1)
 
           out = Path("reports")
           out.mkdir(parents=True, exist_ok=True)
@@ -866,8 +1026,16 @@ jobs:
               "result_count": len(results),
               "results": results,
           }
+          if DOMAIN_MODE:
+              json_data["suchmodus"] = "Schad-Domains"
+              json_data["domain_search"] = {
+                  "pool": DOMAIN_STATS.get("pool", 0),
+                  "searched": len(DOMAIN_STATS.get("done", [])),
+                  "repos_found": DOMAIN_STATS.get("repos_found", 0),
+                  "repos_checked": DOMAIN_STATS.get("repos_checked", 0),
+              }
 
-          (out / "dns_blocklists_current.json").write_text(
+          (out / f"{REPORT_BASE}.json").write_text(
               json.dumps(json_data, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
@@ -885,10 +1053,22 @@ jobs:
               return dt.strftime("%Y-%m-%d %H:%M UTC") if dt else "?"
 
           md = []
-          md.append("# NETSHIELD – aktuelle DNS-Blocklisten")
+          if DOMAIN_MODE:
+              md.append("# NETSHIELD – DNS-Blocklisten (Suche nach Schad-Domains)")
+          else:
+              md.append("# NETSHIELD – aktuelle DNS-Blocklisten")
           md.append("")
           md.append(f"Stand: **{utcnow().strftime('%Y-%m-%d %H:%M UTC')}**")
           md.append("")
+          if DOMAIN_MODE:
+              md.append(
+                  f"**Suchmodus Schad-Domains:** {len(DOMAIN_STATS.get('done', []))} zufaellige Domains "
+                  f"(aus {fmt_de(DOMAIN_STATS.get('pool', 0))}, die in mindestens zwei eigenen Listen stehen) "
+                  f"auf GitHub gesucht. {DOMAIN_STATS.get('repos_found', 0)} Repos enthalten mindestens eine davon, "
+                  f"{DOMAIN_STATS.get('repos_checked', 0)} frische Repos wurden geprueft. "
+                  "🔎 = wie viele der gesuchten Domains im Repo stehen."
+              )
+              md.append("")
           md.append(
               f"Es werden nur Listen angezeigt, deren **konkrete Listen-Datei in den letzten "
               f"{MAX_FILE_AGE_DAYS} Tagen aktualisiert wurde**. "
@@ -952,16 +1132,17 @@ jobs:
               else:
                   pop = f"⚠️ {hits}: {', '.join(r.get('popular_examples', [])[:2])}"
               name = r["path"].rsplit("/", 1)[-1]
+              found = f" · 🔎 {r['domain_hits']}" if r.get("domain_hits") else ""
               md.append(
                   f"| {idx} | {tip} | {r.get('category_icon', '')} {r.get('category', '?')} | "
-                  f"[{r['repo']}]({r['repo_url']})<br>[{name}]({r['raw_url']}) · {r['age_days']:.1f} d | "
+                  f"[{r['repo']}]({r['repo_url']})<br>[{name}]({r['raw_url']}) · {r['age_days']:.1f} d{found} | "
                   f"{entries} | {cov} | {newd} | {pop} |"
               )
 
           md.append("")
           md.append("## Bedeutung")
           md.append("")
-          md.append("- **Reihenfolge:** nach Score (Frische am staerksten, Abzuege fuer beliebte Domains, Abdeckung und genutzte Listen). Score, Format, Groesse und Datum stehen in `dns_blocklists_current.json`.")
+          md.append("- **Reihenfolge:** nach Score (Frische am staerksten, Abzuege fuer beliebte Domains, Abdeckung und genutzte Listen). Score, Format, Groesse und Datum stehen in `" + REPORT_BASE + ".json`.")
           md.append("- **Liste:** Repo-Link, darunter die Datei (Link = Download-Adresse fuer Unbound) und ihr Alter in Tagen.")
           md.append("- **Tipp:** ✅ einbauen = Schutz-Kategorie, 0 beliebte Domains, mind. 500 neue · ⚠️ pruefen · ❌ nicht (Gluecksspiel/Erwachsene/Werbung, >5 beliebte Domains) · ➖ bringt kaum Neues oder ist eine Kopie.")
           md.append("- **Kategorie:** erkannt an Dateipfad, Repo-Name/-Beschreibung und am Inhalt (Anteil Gluecksspiel-/Erwachsenen-Namen ab 30 %).")
@@ -976,7 +1157,7 @@ jobs:
           md.append("Der Score sagt nichts darueber aus, ob eine Liste garantiert frei von False Positives ist.")
           md.append("")
 
-          (out / "dns_blocklists_current.md").write_text(
+          (out / f"{REPORT_BASE}.md").write_text(
               "\n".join(md),
               encoding="utf-8",
           )
@@ -993,31 +1174,37 @@ jobs:
               )
           PY
 
+      # NEU 10.12.2026: Suchmodus "Schad-Domains" schreibt einen eigenen
+      # Bericht (dns_blocklists_schaddomains.*), der taegliche bleibt.
       - name: Report in GitHub Actions anzeigen
         if: always()
         shell: bash
+        env:
+          REPORT_BASE: ${{ startsWith(inputs.suchmodus, 'Schad') && 'dns_blocklists_schaddomains' || 'dns_blocklists_current' }}
         run: |
-          if [ -f reports/dns_blocklists_current.md ]; then
-            cat reports/dns_blocklists_current.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -f "reports/${REPORT_BASE}.md" ]; then
+            cat "reports/${REPORT_BASE}.md" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Report als Artifact speichern
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dns-blocklists-current
+          name: ${{ startsWith(inputs.suchmodus, 'Schad') && 'dns-blocklists-schaddomains' || 'dns-blocklists-current' }}
           path: |
-            reports/dns_blocklists_current.md
-            reports/dns_blocklists_current.json
+            reports/${{ startsWith(inputs.suchmodus, 'Schad') && 'dns_blocklists_schaddomains' || 'dns_blocklists_current' }}.md
+            reports/${{ startsWith(inputs.suchmodus, 'Schad') && 'dns_blocklists_schaddomains' || 'dns_blocklists_current' }}.json
           retention-days: 30
           if-no-files-found: warn
 
       - name: Report ins NETSHIELD-Repository schreiben
         shell: bash
+        env:
+          REPORT_BASE: ${{ startsWith(inputs.suchmodus, 'Schad') && 'dns_blocklists_schaddomains' || 'dns_blocklists_current' }}
         run: |
           set -euo pipefail
 
-          if [ ! -f reports/dns_blocklists_current.md ]; then
+          if [ ! -f "reports/${REPORT_BASE}.md" ]; then
             echo "Kein Report vorhanden."
             exit 0
           fi
@@ -1025,7 +1212,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add reports/dns_blocklists_current.md reports/dns_blocklists_current.json
+          git add "reports/${REPORT_BASE}.md" "reports/${REPORT_BASE}.json"
 
           if git diff --cached --quiet; then
             echo "Keine Aenderungen."
