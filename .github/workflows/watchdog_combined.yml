@@ -491,7 +491,7 @@ jobs:
                     exit 0
                   fi
                 done
-                # FIX FRISCHE-START (10.12.2026): Listen aelter als 75 min ->
+                # FIX FRISCHE-START (10.12.2026): Listen aelter als 60 min (wie die Snapshot-Grenze in Combined) ->
                 # erst Auto-Feed Live Refresh / Bot-Detector starten, Combined
                 # folgt nach deren Ende (dieser Watchdog laeuft dann erneut).
                 # Laesst sich nichts starten -> Combined sofort.
@@ -504,7 +504,7 @@ jobs:
                     _a=$(( (now_epoch - $(date -u -d "$_fertig" +%s)) / 60 ))
                   fi
                   echo "Frische-Start: ${_wf} zuletzt fertig vor ${_a}min"
-                  if [ "$_a" -ge 75 ]; then
+                  if [ "$_a" -ge 60 ]; then
                     if gh_retry gh workflow run "$_wf" --repo "${{ github.repository }}" --ref main; then
                       _gestartet="${_gestartet} ${_wf}"
                     else

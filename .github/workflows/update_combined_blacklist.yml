@@ -237,7 +237,7 @@ jobs:
           else
             # ── FIX FRISCHE-START (10.12.2026, Nutzerwunsch): Combined ist
             # faellig. Sind die Listen von Auto-Feed Live Refresh oder
-            # Bot-Detector aelter als 75 min (z. B. nach GitHub-Stillstand,
+            # Bot-Detector aelter als 60 min (wie die Snapshot-Grenze in Combined) (z. B. nach GitHub-Stillstand,
             # 10.12. 15:40: 206/209 min alt), werden genau diese jetzt
             # gestartet und dieser Trigger uebersprungen. Nach deren Ende
             # (3-4 min) stoesst der Watchdog Combined mit frischen Listen an.
@@ -252,7 +252,7 @@ jobs:
                 _a=$(( ($(date -u +%s) - $(date -u -d "$_fertig" +%s)) / 60 ))
               fi
               echo "Frische-Start: ${_wf} zuletzt fertig vor ${_a}min"
-              if [ "$_a" -ge 75 ]; then
+              if [ "$_a" -ge 60 ]; then
                 if gh workflow run "$_wf" --repo "${{ github.repository }}" --ref main; then
                   _gestartet="${_gestartet} ${_wf}"
                 else
@@ -2533,7 +2533,10 @@ jobs:
           AUTO_FEEDS_FILE = "state/auto_discovered_feeds.json"
           _auto_snapshot_used = False
           _auto_snapshot_path = "state/auto_feed_daily.sqlite3"
-          _auto_snapshot_max_age = 6 * 3600
+          # FIX AUTO-FEED-TOPFRISCH (10.12.2026, Nutzerwunsch): vorher 6 h - Combined
+          # nahm bis zu 6 h alte Auto-Feed-Daten (10.12. 15:40: 211 min). Jetzt hoechstens
+          # 60 min, sonst laedt Combined die Auto-Feeds selbst live (Einzel-Fetch).
+          _auto_snapshot_max_age = 60 * 60
 
           def _warn_auto_snapshot(message):
               """Fallback im Log und als sichtbares GitHub-Actions-Warn-Badge melden."""
@@ -2615,7 +2618,7 @@ jobs:
                       if not _sfeed_stats_compatible: _reason.append("feed_stats-Schema veraltet/ungueltig")
                       if _sfresh_hits < 50000: _reason.append(f"nur {_sfresh_hits} frische Hits")
                       if _sbad_fallbacks: _reason.append(f"{_sbad_fallbacks} Fallback-Feeds nicht aktuell")
-                      if _sage > _auto_snapshot_max_age: _reason.append(f"{_sage//3600}h alt")
+                      if _sage > _auto_snapshot_max_age: _reason.append(f"{_sage//60} min alt (Grenze {_auto_snapshot_max_age//60} min)")
                       if not _registry_match: _reason.append("Registry neuer als Snapshot")
                       _warn_auto_snapshot(
                           "Auto-Feed Snapshot nicht verwendbar ("
