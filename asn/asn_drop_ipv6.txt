@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796920004)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796927204)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-10 17:07 UTC | ASNs: 2928 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2211 + ASN-Risiko 74, aktiv: 2623)
-# IPv6-Netze: 6230
+# Aktualisiert: 2026-12-10 19:07 UTC | ASNs: 2932 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2215 + ASN-Risiko 74, aktiv: 2626)
+# IPv6-Netze: 6232
 
 2001:470:139::/48
 2001:470:491::/48
@@ -1242,6 +1242,7 @@
 2402:68c0:9000::/36
 2402:68c0:a000::/36
 2402:68c0:c000::/35
+2402:6ae0::/32
 2402:76c0::/32
 2402:7780::/32
 2402:7a20::/32
@@ -2751,6 +2752,7 @@
 2804:2108::/32
 2804:215c::/32
 2804:2164::/32
+2804:21ac::/32
 2804:21bc::/32
 2804:2248::/32
 2804:229c::/32
