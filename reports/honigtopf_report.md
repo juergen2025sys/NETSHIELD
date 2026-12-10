@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-12-10 11:28 CET (Berlin)  
+**Aktualisiert:** 2026-12-10 16:00 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,83 +17,82 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-10 11:28 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-10 16:00 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **20,315** |
-| Bad Hosts – Telnet | **1,731** |
-| Bad Hosts – SIP | **4,432** |
-| Bad Hosts – SSH | **4,179** |
-| Bad Hosts – VNC | **213** |
-| Bad Hosts – MSSQL | **1,081** |
-| Bad Hosts – SNMP | **307** |
-| Bad Hosts – LND | **44** |
-| Bad Hosts – HTTP | **4,825** |
-| Bad Hosts – RDP | **778** |
-| Bad Hosts – ProConOs | **84** |
-| Bad Hosts – FTP | **368** |
-| Bad Hosts – Redis | **584** |
-| Bad Hosts – PostgreSQL | **358** |
-| Bad Hosts – MySQL | **341** |
-| Bad Hosts – Kubernetes | **326** |
-| Bad Hosts – Elasticsearch | **449** |
-| Bad Hosts – CouchDB | **962** |
-| Bad Hosts – ClickhouseHTTP | **238** |
-| Bad Hosts – Modbus | **176** |
-| Bad Hosts – Oracle | **124** |
-| Bad Hosts – LDAP | **170** |
-| Bad Hosts – Memcached | **131** |
-| Bad Hosts – TFTP | **84** |
-| Bad Hosts – MQTT | **141** |
-| Bad Hosts – EVMRPC | **6** |
-| Bad Hosts – IPFS | **13** |
-| Bad Hosts – RAW | **44** |
-| Bad Hosts – HashCountRandom | **56** |
-| Bad Hosts – IPP | **60** |
+| Bad Hosts (24h, alle Dienste) | **18,014** |
+| Bad Hosts – Telnet | **1,712** |
+| Bad Hosts – SIP | **2,830** |
+| Bad Hosts – SSH | **4,153** |
+| Bad Hosts – VNC | **291** |
+| Bad Hosts – MSSQL | **771** |
+| Bad Hosts – SNMP | **311** |
+| Bad Hosts – LND | **46** |
+| Bad Hosts – HTTP | **4,956** |
+| Bad Hosts – RDP | **790** |
+| Bad Hosts – ProConOs | **98** |
+| Bad Hosts – Redis | **554** |
+| Bad Hosts – PostgreSQL | **340** |
+| Bad Hosts – FTP | **378** |
+| Bad Hosts – MySQL | **351** |
+| Bad Hosts – Kubernetes | **330** |
+| Bad Hosts – Elasticsearch | **419** |
+| Bad Hosts – CouchDB | **983** |
+| Bad Hosts – ClickhouseHTTP | **240** |
+| Bad Hosts – Modbus | **184** |
+| Bad Hosts – Oracle | **106** |
+| Bad Hosts – LDAP | **152** |
+| Bad Hosts – TFTP | **81** |
+| Bad Hosts – MQTT | **159** |
+| Bad Hosts – EVMRPC | **3** |
+| Bad Hosts – Memcached | **128** |
+| Bad Hosts – IPFS | **14** |
+| Bad Hosts – HashCountRandom | **60** |
+| Bad Hosts – RAW | **49** |
+| Bad Hosts – IPP | **62** |
 | Bad Hosts – MOTD | **12** |
-| Bad Hosts – LPD | **17** |
-| Bad Hosts – Electrum | **2** |
-| Bad Hosts – BeaconAPI.web3signer | **20** |
-| Bad Hosts – Docker | **8** |
+| Bad Hosts – LPD | **19** |
+| Bad Hosts – Electrum | **4** |
 | Bad Hosts – SolanaRPC | **0** |
+| Bad Hosts – Docker | **7** |
+| Bad Hosts – BeaconAPI.web3signer | **11** |
 | Bad Hosts – ClaymoreAPI | **11** |
-| Bad Hosts – MoneroRPC | **0** |
 | Bad Hosts – BitcoinRPC | **1** |
-| Bad Hosts – SubstrateRPC | **0** |
-| Bad Hosts – BeaconAPI.keymanager | **0** |
-| Bad Hosts – BitcoinP2P | **0** |
-| Bad Hosts – XMRigAPI | **1** |
 | Bad Hosts – MoneroRPC.wallet | **3** |
+| Bad Hosts – BitcoinP2P | **0** |
+| Bad Hosts – SubstrateRPC | **0** |
+| Bad Hosts – XMRigAPI | **0** |
+| Bad Hosts – MoneroRPC | **0** |
 | Bad Hosts – Echo | **0** |
-| Bad Hosts – BeaconAPI.engine | **0** |
-| Bad Hosts – CgminerAPI | **0** |
 | Bad Hosts – BeaconAPI | **0** |
+| Bad Hosts – CgminerAPI | **0** |
+| Bad Hosts – BeaconAPI.keymanager | **0** |
 
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-12-10)**: **8,483** IPs
+Davon **heute (2026-12-10)**: **12,505** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-12-10 | **8,483** |
-| 2026-12-09 | **11,832** |
+| 2026-12-10 | **12,505** |
+| 2026-12-09 | **5,509** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **20,389** |
-| Kandidaten dieses Abrufs | **20,389** |
+| Gesamt Honigtopf-IPs | **18,134** |
+| Kandidaten dieses Abrufs | **18,134** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+184** |
-| Entfernt | **-844** |
+| Neu | **+2,329** |
+| Entfernt | **-4,584** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-10 11:28 CET (Berlin)*
+*Generiert: 2026-12-10 16:00 CET (Berlin)*
