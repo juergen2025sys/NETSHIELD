@@ -235,6 +235,36 @@ jobs:
             echo "already_ran=true" >> "$GITHUB_OUTPUT"
             echo "In den letzten ${window_minutes}min bereits $success_count echte(r) Run(s) (>${MIN_REAL_RUN_SECONDS}s) – Skip dieses Triggers"
           else
+            # ── FIX FRISCHE-START (10.12.2026, Nutzerwunsch): Combined ist
+            # faellig. Sind die Listen von Auto-Feed Live Refresh oder
+            # Bot-Detector aelter als 75 min (z. B. nach GitHub-Stillstand,
+            # 10.12. 15:40: 206/209 min alt), werden genau diese jetzt
+            # gestartet und dieser Trigger uebersprungen. Nach deren Ende
+            # (3-4 min) stoesst der Watchdog Combined mit frischen Listen an.
+            # Laesst sich nichts starten -> Combined laeuft sofort weiter.
+            # Ein fehlgeschlagener Lauf zaehlt als beendet (blockiert nicht).
+            _gestartet=""
+            for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
+              _fertig=$(gh run list --repo "${{ github.repository }}" --workflow="$_wf" --status=completed \
+                --limit=1 --json updatedAt --jq '.[0].updatedAt // empty' 2>/dev/null || echo "")
+              _a=999999
+              if [ -n "$_fertig" ]; then
+                _a=$(( ($(date -u +%s) - $(date -u -d "$_fertig" +%s)) / 60 ))
+              fi
+              echo "Frische-Start: ${_wf} zuletzt fertig vor ${_a}min"
+              if [ "$_a" -ge 75 ]; then
+                if gh workflow run "$_wf" --repo "${{ github.repository }}" --ref main; then
+                  _gestartet="${_gestartet} ${_wf}"
+                else
+                  echo "::warning::Frische-Start: ${_wf} konnte nicht gestartet werden - Combined laeuft trotzdem"
+                fi
+              fi
+            done
+            if [ -n "$_gestartet" ]; then
+              echo "already_ran=true" >> "$GITHUB_OUTPUT"
+              echo "Frische-Start: Listen zu alt - gestartet:${_gestartet}. Combined folgt nach deren Ende (Watchdog)."
+              exit 0
+            fi
             echo "already_ran=false" >> "$GITHUB_OUTPUT"
             echo "Kein echter Run (>${MIN_REAL_RUN_SECONDS}s) in den letzten ${window_minutes}min – fortfahren"
           fi

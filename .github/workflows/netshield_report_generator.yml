@@ -655,6 +655,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Report abgeschlossen - triggere Bot-Detector (Proxy-Feeds)"
+          # FIX NACH-COMBINED (10.12.2026, Nutzerwunsch): Ist der letzte Lauf
+          # weniger als 45 min her (typisch: Combined hat gerade die frische
+          # Liste verarbeitet und Confidence hat diesen Report angestossen),
+          # bringt ein neuer Lauf nichts - auslassen. Der stuendliche Report
+          # danach startet ihn wieder normal.
+          _fertig=$(gh run list --repo "${{ github.repository }}" --workflow=update_bot_detector.yml --status=completed \
+            --limit=1 --json updatedAt --jq '.[0].updatedAt // empty' 2>/dev/null || echo "")
+          if [ -n "$_fertig" ]; then
+            _a=$(( ($(date -u +%s) - $(date -u -d "$_fertig" +%s)) / 60 ))
+            if [ "$_a" -lt 45 ]; then
+              echo "Bot-Detector lief vor ${_a}min - noch frisch, kein neuer Lauf"
+              exit 0
+            fi
+          fi
           for i in 1 2 3; do
             gh workflow run update_bot_detector.yml \
               --repo "${{ github.repository }}" \
@@ -725,6 +739,20 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Report abgeschlossen - triggere Auto-Feed Refresh"
+          # FIX NACH-COMBINED (10.12.2026, Nutzerwunsch): Ist der letzte Lauf
+          # weniger als 45 min her (typisch: Combined hat gerade die frische
+          # Liste verarbeitet und Confidence hat diesen Report angestossen),
+          # bringt ein neuer Lauf nichts - auslassen. Der stuendliche Report
+          # danach startet ihn wieder normal.
+          _fertig=$(gh run list --repo "${{ github.repository }}" --workflow=auto_feed_refresh.yml --status=completed \
+            --limit=1 --json updatedAt --jq '.[0].updatedAt // empty' 2>/dev/null || echo "")
+          if [ -n "$_fertig" ]; then
+            _a=$(( ($(date -u +%s) - $(date -u -d "$_fertig" +%s)) / 60 ))
+            if [ "$_a" -lt 45 ]; then
+              echo "Auto-Feed Refresh lief vor ${_a}min - noch frisch, kein neuer Lauf"
+              exit 0
+            fi
+          fi
           for i in 1 2 3; do
             gh workflow run auto_feed_refresh.yml \
               --repo "${{ github.repository }}" \

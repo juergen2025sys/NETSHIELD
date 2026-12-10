@@ -491,6 +491,31 @@ jobs:
                     exit 0
                   fi
                 done
+                # FIX FRISCHE-START (10.12.2026): Listen aelter als 75 min ->
+                # erst Auto-Feed Live Refresh / Bot-Detector starten, Combined
+                # folgt nach deren Ende (dieser Watchdog laeuft dann erneut).
+                # Laesst sich nichts starten -> Combined sofort.
+                _gestartet=""
+                for _wf in auto_feed_refresh.yml update_bot_detector.yml; do
+                  _fertig=$(gh_retry gh run list --repo "${{ github.repository }}" --workflow="$_wf" --status=completed \
+                    --limit=1 --json updatedAt --jq '.[0].updatedAt // empty') || _fertig=""
+                  _a=999999
+                  if [ -n "$_fertig" ]; then
+                    _a=$(( (now_epoch - $(date -u -d "$_fertig" +%s)) / 60 ))
+                  fi
+                  echo "Frische-Start: ${_wf} zuletzt fertig vor ${_a}min"
+                  if [ "$_a" -ge 75 ]; then
+                    if gh_retry gh workflow run "$_wf" --repo "${{ github.repository }}" --ref main; then
+                      _gestartet="${_gestartet} ${_wf}"
+                    else
+                      echo "::warning::Frische-Start: ${_wf} konnte nicht gestartet werden - Combined wird trotzdem angestossen"
+                    fi
+                  fi
+                done
+                if [ -n "$_gestartet" ]; then
+                  echo "Frische-Start: Listen zu alt - gestartet:${_gestartet}. Combined folgt nach deren Ende."
+                  exit 0
+                fi
                 ;;
             esac
           fi
