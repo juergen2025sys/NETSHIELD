@@ -153,7 +153,17 @@ jobs:
 
           # Listen, die schon in den Unbound-Blocklisten der Firewall stehen
           # (Stand 2026-11-21). Werden im Report als "schon genutzt" markiert.
+          # 10.12.2026: an die Firewall angeglichen (21 URLs). Neu: NETSHIELD
+          # stamparm/ThreatFox, aptwatch, fisphish, Tempest C2. Entfernt (auf
+          # der Firewall nicht mehr aktiv): phishing-filter, DGA30, phishing.army,
+          # Hagezi fake + popupads. Vorher galt z. B. stamparm/trails als "neu",
+          # obwohl 98 % schon ueber NETSHIELD gesperrt sind.
           UNBOUND_URLS = (
+              "https://raw.githubusercontent.com/juergen2025sys/NETSHIELD/refs/heads/main/dns/stamparm_malicious_domains.txt",
+              "https://raw.githubusercontent.com/juergen2025sys/NETSHIELD/refs/heads/main/dns/threatfox_domains.txt",
+              "https://raw.githubusercontent.com/aptwatcher/aptwatch/refs/heads/main/blocklists/aptw-full-domains-plain.txt",
+              "https://raw.githubusercontent.com/fisventurous/fisphish/main/data/discord-scams.txt",
+              "https://raw.githubusercontent.com/Tempest-Solutions-Company/pihole_blocklists/main/c2_servers.txt",
               "https://raw.githubusercontent.com/phishdestroy/destroylist/main/rootlist/formats/primary_active/domains.txt",
               "https://raw.githubusercontent.com/cenk/malware-domains/refs/heads/main/domains",
               "https://github.com/stamparm/trails/releases/latest/download/maltrail-malware-domains.txt",
@@ -161,17 +171,12 @@ jobs:
               "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/hoster.txt",
               "https://threatview.io/Downloads/DOMAIN-High-Confidence-Feed.txt",
               "https://raw.githubusercontent.com/AssoEchap/stalkerware-indicators/master/generated/hosts",
-              "https://malware-filter.gitlab.io/malware-filter/phishing-filter-wildcard.txt",
               "https://raw.githubusercontent.com/hagezi/nrd/main/domains/nrd7.txt",
               "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/main/full-domains-aa.txt",
               "https://raw.githubusercontent.com/romainmarcoux/malicious-domains/main/full-domains-ab.txt",
               "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/RAW/Malware",
               "https://raw.githubusercontent.com/hagezi/nrd/main/domains/nrd14-8.txt",
-              "https://raw.githubusercontent.com/hagezi/nrd/main/domains/dga30.txt",
               "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-hosts.txt",
-              "https://phishing.army/download/phishing-army-wildcard.txt",
-              "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/fake.txt",
-              "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/popupads.txt",
               "https://raw.githubusercontent.com/Jam0k/Public-Feeds-IOCs/HEAD/feeds/domains.txt",
               "https://raw.githubusercontent.com/Tagoletta/SiberGuvenlikBaskanligi-API/main/data/days-90-domains.txt",
               "https://raw.githubusercontent.com/ezoblocker/ezoblocker.app/main/domains/security/all.txt",
@@ -179,16 +184,16 @@ jobs:
           # Vordefinierte Unbound-Listen (Hagezi, OISD, AdGuard ...) laufen
           # ueber diese Repos - Funde daraus sind ebenfalls "schon genutzt".
           UNBOUND_REPOS = ("hagezi/", "sjhgvr/oisd", "adguardteam/", "stevenblack/")
-          # Vordefinierte Unbound-Typen der Firewall (ag,sb,hgz005,oisd2,hgz011,
-          # hgz014 - Zuordnung laut OPNsense-Template blocklists.conf). Fuer den
+          # Vordefinierte Unbound-Typen der Firewall (ag,sb,hgz005,oisd2,hgz011
+          # - Zuordnung laut OPNsense-Template blocklists.conf). Fuer den
           # Abdeckungs-Vergleich werden sie zusammen mit UNBOUND_URLS geladen.
+          # 10.12.2026: hgz014 (DoH/VPN-Bypass) ist auf der Firewall nicht mehr aktiv.
           PREDEFINED_URLS = (
               "https://v.firebog.net/hosts/AdguardDNS.txt",
               "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts",
               "https://nsfw.oisd.nl/domainswild",
               "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro.plus.txt",
               "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.txt",
-              "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/doh-vpn-proxy-bypass.txt",
           )
           # Wildcard-Domains aus Unbound (Feld "Wildcard-Domains", Stand
           # 2026-11-21): komplett gesperrt inkl. aller Subdomains. Ohne sie
@@ -927,6 +932,14 @@ jobs:
                       fmt = detect_format(sample)
                   except Exception as exc:
                       print(f"::warning::Datei nicht lesbar: {raw_url}: {exc}")
+                      continue
+
+                  # FIX 10.12.2026 (erster Lauf): Die Code-Suche findet Domains
+                  # auch in CSV-Tagesberichten (TweetFeed 2022/...csv) und Hash-
+                  # Listen (proofsoc ...SHA256.txt). Die sind keine Domainlisten
+                  # und standen mit 0 Eintraegen als "pruefen" im Bericht.
+                  if DOMAIN_MODE and len(extract_domains(sample)) < 20:
+                      print(f"  uebersprungen (keine Domainliste): {path}")
                       continue
 
                   item = {
