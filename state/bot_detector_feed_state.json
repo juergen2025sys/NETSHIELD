@@ -11,10 +11,6 @@
   "fp": "252b3a50d2298040539fc1f6c82668c8642fe6a7",
   "since": "2026-12-10"
  },
- "claudiusdecimius_ioc_ipsets_botscout_30d": {
-  "fp": "dce151b01a1c562ae9f83a7cd2ff4a1acf0f1927",
-  "since": "2026-12-10"
- },
  "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
   "fp": "4dc88ab1550d36d5d599e8ff5bdc182adc0df401",
   "since": "2026-12-10"
@@ -32,7 +28,7 @@
   "since": "2026-12-10"
  },
  "gitrecon1455_fresh_proxy_list": {
-  "fp": "a6b8fa6a803c16973373b4f09aefdbaa18efd78a",
+  "fp": "52d0b0962251d976b0777e15ddf4773e2a8ea675",
   "since": "2026-12-10"
  },
  "hookzof_socks5_list": {
@@ -59,6 +55,14 @@
   "fp": "9eb6c360320f496b2e6ee29a77c7447975361150",
   "since": "2026-12-10"
  },
+ "mehdi_hexing_http_proxy": {
+  "fp": "8618fc1e6423a066b549ee9eaf5b493952e53435",
+  "since": "2026-12-10"
+ },
+ "mehdi_hexing_http_proxy_raw_http_tls": {
+  "fp": "3e93bd3fb5e32e6163afab79e719d2c7236cde58",
+  "since": "2026-12-10"
+ },
  "mitchellkrogza_nginx_ultimate_bad_bot_blocker": {
   "fp": "e64bb127bed042cb54c9f546bf3656d302de699d",
   "since": "2026-12-10"
@@ -76,11 +80,11 @@
   "since": "2026-12-10"
  },
  "mrmarble_proxy_list": {
-  "fp": "7ecbe9fb5d44775c8678a798e06bbf42585f3f1b",
+  "fp": "466cc41f6e84a90e054b0ea153ae70520ddfd6e7",
   "since": "2026-12-10"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "f463a76bb9a3457a359fff53d17b1beaf8ff074b",
+  "fp": "4bdce7fdf48367c3295386aafed23e3ebd8ad5e1",
   "since": "2026-12-10"
  },
  "nasiadkamaciej_web_abusers": {
@@ -124,15 +128,15 @@
   "since": "2026-12-10"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "4957234673ed6f494b42be07d51ac5090942a385",
+  "fp": "0e36893b7158203ec2fa4e2270b90f6805ebff29",
   "since": "2026-12-10"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "8ebe002e23caf2a866b0cb7e43754705e7280fe0",
+  "fp": "79300ab82fce0a6bc462365ae839a27f1bc8c176",
   "since": "2026-12-10"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "b86872596ab060150c23c65f6cf46c13c1f01a12",
+  "fp": "d7a25620e200f3c59b6fe5269387381e0bd41baa",
   "since": "2026-12-10"
  },
  "zenmorro_scanner_list": {
