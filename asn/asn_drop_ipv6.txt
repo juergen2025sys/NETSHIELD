@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796882204)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796889404)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-10 06:27 UTC | ASNs: 2898 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2181 + ASN-Risiko 74, aktiv: 2596)
-# IPv6-Netze: 6191
+# Aktualisiert: 2026-12-10 08:22 UTC | ASNs: 2901 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2184 + ASN-Risiko 74, aktiv: 2599)
+# IPv6-Netze: 6210
 
 2001:470:139::/48
 2001:470:491::/48
@@ -1288,6 +1288,7 @@
 2402:e000:8000::/48
 2402:e000:c000::/48
 2402:e100::/32
+2402:e1c0:8000::/33
 2402:e280:106::/48
 2402:e280:200::/48
 2402:e280:300::/48
@@ -2292,6 +2293,20 @@
 2803:f10::/32
 2803:10e0::/32
 2803:1500::/32
+2803:1510::/48
+2803:1510:2::/48
+2803:1510:7::/48
+2803:1510:20::/46
+2803:1510:24::/47
+2803:1510:26::/48
+2803:1510:300::/40
+2803:1510:400::/39
+2803:1510:800::/39
+2803:1510:b00::/40
+2803:1510:1000::/36
+2803:1510:2000::/35
+2803:1510:5000::/40
+2803:1510:5200::/39
 2803:1810::/32
 2803:1840::/32
 2803:1860::/32
@@ -4150,6 +4165,7 @@
 2a01:f900:158::/47
 2a01:f900:203::/48
 2a01:f900:204::/48
+2a01:f900:214::/48
 2a01:f900:216::/48
 2a01:f900:2a01::/48
 2a01:f900:f900::/48
@@ -4462,6 +4478,7 @@
 2a06:9801:7a0::/44
 2a06:9801:fc8::/48
 2a06:9801:15bb::/48
+2a06:9801:15ca::/48
 2a06:9801:1c00::/46
 2a06:9801:1c04::/48
 2a06:9801:1d00::/46
@@ -5451,6 +5468,8 @@
 2a0f:5f46:600::/39
 2a0f:5f46:800::/40
 2a0f:5f46:1000::/39
+2a0f:6280:108c::/48
+2a0f:6280:2c00::/40
 2a0f:6580:108::/48
 2a0f:6680::/29
 2a0f:6700::/29
