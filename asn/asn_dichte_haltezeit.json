@@ -60,7 +60,7 @@
 "why": "Dataplane-Dichte"
 },
 "12989": {
-"density": 2.18,
+"density": 2.1,
 "last_seen": "2026-12-11",
 "name": "Black HOST Ltd",
 "why": "NERD-Dichte"
@@ -78,7 +78,7 @@
 "why": "Dataplane-Dichte"
 },
 "131275": {
-"density": 0.81,
+"density": 0.83,
 "last_seen": "2026-12-11",
 "name": "Logon Broadband Pvt. Limited",
 "why": "Dataplane-Dichte"
@@ -91,7 +91,7 @@
 },
 "131374": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "HQG Technology Solutions Joint Stock Company",
 "why": "NERD-Dichte"
 },
@@ -114,7 +114,7 @@
 "why": "NERD-Dichte"
 },
 "131706": {
-"density": 0.39,
+"density": 0.42,
 "last_seen": "2026-12-11",
 "name": "PT SELARAS CITRA TERABIT",
 "why": "NERD-Dichte"
@@ -132,8 +132,8 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "132148": {
-"density": 0.39,
-"last_seen": "2026-12-10",
+"density": 0.33,
+"last_seen": "2026-12-11",
 "name": "HORIZON TELECOM INTERNATIONAL COMPANY LIMITED",
 "why": "NERD-Dichte"
 },
@@ -294,7 +294,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "133279": {
-"density": 0.39,
+"density": 0.45,
 "last_seen": "2026-12-11",
 "name": "SPEED4NET",
 "why": "NERD-Dichte"
@@ -312,7 +312,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "133360": {
-"density": 0.29,
+"density": 0.54,
 "last_seen": "2026-12-11",
 "name": "PT Awinet Global Mandiri",
 "why": "NERD-Dichte"
@@ -324,7 +324,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "133384": {
-"density": 0.41,
+"density": 0.44,
 "last_seen": "2026-12-11",
 "name": "Global Technology Co., Ltd.",
 "why": "Dataplane-Dichte"
@@ -366,7 +366,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "133605": {
-"density": 0.91,
+"density": 0.85,
 "last_seen": "2026-12-11",
 "name": "Bright Technologies Limited",
 "why": "NERD-Dichte"
@@ -438,8 +438,8 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134004": {
-"density": 0.26,
-"last_seen": "2026-12-04",
+"density": 0.29,
+"last_seen": "2026-12-11",
 "name": "Foxtel Telecommunications Pvt. Ltd.",
 "why": "NERD-Dichte"
 },
@@ -449,6 +449,12 @@
 "name": "NET 4 U SERVICES PVT LTD",
 "why": "Dataplane-Dichte"
 },
+"134016": {
+"density": 0.49,
+"last_seen": "2026-12-11",
+"name": "Velocity Internet India Private Ltd",
+"why": "NERD-Dichte"
+},
 "134022": {
 "density": 0.34,
 "last_seen": "2026-12-11",
@@ -456,13 +462,13 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134032": {
-"density": 0.52,
+"density": 0.53,
 "last_seen": "2026-12-11",
 "name": "INFONET COMM ENTERPRISES",
 "why": "NERD-Dichte"
 },
 "134113": {
-"density": 0.78,
+"density": 0.98,
 "last_seen": "2026-12-11",
 "name": "Millennium Computers & Networking",
 "why": "NERD-Dichte"
@@ -492,7 +498,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134186": {
-"density": 0.29,
+"density": 0.34,
 "last_seen": "2026-12-11",
 "name": "Paradise Technologies Limited",
 "why": "NERD-Dichte"
@@ -504,7 +510,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134216": {
-"density": 2.34,
+"density": 1.95,
 "last_seen": "2026-12-11",
 "name": "GLERCIMOR NETWORK AND DATA SOLUTION",
 "why": "NERD-Dichte"
@@ -516,7 +522,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134300": {
-"density": 1.76,
+"density": 1.95,
 "last_seen": "2026-12-11",
 "name": "vertigotechnologies pvt ltd",
 "why": "Dataplane-Dichte"
@@ -570,7 +576,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "134489": {
-"density": 1.04,
+"density": 0.98,
 "last_seen": "2026-12-11",
 "name": "S. B Link Network",
 "why": "NERD-Dichte"
@@ -618,7 +624,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "134728": {
-"density": 1.76,
+"density": 1.17,
 "last_seen": "2026-12-11",
 "name": "PT SANET MEDIA TEKNOLOGI",
 "why": "NERD-Dichte"
@@ -726,10 +732,10 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "135130": {
-"density": 0.33,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Anik Computer & Networking",
-"why": "FireHOL-Abusers-Dichte"
+"why": "NERD-Dichte"
 },
 "135208": {
 "density": 0.26,
@@ -738,7 +744,7 @@
 "why": "Dataplane-Dichte"
 },
 "135225": {
-"density": 0.75,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "SMART NET INDIA PVT LTD",
 "why": "NERD-Dichte"
@@ -756,7 +762,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "135300": {
-"density": 0.99,
+"density": 1.03,
 "last_seen": "2026-12-11",
 "name": "Myanmar Broadband Telecom Co., Ltd",
 "why": "Dataplane-Dichte"
@@ -774,7 +780,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "135341": {
-"density": 0.43,
+"density": 0.42,
 "last_seen": "2026-12-11",
 "name": "Orange Communication",
 "why": "NERD-Dichte"
@@ -834,19 +840,19 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "135477": {
-"density": 0.36,
-"last_seen": "2026-12-10",
+"density": 0.26,
+"last_seen": "2026-12-11",
 "name": "PT. Java Digital Nusantara",
 "why": "NERD-Dichte"
 },
 "135572": {
-"density": 1.99,
+"density": 1.95,
 "last_seen": "2026-12-11",
 "name": "ACT International Telecom Limited",
 "why": "Dataplane-Dichte"
 },
 "135607": {
-"density": 0.53,
+"density": 0.54,
 "last_seen": "2026-12-11",
 "name": "Infinivan Incorporated",
 "why": "Dataplane-Dichte"
@@ -936,7 +942,7 @@
 "why": "NERD-Dichte"
 },
 "135852": {
-"density": 0.34,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Galaxynet Connections Private Limited",
 "why": "NERD-Dichte"
@@ -960,7 +966,7 @@
 "why": "Honigtopf-Dichte"
 },
 "135951": {
-"density": 3.46,
+"density": 3.52,
 "last_seen": "2026-12-11",
 "name": "Webico Company Limited",
 "why": "Honigtopf-Dichte"
@@ -990,13 +996,13 @@
 "why": "NERD-Dichte"
 },
 "136089": {
-"density": 2.93,
+"density": 2.54,
 "last_seen": "2026-12-11",
 "name": "PT Mitra Mandiri Network",
 "why": "NERD-Dichte"
 },
 "136121": {
-"density": 0.39,
+"density": 0.62,
 "last_seen": "2026-12-11",
 "name": "PT Digital Media Telematika",
 "why": "NERD-Dichte"
@@ -1014,10 +1020,10 @@
 "why": "Honigtopf-Dichte"
 },
 "136180": {
-"density": 0.29,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Beijing Tiantexin Tech. Co., Ltd.",
-"why": "Honeypot-Feeds-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "136210": {
 "density": 0.29,
@@ -1026,7 +1032,7 @@
 "why": "NERD-Dichte"
 },
 "136224": {
-"density": 0.29,
+"density": 0.27,
 "last_seen": "2026-12-11",
 "name": "City Online Ltd.",
 "why": "NERD-Dichte"
@@ -1050,13 +1056,13 @@
 "why": "Dataplane-Dichte"
 },
 "136290": {
-"density": 0.39,
+"density": 0.52,
 "last_seen": "2026-12-11",
 "name": "Country Online Services PVT LTD",
 "why": "NERD-Dichte"
 },
 "136332": {
-"density": 0.39,
+"density": 0.33,
 "last_seen": "2026-12-11",
 "name": "Adri Infocom Pvt Ltd",
 "why": "Dataplane-Dichte"
@@ -1170,8 +1176,8 @@
 "why": "NERD-Dichte"
 },
 "136873": {
-"density": 0.43,
-"last_seen": "2026-12-10",
+"density": 0.33,
+"last_seen": "2026-12-11",
 "name": "MEGADATA-ISP",
 "why": "NERD-Dichte"
 },
@@ -1218,7 +1224,7 @@
 "why": "NERD-Dichte"
 },
 "137076": {
-"density": 0.28,
+"density": 0.26,
 "last_seen": "2026-12-11",
 "name": "TTSL-ISP DIVISION",
 "why": "Dataplane-Dichte"
@@ -1427,6 +1433,12 @@
 "name": "M/S Rainbow D Net",
 "why": "NERD-Dichte"
 },
+"137868": {
+"density": 0.33,
+"last_seen": "2026-12-11",
+"name": "Star Internet Service",
+"why": "NERD-Dichte"
+},
 "137952": {
 "density": 0.88,
 "last_seen": "2026-12-11",
@@ -1458,20 +1470,20 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "138064": {
-"density": 0.47,
-"last_seen": "2026-12-10",
+"density": 0.39,
+"last_seen": "2026-12-11",
 "name": "PT. Jinom Network Indonesia",
 "why": "NERD-Dichte"
 },
 "138089": {
-"density": 0.6,
+"density": 0.69,
 "last_seen": "2026-12-11",
 "name": "PT.Global Media Data Prima",
 "why": "NERD-Dichte"
 },
 "138109": {
-"density": 0.55,
-"last_seen": "2026-12-10",
+"density": 0.47,
+"last_seen": "2026-12-11",
 "name": "PT. Rasi Bintang Perkasa",
 "why": "NERD-Dichte"
 },
@@ -1488,8 +1500,8 @@
 "why": "Dataplane-Dichte"
 },
 "138123": {
-"density": 0.88,
-"last_seen": "2026-12-10",
+"density": 0.68,
+"last_seen": "2026-12-11",
 "name": "PT. ADEAKSA INDO JAYATAMA",
 "why": "NERD-Dichte"
 },
@@ -1566,7 +1578,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "138311": {
-"density": 1.3,
+"density": 1.29,
 "last_seen": "2026-12-11",
 "name": "Limerick Technologies Pvt Ltd",
 "why": "Dataplane-Dichte"
@@ -1692,7 +1704,7 @@
 "why": "NERD-Dichte"
 },
 "138640": {
-"density": 0.53,
+"density": 0.57,
 "last_seen": "2026-12-11",
 "name": "HelloTech Limited",
 "why": "NERD-Dichte"
@@ -1752,13 +1764,13 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "138862": {
-"density": 1.37,
-"last_seen": "2026-12-10",
+"density": 0.98,
+"last_seen": "2026-12-11",
 "name": "PT. DIGITAL NETWORK SETIAWAN",
 "why": "NERD-Dichte"
 },
 "138871": {
-"density": 0.59,
+"density": 0.62,
 "last_seen": "2026-12-11",
 "name": "PT. Trans Indonesia Superkoridor",
 "why": "Dataplane-Dichte"
@@ -1771,7 +1783,7 @@
 },
 "138884": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Centronet Data Indonesia",
 "why": "NERD-Dichte"
 },
@@ -1854,7 +1866,7 @@
 "why": "NERD-Dichte"
 },
 "139029": {
-"density": 0.78,
+"density": 1.33,
 "last_seen": "2026-12-11",
 "name": "AKNetworks",
 "why": "NERD-Dichte"
@@ -1908,8 +1920,8 @@
 "why": "NERD-Dichte"
 },
 "139381": {
-"density": 1.56,
-"last_seen": "2026-12-10",
+"density": 1.17,
+"last_seen": "2026-12-11",
 "name": "PT.CITRA BERDIKARI NUSANTARA",
 "why": "NERD-Dichte"
 },
@@ -1927,7 +1939,7 @@
 },
 "139449": {
 "density": 0.68,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Lintas Data Multimedia",
 "why": "NERD-Dichte"
 },
@@ -1962,7 +1974,7 @@
 "why": "NERD-Dichte"
 },
 "139659": {
-"density": 0.86,
+"density": 0.87,
 "last_seen": "2026-12-11",
 "name": "LUCIDACLOUD LIMITED",
 "why": "ThreatFox C2-Dichte"
@@ -1998,10 +2010,10 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "139825": {
-"density": 0.78,
+"density": 0.88,
 "last_seen": "2026-12-11",
 "name": "HM Enterprise",
-"why": "Dataplane-Dichte"
+"why": "NERD-Dichte"
 },
 "139841": {
 "density": 0.39,
@@ -2022,10 +2034,10 @@
 "why": "USOM-Dichte"
 },
 "139922": {
-"density": 0.36,
+"density": 0.27,
 "last_seen": "2026-12-11",
 "name": "DISH MEDIA NETWORK PUBLIC LIMITED",
-"why": "NERD-Dichte"
+"why": "FireHOL-Abusers-Dichte"
 },
 "139923": {
 "density": 0.48,
@@ -2046,13 +2058,13 @@
 "why": "NERD-Dichte"
 },
 "139972": {
-"density": 0.68,
-"last_seen": "2026-12-10",
+"density": 0.59,
+"last_seen": "2026-12-11",
 "name": "PT. Putra Lebak Banten",
 "why": "NERD-Dichte"
 },
 "139982": {
-"density": 0.39,
+"density": 0.52,
 "last_seen": "2026-12-11",
 "name": "PT Buana Visualnet Sentra",
 "why": "NERD-Dichte"
@@ -2070,7 +2082,7 @@
 "why": "Dataplane-Dichte"
 },
 "140016": {
-"density": 2.73,
+"density": 2.34,
 "last_seen": "2026-12-11",
 "name": "PT Trik Media Data",
 "why": "NERD-Dichte"
@@ -2136,13 +2148,13 @@
 "why": "NERD-Dichte"
 },
 "140448": {
-"density": 1.37,
-"last_seen": "2026-12-10",
+"density": 0.98,
+"last_seen": "2026-12-11",
 "name": "PT Acces Prima Nusantara",
 "why": "NERD-Dichte"
 },
 "140457": {
-"density": 1.05,
+"density": 1.29,
 "last_seen": "2026-12-11",
 "name": "PT Ikhlas Cipta Teknologi",
 "why": "NERD-Dichte"
@@ -2154,13 +2166,13 @@
 "why": "NERD-Dichte"
 },
 "140475": {
-"density": 0.33,
-"last_seen": "2026-12-10",
+"density": 0.28,
+"last_seen": "2026-12-11",
 "name": "PT Citra Celebas Multimedia",
 "why": "NERD-Dichte"
 },
 "140481": {
-"density": 0.39,
+"density": 0.54,
 "last_seen": "2026-12-11",
 "name": "PT Tonggak Teknologi Netikom",
 "why": "NERD-Dichte"
@@ -2176,6 +2188,12 @@
 "last_seen": "2026-12-11",
 "name": "New Pakistan Cable Network (Firm)",
 "why": "FireHOL-Abusers-Dichte"
+},
+"140631": {
+"density": 1.37,
+"last_seen": "2026-12-11",
+"name": "Global Digital Management Solutions Co Ltd",
+"why": "ThreatFox C2-Dichte"
 },
 "140644": {
 "density": 1.37,
@@ -2226,7 +2244,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "140923": {
-"density": 2.34,
+"density": 3.52,
 "last_seen": "2026-12-11",
 "name": "Global Link",
 "why": "NERD-Dichte"
@@ -2262,13 +2280,13 @@
 "why": "NERD-Dichte"
 },
 "140962": {
-"density": 0.47,
+"density": 0.55,
 "last_seen": "2026-12-11",
 "name": "IDEA TEC LTD",
 "why": "NERD-Dichte"
 },
 "140989": {
-"density": 2.73,
+"density": 2.54,
 "last_seen": "2026-12-11",
 "name": "Broad Band Nepal Pvt. Ltd.",
 "why": "Dataplane-Dichte"
@@ -2286,20 +2304,20 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "141071": {
-"density": 1.41,
+"density": 2.11,
 "last_seen": "2026-12-11",
 "name": "PT Jembatan Data Pangrango",
 "why": "NERD-Dichte"
 },
 "141077": {
-"density": 1.09,
+"density": 2.03,
 "last_seen": "2026-12-11",
 "name": "RSTNET",
 "why": "NERD-Dichte"
 },
 "141082": {
-"density": 1.17,
-"last_seen": "2026-12-10",
+"density": 0.49,
+"last_seen": "2026-12-11",
 "name": "PT Trika Global Media",
 "why": "NERD-Dichte"
 },
@@ -2310,13 +2328,13 @@
 "why": "NERD-Dichte"
 },
 "141114": {
-"density": 0.78,
+"density": 1.43,
 "last_seen": "2026-12-11",
 "name": "PT Super Media Indonesia",
 "why": "NERD-Dichte"
 },
 "141120": {
-"density": 0.55,
+"density": 0.62,
 "last_seen": "2026-12-11",
 "name": "PT Warna Data Multimedia",
 "why": "Honeypot-Feeds-Dichte"
@@ -2346,7 +2364,7 @@
 "why": "NERD-Dichte"
 },
 "141145": {
-"density": 0.59,
+"density": 0.88,
 "last_seen": "2026-12-11",
 "name": "PT Giga Digital Nusantara",
 "why": "NERD-Dichte"
@@ -2412,7 +2430,7 @@
 "why": "NERD-Dichte"
 },
 "141342": {
-"density": 0.77,
+"density": 0.79,
 "last_seen": "2026-12-11",
 "name": "FIBERISH (PVT) LTD",
 "why": "Dataplane-Dichte"
@@ -2442,7 +2460,7 @@
 "why": "NERD-Dichte"
 },
 "141412": {
-"density": 0.78,
+"density": 0.91,
 "last_seen": "2026-12-11",
 "name": "RAMDIA ONLINE",
 "why": "NERD-Dichte"
@@ -2467,7 +2485,7 @@
 },
 "141480": {
 "density": 0.28,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "Haash Media",
 "why": "NERD-Dichte"
 },
@@ -2496,7 +2514,7 @@
 "why": "Dataplane-Dichte"
 },
 "141595": {
-"density": 0.98,
+"density": 1.37,
 "last_seen": "2026-12-11",
 "name": "PT Akbar Prima Media",
 "why": "NERD-Dichte"
@@ -2508,14 +2526,14 @@
 "why": "NERD-Dichte"
 },
 "141636": {
-"density": 1.37,
-"last_seen": "2026-12-10",
+"density": 0.98,
+"last_seen": "2026-12-11",
 "name": "PT Mega Data Perkasa",
 "why": "NERD-Dichte"
 },
 "141642": {
-"density": 0.39,
-"last_seen": "2026-12-10",
+"density": 0.34,
+"last_seen": "2026-12-11",
 "name": "PT Ring Media Nusantara",
 "why": "NERD-Dichte"
 },
@@ -2538,7 +2556,7 @@
 "why": "NERD-Dichte"
 },
 "141673": {
-"density": 0.36,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "PT Mamura Inter Media",
 "why": "NERD-Dichte"
@@ -2580,19 +2598,19 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "141921": {
-"density": 1.76,
-"last_seen": "2026-12-10",
+"density": 1.17,
+"last_seen": "2026-12-11",
 "name": "PT Jaringan Keluarga Bersama",
 "why": "NERD-Dichte"
 },
 "141955": {
-"density": 0.65,
+"density": 0.91,
 "last_seen": "2026-12-11",
 "name": "PT Timor Lintas Nusantara",
 "why": "NERD-Dichte"
 },
 "141983": {
-"density": 0.88,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "PT Rajeg Media Telekomunikasi",
 "why": "NERD-Dichte"
@@ -2646,13 +2664,13 @@
 "why": "NERD-Dichte"
 },
 "142201": {
-"density": 1.95,
+"density": 1.76,
 "last_seen": "2026-12-11",
 "name": "PT Axindo Infinitas Network",
 "why": "NERD-Dichte"
 },
 "142271": {
-"density": 0.39,
+"density": 0.62,
 "last_seen": "2026-12-11",
 "name": "DoubleSquare Networks Inc.",
 "why": "NERD-Dichte"
@@ -2688,8 +2706,8 @@
 "why": "NERD-Dichte"
 },
 "142352": {
-"density": 1.56,
-"last_seen": "2026-12-10",
+"density": 1.27,
+"last_seen": "2026-12-11",
 "name": "PT. PRATAMA HASTA UTAMA SOLUSINDO",
 "why": "NERD-Dichte"
 },
@@ -2700,13 +2718,13 @@
 "why": "NERD-Dichte"
 },
 "142370": {
-"density": 0.39,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "PT Master Star Network",
 "why": "NERD-Dichte"
 },
 "142373": {
-"density": 1.17,
+"density": 1.37,
 "last_seen": "2026-12-11",
 "name": "PT Multi Network Indonesia",
 "why": "NERD-Dichte"
@@ -2718,7 +2736,7 @@
 "why": "NERD-Dichte"
 },
 "142386": {
-"density": 0.94,
+"density": 1.09,
 "last_seen": "2026-12-11",
 "name": "PT JARINGAN LINTAS ARTHA",
 "why": "NERD-Dichte"
@@ -2730,7 +2748,7 @@
 "why": "NERD-Dichte"
 },
 "142393": {
-"density": 0.3,
+"density": 0.95,
 "last_seen": "2026-12-11",
 "name": "PT Media Solusi Sukses",
 "why": "NERD-Dichte"
@@ -2742,8 +2760,8 @@
 "why": "NERD-Dichte"
 },
 "142399": {
-"density": 1.56,
-"last_seen": "2026-12-10",
+"density": 1.17,
+"last_seen": "2026-12-11",
 "name": "PT Zona Kolektif Indonesia",
 "why": "NERD-Dichte"
 },
@@ -2850,13 +2868,13 @@
 "why": "NERD-Dichte"
 },
 "147078": {
-"density": 0.98,
+"density": 1.17,
 "last_seen": "2026-12-11",
 "name": "PT Serayu Multi Connection",
 "why": "NERD-Dichte"
 },
 "147096": {
-"density": 0.98,
+"density": 1.37,
 "last_seen": "2026-12-11",
 "name": "PT Jaya Sejahtra Nugraha",
 "why": "NERD-Dichte"
@@ -2874,7 +2892,7 @@
 "why": "NERD-Dichte"
 },
 "147131": {
-"density": 0.47,
+"density": 0.86,
 "last_seen": "2026-12-11",
 "name": "PT Global Sarana Elektronika",
 "why": "NERD-Dichte"
@@ -2916,8 +2934,8 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "147314": {
-"density": 0.32,
-"last_seen": "2026-12-10",
+"density": 0.3,
+"last_seen": "2026-12-11",
 "name": "IP Communications Limited",
 "why": "NERD-Dichte"
 },
@@ -2958,25 +2976,25 @@
 "why": "NERD-Dichte"
 },
 "149309": {
-"density": 0.98,
-"last_seen": "2026-12-10",
+"density": 1.17,
+"last_seen": "2026-12-11",
 "name": "The Matrix Technology",
 "why": "NERD-Dichte"
 },
 "149350": {
-"density": 1.76,
-"last_seen": "2026-12-10",
+"density": 1.17,
+"last_seen": "2026-12-11",
 "name": "PT Pusaka Kreasi Mandiri",
 "why": "NERD-Dichte"
 },
 "149359": {
-"density": 0.49,
+"density": 0.59,
 "last_seen": "2026-12-11",
 "name": "PT Persada Data Multimedia",
 "why": "NERD-Dichte"
 },
 "149360": {
-"density": 1.4,
+"density": 1.3,
 "last_seen": "2026-12-11",
 "name": "PT Indo Telemedia Solusi",
 "why": "NERD-Dichte"
@@ -2989,7 +3007,7 @@
 },
 "149409": {
 "density": 0.39,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Core Digital Network",
 "why": "NERD-Dichte"
 },
@@ -3061,7 +3079,7 @@
 },
 "149670": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Siber Tech Indonesia",
 "why": "NERD-Dichte"
 },
@@ -3102,7 +3120,7 @@
 "why": "Dataplane-Dichte"
 },
 "149873": {
-"density": 1.37,
+"density": 0.98,
 "last_seen": "2026-12-11",
 "name": "Mobile Care",
 "why": "NERD-Dichte"
@@ -3120,8 +3138,8 @@
 "why": "NERD-Dichte"
 },
 "149930": {
-"density": 0.88,
-"last_seen": "2026-12-10",
+"density": 0.78,
+"last_seen": "2026-12-11",
 "name": "PT Replay Inti Media",
 "why": "NERD-Dichte"
 },
@@ -3132,13 +3150,13 @@
 "why": "NERD-Dichte"
 },
 "150001": {
-"density": 0.44,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Sixty Four Networks Limited.",
 "why": "NERD-Dichte"
 },
 "150008": {
-"density": 0.28,
+"density": 0.29,
 "last_seen": "2026-12-11",
 "name": "Pioneer Elabs Ltd.",
 "why": "Dataplane-Dichte"
@@ -3150,7 +3168,7 @@
 "why": "USOM-Dichte"
 },
 "150208": {
-"density": 0.45,
+"density": 0.73,
 "last_seen": "2026-12-11",
 "name": "PT Internusa Duta Makmur",
 "why": "NERD-Dichte"
@@ -3162,7 +3180,7 @@
 "why": "NERD-Dichte"
 },
 "150279": {
-"density": 0.59,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "PT Lintas Network Solusi",
 "why": "NERD-Dichte"
@@ -3193,7 +3211,7 @@
 },
 "150462": {
 "density": 0.98,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Air Lintas Komunikasi",
 "why": "NERD-Dichte"
 },
@@ -3204,8 +3222,8 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "150501": {
-"density": 2.73,
-"last_seen": "2026-12-10",
+"density": 1.95,
+"last_seen": "2026-12-11",
 "name": "PT Haci Telekomunikasi Indonesia",
 "why": "NERD-Dichte"
 },
@@ -3295,7 +3313,7 @@
 },
 "151006": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Nesta Indo Media",
 "why": "NERD-Dichte"
 },
@@ -3312,13 +3330,13 @@
 "why": "NERD-Dichte"
 },
 "151066": {
-"density": 0.35,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Imperial network inc",
 "why": "NERD-Dichte"
 },
 "151330": {
-"density": 1.48,
+"density": 1.46,
 "last_seen": "2026-12-11",
 "name": "PLAY BROADBAND (PRIVATE) LIMITED",
 "why": "Honeypot-Feeds-Dichte"
@@ -3367,7 +3385,7 @@
 },
 "151540": {
 "density": 1.37,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "PT Digital Netcom Solution",
 "why": "NERD-Dichte"
 },
@@ -3444,7 +3462,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "152014": {
-"density": 2.15,
+"density": 1.95,
 "last_seen": "2026-12-11",
 "name": "PT. Mitra Kita Brilian",
 "why": "NERD-Dichte"
@@ -3456,7 +3474,7 @@
 "why": "NERD-Dichte"
 },
 "152032": {
-"density": 0.74,
+"density": 0.82,
 "last_seen": "2026-12-11",
 "name": "PT Putra Garsel Interkoneksi",
 "why": "NERD-Dichte"
@@ -3486,7 +3504,7 @@
 "why": "NERD-Dichte"
 },
 "152373": {
-"density": 0.59,
+"density": 0.98,
 "last_seen": "2026-12-11",
 "name": "PT Anugerah Media Data Nusantara",
 "why": "NERD-Dichte"
@@ -3504,7 +3522,7 @@
 "why": "NERD-Dichte"
 },
 "152436": {
-"density": 1.17,
+"density": 1.56,
 "last_seen": "2026-12-11",
 "name": "PT Erajaya Telco Indonesia",
 "why": "NERD-Dichte"
@@ -3570,7 +3588,7 @@
 "why": "NERD-Dichte"
 },
 "152648": {
-"density": 1.04,
+"density": 0.91,
 "last_seen": "2026-12-11",
 "name": "Spark IT",
 "why": "NERD-Dichte"
@@ -3582,7 +3600,7 @@
 "why": "Dataplane-Dichte"
 },
 "152767": {
-"density": 1.76,
+"density": 1.17,
 "last_seen": "2026-12-11",
 "name": "PT SAMUDRA DIGITAL NETWORK",
 "why": "NERD-Dichte"
@@ -3594,13 +3612,13 @@
 "why": "NERD-Dichte"
 },
 "152775": {
-"density": 1.76,
+"density": 1.56,
 "last_seen": "2026-12-11",
 "name": "PT Taska Sarana Nusantara",
 "why": "NERD-Dichte"
 },
 "152810": {
-"density": 1.37,
+"density": 1.17,
 "last_seen": "2026-12-11",
 "name": "PT GALAXY SINERGI NETWORK",
 "why": "NERD-Dichte"
@@ -3618,8 +3636,8 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "153038": {
-"density": 0.34,
-"last_seen": "2026-12-10",
+"density": 0.27,
+"last_seen": "2026-12-11",
 "name": "Business Zone Limited",
 "why": "NERD-Dichte"
 },
@@ -3705,7 +3723,7 @@
 "density": 0.76,
 "last_seen": "2026-12-11",
 "name": "OWGELS INTERNATIONAL CO., LIMITED",
-"why": "Bitwire-Outbound-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "153664": {
 "density": 1.76,
@@ -3834,7 +3852,7 @@
 "why": "Dataplane-Dichte"
 },
 "15870": {
-"density": 0.62,
+"density": 0.47,
 "last_seen": "2026-12-11",
 "name": "Bst Ltd.",
 "why": "NERD-Dichte"
@@ -3882,7 +3900,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "17762": {
-"density": 0.7,
+"density": 0.69,
 "last_seen": "2026-12-11",
 "name": "Tata Teleservices (Maharashtra) Ltd",
 "why": "Dataplane-Dichte"
@@ -3954,7 +3972,7 @@
 "why": "Dataplane-Dichte"
 },
 "197131": {
-"density": 0.61,
+"density": 0.56,
 "last_seen": "2026-12-11",
 "name": "Ketnet Telecom Ltd",
 "why": "NERD-Dichte"
@@ -3966,7 +3984,7 @@
 "why": "Dataplane-Dichte"
 },
 "197170": {
-"density": 6.05,
+"density": 6.45,
 "last_seen": "2026-12-11",
 "name": "TechTies Inc.",
 "why": "NERD-Dichte"
@@ -4020,13 +4038,13 @@
 "why": "ThreatFox C2-Dichte"
 },
 "197769": {
-"density": 11.94,
+"density": 12.02,
 "last_seen": "2026-12-11",
 "name": "ABINTERNET-V Ltd.",
 "why": "NERD-Dichte"
 },
 "197846": {
-"density": 0.27,
+"density": 0.29,
 "last_seen": "2026-12-11",
 "name": "Radovan Ochvat trading as SAO Computers",
 "why": "NERD-Dichte"
@@ -4056,7 +4074,7 @@
 "why": "NERD-Dichte"
 },
 "198093": {
-"density": 3.91,
+"density": 3.71,
 "last_seen": "2026-12-11",
 "name": "Foreningen for digitala fri- och rattigheter",
 "why": "NERD-Dichte"
@@ -4110,7 +4128,7 @@
 "why": "NERD-Dichte"
 },
 "198356": {
-"density": 3.42,
+"density": 3.52,
 "last_seen": "2026-12-11",
 "name": "FOP Kondratyuk Evgeniy Vladimirovich",
 "why": "NERD-Dichte"
@@ -4147,7 +4165,7 @@
 },
 "198640": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "ASDnet-AS Shutov Iuriy Nikolaevich",
 "why": "NERD-Dichte"
 },
@@ -4249,7 +4267,7 @@
 },
 "199859": {
 "density": 0.49,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "NOZEWNIK ANDRZEJ trading as NEXIM",
 "why": "NERD-Dichte"
 },
@@ -4260,7 +4278,7 @@
 "why": "Dataplane-Dichte"
 },
 "199995": {
-"density": 0.32,
+"density": 0.3,
 "last_seen": "2026-12-11",
 "name": "Omega Telecom LLC",
 "why": "NERD-Dichte"
@@ -4302,7 +4320,7 @@
 "why": "USOM-Dichte"
 },
 "200373": {
-"density": 6.32,
+"density": 6.1,
 "last_seen": "2026-12-11",
 "name": "3xK Tech GmbH",
 "why": "NERD-Dichte"
@@ -4368,7 +4386,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "200918": {
-"density": 0.47,
+"density": 0.45,
 "last_seen": "2026-12-11",
 "name": "Pavel Zizka",
 "why": "NERD-Dichte"
@@ -4452,16 +4470,16 @@
 "why": "NERD-Dichte"
 },
 "201767": {
-"density": 0.43,
+"density": 0.35,
 "last_seen": "2026-12-11",
 "name": "\"Uzbektelekom\" Joint Stock Company",
-"why": "NERD-Dichte"
+"why": "FireHOL-Abusers-Dichte"
 },
 "201814": {
-"density": 0.47,
+"density": 0.48,
 "last_seen": "2026-12-11",
 "name": "MEVSPACE sp. z o.o.",
-"why": "Bitwire-Outbound-Dichte"
+"why": "NERD-Dichte"
 },
 "201884": {
 "density": 0.39,
@@ -4488,7 +4506,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "202098": {
-"density": 1.12,
+"density": 1.11,
 "last_seen": "2026-12-11",
 "name": "ENEL S.p.A",
 "why": "NERD-Dichte"
@@ -4506,10 +4524,10 @@
 "why": "ThreatFox C2-Dichte"
 },
 "202306": {
-"density": 3.91,
+"density": 5.86,
 "last_seen": "2026-12-11",
 "name": "HOSTGLOBAL.PLUS LTD",
-"why": "NERD-Dichte"
+"why": "AbuseIPDB-Dichte"
 },
 "202375": {
 "density": 0.26,
@@ -4638,7 +4656,7 @@
 "why": "NERD-Dichte"
 },
 "203726": {
-"density": 0.49,
+"density": 0.54,
 "last_seen": "2026-12-11",
 "name": "Wirlab srl",
 "why": "NERD-Dichte"
@@ -4686,7 +4704,7 @@
 "why": "USOM-Dichte"
 },
 "204685": {
-"density": 7.03,
+"density": 6.64,
 "last_seen": "2026-12-11",
 "name": "PE KRYVENKO SERGIY ANDRIYOVYCH",
 "why": "NERD-Dichte"
@@ -4722,7 +4740,7 @@
 "why": "ThreatFox C2-Dichte"
 },
 "204929": {
-"density": 1.07,
+"density": 1.03,
 "last_seen": "2026-12-11",
 "name": "Television, Telephony, Internet of Ukraine Ltd.",
 "why": "Dataplane-Dichte"
@@ -4746,13 +4764,13 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "205051": {
-"density": 0.33,
+"density": 0.36,
 "last_seen": "2026-12-11",
 "name": "Connetta Srl",
 "why": "threat.live-Dichte"
 },
 "205089": {
-"density": 28.12,
+"density": 28.52,
 "last_seen": "2026-12-11",
 "name": "Alfahost LLC",
 "why": "NERD-Dichte"
@@ -4818,10 +4836,10 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "205547": {
-"density": 0.47,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Flexnet LLC",
-"why": "NERD-Dichte"
+"why": "Dataplane-Dichte"
 },
 "205565": {
 "density": 1.17,
@@ -4872,7 +4890,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "205997": {
-"density": 3.71,
+"density": 3.91,
 "last_seen": "2026-12-11",
 "name": "Vlad Cojuhari",
 "why": "NERD-Dichte"
@@ -4908,7 +4926,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "206257": {
-"density": 1.09,
+"density": 1.04,
 "last_seen": "2026-12-11",
 "name": "LLC LANA-IT",
 "why": "Dataplane-Dichte"
@@ -4944,7 +4962,7 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "206385": {
-"density": 0.72,
+"density": 0.65,
 "last_seen": "2026-12-11",
 "name": "OOO \"SPETSTELECOM-YUG\"",
 "why": "Dataplane-Dichte"
@@ -5103,7 +5121,7 @@
 "density": 2.34,
 "last_seen": "2026-12-11",
 "name": "DM AUTO EOOD",
-"why": "AbuseIPDB-Dichte"
+"why": "Bitwire-Outbound-Dichte"
 },
 "207830": {
 "density": 0.62,
@@ -5124,16 +5142,16 @@
 "why": "Dataplane-Dichte"
 },
 "207911": {
-"density": 2.34,
+"density": 2.54,
 "last_seen": "2026-12-11",
 "name": "Rock-Hosting SASU",
 "why": "ThreatFox C2-Dichte"
 },
 "208137": {
-"density": 4.95,
+"density": 5.21,
 "last_seen": "2026-12-11",
 "name": "Feo Prest SRL",
-"why": "Bitwire-Outbound-Dichte"
+"why": "NERD-Dichte"
 },
 "208139": {
 "density": 0.45,
@@ -5280,7 +5298,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "209193": {
-"density": 0.48,
+"density": 0.44,
 "last_seen": "2026-12-11",
 "name": "SUPER CELL NETWORK FOR INTERNET SERVICES LTD",
 "why": "NERD-Dichte"
@@ -5316,16 +5334,16 @@
 "why": "NERD-Dichte"
 },
 "209353": {
-"density": 4.2,
+"density": 4.3,
 "last_seen": "2026-12-11",
 "name": "Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI",
 "why": "NERD-Dichte"
 },
 "209366": {
-"density": 0.78,
+"density": 0.47,
 "last_seen": "2026-12-11",
 "name": "SEMrush CY LTD",
-"why": "AbuseIPDB-Dichte"
+"why": "NERD-Dichte"
 },
 "209373": {
 "density": 17.97,
@@ -5340,7 +5358,7 @@
 "why": "NERD-Dichte"
 },
 "209396": {
-"density": 2.34,
+"density": 2.08,
 "last_seen": "2026-12-11",
 "name": "Contrust Solutions S.R.L.",
 "why": "NERD-Dichte"
@@ -5352,13 +5370,13 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "209439": {
-"density": 0.47,
+"density": 0.48,
 "last_seen": "2026-12-11",
 "name": "BRENAC EURL",
 "why": "NERD-Dichte"
 },
 "209442": {
-"density": 1.64,
+"density": 1.56,
 "last_seen": "2026-12-11",
 "name": "FASTNET ALBANIA Sh.p.k",
 "why": "NERD-Dichte"
@@ -5448,7 +5466,7 @@
 "why": "NERD-Dichte"
 },
 "210022": {
-"density": 0.47,
+"density": 0.55,
 "last_seen": "2026-12-11",
 "name": "Trade Link Logistics General Trading & Contracting Company W.L.L., L.L.C.",
 "why": "NERD-Dichte"
@@ -5460,7 +5478,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "210107": {
-"density": 2.54,
+"density": 2.44,
 "last_seen": "2026-12-11",
 "name": "Mahsum Celik trading as ServerPlusInternet Sunucu Hizmetleri",
 "why": "NERD-Dichte"
@@ -5472,7 +5490,7 @@
 "why": "NERD-Dichte"
 },
 "210238": {
-"density": 1.76,
+"density": 1.9,
 "last_seen": "2026-12-11",
 "name": "Dieffeitalia.it S.r.l.",
 "why": "NERD-Dichte"
@@ -5610,7 +5628,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "211486": {
-"density": 3.61,
+"density": 3.71,
 "last_seen": "2026-12-11",
 "name": "Alferov Aleksey Aleksandrovich",
 "why": "NERD-Dichte"
@@ -5622,7 +5640,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "211590": {
-"density": 5.47,
+"density": 5.27,
 "last_seen": "2026-12-11",
 "name": "Bucklog SARL",
 "why": "Honeypot-Feeds-Dichte"
@@ -5652,7 +5670,7 @@
 "why": "Dataplane-Dichte"
 },
 "211663": {
-"density": 14.06,
+"density": 14.45,
 "last_seen": "2026-12-11",
 "name": "GALEON LLC",
 "why": "NERD-Dichte"
@@ -5670,7 +5688,7 @@
 "why": "threat.live-Dichte"
 },
 "211709": {
-"density": 0.67,
+"density": 0.61,
 "last_seen": "2026-12-11",
 "name": "TURBO NET TELEKOMUNIKASYON ELEKTRONIK HABERLESME BILISIM HIZMETLERI SANAYI TICA",
 "why": "NERD-Dichte"
@@ -5694,7 +5712,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "211908": {
-"density": 0.39,
+"density": 0.37,
 "last_seen": "2026-12-11",
 "name": "Horizon Scope Mobile Telecom WLL",
 "why": "NERD-Dichte"
@@ -5850,7 +5868,7 @@
 "why": "ThreatFox C2-Dichte"
 },
 "213228": {
-"density": 0.59,
+"density": 0.49,
 "last_seen": "2026-12-11",
 "name": "OPANKI.NET Ltd.",
 "why": "Dataplane-Dichte"
@@ -5922,13 +5940,13 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "21378": {
-"density": 0.25,
+"density": 0.26,
 "last_seen": "2026-12-11",
 "name": "PJSC Rostelecom",
 "why": "Dataplane-Dichte"
 },
 "213790": {
-"density": 6.48,
+"density": 6.17,
 "last_seen": "2026-12-11",
 "name": "Limited Network LTD",
 "why": "NERD-Dichte"
@@ -5988,7 +6006,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "213990": {
-"density": 0.67,
+"density": 0.64,
 "last_seen": "2026-12-11",
 "name": "AOFB Telecom Networks Ltd",
 "why": "NERD-Dichte"
@@ -6048,7 +6066,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "214351": {
-"density": 8.07,
+"density": 8.2,
 "last_seen": "2026-12-11",
 "name": "FEMO IT SOLUTIONS LIMITED",
 "why": "ThreatFox C2-Dichte"
@@ -6117,10 +6135,10 @@
 "density": 0.65,
 "last_seen": "2026-12-11",
 "name": "PSB HOSTING LTD",
-"why": "Bitwire-Outbound-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "214940": {
-"density": 3.71,
+"density": 3.91,
 "last_seen": "2026-12-11",
 "name": "KPROHOST LLC",
 "why": "NERD-Dichte"
@@ -6167,6 +6185,12 @@
 "name": "PT Citra Celebas Multimedia",
 "why": "NERD-Dichte"
 },
+"215284": {
+"density": 1.95,
+"last_seen": "2026-12-11",
+"name": "Nest LLC",
+"why": "NERD-Dichte"
+},
 "215286": {
 "density": 1.82,
 "last_seen": "2026-12-11",
@@ -6180,10 +6204,10 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "215365": {
-"density": 0.27,
+"density": 0.31,
 "last_seen": "2026-12-11",
 "name": "Tom Gewiese",
-"why": "Bitwire-Outbound-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "215373": {
 "density": 1.1,
@@ -6219,7 +6243,7 @@
 "density": 0.26,
 "last_seen": "2026-12-11",
 "name": "GLOBAL CONNECTIVITY SOLUTIONS LLP",
-"why": "Bitwire-Outbound-Dichte"
+"why": "NERD-Dichte"
 },
 "215567": {
 "density": 1.04,
@@ -6276,7 +6300,7 @@
 "why": "ThreatFox C2-Dichte"
 },
 "215925": {
-"density": 6.05,
+"density": 5.96,
 "last_seen": "2026-12-11",
 "name": "VPSVAULT.HOST LTD",
 "why": "Honeypot-Feeds-Dichte"
@@ -6294,7 +6318,7 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "216014": {
-"density": 16.02,
+"density": 16.41,
 "last_seen": "2026-12-11",
 "name": "BestDC Limited",
 "why": "NERD-Dichte"
@@ -6306,7 +6330,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "216046": {
-"density": 3.91,
+"density": 3.52,
 "last_seen": "2026-12-11",
 "name": "Tele.Co.Albania SHPK",
 "why": "Honeypot-Feeds-Dichte"
@@ -6325,7 +6349,7 @@
 },
 "216151": {
 "density": 0.59,
-"last_seen": "2026-12-08",
+"last_seen": "2026-12-11",
 "name": "S.S NETSHOP INTERNET SERVICES LTD",
 "why": "Honigtopf-Dichte"
 },
@@ -6378,7 +6402,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "216472": {
-"density": 2.17,
+"density": 2.71,
 "last_seen": "2026-12-11",
 "name": "High Speed For Internet Services L.L.C",
 "why": "NERD-Dichte"
@@ -6444,14 +6468,14 @@
 "why": "Dataplane-Dichte"
 },
 "23956": {
-"density": 0.43,
+"density": 0.47,
 "last_seen": "2026-12-11",
 "name": "Amber IT Limited",
 "why": "Honigtopf-Dichte"
 },
 "24309": {
 "density": 0.25,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "Atria Convergence Technologies Pvt. Ltd.,",
 "why": "Dataplane-Dichte"
 },
@@ -6477,7 +6501,7 @@
 "density": 0.29,
 "last_seen": "2026-12-11",
 "name": "Cyber Internet Services (Private) Limited",
-"why": "Honeypot-Feeds-Dichte"
+"why": "Dataplane-Dichte"
 },
 "24499": {
 "density": 0.37,
@@ -6516,7 +6540,7 @@
 "why": "Honeypot-Feeds-Dichte"
 },
 "25211": {
-"density": 1.16,
+"density": 1.15,
 "last_seen": "2026-12-11",
 "name": "\"Euro Crypt\" EOOD",
 "why": "Honeypot-Feeds-Dichte"
@@ -6630,7 +6654,7 @@
 "why": "NERD-Dichte"
 },
 "262571": {
-"density": 0.54,
+"density": 0.59,
 "last_seen": "2026-12-11",
 "name": "SM Networks",
 "why": "Dataplane-Dichte"
@@ -6828,7 +6852,7 @@
 "why": "NERD-Dichte"
 },
 "263492": {
-"density": 0.59,
+"density": 0.68,
 "last_seen": "2026-12-11",
 "name": "VIPMAX INTERNET LTDA",
 "why": "NERD-Dichte"
@@ -6882,8 +6906,8 @@
 "why": "Dataplane-Dichte"
 },
 "263645": {
-"density": 0.34,
-"last_seen": "2026-12-08",
+"density": 0.44,
+"last_seen": "2026-12-11",
 "name": "VERO S.A",
 "why": "NERD-Dichte"
 },
@@ -6900,7 +6924,7 @@
 "why": "NERD-Dichte"
 },
 "263703": {
-"density": 0.35,
+"density": 0.33,
 "last_seen": "2026-12-11",
 "name": "VIGINET C.A",
 "why": "NERD-Dichte"
@@ -6996,7 +7020,7 @@
 "why": "NERD-Dichte"
 },
 "263864": {
-"density": 0.44,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "VERO S.A",
 "why": "NERD-Dichte"
@@ -7308,19 +7332,19 @@
 "why": "NERD-Dichte"
 },
 "264619": {
-"density": 0.52,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Wireless Provider",
 "why": "NERD-Dichte"
 },
 "264628": {
-"density": 0.65,
+"density": 0.67,
 "last_seen": "2026-12-11",
 "name": "CORPORACION FIBEX TELECOM, C.A.",
 "why": "NERD-Dichte"
 },
 "264631": {
-"density": 0.98,
+"density": 1.12,
 "last_seen": "2026-12-11",
 "name": "RED PARAGUAYA DE TELECOMUNICACIONES SA",
 "why": "NERD-Dichte"
@@ -7524,7 +7548,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "265260": {
-"density": 0.88,
+"density": 1.07,
 "last_seen": "2026-12-11",
 "name": "JOSE APARECIDO PEREIRA DA SILVA TELNET - ME",
 "why": "NERD-Dichte"
@@ -7650,7 +7674,7 @@
 "why": "NERD-Dichte"
 },
 "265606": {
-"density": 0.26,
+"density": 0.29,
 "last_seen": "2026-12-11",
 "name": "DIGY NETWORKS S.A DE C.V.",
 "why": "NERD-Dichte"
@@ -7681,7 +7705,7 @@
 },
 "265676": {
 "density": 0.39,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "INTERSAT S.A.",
 "why": "NERD-Dichte"
 },
@@ -7746,7 +7770,7 @@
 "why": "NERD-Dichte"
 },
 "265798": {
-"density": 1.39,
+"density": 1.48,
 "last_seen": "2026-12-11",
 "name": "LEVEL SEVEN SRL",
 "why": "NERD-Dichte"
@@ -7842,7 +7866,7 @@
 "why": "NERD-Dichte"
 },
 "266044": {
-"density": 0.29,
+"density": 0.31,
 "last_seen": "2026-12-11",
 "name": "Nicnet Telecom Ltda.",
 "why": "NERD-Dichte"
@@ -7884,13 +7908,13 @@
 "why": "Dataplane-Dichte"
 },
 "266181": {
-"density": 0.8,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "GOLDEN LINK",
 "why": "NERD-Dichte"
 },
 "266192": {
-"density": 0.28,
+"density": 0.33,
 "last_seen": "2026-12-11",
 "name": "LP PROVEDORA DE INTERNET E INSTALACOES DE REDES TE",
 "why": "NERD-Dichte"
@@ -8010,8 +8034,8 @@
 "why": "NERD-Dichte"
 },
 "266468": {
-"density": 0.68,
-"last_seen": "2026-12-04",
+"density": 0.49,
+"last_seen": "2026-12-11",
 "name": "ACESSANET TELECON LTDA",
 "why": "NERD-Dichte"
 },
@@ -8118,7 +8142,7 @@
 "why": "NERD-Dichte"
 },
 "266702": {
-"density": 0.91,
+"density": 0.95,
 "last_seen": "2026-12-11",
 "name": "MEGALINK S.R.L.",
 "why": "NERD-Dichte"
@@ -8136,13 +8160,13 @@
 "why": "NERD-Dichte"
 },
 "266725": {
-"density": 1.43,
+"density": 1.5,
 "last_seen": "2026-12-11",
 "name": "SOLUTION LAN S.A",
 "why": "NERD-Dichte"
 },
 "266732": {
-"density": 0.75,
+"density": 0.72,
 "last_seen": "2026-12-11",
 "name": "FIBERTEL PERU S.A.",
 "why": "Dataplane-Dichte"
@@ -8155,12 +8179,12 @@
 },
 "266743": {
 "density": 0.49,
-"last_seen": "2026-12-02",
+"last_seen": "2026-12-11",
 "name": "GEO S.A.",
 "why": "NERD-Dichte"
 },
 "266764": {
-"density": 0.78,
+"density": 0.88,
 "last_seen": "2026-12-11",
 "name": "TERAN JORGE LUIS (Social Datos)",
 "why": "Dataplane-Dichte"
@@ -8304,10 +8328,10 @@
 "why": "threat.live-Dichte"
 },
 "267124": {
-"density": 0.34,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Paulino Perreira Dos Santos Eireli",
-"why": "Dataplane-Dichte"
+"why": "NERD-Dichte"
 },
 "267178": {
 "density": 0.29,
@@ -8376,7 +8400,7 @@
 "why": "NERD-Dichte"
 },
 "267332": {
-"density": 1.95,
+"density": 1.86,
 "last_seen": "2026-12-11",
 "name": "PROVEDOR NET MAIS LTDA - ME",
 "why": "Dataplane-Dichte"
@@ -8532,7 +8556,7 @@
 "why": "NERD-Dichte"
 },
 "267690": {
-"density": 2.34,
+"density": 2.47,
 "last_seen": "2026-12-11",
 "name": "ELDA SALERNO(FULLNET)",
 "why": "NERD-Dichte"
@@ -8634,7 +8658,7 @@
 "why": "NERD-Dichte"
 },
 "267900": {
-"density": 0.29,
+"density": 0.27,
 "last_seen": "2026-12-11",
 "name": "ESTABLECIMIENTO CASCADA BLANCA S.A",
 "why": "NERD-Dichte"
@@ -8973,7 +8997,7 @@
 "density": 0.44,
 "last_seen": "2026-12-11",
 "name": "SRG TELECOM LTDA",
-"why": "NERD-Dichte"
+"why": "Dataplane-Dichte"
 },
 "268608": {
 "density": 0.59,
@@ -9012,7 +9036,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "268683": {
-"density": 0.49,
+"density": 0.68,
 "last_seen": "2026-12-11",
 "name": "rede banda larga",
 "why": "NERD-Dichte"
@@ -9307,7 +9331,7 @@
 },
 "269553": {
 "density": 0.49,
-"last_seen": "2026-12-05",
+"last_seen": "2026-12-11",
 "name": "REDE ONLINE INTERNET LTDA",
 "why": "NERD-Dichte"
 },
@@ -9420,7 +9444,7 @@
 "why": "Dataplane-Dichte"
 },
 "269771": {
-"density": 1.17,
+"density": 0.98,
 "last_seen": "2026-12-11",
 "name": "PRINTER-NET-SERVICE, C.A.",
 "why": "NERD-Dichte"
@@ -9438,13 +9462,13 @@
 "why": "NERD-Dichte"
 },
 "269804": {
-"density": 0.26,
+"density": 0.3,
 "last_seen": "2026-12-11",
 "name": "SEPCOM COMUNICACIONES SAS",
 "why": "NERD-Dichte"
 },
 "269843": {
-"density": 2.63,
+"density": 2.7,
 "last_seen": "2026-12-11",
 "name": "BANTEL SAC",
 "why": "Dataplane-Dichte"
@@ -9474,8 +9498,8 @@
 "why": "NERD-Dichte"
 },
 "269897": {
-"density": 0.49,
-"last_seen": "2026-12-10",
+"density": 0.68,
+"last_seen": "2026-12-11",
 "name": "C Y M INTERNET S.R.L.",
 "why": "NERD-Dichte"
 },
@@ -9486,7 +9510,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "269924": {
-"density": 0.78,
+"density": 0.88,
 "last_seen": "2026-12-11",
 "name": "CREA SERVICIOS TECNOLOGICOS SAPEM",
 "why": "NERD-Dichte"
@@ -9540,13 +9564,13 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "270062": {
-"density": 0.34,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "FIBERNET TV SAS",
 "why": "NERD-Dichte"
 },
 "270075": {
-"density": 1.14,
+"density": 1.12,
 "last_seen": "2026-12-11",
 "name": "SUPER REDES S.A.S",
 "why": "NERD-Dichte"
@@ -9570,7 +9594,7 @@
 "why": "NERD-Dichte"
 },
 "270207": {
-"density": 0.66,
+"density": 1.98,
 "last_seen": "2026-12-11",
 "name": "MULTICARRIER JE S. DE R.L. DE C.V.",
 "why": "NERD-Dichte"
@@ -9888,7 +9912,7 @@
 "why": "NERD-Dichte"
 },
 "271325": {
-"density": 0.68,
+"density": 0.59,
 "last_seen": "2026-12-11",
 "name": "LACKNET SERVICOS DE TELECOMUNICACOES",
 "why": "NERD-Dichte"
@@ -10068,13 +10092,13 @@
 "why": "NERD-Dichte"
 },
 "272030": {
-"density": 0.48,
+"density": 0.52,
 "last_seen": "2026-12-11",
 "name": "SMARTNET S.R.L.",
 "why": "NERD-Dichte"
 },
 "272066": {
-"density": 0.46,
+"density": 0.49,
 "last_seen": "2026-12-11",
 "name": "FIBRAZUL INTERNET S.R.L.",
 "why": "NERD-Dichte"
@@ -10086,10 +10110,10 @@
 "why": "NERD-Dichte"
 },
 "272090": {
-"density": 8.98,
+"density": 7.03,
 "last_seen": "2026-12-11",
 "name": "ALDERETE RIVAS JORDAN TOMAS SEBASTIAN (COMUNICATE INTERNET)",
-"why": "Honigtopf-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "272099": {
 "density": 0.49,
@@ -10116,19 +10140,19 @@
 "why": "NERD-Dichte"
 },
 "272133": {
-"density": 3.91,
+"density": 3.52,
 "last_seen": "2026-12-11",
 "name": "A&A COMUNICACIONES SRL",
 "why": "Dataplane-Dichte"
 },
 "272137": {
-"density": 0.29,
+"density": 0.34,
 "last_seen": "2026-12-11",
 "name": "CONEXION COMERCIALIZACION DE SERVICIOS DE TELECOMUNICACIONES EMPALMERIA Y CONSTR",
 "why": "NERD-Dichte"
 },
 "272149": {
-"density": 3.52,
+"density": 2.54,
 "last_seen": "2026-12-11",
 "name": "DLD SERVICIO SRL",
 "why": "NERD-Dichte"
@@ -10158,13 +10182,13 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "272549": {
-"density": 0.78,
+"density": 0.65,
 "last_seen": "2026-12-11",
 "name": "Connect LP - SERVICO DE COMUNICACAO MULTIMIDIA LTD",
 "why": "NERD-Dichte"
 },
 "27284": {
-"density": 1.95,
+"density": 2.02,
 "last_seen": "2026-12-11",
 "name": "Fourplex Telecom LLC",
 "why": "NERD-Dichte"
@@ -10212,7 +10236,7 @@
 "why": "NERD-Dichte"
 },
 "272882": {
-"density": 0.39,
+"density": 0.42,
 "last_seen": "2026-12-11",
 "name": "BITNET DOMINICANA, S.R.L.",
 "why": "NERD-Dichte"
@@ -10224,7 +10248,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "272954": {
-"density": 4.3,
+"density": 1.17,
 "last_seen": "2026-12-11",
 "name": "VUELATECHNOLOGY S.A.S.",
 "why": "NERD-Dichte"
@@ -10338,7 +10362,7 @@
 "why": "NERD-Dichte"
 },
 "273217": {
-"density": 0.47,
+"density": 0.26,
 "last_seen": "2026-12-11",
 "name": "ACOLME TECH, SRL",
 "why": "NERD-Dichte"
@@ -10399,7 +10423,7 @@
 },
 "274032": {
 "density": 0.65,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "SERVICIOS FEMAROCA TV SOCIEDAD ANONIMA",
 "why": "NERD-Dichte"
 },
@@ -10416,8 +10440,8 @@
 "why": "NERD-Dichte"
 },
 "274386": {
-"density": 0.68,
-"last_seen": "2026-12-04",
+"density": 0.49,
+"last_seen": "2026-12-11",
 "name": "AS274386 - NOSSO WI-FI LTDA",
 "why": "NERD-Dichte"
 },
@@ -10566,7 +10590,7 @@
 "why": "Dataplane-Dichte"
 },
 "30619": {
-"density": 0.37,
+"density": 0.34,
 "last_seen": "2026-12-11",
 "name": "TMCEL - Mocambique Telecom, SA",
 "why": "Honigtopf-Dichte"
@@ -10632,7 +10656,7 @@
 "why": "NERD-Dichte"
 },
 "327820": {
-"density": 0.35,
+"density": 0.33,
 "last_seen": "2026-12-11",
 "name": "SWECOM PLC",
 "why": "NERD-Dichte"
@@ -10650,13 +10674,13 @@
 "why": "Dataplane-Dichte"
 },
 "327972": {
-"density": 0.33,
+"density": 0.26,
 "last_seen": "2026-12-11",
 "name": "Mawingu Networks Ltd",
 "why": "NERD-Dichte"
 },
 "327991": {
-"density": 1.16,
+"density": 1.21,
 "last_seen": "2026-12-11",
 "name": "Megasurf Wireless Internet CC",
 "why": "NERD-Dichte"
@@ -10722,10 +10746,10 @@
 "why": "NERD-Dichte"
 },
 "328490": {
-"density": 0.63,
+"density": 0.68,
 "last_seen": "2026-12-11",
 "name": "Unwired Communications Limited",
-"why": "FireHOL-Abusers-Dichte"
+"why": "NERD-Dichte"
 },
 "328555": {
 "density": 0.29,
@@ -10794,8 +10818,8 @@
 "why": "NERD-Dichte"
 },
 "329101": {
-"density": 0.59,
-"last_seen": "2026-12-10",
+"density": 0.49,
+"last_seen": "2026-12-11",
 "name": "Icon Fiber Solutions ltd",
 "why": "NERD-Dichte"
 },
@@ -10860,7 +10884,7 @@
 "why": "NERD-Dichte"
 },
 "329437": {
-"density": 0.78,
+"density": 1.02,
 "last_seen": "2026-12-11",
 "name": "VENNET SOLUTIONS LIMITED",
 "why": "NERD-Dichte"
@@ -10884,8 +10908,8 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "329618": {
-"density": 0.49,
-"last_seen": "2026-12-10",
+"density": 0.68,
+"last_seen": "2026-12-11",
 "name": "Mpaps Internet Solution Limited",
 "why": "NERD-Dichte"
 },
@@ -10927,7 +10951,7 @@
 },
 "34143": {
 "density": 0.26,
-"last_seen": "2026-12-08",
+"last_seen": "2026-12-11",
 "name": "Freenet LTD",
 "why": "Dataplane-Dichte"
 },
@@ -10950,10 +10974,10 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "34327": {
-"density": 1.04,
+"density": 1.3,
 "last_seen": "2026-12-11",
 "name": "JSC \"E-Publish\"",
-"why": "ThreatFox C2-Dichte"
+"why": "NERD-Dichte"
 },
 "34665": {
 "density": 1.07,
@@ -10962,7 +10986,7 @@
 "why": "NERD-Dichte"
 },
 "35004": {
-"density": 0.45,
+"density": 0.47,
 "last_seen": "2026-12-11",
 "name": "Branch Enterprise \"Netgroup-Service\"",
 "why": "NERD-Dichte"
@@ -11106,13 +11130,13 @@
 "why": "NERD-Dichte"
 },
 "37148": {
-"density": 0.35,
+"density": 0.33,
 "last_seen": "2026-12-11",
 "name": "Globacom Limited",
 "why": "Dataplane-Dichte"
 },
 "37248": {
-"density": 0.39,
+"density": 0.38,
 "last_seen": "2026-12-11",
 "name": "Phase3 Telecom Limited",
 "why": "Dataplane-Dichte"
@@ -11190,7 +11214,7 @@
 "why": "NERD-Dichte"
 },
 "38783": {
-"density": 0.78,
+"density": 0.59,
 "last_seen": "2026-12-11",
 "name": "PT. Simaya Jejaring Mandiri",
 "why": "NERD-Dichte"
@@ -11322,7 +11346,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "395904": {
-"density": 1.95,
+"density": 2.34,
 "last_seen": "2026-12-11",
 "name": "Servury",
 "why": "ThreatFox C2-Dichte"
@@ -11352,7 +11376,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "396507": {
-"density": 9.28,
+"density": 9.38,
 "last_seen": "2026-12-11",
 "name": "Emerald Onion",
 "why": "NERD-Dichte"
@@ -11364,7 +11388,7 @@
 "why": "NERD-Dichte"
 },
 "397081": {
-"density": 3.91,
+"density": 4.3,
 "last_seen": "2026-12-11",
 "name": "Valkyrie Hosting LLC",
 "why": "NERD-Dichte"
@@ -11622,7 +11646,7 @@
 "why": "USOM-Dichte"
 },
 "401401": {
-"density": 46.09,
+"density": 45.31,
 "last_seen": "2026-12-11",
 "name": "Unredacted Inc",
 "why": "NERD-Dichte"
@@ -11742,7 +11766,7 @@
 "why": "Dataplane-Dichte"
 },
 "41202": {
-"density": 0.39,
+"density": 0.44,
 "last_seen": "2026-12-11",
 "name": "UNITEL LLC",
 "why": "NERD-Dichte"
@@ -11802,7 +11826,7 @@
 "why": "NERD-Dichte"
 },
 "42074": {
-"density": 0.65,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "SVITONLINE-TOV",
 "why": "Dataplane-Dichte"
@@ -11904,7 +11928,7 @@
 "why": "Dataplane-Dichte"
 },
 "42905": {
-"density": 0.49,
+"density": 0.47,
 "last_seen": "2026-12-11",
 "name": "LIMANET Ltd.",
 "why": "NERD-Dichte"
@@ -11916,7 +11940,7 @@
 "why": "NERD-Dichte"
 },
 "42991": {
-"density": 0.78,
+"density": 1.05,
 "last_seen": "2026-12-11",
 "name": "BioNet LLC",
 "why": "Honigtopf-Dichte"
@@ -11934,7 +11958,7 @@
 "why": "Dataplane-Dichte"
 },
 "43060": {
-"density": 1.1,
+"density": 1.12,
 "last_seen": "2026-12-11",
 "name": "IPLUS LLC",
 "why": "Dataplane-Dichte"
@@ -12066,7 +12090,7 @@
 "why": "NERD-Dichte"
 },
 "44604": {
-"density": 0.31,
+"density": 0.29,
 "last_seen": "2026-12-11",
 "name": "JSC KVANT-TELEKOM",
 "why": "Dataplane-Dichte"
@@ -12132,7 +12156,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "45204": {
-"density": 0.37,
+"density": 0.34,
 "last_seen": "2026-12-11",
 "name": "Gemnet",
 "why": "NERD-Dichte"
@@ -12144,9 +12168,15 @@
 "why": "NERD-Dichte"
 },
 "45305": {
-"density": 0.45,
-"last_seen": "2026-12-10",
+"density": 0.32,
+"last_seen": "2026-12-11",
 "name": "Lintas Data Prima, PT",
+"why": "NERD-Dichte"
+},
+"45317": {
+"density": 0.29,
+"last_seen": "2026-12-11",
+"name": "Jaringan Lintas Utara, PT",
 "why": "NERD-Dichte"
 },
 "45433": {
@@ -12288,7 +12318,7 @@
 "why": "Dataplane-Dichte"
 },
 "47585": {
-"density": 0.27,
+"density": 0.31,
 "last_seen": "2026-12-11",
 "name": "Yigit Hosting Bilisim E-Ticaret Gida Sanayi Ticaret Limited Sirketi",
 "why": "NERD-Dichte"
@@ -12312,13 +12342,13 @@
 "why": "NERD-Dichte"
 },
 "47890": {
-"density": 2.07,
+"density": 2.09,
 "last_seen": "2026-12-11",
 "name": "UNMANAGED LTD",
 "why": "NERD-Dichte"
 },
 "47898": {
-"density": 2.01,
+"density": 1.98,
 "last_seen": "2026-12-11",
 "name": "RPC HomeNet Ltd.",
 "why": "Dataplane-Dichte"
@@ -12354,7 +12384,7 @@
 "why": "NERD-Dichte"
 },
 "48181": {
-"density": 2.08,
+"density": 0.87,
 "last_seen": "2026-12-11",
 "name": "Prolan Ltd.",
 "why": "Honigtopf-Dichte"
@@ -12534,8 +12564,8 @@
 "why": "NERD-Dichte"
 },
 "49760": {
-"density": 1.17,
-"last_seen": "2026-12-05",
+"density": 0.98,
+"last_seen": "2026-12-11",
 "name": "Hayat for Internet & communication LLC",
 "why": "NERD-Dichte"
 },
@@ -12678,10 +12708,10 @@
 "why": "NERD-Dichte"
 },
 "50751": {
-"density": 0.27,
+"density": 0.3,
 "last_seen": "2026-12-11",
 "name": "CHKS LLC",
-"why": "Dataplane-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "50850": {
 "density": 0.98,
@@ -12696,7 +12726,7 @@
 "why": "NERD-Dichte"
 },
 "51079": {
-"density": 0.68,
+"density": 0.71,
 "last_seen": "2026-12-11",
 "name": "P.H.U. MOKADI Wieslawa Kazmierczak",
 "why": "NERD-Dichte"
@@ -12708,8 +12738,8 @@
 "why": "NERD-Dichte"
 },
 "51173": {
-"density": 0.28,
-"last_seen": "2026-12-10",
+"density": 0.25,
+"last_seen": "2026-12-11",
 "name": "Premier Data Networks LTD",
 "why": "NERD-Dichte"
 },
@@ -12726,13 +12756,13 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "51346": {
-"density": 0.65,
+"density": 0.61,
 "last_seen": "2026-12-11",
 "name": "Opened Joint Stock Company \"Tojiktelecom\"",
 "why": "NERD-Dichte"
 },
 "51357": {
-"density": 0.73,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "LLC \"SMARTCOM\"",
 "why": "NERD-Dichte"
@@ -12744,7 +12774,7 @@
 "why": "NERD-Dichte"
 },
 "51396": {
-"density": 2.42,
+"density": 2.49,
 "last_seen": "2026-12-11",
 "name": "Pfcloud UG (haftungsbeschrankt)",
 "why": "NERD-Dichte"
@@ -12810,7 +12840,7 @@
 "why": "USOM-Dichte"
 },
 "52040": {
-"density": 0.39,
+"density": 0.35,
 "last_seen": "2026-12-11",
 "name": "LLC MediaKvant",
 "why": "NERD-Dichte"
@@ -12889,7 +12919,7 @@
 },
 "52363": {
 "density": 0.25,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "Jumpnet Soluciones de Internet S.R.L.",
 "why": "NERD-Dichte"
 },
@@ -12924,7 +12954,7 @@
 "why": "NERD-Dichte"
 },
 "52449": {
-"density": 0.61,
+"density": 0.56,
 "last_seen": "2026-12-11",
 "name": "My Tech BZ",
 "why": "NERD-Dichte"
@@ -13002,8 +13032,8 @@
 "why": "Dataplane-Dichte"
 },
 "52686": {
-"density": 0.26,
-"last_seen": "2026-12-07",
+"density": 0.29,
+"last_seen": "2026-12-11",
 "name": "F.J.FANTINI AMPARO ME",
 "why": "NERD-Dichte"
 },
@@ -13020,7 +13050,7 @@
 "why": "NERD-Dichte"
 },
 "52737": {
-"density": 0.29,
+"density": 0.34,
 "last_seen": "2026-12-11",
 "name": "Floriani Servicos de Telecomunicacao Ltda ME",
 "why": "NERD-Dichte"
@@ -13098,7 +13128,7 @@
 "why": "NERD-Dichte"
 },
 "53019": {
-"density": 0.27,
+"density": 0.29,
 "last_seen": "2026-12-11",
 "name": "infotec- servicos de provedor da internet ltda",
 "why": "NERD-Dichte"
@@ -13170,7 +13200,7 @@
 "why": "NERD-Dichte"
 },
 "55701": {
-"density": 0.61,
+"density": 0.7,
 "last_seen": "2026-12-11",
 "name": "PT. Usaha Adisanggoro",
 "why": "NERD-Dichte"
@@ -13188,7 +13218,7 @@
 "why": "ThreatFox C2-Dichte"
 },
 "56153": {
-"density": 63.53,
+"density": 63.6,
 "last_seen": "2026-12-11",
 "name": "Digital Storage Company Limited",
 "why": "Honigtopf-Dichte"
@@ -13224,19 +13254,19 @@
 "why": "Dataplane-Dichte"
 },
 "56587": {
-"density": 0.65,
+"density": 0.72,
 "last_seen": "2026-12-11",
 "name": "Citadel Crimea Ltd.",
-"why": "Dataplane-Dichte"
+"why": "NERD-Dichte"
 },
 "56701": {
-"density": 0.3,
+"density": 0.32,
 "last_seen": "2026-12-11",
 "name": "LLC \"AVANTA TELECOM\"",
 "why": "Dataplane-Dichte"
 },
 "56812": {
-"density": 1.15,
+"density": 1.2,
 "last_seen": "2026-12-11",
 "name": "CHP Zarko Alexandr Ivanovich",
 "why": "NERD-Dichte"
@@ -13254,10 +13284,10 @@
 "why": "USOM-Dichte"
 },
 "56899": {
-"density": 0.45,
+"density": 0.5,
 "last_seen": "2026-12-11",
 "name": "Granat Ukraine LLC",
-"why": "Dataplane-Dichte"
+"why": "NERD-Dichte"
 },
 "56962": {
 "density": 1.43,
@@ -13332,7 +13362,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "57558": {
-"density": 5.97,
+"density": 6.25,
 "last_seen": "2026-12-11",
 "name": "METIS S.R.L.",
 "why": "NERD-Dichte"
@@ -13368,7 +13398,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "57764": {
-"density": 0.39,
+"density": 0.43,
 "last_seen": "2026-12-11",
 "name": "Flink Ltd.",
 "why": "Dataplane-Dichte"
@@ -13458,13 +13488,13 @@
 "why": "Dataplane-Dichte"
 },
 "58470": {
-"density": 2.3,
+"density": 2.32,
 "last_seen": "2026-12-11",
 "name": "Mobilink GSM, Pakistan Mobile Communication Ltd.",
 "why": "Dataplane-Dichte"
 },
 "58485": {
-"density": 0.65,
+"density": 1.04,
 "last_seen": "2026-12-11",
 "name": "WIFIAN ID",
 "why": "NERD-Dichte"
@@ -13518,7 +13548,7 @@
 "why": "NERD-Dichte"
 },
 "58821": {
-"density": 0.44,
+"density": 0.73,
 "last_seen": "2026-12-11",
 "name": "PT Lintas Jaringan Nusantara",
 "why": "NERD-Dichte"
@@ -13560,7 +13590,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "59362": {
-"density": 0.34,
+"density": 0.37,
 "last_seen": "2026-12-11",
 "name": "KS Network Limited",
 "why": "NERD-Dichte"
@@ -13626,10 +13656,10 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "60017": {
-"density": 0.68,
+"density": 0.78,
 "last_seen": "2026-12-11",
 "name": "FASTLINES SRL",
-"why": "Bitwire-Outbound-Dichte"
+"why": "NERD-Dichte"
 },
 "60068": {
 "density": 0.32,
@@ -13662,7 +13692,7 @@
 "why": "NERD-Dichte"
 },
 "60223": {
-"density": 5.86,
+"density": 5.47,
 "last_seen": "2026-12-11",
 "name": "Netiface Limited",
 "why": "NERD-Dichte"
@@ -13740,7 +13770,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "60831": {
-"density": 0.62,
+"density": 0.7,
 "last_seen": "2026-12-11",
 "name": "Arkadia Spolka Cywilna Krysztof Rozmus Barbara Rozmus",
 "why": "NERD-Dichte"
@@ -13776,8 +13806,8 @@
 "why": "NERD-Dichte"
 },
 "61163": {
-"density": 0.39,
-"last_seen": "2026-12-10",
+"density": 0.29,
+"last_seen": "2026-12-11",
 "name": "Global Technologies of Ukraine LLC",
 "why": "NERD-Dichte"
 },
@@ -13842,7 +13872,7 @@
 "why": "NERD-Dichte"
 },
 "61662": {
-"density": 0.78,
+"density": 0.68,
 "last_seen": "2026-12-11",
 "name": "G2 XAXIM TELECOMUNICACOES LTDA",
 "why": "NERD-Dichte"
@@ -13927,7 +13957,7 @@
 },
 "62048": {
 "density": 0.39,
-"last_seen": "2026-12-10",
+"last_seen": "2026-12-11",
 "name": "Avini cultural and Art Institute",
 "why": "NERD-Dichte"
 },
@@ -13956,7 +13986,7 @@
 "why": "CVE-Exploit-Dichte"
 },
 "62384": {
-"density": 0.77,
+"density": 0.87,
 "last_seen": "2026-12-11",
 "name": "Radio Service Ltd.",
 "why": "NERD-Dichte"
@@ -14022,8 +14052,8 @@
 "why": "NERD-Dichte"
 },
 "63501": {
-"density": 0.39,
-"last_seen": "2026-12-10",
+"density": 0.31,
+"last_seen": "2026-12-11",
 "name": "PT Mega Mentari Mandiri",
 "why": "NERD-Dichte"
 },
@@ -14077,7 +14107,7 @@
 },
 "64074": {
 "density": 0.28,
-"last_seen": "2026-12-04",
+"last_seen": "2026-12-11",
 "name": "Alpha Broadway System",
 "why": "NERD-Dichte"
 },
@@ -14112,7 +14142,7 @@
 "why": "NERD-Dichte"
 },
 "64466": {
-"density": 1.07,
+"density": 1.12,
 "last_seen": "2026-12-11",
 "name": "UNIVERSAL MOBILE SYSTEMS LCC",
 "why": "NERD-Dichte"
@@ -14148,7 +14178,7 @@
 "why": "Dataplane-Dichte"
 },
 "8193": {
-"density": 0.68,
+"density": 0.7,
 "last_seen": "2026-12-11",
 "name": "\"Uzbektelekom\" Joint Stock Company",
 "why": "NERD-Dichte"
@@ -14160,13 +14190,13 @@
 "why": "Dataplane-Dichte"
 },
 "8814": {
-"density": 1.04,
+"density": 1.01,
 "last_seen": "2026-12-11",
 "name": "Aztelekom LLC",
 "why": "NERD-Dichte"
 },
 "8870": {
-"density": 0.37,
+"density": 0.39,
 "last_seen": "2026-12-11",
 "name": "Overseas Technologies LLC",
 "why": "Dataplane-Dichte"
