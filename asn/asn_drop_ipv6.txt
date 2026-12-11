@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796966804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1796979404)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-11 06:02 UTC | ASNs: 2931 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2214 + ASN-Risiko 74, aktiv: 2621)
-# IPv6-Netze: 6247
+# Aktualisiert: 2026-12-11 09:49 UTC | ASNs: 2948 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2231 + ASN-Risiko 74, aktiv: 2638)
+# IPv6-Netze: 6263
 
 2001:470:139::/48
 2001:470:491::/48
@@ -2199,6 +2199,7 @@
 2606:3d40:5d06::/48
 2606:3d40:5d0b::/48
 2606:3d80::/32
+2606:5dc0::/32
 2606:5e00::/36
 2606:5e00:f000::/36
 2606:65c0:10::/48
@@ -2306,6 +2307,7 @@
 2803:8a0::/32
 2803:d90::/32
 2803:e50::/32
+2803:ec0::/32
 2803:f10::/32
 2803:10e0::/32
 2803:1500::/32
@@ -2692,6 +2694,7 @@
 2804:d70::/32
 2804:d74::/32
 2804:de8::/32
+2804:dec::/32
 2804:e60::/32
 2804:e68::/32
 2804:f44::/32
@@ -2715,6 +2718,7 @@
 2804:135c::/32
 2804:1468::/32
 2804:14c0::/32
+2804:1528::/32
 2804:15cc::/32
 2804:1664::/32
 2804:1680::/32
@@ -2737,6 +2741,7 @@
 2804:1cc8::/32
 2804:1d34::/32
 2804:1d48::/32
+2804:1d6c::/32
 2804:1d74::/32
 2804:1da8::/32
 2804:1dac::/33
@@ -2755,6 +2760,7 @@
 2804:2164::/32
 2804:21ac::/32
 2804:21bc::/32
+2804:221c::/32
 2804:2248::/32
 2804:229c::/32
 2804:22a0::/32
@@ -2818,6 +2824,7 @@
 2804:299c::/32
 2804:2a4c::/32
 2804:2a60::/32
+2804:2af8::/32
 2804:2b2c::/32
 2804:2b84::/32
 2804:2bbc:2000::/35
@@ -2838,6 +2845,7 @@
 2804:2e30::/32
 2804:2e3c::/33
 2804:2e3c:c000::/34
+2804:2eb0:4000::/34
 2804:2f48::/34
 2804:2f48:4000::/35
 2804:2f60::/32
@@ -2862,6 +2870,8 @@
 2804:33cc::/32
 2804:3408::/38
 2804:3408:ff00::/40
+2804:3418:4000::/34
+2804:3418:8000::/34
 2804:3434::/32
 2804:346c::/32
 2804:351c::/32
@@ -3012,6 +3022,7 @@
 2804:52ac::/32
 2804:52b8::/32
 2804:52c8::/32
+2804:5300::/32
 2804:5330:701::/48
 2804:5340::/32
 2804:5350::/32
@@ -3137,10 +3148,13 @@
 2804:7020::/33
 2804:7020:8100::/40
 2804:7020:8200::/40
+2804:7068::/32
 2804:7070::/32
 2804:70e0::/33
 2804:70f0::/32
 2804:718c::/32
+2804:7248::/32
+2804:7280::/32
 2804:72ac::/32
 2804:72d0::/32
 2804:72ec::/32
@@ -3219,6 +3233,8 @@
 2804:8ec0::/32
 2804:8ee0::/32
 2804:8fd0::/32
+2804:91c8:4000::/36
+2804:92e4::/32
 2804:9338::/32
 2804:9720::/32
 2806:2f0:11::/48
