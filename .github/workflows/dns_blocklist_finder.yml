@@ -108,8 +108,15 @@ jobs:
               "dns/antimalware_domains.txt",
           )
           SEARCH_TOKEN = [os.environ.get("AFD_SEARCH_TOKEN", "").strip() or TOKEN]
+          # Pro Repo hoechstens so viele Dateien im Bericht (0 = unbegrenzt).
+          MAX_RESULTS_PER_REPO = 0
           if DOMAIN_MODE:
               MIN_RESULTS = 1
+              # 11.12.2026: mehr Repos und Plaetze, max. 2 Dateien je Repo
+              # (TweetFeed/urldate belegten im ersten Lauf je 4 Plaetze).
+              MAX_REPOS = 100
+              TOP_RESULTS = 50
+              MAX_RESULTS_PER_REPO = 2
               REPORT_BASE = "dns_blocklists_schaddomains"
               print("SUCHMODUS: Schad-Domains - Stichwortsuche entfaellt, eigener Bericht")
               print("Such-Token: " + ("eigenes AFD_SEARCH_TOKEN" if SEARCH_TOKEN[0] != TOKEN
@@ -617,10 +624,24 @@ jobs:
               print(f"Schad-Domains: {len(DOMAIN_HITS)} Repos mit Treffern")
               # Repo-Daten (Sterne, Push-Datum, Branch) nachladen. Meiste Treffer
               # zuerst; Repos ohne Push in den letzten 7 Tagen fallen raus.
+              # NEU 11.12.2026 (Nutzerwunsch, erster Lauf: 176 Repos, nur 40
+              # geprueft, viele davon Notizen/Hunting-Abfragen/News):
+              #  - Muell-Repos vorher aussieben: Treffer nur in .md/.json/.py/
+              #    .kql usw. -> keine Liste, Repo wird nicht geprueft.
+              #  - Schon genutzte Repos (Unbound/NETSHIELD) und Kopien davon
+              #    ueberspringen, damit nur unbekannte Quellen Plaetze belegen.
+              skip_junk = skip_known = 0
               repos = []
               for full, _n in sorted(DOMAIN_HITS.items(), key=lambda kv: (-kv[1], kv[0])):
                   if len(repos) >= MAX_REPOS:
                       break
+                  if not any(path_score(p) > -100 for p in DOMAIN_HIT_FILES.get(full, ())):
+                      skip_junk += 1
+                      continue
+                  if (any(full.startswith(p) for p in UNBOUND_REPOS) or full in KNOWN_REPOS
+                          or full.split("/", 1)[-1] in KNOWN_REPO_NAMES):
+                      skip_known += 1
+                      continue
                   try:
                       repo = gh_json(f"{API}/repos/{full}")
                   except Exception as exc:
@@ -630,6 +651,10 @@ jobs:
                       continue
                   repos.append(repo)
               DOMAIN_STATS["repos_checked"] = len(repos)
+              DOMAIN_STATS["skip_junk"] = skip_junk
+              DOMAIN_STATS["skip_known"] = skip_known
+              print(f"Schad-Domains: {skip_junk} Repos ohne Listen-Datei und "
+                    f"{skip_known} schon genutzte Repos uebersprungen")
               return repos
 
           def candidate_files(repo):
@@ -685,7 +710,9 @@ jobs:
               return u
 
           def raw_repo(u):
-              m = re.match(r"raw\.githubusercontent\.com/([^/]+/[^/]+)/", norm_url(u))
+              # 11.12.2026: auch github.com/o/r/releases/... (z. B. stamparm/trails
+              # maltrail-malware-domains.txt) - sonst galt stamparm als "neu".
+              m = re.match(r"(?:raw\.githubusercontent\.com|github\.com)/([^/]+/[^/]+)/", norm_url(u))
               return m.group(1) if m else None
 
           def load_known():
@@ -979,6 +1006,14 @@ jobs:
                   -x["stars"],
               )
           )
+          if MAX_RESULTS_PER_REPO:
+              per_repo, kept = {}, []
+              for item in results:
+                  n = per_repo.get(item["repo"], 0)
+                  if n < MAX_RESULTS_PER_REPO:
+                      per_repo[item["repo"]] = n + 1
+                      kept.append(item)
+              results = kept
           results = results[:TOP_RESULTS]
 
           # 2026-11-21: Bekannt/neu markieren, volle Datei pruefen, Score
@@ -1046,6 +1081,8 @@ jobs:
                   "searched": len(DOMAIN_STATS.get("done", [])),
                   "repos_found": DOMAIN_STATS.get("repos_found", 0),
                   "repos_checked": DOMAIN_STATS.get("repos_checked", 0),
+                  "skip_junk": DOMAIN_STATS.get("skip_junk", 0),
+                  "skip_known": DOMAIN_STATS.get("skip_known", 0),
               }
 
           (out / f"{REPORT_BASE}.json").write_text(
@@ -1078,7 +1115,10 @@ jobs:
                   f"**Suchmodus Schad-Domains:** {len(DOMAIN_STATS.get('done', []))} zufaellige Domains "
                   f"(aus {fmt_de(DOMAIN_STATS.get('pool', 0))}, die in mindestens zwei eigenen Listen stehen) "
                   f"auf GitHub gesucht. {DOMAIN_STATS.get('repos_found', 0)} Repos enthalten mindestens eine davon, "
-                  f"{DOMAIN_STATS.get('repos_checked', 0)} frische Repos wurden geprueft. "
+                  f"{DOMAIN_STATS.get('skip_junk', 0)} davon ohne Listen-Datei (Notizen, Abfragen, Code) und "
+                  f"{DOMAIN_STATS.get('skip_known', 0)} schon genutzte Repos wurden uebersprungen, "
+                  f"{DOMAIN_STATS.get('repos_checked', 0)} frische Repos wurden geprueft "
+                  f"(max. {MAX_RESULTS_PER_REPO} Dateien je Repo). "
                   "🔎 = wie viele der gesuchten Domains im Repo stehen."
               )
               md.append("")
