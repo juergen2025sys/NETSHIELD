@@ -20,8 +20,8 @@
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "dce151b01a1c562ae9f83a7cd2ff4a1acf0f1927",
-  "since": "2026-12-10"
+  "fp": "adcfa255695becb191f8b60fcd41ea230fc82561",
+  "since": "2026-12-11"
  },
  "dxc_0_malicious_robots": {
   "fp": "4cc4464b70f5bf9c87a5907e42cceb233de4ce53",
@@ -52,8 +52,8 @@
   "since": "2026-12-07"
  },
  "lula73_bot_detector": {
-  "fp": "9eb6c360320f496b2e6ee29a77c7447975361150",
-  "since": "2026-12-10"
+  "fp": "259aae3a0ddb72225f09ca4b9bed8e2cb9903198",
+  "since": "2026-12-11"
  },
  "mehdi_hexing_http_proxy": {
   "fp": "8618fc1e6423a066b549ee9eaf5b493952e53435",
@@ -80,11 +80,11 @@
   "since": "2026-12-10"
  },
  "mrmarble_proxy_list": {
-  "fp": "cd27d1b1bce7c40392203e417af9917e90cb3983",
+  "fp": "eb65ebeb00f4867a62f597557588fa468f42b9b4",
   "since": "2026-12-11"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "2c513b532edddd2a07745e00f0de070da9514fda",
+  "fp": "e6d7bf9bae717f3400a75f781b11ccef07f07c2b",
   "since": "2026-12-11"
  },
  "nasiadkamaciej_web_abusers": {
@@ -92,12 +92,12 @@
   "since": "2026-12-10"
  },
  "noctiro_getproxy": {
-  "fp": "14adbfaf13b6ac9f162a0a51d76e42c95934ca90",
-  "since": "2026-12-10"
+  "fp": "fa03de45f5327ffbf06ddb50043da600f298952d",
+  "since": "2026-12-11"
  },
  "noctiro_getproxy_socks5": {
-  "fp": "4ac257dbc41baee8217cbbe3ef46bba02f57aab5",
-  "since": "2026-12-10"
+  "fp": "1a0ba79fc99a0f7ed88b3d9f09e318b47f7038e2",
+  "since": "2026-12-11"
  },
  "openprx_prx_sd_signatures": {
   "fp": "3a7323801deb0e01b2ce7a42b1bebd78d46cdbd8",
@@ -128,19 +128,19 @@
   "since": "2026-12-11"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "1e3a94ecb32383cf598cfadfa294371e8148ba5a",
+  "fp": "7129a7f61ab1fe170fc7cd91a0edc6936c0536f2",
   "since": "2026-12-11"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "f67f7ae619ab1024520206346637c39f3746ee68",
+  "fp": "6d4f2fd91f384b5213f7d164d54d9a1164a60039",
   "since": "2026-12-11"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "efc4cdfdf43380c57f814a37f90e91432db496ba",
+  "fp": "0ed53986ac6a4d93fa9f7c5834736ded79e9c019",
   "since": "2026-12-11"
  },
  "zenmorro_scanner_list": {
-  "fp": "857c11373d1d292500af6dcdc0c9abb5b1936c94",
-  "since": "2026-12-10"
+  "fp": "9b140e43f66b4dfb2483b77ddeb0100c0d39ebb8",
+  "since": "2026-12-11"
  }
 }
