@@ -24,7 +24,7 @@
 "why": "Honigtopf-Dichte"
 },
 "10617": {
-"density": 0.89,
+"density": 0.99,
 "last_seen": "2026-12-12",
 "name": "SION S.A",
 "why": "Honigtopf-Dichte"
@@ -3330,7 +3330,7 @@
 "why": "NERD-Dichte"
 },
 "150493": {
-"density": 2.73,
+"density": 2.93,
 "last_seen": "2026-12-12",
 "name": "PT Gunung Sedayu Sentosa",
 "why": "Honeypot-Feeds-Dichte"
@@ -3418,6 +3418,12 @@
 "last_seen": "2026-12-12",
 "name": "LIENVPS TECHNOLOGY COMPANY LIMITED",
 "why": "FireHOL-Abusers-Dichte"
+},
+"150862": {
+"density": 18.01,
+"last_seen": "2026-12-12",
+"name": "VPSTTT COMPUTER COMPANY LIMITED",
+"why": "Honigtopf-Dichte"
 },
 "150895": {
 "density": 0.42,
@@ -4950,7 +4956,7 @@
 "why": "Dataplane-Dichte"
 },
 "204861": {
-"density": 1.37,
+"density": 1.46,
 "last_seen": "2026-12-12",
 "name": "Codisa Telco Solutions S.L.",
 "why": "Honigtopf-Dichte"
@@ -8406,7 +8412,7 @@
 "why": "NERD-Dichte"
 },
 "266032": {
-"density": 0.59,
+"density": 0.68,
 "last_seen": "2026-12-12",
 "name": "T.A.LUIZ ELETRONICO LTDA - ME",
 "why": "Honigtopf-Dichte"
@@ -11747,6 +11753,12 @@
 "name": "FIBERAR SRL",
 "why": "NERD-Dichte"
 },
+"274195": {
+"density": 1.17,
+"last_seen": "2026-12-12",
+"name": "FIBERTIC S.A.S.",
+"why": "Honigtopf-Dichte"
+},
 "274386": {
 "density": 0.59,
 "last_seen": "2026-12-12",
@@ -11910,7 +11922,7 @@
 "why": "Dataplane-Dichte"
 },
 "30619": {
-"density": 0.48,
+"density": 0.49,
 "last_seen": "2026-12-12",
 "name": "TMCEL - Mocambique Telecom, SA",
 "why": "Honigtopf-Dichte"
@@ -13284,7 +13296,7 @@
 "why": "NERD-Dichte"
 },
 "42991": {
-"density": 0.86,
+"density": 1.09,
 "last_seen": "2026-12-12",
 "name": "BioNet LLC",
 "why": "Honigtopf-Dichte"
@@ -13728,7 +13740,7 @@
 "why": "NERD-Dichte"
 },
 "48181": {
-"density": 2.15,
+"density": 2.3,
 "last_seen": "2026-12-12",
 "name": "Prolan Ltd.",
 "why": "Honigtopf-Dichte"
