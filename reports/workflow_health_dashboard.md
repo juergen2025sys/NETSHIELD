@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-11 15:55 CET (Europe/Berlin)
+**Stand:** 2026-12-12 10:26 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -9,14 +9,13 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 ## Letzte 24h
 
 - **Echte Combined-Runs:** 7 / 8 erwartet
-- **Skip-Runs (Idempotenz-Guard):** 14
-- **Lucken (>210min zwischen echten Runs):** 2
-  - 2026-12-10 20:20 CET (Europe/Berlin) -> 2026-12-10 23:55 CET (Europe/Berlin) (214 min)
-  - 2026-12-11 00:19 CET (Europe/Berlin) -> 2026-12-11 04:46 CET (Europe/Berlin) (266 min)
+- **Skip-Runs (Idempotenz-Guard):** 18
+- **Lucken (>210min zwischen echten Runs):** 1
+  - 2026-12-12 01:55 CET (Europe/Berlin) -> 2026-12-12 07:18 CET (Europe/Berlin) (323 min)
 
 ## Letzte 7 Tage
 
-- **Echte Combined-Runs:** 58
+- **Echte Combined-Runs:** 55
 - **Skip-Runs:** 105
 - **Fehlgeschlagene Runs:** 1
 - **Lucken >210min:** 11
@@ -24,16 +23,16 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 283
+- **Watchdog-Laeufe insgesamt:** 275
 - **Watchdog-Fehler:** 1
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 118
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 120
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-11 10:48 CET (Europe/Berlin) (Run #48757609978, Laufzeit 10s)
-- 2026-12-11 11:01 CET (Europe/Berlin) (Run #48759674212, Laufzeit 18m 19s)
-- 2026-12-11 12:23 CET (Europe/Berlin) (Run #48772584442, Laufzeit 10s)
-- 2026-12-11 14:10 CET (Europe/Berlin) (Run #48789337824, Laufzeit 9s)
-- 2026-12-11 14:25 CET (Europe/Berlin) (Run #48791813781, Laufzeit 20m 2s)
+- 2026-12-12 01:30 CET (Europe/Berlin) (Run #48906234529, Laufzeit 25m 14s)
+- 2026-12-12 02:06 CET (Europe/Berlin) (Run #48910602677, Laufzeit 11s)
+- 2026-12-12 07:05 CET (Europe/Berlin) (Run #48939683397, Laufzeit 8s)
+- 2026-12-12 07:18 CET (Europe/Berlin) (Run #48940843588, Laufzeit 17m 45s)
+- 2026-12-12 09:38 CET (Europe/Berlin) (Run #48953298643, Laufzeit 8s)
 
 ## Fehlgeschlagene Combined-Runs (7d)
 
