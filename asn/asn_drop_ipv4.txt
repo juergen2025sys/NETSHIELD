@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797173804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797184604)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-13 15:12 UTC | ASNs: 3201 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2485 + ASN-Risiko 73, aktiv: 2892)
-# IPv4-Netze: 25410
+# Aktualisiert: 2026-12-13 18:14 UTC | ASNs: 3207 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2491 + ASN-Risiko 73, aktiv: 2898)
+# IPv4-Netze: 25416
 
 1.32.192.0/18
 1.247.4.0/24
@@ -4171,6 +4171,7 @@
 45.239.146.0/23
 45.239.148.0/22
 45.239.208.0/22
+45.239.236.0/22
 45.239.252.0/22
 45.248.0.0/22
 45.248.24.0/22
@@ -17174,6 +17175,7 @@
 168.90.188.0/22
 168.90.196.0/22
 168.90.204.0/22
+168.90.212.0/22
 168.90.244.0/22
 168.91.8.0/21
 168.91.32.0/23
@@ -18434,6 +18436,7 @@
 177.202.203.0/24
 177.202.204.0/22
 177.221.128.0/22
+177.221.176.0/21
 177.222.168.0/21
 177.222.192.0/21
 177.232.84.0/22
@@ -21286,6 +21289,7 @@
 190.52.48.0/21
 190.52.72.0/22
 190.57.28.0/24
+190.83.4.0/22
 190.83.40.0/23
 190.83.42.0/24
 190.89.0.0/22
@@ -21360,6 +21364,7 @@
 190.112.192.0/22
 190.112.200.0/22
 190.114.32.0/19
+190.115.92.0/22
 190.115.104.0/22
 190.115.204.0/22
 190.115.208.0/22
@@ -23727,6 +23732,7 @@
 201.158.96.0/24
 201.159.84.0/22
 201.182.32.0/22
+201.182.76.0/22
 201.182.236.0/22
 201.182.248.0/22
 201.218.157.0/24
