@@ -1,23 +1,32 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-13 13:23 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-13 15:05 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 126 |
-| Erfolgreich frisch geladen | 124 |
+| Erfolgreich frisch geladen | 122 |
 | Aus vorherigem Snapshot erhalten | 0 |
 | Ohne Daten/Fallback | 2 |
-| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 0 |
+| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 2 |
 | Proxy/Bot/Scanner ausgeschlossen | 35 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 6,851,890 |
-| Eindeutige IP/CIDR-Eintraege | 4,593,428 |
-| Neu ggü. vorherigem Snapshot | 0 |
-| Entfernt ggü. vorherigem Snapshot | 0 |
+| Feed-Treffer (IP/CIDR × Feed) | 6,851,106 |
+| Eindeutige IP/CIDR-Eintraege | 4,591,835 |
+| Neu ggü. vorherigem Snapshot | 2,047 |
+| Entfernt ggü. vorherigem Snapshot | 3,640 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
 ## Feeds ohne aktuelle oder vorherige Daten
 
 `inversetangent_honeypot_lab`, `lokadns_tik`
+
+## ⚠️ Eingefrorene Auto-Feeds (≥14 Tage identischer Inhalt)
+
+Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre Treffer gehen nicht mehr in Combined ein; aendert sich der Inhalt, zaehlen sie automatisch wieder. Entfernt werden sie von Auto Feed Discovery.
+
+| Feed | Tage unveraendert | Eintraege |
+|---|---:|---:|
+| `cbuijs_accomplist_adblock_ip_v3` | 14 | 113 |
+| `configserverapps_service_blocklists_highrisk` | 14 | 5,631 |
