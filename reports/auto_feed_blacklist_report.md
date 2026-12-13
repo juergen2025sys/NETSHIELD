@@ -1,23 +1,23 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-13 00:33 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-13 03:20 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 126 |
 | Erfolgreich frisch geladen | 123 |
-| Aus vorherigem Snapshot erhalten | 1 |
-| Ohne Daten/Fallback | 2 |
+| Aus vorherigem Snapshot erhalten | 0 |
+| Ohne Daten/Fallback | 3 |
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 0 |
 | Proxy/Bot/Scanner ausgeschlossen | 35 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 6,826,760 |
-| Eindeutige IP/CIDR-Eintraege | 4,578,429 |
-| Neu ggü. vorherigem Snapshot | 62 |
-| Entfernt ggü. vorherigem Snapshot | 0 |
+| Feed-Treffer (IP/CIDR × Feed) | 6,827,668 |
+| Eindeutige IP/CIDR-Eintraege | 4,579,426 |
+| Neu ggü. vorherigem Snapshot | 1,398 |
+| Entfernt ggü. vorherigem Snapshot | 401 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
 ## Feeds ohne aktuelle oder vorherige Daten
 
-`inversetangent_honeypot_lab`, `lokadns_tik`
+`gennadii75_sml_network_v2`, `inversetangent_honeypot_lab`, `lokadns_tik`
