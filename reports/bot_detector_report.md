@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-13 13:18 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-13 13:20 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,8 +7,8 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,455,360** |
-| Neu (heute) | **+538** |
+| Gesamt IPs | **1,455,364** |
+| Neu (heute) | **+542** |
 | Entfernt | **-267** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
@@ -30,7 +30,7 @@
 | ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 1,943 |
 | ✅ `configserverapps_service_blocklists_blocklist_webcrawlers` | 220,041 |
 | ✅ `kraloveckey_ipsets_blocklist_sslproxies_30d` | 785 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 628 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 766 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 219,028 |
 | ✅ `noctiro_getproxy` | 4,352 |
@@ -62,4 +62,4 @@
 > Diese 36 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-13 13:18 CET (Europe/Berlin)*
+*Generiert: 2026-12-13 13:20 CET (Europe/Berlin)*
