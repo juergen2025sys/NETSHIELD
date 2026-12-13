@@ -1,5 +1,5 @@
 # 🛡 NETSHIELD Report
-**Aktualisiert:** 2026-12-13 13:49 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-13 15:02 CET (Europe/Berlin)
 
 ---
 ## 📊 Listen-Übersicht
@@ -12,15 +12,17 @@
 | ✅ [watchlist_confidence25to39_ipv4.txt](../watchlist_confidence25to39_ipv4.txt) | Watchlist (Score 25-39/100) | **3,377,978** | 2026-12-13 13:44 CET (Europe/Berlin) |
 | ✅ [cve_exploit_ips.txt](../cve_exploit_ips.txt) | CVE Exploit IPs | **49,057** | 2026-12-13 09:26 CET (Europe/Berlin) |
 | ✅ [bot_detector_blacklist_ipv4.txt](../bot_detector_blacklist_ipv4.txt) | Bot-Detector Blacklist | **1,455,364** | 2026-12-13 13:20 CET (Europe/Berlin) |
-| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,115,364** | 2026-12-13 13:19 CET (Europe/Berlin) |
+| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,115,436** | 2026-12-13 13:50 CET (Europe/Berlin) |
 | ✅ [honigtopf_ips.txt](../honigtopf_ips.txt) | Honigtopf Community Honeypot (API) | **22,236** | 2026-12-13 13:19 CET (Europe/Berlin) |
 
 ---
-## 🔍 Feed Health: ✅ 116 OK | ⚠️ 2 leer | ❌ 0 Fehler
+## 🔍 Feed Health: ✅ 116 OK | ⚠️ 1 leer | ❌ 1 Fehler
 
-**⚠️ Leer:** `greedybear_recur`, `isc_webscanner`
+**❌ Ausgefallen:** `greensnow`
 
-*Letzter Check: 2026-12-12 16:14 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
+**⚠️ Leer:** `greedybear_recur`
+
+*Letzter Check: 2026-12-13 15:00 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
 
 ---
 ## ⚙️ Workflow Health
@@ -28,4 +30,4 @@
 *Details: [reports/workflow_health_report.md](reports/workflow_health_report.md)*
 
 ---
-*Automatisch generiert von NETSHIELD Report Generator · 2026-12-13 13:49 CET (Europe/Berlin)*
+*Automatisch generiert von NETSHIELD Report Generator · 2026-12-13 15:02 CET (Europe/Berlin)*
