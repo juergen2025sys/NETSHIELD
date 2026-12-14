@@ -1,10 +1,10 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797276404)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797280004)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-14 20:12 UTC | ASNs: 3223 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2507 + ASN-Risiko 73, aktiv: 2915)
+# Aktualisiert: 2026-12-14 21:00 UTC | ASNs: 3223 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2507 + ASN-Risiko 73, aktiv: 2915)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	ThreatFox C2-Dichte 0.33%
@@ -58,7 +58,7 @@ AS9988		Myanma Post & Telecommunication	NERD-Dichte 0.25%
 AS10075		Fiber@Home Global Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS10439		CariNet, Inc.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS10489		Armour Cloud, LLC	NERD-Dichte 0.39%
-AS10617		SION S.A	Honigtopf-Dichte 1.99%
+AS10617		SION S.A	Honigtopf-Dichte 2.08%
 AS11693		WideOpenWest Finance LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS11878		tzulo, inc.	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS11960		EMPRESA DE TELECOMUNICACIONES DE CUBA S.A. (IXP CUBA)	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-11-30)
@@ -113,7 +113,7 @@ AS23674		Nayatel (Pvt) Ltd	FireHOL-Abusers-Dichte 0.27%
 AS23729		Alo Communications limited	FireHOL-Abusers-Dichte 0.27%
 AS23865	JP	NETINNOVATIONLLC-AS-AP	netinnovation.net
 AS23888		National Telecommunication Corporation	Dataplane-Dichte 0.99%
-AS23956		Amber IT Limited	Honigtopf-Dichte 0.31%
+AS23956		Amber IT Limited	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS23991		Ranks ITT	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS24309		Atria Convergence Technologies Pvt. Ltd.,	Dataplane-Dichte 0.26%
 AS24342		BRACNet Limited	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
@@ -170,7 +170,7 @@ AS29303		Perm Internet Company LLC	Dataplane-Dichte 0.28%
 AS29576		PP "Poisk-Lugansk"	NERD-Dichte 1.95%
 AS29615		Associacao Porto Digital	Dataplane-Dichte 0.78%
 AS30490	US	ETHRN	ethr.net
-AS30619		TMCEL - Mocambique Telecom, SA	Honigtopf-Dichte 0.65%
+AS30619		TMCEL - Mocambique Telecom, SA	Honigtopf-Dichte 0.68%
 AS30671		Data Bridge Limited	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS30823		AUROLOGIC (aurologic GmbH)	Bulletproof Hosting Watch 2026-12-14
 AS30860		Virtual Systems LLC	NERD-Dichte 2.83%
@@ -323,7 +323,7 @@ AS42897		Telnet LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-09)
 AS42905		LIMANET Ltd.	NERD-Dichte 0.51%
 AS42960		VH-GLOBAL	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS42969		Alpha Strike Labs GmbH	NERD-Dichte 66.15%
-AS42991		BioNet LLC	Honigtopf-Dichte 1.41%
+AS42991		BioNet LLC	Honigtopf-Dichte 1.33%
 AS43047		Stream-Network Ltd.	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS43049		Multisystem Technologies Ltd.	Dataplane-Dichte 2.93%
 AS43060		IPLUS LLC	Dataplane-Dichte 1.12%
@@ -427,7 +427,7 @@ AS48030		Martynova Irina Nikolaevna	FireHOL-Abusers-Dichte 1.40%
 AS48078			ASN-Risiko 2026-11
 AS48090	GB	DMZHOST	dmzhost.co
 AS48092			ASN-Risiko 2026-11
-AS48181		Prolan Ltd.	Honigtopf-Dichte 4.90%
+AS48181		Prolan Ltd.	Honigtopf-Dichte 5.14%
 AS48190			ASN-Risiko 2026-11
 AS48198	UA	AVTOTRANS-EURO-AS	avtotrans
 AS48206		Net Pro sarl	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
@@ -612,7 +612,7 @@ AS55748	JP	MORSE-JP	morsejp.com
 AS55828		Drik ICT Ltd	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS55933	HK	CLOUDIE-AS-AP	cloudie.hk
 AS55953		XIMBO Internet Limited	ThreatFox C2-Dichte 0.78%
-AS56150		Viet Solutions Services Trading Company Limited	Honigtopf-Dichte 45.44%
+AS56150		Viet Solutions Services Trading Company Limited	Honigtopf-Dichte 45.45%
 AS56153		Digital Storage Company Limited	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS56231		MEASAT Broadcast Network Systems Sdn. Bhd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS56264	BD	TOMATOWEB-BD	tomatoweb.com.bd
@@ -1378,7 +1378,7 @@ AS147302		FALCON BROADBAND (PRIVATE) LIMITED	FireHOL-Abusers-Dichte 0.73%
 AS147314		IP Communications Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS149019		Penta-Six Communication	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS149060		SQUARE NET	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
-AS149089		CLOUDFLY CORPORATION	Honigtopf-Dichte 3.94%
+AS149089		CLOUDFLY CORPORATION	Honigtopf-Dichte 41.67%
 AS149181	IN	BHAGWAT-AS-IN	bhagwatsoft.in
 AS149183		LEMONGRASS NETWORKS	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS149196	IN	ZAIFCOMP-AS-IN	zaifcomp.in
@@ -1460,7 +1460,7 @@ AS150790		Nu Internet (Private) Limited	NERD-Dichte (Haltezeit, zuletzt auffaell
 AS150813	VN	MINHTHOIPC-VN	thoimmo.com
 AS150820		LIENVPS TECHNOLOGY COMPANY LIMITED	FireHOL-Abusers-Dichte 0.42%
 AS150860	VN	JETCLOUD-VN	jetcloud.vn
-AS150862		VPSTTT COMPUTER COMPANY LIMITED	Honigtopf-Dichte 58.16%
+AS150862		VPSTTT COMPUTER COMPANY LIMITED	Honigtopf-Dichte 32.27%
 AS150895		EZ TECHNOLOGY COMPANY LIMITED	Bitwire-Outbound-Dichte 0.42%
 AS150923		PT Sistem Interkoneksi Data	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS150924		PT Hepra Teknologi Indonesia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
@@ -1730,7 +1730,7 @@ AS202425	NL	INT-NETWORK	ipvolume.net
 AS202481	UA	REAPOLIS-AS	reapolis
 AS202498			ASN-Risiko 2026-11
 AS202520		SkyPass Solutions Sp. z.o.o.	NERD-Dichte 0.33%
-AS202538		Private Enterprise TRK "ATV-PLUS"	Honigtopf-Dichte 1.17%
+AS202538		Private Enterprise TRK "ATV-PLUS"	Dataplane-Dichte 0.98%
 AS202561		High Speed Telekomunikasyon ve Hab. Hiz. Ltd. Sti.	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS202619			ASN-Risiko 2026-11
 AS202645		PORTALLIANCE JOINT STOCK COMPANY PORT ALLIANCE	USOM-Dichte 4.30%
@@ -1781,7 +1781,7 @@ AS204685		PE KRYVENKO SERGIY ANDRIYOVYCH	NERD-Dichte 5.08%
 AS204752		Delfi Internet LLC	Dataplane-Dichte 3.12%
 AS204794	MD	Contrust-Solutions	kontrast.md
 AS204829			ASN-Risiko 2026-11
-AS204861		Codisa Telco Solutions S.L.	Honigtopf-Dichte 2.25%
+AS204861		Codisa Telco Solutions S.L.	Honigtopf-Dichte 2.29%
 AS204868	MD	Contrust-Solutions	kontrast.md
 AS204872	MD	Contrust-Solutions	kontrast.md
 AS204875		ISTEC UKRAINE LLC	Dataplane-Dichte 0.47%
@@ -2244,7 +2244,7 @@ AS262503		WIKI TELECOMUNICACOES EIRELI	Dataplane-Dichte (Haltezeit, zuletzt auff
 AS262521		pgf telecomunicacoes ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS262543		BRMOM CONSTRUINDO CONEXOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS262546		NetCintra Telecomunicacoes Ltda.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
-AS262560		A Telecom	Honigtopf-Dichte 0.42%
+AS262560		A Telecom	Honigtopf-Dichte 0.46%
 AS262567		TELECOM FOZ	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS262571		SM Networks	Dataplane-Dichte 0.68%
 AS262578		EASY EMBRANET SERVICOS DE COMUNICACAO LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
@@ -2566,7 +2566,7 @@ AS266725		SOLUTION LAN S.A	NERD-Dichte 1.37%
 AS266732		FIBERTEL PERU S.A.	Dataplane-Dichte 0.74%
 AS266742		SOLUCIONES DCN NETWORK C.A	NERD-Dichte 1.27%
 AS266743		GEO S.A.	NERD-Dichte 0.49%
-AS266761		VICENTE CLAUDIO ORLANDO	Honigtopf-Dichte 5.57%
+AS266761		VICENTE CLAUDIO ORLANDO	Honigtopf-Dichte 6.45%
 AS266764		TERAN JORGE LUIS (Social Datos)	Dataplane-Dichte 0.88%
 AS266769		ISPCOM S.A.	FireHOL-Abusers-Dichte 0.78%
 AS266779		ANMAX TELECOMUNICACIONES MAXIMILIANO BIONDI EIRL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
@@ -2682,7 +2682,7 @@ AS268030		J R BOLDRINI INFORMATICA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig
 AS268038		LG Telecomunicacoes	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS268041		LINKVALE INTERNET EIRELI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS268046		CENTRO SUL TELECOM INFORMATICAEIRELIME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
-AS268055		LOKAL ONLINE TELECOM SERVICO DE TELECOMUNICACAO EI	NERD-Dichte 2.99%
+AS268055		LOKAL ONLINE TELECOM SERVICO DE TELECOMUNICACAO EI	Honigtopf-Dichte 4.30%
 AS268072		BNT TELECOM SERVICOS DE TELECOMUNICACOES LTDA	NERD-Dichte 0.59%
 AS268075		FABIANA CRISTINA MOREIRA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS268091		ZM SERVICOS EM TELEFONIA LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
