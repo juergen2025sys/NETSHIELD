@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-14 17:06 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-14 18:12 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -8,7 +8,7 @@
 | Metrik | Wert |
 |---|---|
 | Gesamt IPs | **1,127,279** |
-| Neu (heute) | **+25** |
+| Neu (heute) | **+23** |
 | Entfernt | **-23** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
@@ -31,10 +31,10 @@
 | ✅ `openprx_prx_sd_signatures` | 155,038 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,823 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,755 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,147 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,860 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,889 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,131 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 868 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 218,700 |
 | ✅ `noctiro_getproxy` | 4,644 |
@@ -48,8 +48,8 @@
 | ✅ `hookzof_socks5_list` | 5,893 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,972 |
 | ✅ `lula73_bot_detector` | 235,510 |
-| ✅ `mrmarble_proxy_list` | 1,174 |
-| ✅ `mrmarble_proxy_list_http` | 231 |
+| ✅ `mrmarble_proxy_list` | 1,199 |
+| ✅ `mrmarble_proxy_list_http` | 351 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 777 |
 | ✅ `dxc_0_malicious_robots` | 103 |
 | ✅ `zenmorro_scanner_list` | 3,172 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-14 17:06 CET (Europe/Berlin)*
+*Generiert: 2026-12-14 18:12 CET (Europe/Berlin)*
