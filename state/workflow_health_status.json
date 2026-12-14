@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-14 05:22 CET (Europe/Berlin)",
+  "updated": "2026-12-14 09:35 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
-  "warn": 3,
+  "warn": 2,
   "error": 1,
   "errors": [
     {
@@ -26,16 +26,11 @@
       "file": "Cross-Workflow",
       "check": "Doppelte Feed-URLs",
       "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
-    },
-    {
-      "file": "Production Health",
-      "check": "Drift: bot_detector_blacklist_ipv4.txt",
-      "detail": "bot_detector_blacklist_ipv4.txt: 1,392,527 \u2192 1,127,718 (-19%) \u2013 deutlicher R\u00fcckgang"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "df6306831e86497a286da8c12845e78363743248",
+    "sha": "51dbe477ae5ff2e3677110f7ca08cd4f6e18f455",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -47,23 +42,17 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5732976,
-    "active_blacklist_ipv4.txt": 517667,
-    "blacklist_confidence40_ipv4_part1.txt": 3910912,
-    "cve_exploit_ips.txt": 49057,
-    "honeypot_ips.txt": 2096582,
-    "bot_detector_blacklist_ipv4.txt": 1127718
+    "combined_threat_blacklist_ipv4_part1.txt": 5759894,
+    "active_blacklist_ipv4.txt": 523921,
+    "blacklist_confidence40_ipv4_part1.txt": 3913731,
+    "cve_exploit_ips.txt": 49634,
+    "honeypot_ips.txt": 2091152,
+    "bot_detector_blacklist_ipv4.txt": 1127369
   },
   "production_health": {
     "critical": 0,
-    "warn": 1,
-    "checks": [
-      {
-        "level": "WARN",
-        "check": "Drift: bot_detector_blacklist_ipv4.txt",
-        "detail": "bot_detector_blacklist_ipv4.txt: 1,392,527 \u2192 1,127,718 (-19%) \u2013 deutlicher R\u00fcckgang"
-      }
-    ]
+    "warn": 0,
+    "checks": []
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
