@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797254804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797262004)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
-# Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-07)
+# Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-14 14:00 UTC | ASNs: 3218 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2502 + ASN-Risiko 73, aktiv: 2910)
-# IPv4-Netze: 25444
+# Aktualisiert: 2026-12-14 15:59 UTC | ASNs: 3219 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2503 + ASN-Risiko 73, aktiv: 2911)
+# IPv4-Netze: 25451
 
 1.32.192.0/18
 1.247.4.0/24
@@ -3064,6 +3064,7 @@
 45.121.212.0/23
 45.121.214.0/24
 45.122.120.0/22
+45.122.220.0/22
 45.123.100.0/23
 45.123.145.0/24
 45.123.188.0/22
@@ -9238,6 +9239,7 @@
 103.26.176.0/23
 103.26.236.0/23
 103.27.4.0/22
+103.27.60.0/22
 103.27.68.0/22
 103.27.108.0/22
 103.27.156.0/23
@@ -9703,6 +9705,7 @@
 103.91.208.0/22
 103.91.217.0/24
 103.91.219.0/24
+103.92.28.0/22
 103.92.40.0/22
 103.92.137.0/24
 103.92.138.0/23
@@ -10256,8 +10259,11 @@
 103.143.80.0/23
 103.143.88.0/24
 103.143.139.0/24
+103.143.142.0/23
+103.143.144.0/23
 103.143.166.0/23
 103.143.178.0/23
+103.143.208.0/23
 103.143.243.0/24
 103.144.18.0/23
 103.144.49.0/24
@@ -11360,6 +11366,7 @@
 103.231.136.0/22
 103.231.160.0/22
 103.231.228.0/22
+103.232.120.0/22
 103.232.128.0/24
 103.232.130.0/23
 103.232.206.0/23
