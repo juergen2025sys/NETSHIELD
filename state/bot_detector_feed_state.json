@@ -20,12 +20,12 @@
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "c103ac0874f636cacf98c49fe85ce254bbd853f5",
-  "since": "2026-12-13"
+  "fp": "cedc745cf64ae4c3f8f2c08beed4d8813e338916",
+  "since": "2026-12-14"
  },
  "dxc_0_malicious_robots": {
-  "fp": "bf10abda9299629500c226380e472266ef3265e1",
-  "since": "2026-12-13"
+  "fp": "9b46226aeff066e3139f9ed66d7c7d68e3a03f56",
+  "since": "2026-12-14"
  },
  "gitrecon1455_fresh_proxy_list": {
   "fp": "da80f8d8dd6a5b73a5a2cabc4501769b0082de4a",
@@ -68,11 +68,11 @@
   "since": "2026-12-14"
  },
  "mrmarble_proxy_list": {
-  "fp": "b9e94fd6d0c062b1aaf4aa9b1afeb5f06eec2d03",
+  "fp": "563262c2821342f683bb001fac2c32c7e36bfe2c",
   "since": "2026-12-14"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "65283a60f268ff7f29d3f586186df6349b14c729",
+  "fp": "bfce7f321fc62f44d4689df1ee1581e72fbc3abd",
   "since": "2026-12-14"
  },
  "nasiadkamaciej_web_abusers": {
@@ -100,8 +100,8 @@
   "since": "2026-12-10"
  },
  "telekom_security_listbot": {
-  "fp": "320505ac4d4cdde7a7c29d422d3609d8603713c9",
-  "since": "2026-12-13"
+  "fp": "de0777e4e338531604eaf687c5d01d12941a3767",
+  "since": "2026-12-14"
  },
  "tuanminpay_live_proxy": {
   "fp": "6f540c0cae4adb1c9dee6e4a295f6022be473f0c",
@@ -112,19 +112,19 @@
   "since": "2026-12-14"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "0b28dae0cff9cfd4c430224edaafd6d849d584ff",
+  "fp": "7ce35573968256abef85f244f0c8b3c5aa7ff625",
   "since": "2026-12-14"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "7ca2f0a1f9acea52cb819eccbf3c22ab6bae255e",
+  "fp": "48870ecdaff615b531197553c5c12d50f734039b",
   "since": "2026-12-14"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "c3b9db4156bb641d46efceeecaab90b22fc2d79a",
+  "fp": "60560a95db25f0df588bb5050b8227d71db8c675",
   "since": "2026-12-14"
  },
  "zenmorro_scanner_list": {
-  "fp": "0113433c5359b2f4ef9c1840ed6d2ff82bf02028",
-  "since": "2026-12-13"
+  "fp": "5e3d8efa522d919739dc9e544f5d7c092cb64894",
+  "since": "2026-12-14"
  }
 }
