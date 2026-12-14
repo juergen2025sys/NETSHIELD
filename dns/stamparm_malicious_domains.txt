@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-13 19:50 CET
-# Eintraege: 233115
+# Aktualisiert: 2026-12-14 07:04 CET
+# Eintraege: 233117
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -21581,6 +21581,7 @@ api.ureter.icu
 api.urlget.cyou
 api.us.qb520.top
 api.usatobook.it
+api.usebetter.dev
 api.userengagementtracker.com
 api.usjpedu.kdns.fr
 api.usslab.org
@@ -211724,6 +211725,7 @@ useapi.cloud
 useasname.live
 useball.gdn
 usebestov.live
+usebetter.dev
 usebirdrank.com
 usebirdrep.com
 useblessy.uzapi.com.br
