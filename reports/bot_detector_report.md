@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-14 02:12 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-14 03:58 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,127,725** |
-| Neu (heute) | **+469,910** |
-| Entfernt | **-470,013** |
+| Gesamt IPs | **1,127,726** |
+| Neu (heute) | **+41** |
+| Entfernt | **-40** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 32 |
@@ -31,14 +31,14 @@
 | ✅ `openprx_prx_sd_signatures` | 154,958 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,823 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,859 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,679 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,517 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,212 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 988 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,049 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 219,042 |
-| ✅ `noctiro_getproxy` | 4,352 |
-| ✅ `noctiro_getproxy_socks5` | 7,674 |
+| ✅ `noctiro_getproxy` | 4,644 |
+| ✅ `noctiro_getproxy_socks5` | 7,772 |
 | ✅ `mohammedcha_proxripper_socks4` | 112,498 |
 | ✅ `mohammedcha_proxripper_http` | 116,853 |
 | ✅ `mohammedcha_proxripper_socks5` | 114,646 |
@@ -48,8 +48,8 @@
 | ✅ `hookzof_socks5_list` | 5,879 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,966 |
 | ✅ `lula73_bot_detector` | 235,236 |
-| ✅ `mrmarble_proxy_list` | 1,210 |
-| ✅ `mrmarble_proxy_list_http` | 368 |
+| ✅ `mrmarble_proxy_list` | 1,193 |
+| ✅ `mrmarble_proxy_list_http` | 285 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 777 |
 | ✅ `dxc_0_malicious_robots` | 41 |
 | ✅ `zenmorro_scanner_list` | 3,157 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-14 02:12 CET (Europe/Berlin)*
+*Generiert: 2026-12-14 03:58 CET (Europe/Berlin)*
