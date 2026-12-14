@@ -1,5 +1,5 @@
 # 🛡 NETSHIELD Report
-**Aktualisiert:** 2026-12-14 05:49 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-14 07:03 CET (Europe/Berlin)
 
 ---
 ## 📊 Listen-Übersicht
@@ -12,7 +12,7 @@
 | ✅ [watchlist_confidence25to39_ipv4.txt](../watchlist_confidence25to39_ipv4.txt) | Watchlist (Score 25-39/100) | **3,334,065** | 2026-12-14 05:43 CET (Europe/Berlin) |
 | ✅ [cve_exploit_ips.txt](../cve_exploit_ips.txt) | CVE Exploit IPs | **49,057** | 2026-12-13 19:40 CET (Europe/Berlin) |
 | ✅ [bot_detector_blacklist_ipv4.txt](../bot_detector_blacklist_ipv4.txt) | Bot-Detector Blacklist | **1,127,718** | 2026-12-14 05:19 CET (Europe/Berlin) |
-| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,096,582** | 2026-12-14 03:58 CET (Europe/Berlin) |
+| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,091,825** | 2026-12-14 05:50 CET (Europe/Berlin) |
 | ✅ [honigtopf_ips.txt](../honigtopf_ips.txt) | Honigtopf Community Honeypot (API) | **27,927** | 2026-12-14 05:18 CET (Europe/Berlin) |
 
 ---
@@ -30,4 +30,4 @@
 *Details: [reports/workflow_health_report.md](reports/workflow_health_report.md)*
 
 ---
-*Automatisch generiert von NETSHIELD Report Generator · 2026-12-14 05:49 CET (Europe/Berlin)*
+*Automatisch generiert von NETSHIELD Report Generator · 2026-12-14 07:03 CET (Europe/Berlin)*
