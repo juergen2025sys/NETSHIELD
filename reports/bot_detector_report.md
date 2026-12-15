@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-14 23:17 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-15 02:57 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,127,355** |
-| Neu (heute) | **+595** |
-| Entfernt | **-512** |
+| Gesamt IPs | **1,127,441** |
+| Neu (heute) | **+470,802** |
+| Entfernt | **-470,716** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 32 |
@@ -20,25 +20,25 @@
 
 | Quelle | Tage unveraendert | IPs |
 |---|---:|---:|
-| `alsyundawy_mikrotik_blacklist` | 14 | 48,653 |
-| `configserverapps_service_blocklists_blocklist_webcrawlers` | 14 | 220,041 |
+| `alsyundawy_mikrotik_blacklist` | 15 | 48,653 |
+| `configserverapps_service_blocklists_blocklist_webcrawlers` | 15 | 220,041 |
 
 ### Pro Quelle
 
 | Quelle | IPs |
 |---|---|
-| ✅ `turntuptechnologies_iocs_scanner` | 98 |
+| ✅ `turntuptechnologies_iocs_scanner` | 83 |
 | ✅ `openprx_prx_sd_signatures` | 155,038 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
-| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,823 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,907 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,011 |
+| ✅ `antoinevastel_avastel_bot_ips_lists` | 499,814 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,532 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,334 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,040 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,004 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 218,700 |
-| ✅ `noctiro_getproxy` | 4,644 |
-| ✅ `noctiro_getproxy_socks5` | 7,772 |
+| ✅ `noctiro_getproxy` | 4,453 |
+| ✅ `noctiro_getproxy_socks5` | 8,153 |
 | ✅ `mohammedcha_proxripper_socks4` | 112,696 |
 | ✅ `mohammedcha_proxripper_http` | 116,686 |
 | ✅ `mohammedcha_proxripper_socks5` | 114,850 |
@@ -48,8 +48,8 @@
 | ✅ `hookzof_socks5_list` | 5,893 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,972 |
 | ✅ `lula73_bot_detector` | 235,510 |
-| ✅ `mrmarble_proxy_list` | 1,213 |
-| ✅ `mrmarble_proxy_list_http` | 265 |
+| ✅ `mrmarble_proxy_list` | 1,217 |
+| ✅ `mrmarble_proxy_list_http` | 234 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 777 |
 | ✅ `dxc_0_malicious_robots` | 103 |
 | ✅ `zenmorro_scanner_list` | 3,172 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-14 23:17 CET (Europe/Berlin)*
+*Generiert: 2026-12-15 02:57 CET (Europe/Berlin)*
