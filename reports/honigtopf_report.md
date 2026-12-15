@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-12-15 14:01 CET (Berlin)  
+**Aktualisiert:** 2026-12-15 15:20 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,53 +17,53 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-15 14:01 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-15 15:20 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **23,797** |
-| Bad Hosts – Telnet | **2,334** |
-| Bad Hosts – SIP | **5,414** |
-| Bad Hosts – Telnet.IoT | **210** |
-| Bad Hosts – RDP | **713** |
-| Bad Hosts – VNC | **311** |
-| Bad Hosts – SSH | **4,460** |
-| Bad Hosts – MSSQL | **1,623** |
-| Bad Hosts – HTTP | **5,649** |
+| Bad Hosts (24h, alle Dienste) | **23,890** |
+| Bad Hosts – Telnet | **2,331** |
+| Bad Hosts – SIP | **5,432** |
+| Bad Hosts – Telnet.IoT | **212** |
+| Bad Hosts – RDP | **722** |
+| Bad Hosts – VNC | **316** |
+| Bad Hosts – SSH | **4,479** |
+| Bad Hosts – MSSQL | **1,605** |
+| Bad Hosts – HTTP | **5,580** |
 | Bad Hosts – ProConOs | **88** |
-| Bad Hosts – SNMP | **370** |
-| Bad Hosts – PostgreSQL | **245** |
-| Bad Hosts – Elasticsearch | **482** |
-| Bad Hosts – MySQL | **321** |
-| Bad Hosts – Kubernetes | **460** |
-| Bad Hosts – Redis | **751** |
-| Bad Hosts – FTP | **302** |
-| Bad Hosts – RAW | **58** |
-| Bad Hosts – Modbus | **180** |
-| Bad Hosts – Oracle | **119** |
-| Bad Hosts – ClickhouseHTTP | **177** |
-| Bad Hosts – FridgeController | **152** |
-| Bad Hosts – CouchDB | **180** |
-| Bad Hosts – MQTT | **205** |
-| Bad Hosts – TFTP | **164** |
-| Bad Hosts – LDAP | **113** |
-| Bad Hosts – MCP | **106** |
-| Bad Hosts – Memcached | **133** |
-| Bad Hosts – FridgeController.tls | **152** |
-| Bad Hosts – Docker | **42** |
-| Bad Hosts – IPFS | **59** |
+| Bad Hosts – SNMP | **360** |
+| Bad Hosts – PostgreSQL | **251** |
+| Bad Hosts – Elasticsearch | **499** |
+| Bad Hosts – MySQL | **323** |
+| Bad Hosts – Kubernetes | **464** |
+| Bad Hosts – Redis | **752** |
+| Bad Hosts – FTP | **291** |
+| Bad Hosts – RAW | **68** |
+| Bad Hosts – Modbus | **183** |
+| Bad Hosts – Oracle | **116** |
+| Bad Hosts – ClickhouseHTTP | **180** |
+| Bad Hosts – FridgeController | **160** |
+| Bad Hosts – CouchDB | **186** |
+| Bad Hosts – MQTT | **216** |
+| Bad Hosts – TFTP | **163** |
+| Bad Hosts – LDAP | **118** |
+| Bad Hosts – MCP | **116** |
+| Bad Hosts – FridgeController.tls | **164** |
+| Bad Hosts – Docker | **46** |
+| Bad Hosts – Memcached | **132** |
+| Bad Hosts – IPFS | **60** |
 | Bad Hosts – Gas | **40** |
-| Bad Hosts – Echo | **78** |
-| Bad Hosts – IPP | **66** |
-| Bad Hosts – HashCountRandom | **49** |
-| Bad Hosts – MCP.Ollama | **21** |
-| Bad Hosts – RemoteAnything | **34** |
+| Bad Hosts – Echo | **81** |
+| Bad Hosts – IPP | **65** |
+| Bad Hosts – MCP.Ollama | **27** |
+| Bad Hosts – HashCountRandom | **53** |
+| Bad Hosts – RemoteAnything | **35** |
 | Bad Hosts – BACnet | **15** |
-| Bad Hosts – MOTD | **6** |
-| Bad Hosts – IEC104 | **23** |
+| Bad Hosts – IEC104 | **25** |
+| Bad Hosts – MOTD | **5** |
 | Bad Hosts – LPD | **19** |
 | Bad Hosts – iKettle | **3** |
 | Bad Hosts – ENIP | **8** |
@@ -75,24 +75,24 @@
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-12-15)**: **14,377** IPs
+Davon **heute (2026-12-15)**: **15,289** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-12-15 | **14,377** |
-| 2026-12-14 | **9,420** |
+| 2026-12-15 | **15,289** |
+| 2026-12-14 | **8,601** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **23,806** |
-| Kandidaten dieses Abrufs | **23,806** |
+| Gesamt Honigtopf-IPs | **23,943** |
+| Kandidaten dieses Abrufs | **23,943** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+1,401** |
-| Entfernt | **-1,796** |
+| Neu | **+810** |
+| Entfernt | **-673** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-15 14:01 CET (Berlin)*
+*Generiert: 2026-12-15 15:20 CET (Berlin)*
