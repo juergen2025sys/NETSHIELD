@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-15 15:38 CET (Europe/Berlin)",
+  "updated": "2026-12-15 21:17 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
-  "warn": 3,
+  "warn": 2,
   "error": 1,
   "errors": [
     {
@@ -26,31 +26,11 @@
       "file": "Cross-Workflow",
       "check": "Doppelte Feed-URLs",
       "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
-    },
-    {
-      "file": "Production Health",
-      "check": "seen_db Aktualit\u00e4t",
-      "detail": "state/seen_db_meta.json ist 6h alt (letztes Update: 2026-12-15 09:24 CET (Europe/Berlin)) \u2013 mindestens 1 Combined-Run verpasst"
-    },
-    {
-      "file": "Production Health",
-      "check": "Aktualit\u00e4t: Active Blacklist (Stufe 2)",
-      "detail": "active_blacklist_ipv4.txt ist 6h alt (WARN-Schwelle: 6h)"
-    },
-    {
-      "file": "Production Health",
-      "check": "Aktualit\u00e4t: Combined Blacklist (Stufe 1, Part 1)",
-      "detail": "combined_threat_blacklist_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h)"
-    },
-    {
-      "file": "Production Health",
-      "check": "Aktualit\u00e4t: Confidence-40 Blacklist",
-      "detail": "blacklist_confidence40_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h)"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "8aa542399b6c5d1dccbd920ce57781de64e4ab8b",
+    "sha": "d55d9a7da10f19f5e5d89835235d1964fa7c2d20",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -62,38 +42,17 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5798455,
-    "active_blacklist_ipv4.txt": 520724,
-    "blacklist_confidence40_ipv4_part1.txt": 3912834,
+    "combined_threat_blacklist_ipv4_part1.txt": 5813534,
+    "active_blacklist_ipv4.txt": 537593,
+    "blacklist_confidence40_ipv4_part1.txt": 3920563,
     "cve_exploit_ips.txt": 50072,
-    "honeypot_ips.txt": 2119194,
-    "bot_detector_blacklist_ipv4.txt": 1125284
+    "honeypot_ips.txt": 2121270,
+    "bot_detector_blacklist_ipv4.txt": 1125295
   },
   "production_health": {
     "critical": 0,
-    "warn": 4,
-    "checks": [
-      {
-        "level": "WARN",
-        "check": "seen_db Aktualit\u00e4t",
-        "detail": "state/seen_db_meta.json ist 6h alt (letztes Update: 2026-12-15 09:24 CET (Europe/Berlin)) \u2013 mindestens 1 Combined-Run verpasst"
-      },
-      {
-        "level": "WARN",
-        "check": "Aktualit\u00e4t: Active Blacklist (Stufe 2)",
-        "detail": "active_blacklist_ipv4.txt ist 6h alt (WARN-Schwelle: 6h)"
-      },
-      {
-        "level": "WARN",
-        "check": "Aktualit\u00e4t: Combined Blacklist (Stufe 1, Part 1)",
-        "detail": "combined_threat_blacklist_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h)"
-      },
-      {
-        "level": "WARN",
-        "check": "Aktualit\u00e4t: Confidence-40 Blacklist",
-        "detail": "blacklist_confidence40_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h)"
-      }
-    ]
+    "warn": 0,
+    "checks": []
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [

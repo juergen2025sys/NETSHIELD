@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-15 15:38 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-15 21:17 CET (Europe/Berlin)
 
-**Workflows:** 37 | ✅ 35 OK | ⚠️ 3 Warnung | ❌ 1 Fehler
+**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `8aa542399b6c5d1dccbd920ce57781de64e4ab8b`
+✅ Commit: `d55d9a7da10f19f5e5d89835235d1964fa7c2d20`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -25,21 +25,12 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(3x), threading as _threading(2x), Counter as _Counter(2x) – moeglicherweise Copy-Paste-Artefakt |
 | `update_combined_blacklist.yml` | Untrusted Feed hq=True | 10 Feed(s) mit hq=True ohne bekannten Betreiber – IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: "nawabs11_terrarium" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); "1birdo_lyrebird_intel" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); "jotaqc_fail2ban_ip_observations" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); "kotivahdit_blocklist" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); "tn3w_opendata" (https://github.com/tn3w/opendata/releases/download/data/abus); "trontech_inc_cyberspf_blocklists" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc) |
 | `Cross-Workflow` | Doppelte Feed-URLs | 1 URL(s) in mehreren Workflows – today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml |
-| `Production Health` | seen_db Aktualität | state/seen_db_meta.json ist 6h alt (letztes Update: 2026-12-15 09:24 CET (Europe/Berlin)) – mindestens 1 Combined-Run verpasst |
-| `Production Health` | Aktualität: Active Blacklist (Stufe 2) | active_blacklist_ipv4.txt ist 6h alt (WARN-Schwelle: 6h) |
-| `Production Health` | Aktualität: Combined Blacklist (Stufe 1, Part 1) | combined_threat_blacklist_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h) |
-| `Production Health` | Aktualität: Confidence-40 Blacklist | blacklist_confidence40_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h) |
 
 ## 🏥 Production Health
 
-**Status:** 🔴 0 CRITICAL | 🟡 4 WARN
+**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
 
-| Level | Check | Detail |
-|---|---|---|
-| 🟡 WARN | seen_db Aktualität | state/seen_db_meta.json ist 6h alt (letztes Update: 2026-12-15 09:24 CET (Europe/Berlin)) – mindestens 1 Combined-Run verpasst |
-| 🟡 WARN | Aktualität: Active Blacklist (Stufe 2) | active_blacklist_ipv4.txt ist 6h alt (WARN-Schwelle: 6h) |
-| 🟡 WARN | Aktualität: Combined Blacklist (Stufe 1, Part 1) | combined_threat_blacklist_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h) |
-| 🟡 WARN | Aktualität: Confidence-40 Blacklist | blacklist_confidence40_ipv4_part1.txt ist 6h alt (WARN-Schwelle: 6h) |
+*Alle Production Health Checks bestanden.*
 
 ## Übersicht
 
@@ -84,4 +75,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-15 15:38 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-15 21:17 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
