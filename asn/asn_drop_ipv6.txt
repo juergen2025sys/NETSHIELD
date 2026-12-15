@@ -4,8 +4,8 @@
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-15 01:56 UTC | ASNs: 3209 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2493 + ASN-Risiko 73, aktiv: 2902)
-# IPv6-Netze: 6587
+# Aktualisiert: 2026-12-15 02:01 UTC | ASNs: 3211 (Spamhaus 482 + BPH 37 + Maltrail 99 + BPH-Watch 7 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2495 + ASN-Risiko 73, aktiv: 2903)
+# IPv6-Netze: 6589
 
 2001:470:139::/48
 2001:470:491::/48
@@ -4652,6 +4652,7 @@
 2a03:5840:134::/48
 2a03:5840:167::/48
 2a03:5a00::/48
+2a03:6947:100::/40
 2a03:69c0:100::/40
 2a03:6f00::/29
 2a03:80c0:abba::/48
@@ -5107,6 +5108,7 @@
 2a0a:9607:a000::/47
 2a0a:9607:b000::/47
 2a0a:9740::/32
+2a0a:a0c0::/29
 2a0a:b382::/32
 2a0a:b387::/32
 2a0a:b600::/29
