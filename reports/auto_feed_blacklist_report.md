@@ -1,20 +1,20 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-15 16:35 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-15 20:12 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 134 |
-| Erfolgreich frisch geladen | 129 |
+| Erfolgreich frisch geladen | 128 |
 | Aus vorherigem Snapshot erhalten | 0 |
 | Ohne Daten/Fallback | 2 |
-| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 3 |
+| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 4 |
 | Proxy/Bot/Scanner ausgeschlossen | 31 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,067,792 |
-| Eindeutige IP/CIDR-Eintraege | 4,677,382 |
-| Neu ggü. vorherigem Snapshot | 64 |
-| Entfernt ggü. vorherigem Snapshot | 4 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,056,217 |
+| Eindeutige IP/CIDR-Eintraege | 4,681,330 |
+| Neu ggü. vorherigem Snapshot | 8,860 |
+| Entfernt ggü. vorherigem Snapshot | 4,912 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -30,4 +30,5 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 |---|---:|---:|
 | `cbuijs_accomplist_adblock_ip_v3` | 16 | 113 |
 | `configserverapps_service_blocklists_highrisk` | 16 | 5,631 |
-| `mannan_adnan_c2_honeypot` | 14 | 152 |
+| `mannan_adnan_c2_honeypot` | 15 | 152 |
+| `beartester34_bearbuilds_honeynet` | 14 | 22,129 |
