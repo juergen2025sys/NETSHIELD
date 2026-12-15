@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-12-15 11:42 CET (Berlin)  
+**Aktualisiert:** 2026-12-15 14:01 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,55 +17,55 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-15 11:42 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-15 14:01 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **24,071** |
-| Bad Hosts – Telnet | **2,404** |
-| Bad Hosts – SIP | **5,394** |
-| Bad Hosts – Telnet.IoT | **204** |
-| Bad Hosts – RDP | **744** |
-| Bad Hosts – SSH | **4,464** |
-| Bad Hosts – VNC | **304** |
-| Bad Hosts – MSSQL | **1,607** |
-| Bad Hosts – HTTP | **5,942** |
+| Bad Hosts (24h, alle Dienste) | **23,797** |
+| Bad Hosts – Telnet | **2,334** |
+| Bad Hosts – SIP | **5,414** |
+| Bad Hosts – Telnet.IoT | **210** |
+| Bad Hosts – RDP | **713** |
+| Bad Hosts – VNC | **311** |
+| Bad Hosts – SSH | **4,460** |
+| Bad Hosts – MSSQL | **1,623** |
+| Bad Hosts – HTTP | **5,649** |
 | Bad Hosts – ProConOs | **88** |
-| Bad Hosts – TFTP | **172** |
 | Bad Hosts – SNMP | **370** |
-| Bad Hosts – MySQL | **303** |
-| Bad Hosts – PostgreSQL | **240** |
-| Bad Hosts – Elasticsearch | **476** |
-| Bad Hosts – Kubernetes | **444** |
-| Bad Hosts – Redis | **740** |
-| Bad Hosts – FTP | **310** |
-| Bad Hosts – RAW | **57** |
-| Bad Hosts – Modbus | **181** |
-| Bad Hosts – Oracle | **127** |
-| Bad Hosts – ClickhouseHTTP | **179** |
-| Bad Hosts – CouchDB | **221** |
-| Bad Hosts – FridgeController | **132** |
-| Bad Hosts – MQTT | **183** |
-| Bad Hosts – LDAP | **127** |
-| Bad Hosts – MCP | **92** |
+| Bad Hosts – PostgreSQL | **245** |
+| Bad Hosts – Elasticsearch | **482** |
+| Bad Hosts – MySQL | **321** |
+| Bad Hosts – Kubernetes | **460** |
+| Bad Hosts – Redis | **751** |
+| Bad Hosts – FTP | **302** |
+| Bad Hosts – RAW | **58** |
+| Bad Hosts – Modbus | **180** |
+| Bad Hosts – Oracle | **119** |
+| Bad Hosts – ClickhouseHTTP | **177** |
+| Bad Hosts – FridgeController | **152** |
+| Bad Hosts – CouchDB | **180** |
+| Bad Hosts – MQTT | **205** |
+| Bad Hosts – TFTP | **164** |
+| Bad Hosts – LDAP | **113** |
+| Bad Hosts – MCP | **106** |
+| Bad Hosts – Memcached | **133** |
+| Bad Hosts – FridgeController.tls | **152** |
 | Bad Hosts – Docker | **42** |
-| Bad Hosts – Memcached | **129** |
-| Bad Hosts – IPFS | **56** |
-| Bad Hosts – FridgeController.tls | **123** |
-| Bad Hosts – IPP | **69** |
-| Bad Hosts – Echo | **80** |
-| Bad Hosts – Gas | **36** |
+| Bad Hosts – IPFS | **59** |
+| Bad Hosts – Gas | **40** |
+| Bad Hosts – Echo | **78** |
+| Bad Hosts – IPP | **66** |
 | Bad Hosts – HashCountRandom | **49** |
-| Bad Hosts – MCP.Ollama | **15** |
-| Bad Hosts – RemoteAnything | **30** |
-| Bad Hosts – BACnet | **11** |
-| Bad Hosts – LPD | **15** |
-| Bad Hosts – IEC104 | **20** |
+| Bad Hosts – MCP.Ollama | **21** |
+| Bad Hosts – RemoteAnything | **34** |
+| Bad Hosts – BACnet | **15** |
 | Bad Hosts – MOTD | **6** |
-| Bad Hosts – iKettle | **2** |
+| Bad Hosts – IEC104 | **23** |
+| Bad Hosts – LPD | **19** |
+| Bad Hosts – iKettle | **3** |
 | Bad Hosts – ENIP | **8** |
 | Bad Hosts – ENIPUDP | **2** |
 | Bad Hosts – Random | **5** |
@@ -75,24 +75,24 @@
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-12-15)**: **12,474** IPs
+Davon **heute (2026-12-15)**: **14,377** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-12-15 | **12,474** |
-| 2026-12-14 | **11,597** |
+| 2026-12-15 | **14,377** |
+| 2026-12-14 | **9,420** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **24,201** |
-| Kandidaten dieses Abrufs | **24,201** |
+| Gesamt Honigtopf-IPs | **23,806** |
+| Kandidaten dieses Abrufs | **23,806** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+1,637** |
-| Entfernt | **-1,735** |
+| Neu | **+1,401** |
+| Entfernt | **-1,796** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-15 11:42 CET (Berlin)*
+*Generiert: 2026-12-15 14:01 CET (Berlin)*
