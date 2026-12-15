@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-15 04:36 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-15 05:37 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,127,404** |
-| Neu (heute) | **+42** |
-| Entfernt | **-79** |
+| Gesamt IPs | **1,127,406** |
+| Neu (heute) | **+25** |
+| Entfernt | **-23** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 32 |
@@ -31,10 +31,10 @@
 | ✅ `openprx_prx_sd_signatures` | 155,038 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,814 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,368 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,442 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,652 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,915 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 944 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 972 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 218,700 |
 | ✅ `noctiro_getproxy` | 4,453 |
@@ -48,11 +48,11 @@
 | ✅ `hookzof_socks5_list` | 5,893 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,972 |
 | ✅ `lula73_bot_detector` | 235,510 |
-| ✅ `mrmarble_proxy_list` | 1,222 |
-| ✅ `mrmarble_proxy_list_http` | 276 |
+| ✅ `mrmarble_proxy_list` | 1,189 |
+| ✅ `mrmarble_proxy_list_http` | 247 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 777 |
 | ✅ `dxc_0_malicious_robots` | 10 |
-| ✅ `zenmorro_scanner_list` | 3,172 |
+| ✅ `zenmorro_scanner_list` | 3,184 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 442 |
 | ✅ `telekom_security_listbot` | 555 |
 | ✅ `nasiadkamaciej_web_abusers` | 8,546 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-15 04:36 CET (Europe/Berlin)*
+*Generiert: 2026-12-15 05:37 CET (Europe/Berlin)*
