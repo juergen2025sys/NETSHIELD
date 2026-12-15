@@ -1192,8 +1192,8 @@
       "98.159.37.248",
       "98.70.98.240"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "apnic_ssh_bruteforce": {
@@ -27255,8 +27255,8 @@
       "96.62.217.35",
       "96.62.217.68"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "blocklist_de_bruteforce": {
@@ -28609,8 +28609,8 @@
       "98.70.98.240",
       "99.17.40.108"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "carpathian_threat_intel": {
@@ -204226,8 +204226,8 @@
       "98.90.43.197",
       "98.94.44.32"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "greedybear_honeynet": {
@@ -210379,7 +210379,7 @@
     "unchanged_runs": 9
   },
   "honeypottracker_7d": {
-    "hash": "af98dd1f72a0dc1e29b7eeab491ebd3a78138f2c76b2ceab56c0831d996a6b75",
+    "hash": "ebce4cf5b5aef24940395b10df0824a57f81452b792cf8f8d8338b344ea33864",
     "ips": [
       "1.162.241.239",
       "1.214.214.114",
@@ -211220,6 +211220,7 @@
       "57.153.8.89",
       "57.154.39.153",
       "58.152.45.252",
+      "58.153.16.105",
       "58.20.201.4",
       "58.209.234.84",
       "58.209.82.184",
@@ -211463,8 +211464,8 @@
       "99.114.206.61",
       "99.213.58.119"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "honeysec_ip2": {
@@ -338340,12 +338341,12 @@
       "99.232.54.193",
       "99.252.146.106"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "intrusionlabs": {
-    "hash": "e03f3e42527835f4e528607cf2ebc648392cd571ca72d78c0af34e7efe75de2c",
+    "hash": "470c6992173016e2cc148b0ff7167cdf269adf430b61b8c44d4a1bb6b61ffde8",
     "ips": [
       "1.163.169.93",
       "1.214.214.114",
@@ -338486,7 +338487,6 @@
       "111.68.107.91",
       "112.168.171.175",
       "112.197.2.116",
-      "112.217.188.122",
       "112.219.151.50",
       "113.141.171.139",
       "113.161.180.61",
@@ -339337,6 +339337,7 @@
       "43.134.236.36",
       "43.134.49.202",
       "43.134.54.246",
+      "43.134.78.217",
       "43.134.93.164",
       "43.134.94.96",
       "43.135.135.57",
@@ -339751,8 +339752,8 @@
       "98.70.50.166",
       "99.213.58.119"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "ipblocklist_eu": {
@@ -1781953,8 +1781954,8 @@
       "99.99.209.127",
       "99.99.221.135"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "ipinsights": {
@@ -2461002,8 +2461003,8 @@
       "99.121.112.251",
       "99.71.182.34"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "ismalicious_critical": {
@@ -2475000,8 +2475001,8 @@
       "99.13.216.166",
       "99.81.114.105"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "jacobrakai_honeypot": {
@@ -2719258,8 +2719259,8 @@
       "99.67.117.166",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "lurescope_7d": {
@@ -2719766,8 +2719767,8 @@
       "96.126.117.80",
       "97.74.87.152"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "mattyroberts_threatlist": {
@@ -2798075,8 +2798076,8 @@
       "99.92.203.162/32",
       "99.92.204.98/32"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "opendbl_darknet": {
@@ -2821593,12 +2821594,12 @@
       "99.85.117.238",
       "99.91.3.124"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "reportedip": {
-    "hash": "feb272434ee5bcec069c704de7cb17fc4d8ef0d65530351b0080ebeeefd24f25",
+    "hash": "6f3fd59d2012950e9ef21f74ed40f4ea8418b53eac18d1d3ec9490f4fa251c6c",
     "ips": [
       "1.202.143.122",
       "1.214.116.178",
@@ -2821655,6 +2821656,7 @@
       "102.220.163.169",
       "102.220.163.214",
       "102.220.163.241",
+      "102.220.163.246",
       "102.220.45.186",
       "102.222.252.50",
       "102.223.92.101",
@@ -2822242,6 +2822244,7 @@
       "116.71.145.4",
       "116.72.180.13",
       "117.156.229.133",
+      "117.157.77.71",
       "117.157.89.25",
       "117.173.156.172",
       "117.21.58.1",
@@ -2824523,6 +2824526,7 @@
       "185.226.198.48",
       "185.226.198.5",
       "185.226.198.6",
+      "185.226.198.65",
       "185.226.198.7",
       "185.226.93.242",
       "185.227.252.195",
@@ -2831170,8 +2831174,8 @@
       "98.71.8.129",
       "99.92.204.98"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "reportedip_bruteforce": {
@@ -2832427,7 +2832431,7 @@
     "unchanged_runs": 0
   },
   "siberkapan": {
-    "hash": "289d24f711acdb21eb2a38493be589894a3ca31af78b96feb64bde51c7ac203f",
+    "hash": "53ff2e49f8fb6cba44c2824ddd58d18f8e8fef82a5db862547c263b1995c586f",
     "ips": [
       "1.10.186.34",
       "1.12.234.27",
@@ -2838069,6 +2838073,7 @@
       "116.99.172.160",
       "116.99.172.3",
       "116.99.173.142",
+      "116.99.173.151",
       "116.99.174.150",
       "117.102.208.80",
       "117.102.87.140",
@@ -2855822,6 +2855827,7 @@
       "3.19.255.227",
       "3.227.245.60",
       "3.231.213.49",
+      "3.232.81.89",
       "3.235.136.6",
       "3.236.187.94",
       "3.25.93.115",
@@ -2866556,6 +2866562,7 @@
       "91.208.197.218",
       "91.210.251.6",
       "91.210.85.196",
+      "91.211.133.122",
       "91.211.134.116",
       "91.211.134.164",
       "91.211.237.81",
@@ -2867962,8 +2867969,8 @@
       "99.92.204.98",
       "99.98.222.70"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "siberkapan_fortigate": {
@@ -2913450,8 +2913457,8 @@
       "98.94.83.67",
       "99.74.63.103"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "stratosphere_aip": {
@@ -2984543,8 +2984550,8 @@
       "98.97.79.244",
       "99.240.130.107"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "threatcluster": {
@@ -2984692,8 +2984699,8 @@
       "95.81.115.77",
       "96.126.130.81"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "threatfox_export": {
@@ -3026443,8 +3026450,8 @@
       "99.126.64.225",
       "99.27.200.162"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "turris_greylist": {
@@ -3044641,8 +3044648,8 @@
       "97.74.91.200",
       "98.36.141.73"
     ],
-    "last_changed_local": "2026-12-15 15:18 CET (Berlin)",
-    "last_changed_utc": "2026-12-15 14:18 UTC",
+    "last_changed_local": "2026-12-15 15:24 CET (Berlin)",
+    "last_changed_utc": "2026-12-15 14:24 UTC",
     "unchanged_runs": 0
   },
   "zenmorro_scanner_list": {
