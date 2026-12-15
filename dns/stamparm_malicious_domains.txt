@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-15 13:58 CET
-# Eintraege: 233163
+# Aktualisiert: 2026-12-15 16:59 CET
+# Eintraege: 233165
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -165097,6 +165097,7 @@ pugg.ai-cryptolist.com
 pugirs.xyz
 puhihylo.workers.dev
 puhirs.xyz
+puhomu.com
 pujavi.workers.dev
 pujirs.xyz
 pukauxie.com
@@ -188017,6 +188018,7 @@ spectre.cofounderspecials.com
 spectris.in.net
 spectrometric.in.net
 spectrum-ticket.net
+spectrum.bigbullmarketing.com
 spectrumdaemon.deepglom.in.net
 spectrumforge.in.net
 spectrumharvest.in.net
