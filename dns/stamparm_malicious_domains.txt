@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-16 00:59 CET
-# Eintraege: 233191
+# Aktualisiert: 2026-12-16 13:02 CET
+# Eintraege: 233192
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -16251,6 +16251,7 @@ ainttby.com
 aioffer.tech
 aiolocksmithclearwater.com
 aiolocksmithstpetersburg.com
+aion-analytics.org
 aionegateapi.zeabur.app
 aionion.dev
 aionlinefun.icu
