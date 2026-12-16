@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-16 16:01 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-16 18:21 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,123,678** |
-| Neu (heute) | **+203** |
-| Entfernt | **-15,934** |
+| Gesamt IPs | **1,123,698** |
+| Neu (heute) | **+52** |
+| Entfernt | **-32** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 32 |
@@ -31,10 +31,10 @@
 | ✅ `openprx_prx_sd_signatures` | 150,244 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,820 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,087 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,413 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,233 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,411 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 706 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 829 |
 | ✅ `tuanminpay_live_proxy` | 15,589 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 219,582 |
 | ✅ `noctiro_getproxy` | 4,357 |
@@ -45,10 +45,10 @@
 | ✅ `ian_lusule_proxies` | 2,489 |
 | ✅ `configserverapps_service_blocklists_botscout_30d` | 2,937 |
 | ✅ `mitchellkrogza_nginx_ultimate_bad_bot_blocker` | 10,648 |
-| ✅ `hookzof_socks5_list` | 5,935 |
+| ✅ `hookzof_socks5_list` | 5,970 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,960 |
 | ✅ `lula73_bot_detector` | 236,005 |
-| ✅ `mrmarble_proxy_list` | 1,195 |
+| ✅ `mrmarble_proxy_list` | 1,153 |
 | ✅ `mrmarble_proxy_list_http` | 165 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 778 |
 | ✅ `dxc_0_malicious_robots` | 56 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-16 16:01 CET (Europe/Berlin)*
+*Generiert: 2026-12-16 18:21 CET (Europe/Berlin)*
