@@ -3,7 +3,6 @@
 # Kriterien je Quelle: <= 1000000 Adressen, >= 5 IPs, Dichte >= 0.25%
 # Spalten: ASN | IPs | Adressen | Dichte | schon gesperrt | Name | Quelle
 
-AS44704	1271	1280	99.30%	nein	Perekrestok-2000 LLC	Dataplane-Dichte
 AS211298	1008	1024	98.44%	nein	Driftnet Ltd	Dataplane-Dichte
 AS213412	1056	1536	68.75%	nein	ONYPHE SAS	NERD-Dichte
 AS56153	1879	2816	66.73%	nein	Digital Storage Company Limited	Honigtopf-Dichte
@@ -12,50 +11,50 @@ AS42969	508	768	66.15%	nein	Alpha Strike Labs GmbH	NERD-Dichte
 AS154552	1280	2304	55.56%	nein	XYLENTIS COMPANY LIMITED	Honigtopf-Dichte
 AS62293	508	1024	49.61%	nein	Uralchem, JSC	Dataplane-Dichte
 AS401401	123	256	48.05%	nein	Unredacted Inc	NERD-Dichte
-AS206305	105	256	41.02%	ja	Contrust Solutions S.R.L.	NERD-Dichte
+AS206305	104	256	40.62%	ja	Contrust Solutions S.R.L.	NERD-Dichte
 AS215778	508	1280	39.69%	nein	Alpha Strike Labs GmbH	NERD-Dichte
 AS198798	400	1024	39.06%	nein	IFO.net Internet Service GmbH	Dataplane-Dichte
 AS205089	144	512	28.12%	nein	Alfahost LLC	Honeypot-Feeds-Dichte
 AS215125	69	256	26.95%	nein	Church of Cyberology	Honeypot-Feeds-Dichte
 AS206813	255	1024	24.90%	nein	4830.org e. V.	NERD-Dichte
 AS209334	180	768	23.44%	nein	Modat B.V.	NERD-Dichte
-AS60729	174	768	22.66%	nein	Stiftung Erneuerbare Freiheit	NERD-Dichte
+AS60729	173	768	22.53%	nein	Stiftung Erneuerbare Freiheit	NERD-Dichte
+AS44704	255	1280	19.92%	nein	Perekrestok-2000 LLC	Dataplane-Dichte
 AS208843	254	1280	19.84%	nein	Alpha Strike Labs GmbH	Honeypot-Feeds-Dichte
 AS48090	147	768	19.14%	ja	TECHOFF SRV LIMITED	NERD-Dichte
 AS209373	91	512	17.77%	ja	SWISSNET LLC	ThreatFox C2-Dichte
-AS214218	41	256	16.02%	ja	PE Mironova Lyudmila Alexandrovna	NERD-Dichte
 AS214472	81	512	15.82%	ja	Offshore LC	Honeypot-Feeds-Dichte
-AS216014	39	256	15.23%	nein	BestDC Limited	NERD-Dichte
+AS216014	40	256	15.62%	nein	BestDC Limited	NERD-Dichte
+AS214218	40	256	15.62%	ja	PE Mironova Lyudmila Alexandrovna	NERD-Dichte
 AS401626	76	512	14.84%	ja	Netiface America, Inc.	Honeypot-Feeds-Dichte
 AS203714	494	3328	14.84%	nein	LLC Flex	Dataplane-Dichte
-AS211680	217	1536	14.13%	nein	NSEC - Sistemas Informaticos, S.A.	Honeypot-Feeds-Dichte
-AS398324	824	6144	13.41%	nein	Censys, Inc.	Dataplane-Dichte
+AS211680	218	1536	14.19%	nein	NSEC - Sistemas Informaticos, S.A.	Honeypot-Feeds-Dichte
+AS398324	825	6144	13.43%	nein	Censys, Inc.	Dataplane-Dichte
 AS211663	34	256	13.28%	ja	GALEON LLC	Honeypot-Feeds-Dichte
 AS14987	133	1024	12.99%	nein	Rethem Hosting LLC	Dataplane-Dichte
-AS272090	32	256	12.50%	nein	ALDERETE RIVAS JORDAN TOMAS SEBASTIAN (COMUNICATE INTERNET)	NERD-Dichte
+AS272090	33	256	12.89%	nein	ALDERETE RIVAS JORDAN TOMAS SEBASTIAN (COMUNICATE INTERNET)	NERD-Dichte
 AS214961	119	1024	11.62%	ja	Stellar Group SAS	ThreatFox C2-Dichte
 AS211356	52	512	10.16%	nein	MyTv-Alb SH.P.K.	Dataplane-Dichte
 AS57558	173	1792	9.65%	nein	METIS S.R.L.	NERD-Dichte
-AS205759	147	1536	9.57%	ja	Ghosty Networks LLC	NERD-Dichte
 AS396507	96	1024	9.38%	nein	Emerald Onion	NERD-Dichte
 AS209605	203	2304	8.81%	ja	UAB Host Baltic	CVE-Exploit-Dichte
 AS214351	67	768	8.72%	ja	FEMO IT SOLUTIONS LIMITED	ThreatFox C2-Dichte
-AS268055	64	768	8.33%	nein	LOKAL ONLINE TELECOM SERVICO DE TELECOMUNICACAO EI	Dataplane-Dichte
+AS205759	131	1536	8.53%	ja	Ghosty Networks LLC	ThreatFox C2-Dichte
+AS268055	65	768	8.46%	nein	LOKAL ONLINE TELECOM SERVICO DE TELECOMUNICACAO EI	Dataplane-Dichte
 AS197769	186	2304	8.07%	ja	ABINTERNET-V Ltd.	CVE-Exploit-Dichte
 AS216261	20	256	7.81%	nein	IPAK YOL MChJ	Dataplane-Dichte
 AS56873	19	256	7.42%	ja	ELITETEAM-ANTIDDOS 1337TEAM LIMITED	USOM-Dichte
 AS64107	19	256	7.42%	ja	RACK SPHERE HOSTING S.A.	ThreatFox C2-Dichte
 AS204428	19	256	7.42%	ja	SS-Net	Honeypot-Feeds-Dichte
-AS213995	19	256	7.42%	ja	Belenkii Ivan Alexandrovich	NERD-Dichte
 AS206560	54	768	7.03%	ja	Contrust Solutions S.R.L.	NERD-Dichte
 AS215930	35	512	6.84%	ja	CIPHER OPERATIONS DOO BEOGRAD - NOVI BEOGRAD	Honeypot-Feeds-Dichte
-AS204685	17	256	6.64%	nein	PE KRYVENKO SERGIY ANDRIYOVYCH	NERD-Dichte
-AS134300	33	512	6.45%	nein	vertigotechnologies pvt ltd	Dataplane-Dichte
+AS134300	35	512	6.84%	nein	vertigotechnologies pvt ltd	Dataplane-Dichte
 AS209353	66	1024	6.45%	nein	Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI	NERD-Dichte
 AS197170	160	2560	6.25%	ja	TechTies Inc.	Honeypot-Feeds-Dichte
 AS399979	16	256	6.25%	ja	49.3 Networking LLC	ThreatFox C2-Dichte
 AS205100	16	256	6.25%	nein	F3 Netze e.V.	NERD-Dichte
 AS142627	32	512	6.25%	nein	Multilink International	Dataplane-Dichte
+AS204685	16	256	6.25%	nein	PE KRYVENKO SERGIY ANDRIYOVYCH	NERD-Dichte
 AS215925	63	1024	6.15%	ja	VPSVAULT.HOST LTD	Honeypot-Feeds-Dichte
 AS211590	31	512	6.05%	ja	Bucklog SARL	Honeypot-Feeds-Dichte
 AS20052	31	512	6.05%	nein	Arbor Networks, Inc.	Dataplane-Dichte
@@ -68,18 +67,18 @@ AS61125	28	512	5.47%	nein	SABOTAGE LLC	NERD-Dichte
 AS14237	513	9472	5.42%	nein	Beamspeed LLC	NERD-Dichte
 AS266761	54	1024	5.27%	nein	VICENTE CLAUDIO ORLANDO	threat.live-Dichte
 AS397081	27	512	5.27%	ja	Valkyrie Hosting LLC	NERD-Dichte
-AS48181	236	4608	5.12%	nein	Prolan Ltd.	NERD-Dichte
 AS202306	13	256	5.08%	ja	HOSTGLOBAL.PLUS LTD	NERD-Dichte
-AS208137	39	768	5.08%	ja	Feo Prest SRL	NERD-Dichte
+AS48181	234	4608	5.08%	nein	Prolan Ltd.	NERD-Dichte
 AS213355	13	256	5.08%	ja	HOST GLOBAL NETWORKS LTD	Honeypot-Feeds-Dichte
 AS270368	26	512	5.08%	nein	TR TELECOMUNICACOES LTDA	NERD-Dichte
 AS57026	2050	41216	4.97%	nein	JSC "ER-Telecom Holding"	NERD-Dichte
 AS212271	125	2560	4.88%	nein	Cinzia Tocci trading as Lumanex Srl	USOM-Dichte
-AS200373	3090	63488	4.87%	ja	3xK Tech GmbH	FireHOL-Abusers-Dichte
+AS200373	3081	63488	4.85%	ja	3xK Tech GmbH	FireHOL-Abusers-Dichte
 AS201738	12	256	4.69%	ja	UFO-TECHNOLOGIES-LIMITED UFO TECHNOLOGIES LIMITED	Bitwire-Outbound-Dichte
 AS135388	12	256	4.69%	ja	RMP Protection Limited	ThreatFox C2-Dichte
+AS208137	36	768	4.69%	ja	Feo Prest SRL	Honeypot-Feeds-Dichte
 AS213474	24	512	4.69%	ja	HomeLine Broadband LLC	Honeypot-Feeds-Dichte
-AS205997	23	512	4.49%	nein	Vlad Cojuhari	NERD-Dichte
+AS213995	12	256	4.69%	ja	Belenkii Ivan Alexandrovich	NERD-Dichte
 AS202412	227	5120	4.43%	ja	Omegatech LTD	Bitwire-Outbound-Dichte
 AS267690	34	768	4.43%	nein	ELDA SALERNO(FULLNET)	NERD-Dichte
 AS401332	56	1280	4.38%	nein	Triplebit	NERD-Dichte
@@ -87,10 +86,11 @@ AS210731	11	256	4.30%	nein	Forening for DotSrc	NERD-Dichte
 AS202645	11	256	4.30%	nein	PORTALLIANCE JOINT STOCK COMPANY PORT ALLIANCE	USOM-Dichte
 AS210558	239	5632	4.24%	ja	1337 Services GmbH	Bitwire-Outbound-Dichte
 AS209630	86	2048	4.20%	ja	LLC VASH KREDIT BANK	Honeypot-Feeds-Dichte
+AS205997	21	512	4.10%	nein	Vlad Cojuhari	Honeypot-Feeds-Dichte
 AS48721	21	512	4.10%	ja	Flyservers S.A.	Honeypot-Feeds-Dichte
 AS153685	21	512	4.10%	nein	S.I.S.P Broadband	FireHOL-Abusers-Dichte
-AS43444	388	9472	4.10%	ja	Fast Servers (Pty) Ltd	FireHOL-Abusers-Dichte
-AS213954	595	14592	4.08%	nein	Global Transit Systems LLC	FireHOL-Abusers-Dichte
+AS213954	593	14592	4.06%	nein	Global Transit Systems LLC	FireHOL-Abusers-Dichte
+AS43444	379	9472	4.00%	ja	Fast Servers (Pty) Ltd	FireHOL-Abusers-Dichte
 AS213790	51	1280	3.98%	ja	Limited Network LTD	Honeypot-Feeds-Dichte
 AS44382	141	3584	3.93%	ja	Fiba Cloud Operation Company, LLC	ThreatFox C2-Dichte
 AS60223	10	256	3.91%	nein	Netiface Limited	Bitwire-Outbound-Dichte
@@ -102,66 +102,66 @@ AS37429	40	1024	3.91%	nein	SPIDERNET SPRL BURUNDI	NERD-Dichte
 AS272878	10	256	3.91%	nein	MAHMUD FEDERICO GABRIEL (CEM COMUNICACIONES)	NERD-Dichte
 AS273096	10	256	3.91%	nein	INSAURRALDE CLAUDIO OSCAR	NERD-Dichte
 AS209413	19	512	3.71%	ja	DEDIK SERVICES LIMITED	Bitwire-Outbound-Dichte
-AS206092	1145	31232	3.67%	ja	F.N.S. HOLDINGS LIMITED	FireHOL-Abusers-Dichte
 AS211486	37	1024	3.61%	ja	Alferov Aleksey Aleksandrovich	NERD-Dichte
 AS200311	37	1024	3.61%	nein	PRE WIFI SRL	NERD-Dichte
 AS205775	194	5376	3.61%	ja	NEON CORE NETWORK LLC	Honeypot-Feeds-Dichte
+AS206092	1126	31232	3.61%	ja	F.N.S. HOLDINGS LIMITED	FireHOL-Abusers-Dichte
 AS62744	100	2816	3.55%	nein	Quintex Alliance Consulting	NERD-Dichte
 AS200051	18	512	3.52%	ja	RIZKI ABDUL AZIS	ThreatFox C2-Dichte
-AS50219	18	512	3.52%	nein	LNK SYSTEMS MUNTENIA SRL	NERD-Dichte
 AS47154	9	256	3.52%	nein	HUSAM A. H. HIJAZI	NERD-Dichte
-AS149456	18	512	3.52%	nein	Orbit Networks Private Limited	NERD-Dichte
 AS210964	9	256	3.52%	nein	TV Kamenica sh.p.k	Dataplane-Dichte
-AS154223	18	512	3.52%	nein	DIGITAL WORLDLINK NETWORK (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
 AS211606	9	256	3.52%	nein	UNIJA SIBIT D.O.O.	Bitwire-Outbound-Dichte
 AS140923	9	256	3.52%	nein	Global Link	NERD-Dichte
-AS138368	43	1280	3.36%	nein	INSTACOM Pvt. LTD	FireHOL-Abusers-Dichte
+AS272872	9	256	3.52%	nein	DATOS NET DEL SUR S.R.L	NERD-Dichte
 AS214940	17	512	3.32%	ja	KPROHOST LLC	NERD-Dichte
 AS274195	17	512	3.32%	nein	FIBERTIC S.A.S.	Honigtopf-Dichte
 AS136089	17	512	3.32%	nein	PT Mitra Mandiri Network	NERD-Dichte
+AS43049	17	512	3.32%	nein	Multisystem Technologies Ltd.	Dataplane-Dichte
+AS149456	17	512	3.32%	nein	Orbit Networks Private Limited	NERD-Dichte
+AS45148	51	1536	3.32%	nein	Digivision Entertainment Private Limited	FireHOL-Abusers-Dichte
+AS154223	17	512	3.32%	nein	DIGITAL WORLDLINK NETWORK (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
 AS400226	17	512	3.32%	nein	StormyCloud Inc	NERD-Dichte
-AS45148	50	1536	3.26%	nein	Digivision Entertainment Private Limited	FireHOL-Abusers-Dichte
+AS138368	42	1280	3.28%	nein	INSTACOM Pvt. LTD	FireHOL-Abusers-Dichte
+AS56400	81	2560	3.16%	nein	SPD Chernega Aleksandr Anatolevich	NERD-Dichte
 AS1931	8	256	3.12%	nein	HP Inc.	ThreatFox C2-Dichte
 AS211138	8	256	3.12%	ja	Private-Hosting di Cipriano oscar	ThreatFox C2-Dichte
 AS31149	32	1024	3.12%	nein	Shtoler Vitaliy Andreevich	Dataplane-Dichte
-AS43049	16	512	3.12%	nein	Multisystem Technologies Ltd.	Dataplane-Dichte
-AS56400	80	2560	3.12%	nein	SPD Chernega Aleksandr Anatolevich	NERD-Dichte
 AS204752	8	256	3.12%	nein	Delfi Internet LLC	Dataplane-Dichte
 AS212825	8	256	3.12%	nein	Novitni Informaciini Merezhi Ltd	Dataplane-Dichte
 AS214210	8	256	3.12%	nein	PE Pigin Alexander Lirovich	NERD-Dichte
 AS216046	8	256	3.12%	nein	Tele.Co.Albania SHPK	Honeypot-Feeds-Dichte
 AS214094	8	256	3.12%	nein	Osservatorio Nessuno ODV	Honigtopf-Dichte
-AS215765	8	256	3.12%	ja	"RADIO-LINK SMART" LLC	NERD-Dichte
 AS7040	274	8960	3.06%	nein	Netminders Server Hosting	CVE-Exploit-Dichte
 AS265645	31	1024	3.03%	nein	HOSTINGFOREX S.A.	FireHOL-Abusers-Dichte
-AS150493	15	512	2.93%	nein	PT Gunung Sedayu Sentosa	Honeypot-Feeds-Dichte
+AS12989	181	6144	2.95%	nein	Black HOST Ltd	NERD-Dichte
 AS398705	15	512	2.93%	nein	Censys, Inc.	Dataplane-Dichte
 AS60904	30	1024	2.93%	nein	ATC Telecom LTD.	Bitwire-Outbound-Dichte
 AS149368	15	512	2.93%	nein	PT Bentang Johar Awal	Dataplane-Dichte
+AS150493	15	512	2.93%	nein	PT Gunung Sedayu Sentosa	Honeypot-Feeds-Dichte
+AS205016	30	1024	2.93%	nein	HERN Labs AB	FireHOL-Abusers-Dichte
 AS198356	29	1024	2.83%	nein	FOP Kondratyuk Evgeniy Vladimirovich	NERD-Dichte
 AS30860	702	24832	2.83%	nein	Virtual Systems LLC	NERD-Dichte
 AS269843	79	2816	2.81%	nein	BANTEL SAC	Dataplane-Dichte
-AS59651	395	14080	2.81%	ja	Alex Largman	FireHOL-Abusers-Dichte
-AS12989	170	6144	2.77%	nein	Black HOST Ltd	NERD-Dichte
+AS59651	388	14080	2.76%	ja	Alex Largman	FireHOL-Abusers-Dichte
 AS198953	21	768	2.73%	ja	Proton66 OOO	ThreatFox C2-Dichte
 AS207911	14	512	2.73%	nein	Rock-Hosting SASU	ThreatFox C2-Dichte
 AS395904	7	256	2.73%	nein	Servury	ThreatFox C2-Dichte
 AS208476	7	256	2.73%	ja	Badr Ouseffar trading as Rootlink	ThreatFox C2-Dichte
-AS140989	14	512	2.73%	nein	Broad Band Nepal Pvt. Ltd.	Dataplane-Dichte
 AS212617	7	256	2.73%	nein	Lynnyk Olexii	NERD-Dichte
 AS57509	7	256	2.73%	ja	L&L Investment Ltd.	Honeypot-Feeds-Dichte
-AS205016	28	1024	2.73%	nein	HERN Labs AB	FireHOL-Abusers-Dichte
 AS141347	7	256	2.73%	nein	7 Star Telecom (Private) Limited	FireHOL-Abusers-Dichte
 AS137213	14	512	2.73%	nein	Romance Cable Network	FireHOL-Abusers-Dichte
 AS35029	7	256	2.73%	nein	AS35029	USOM-Dichte
 AS140016	7	256	2.73%	nein	PT Trik Media Data	NERD-Dichte
-AS272872	7	256	2.73%	nein	DATOS NET DEL SUR S.R.L	NERD-Dichte
+AS274061	7	256	2.73%	nein	PAREDES YOEL TOMAS (FIBERGO)	NERD-Dichte
+AS215765	7	256	2.73%	ja	"RADIO-LINK SMART" LLC	NERD-Dichte
 AS266827	48	1792	2.68%	nein	BOHO BEACH CLUB S.A.	NERD-Dichte
 AS270757	34	1280	2.66%	nein	VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	Honigtopf-Dichte
-AS42201	114	4352	2.62%	nein	PVDataNet AB	NERD-Dichte
-AS35830	261	9984	2.61%	ja	Fast Servers (Pty) Ltd	FireHOL-Abusers-Dichte
-AS199218	60	2304	2.60%	nein	Proton AG	FireHOL-Abusers-Dichte
+AS199218	61	2304	2.65%	nein	Proton AG	FireHOL-Abusers-Dichte
 AS210974	20	768	2.60%	nein	AjyalFi Company for Information and Communication Technology LLC	Bitwire-Outbound-Dichte
+AS42201	113	4352	2.60%	nein	PVDataNet AB	NERD-Dichte
+AS35830	259	9984	2.59%	ja	Fast Servers (Pty) Ltd	FireHOL-Abusers-Dichte
+AS58470	130	5120	2.54%	nein	Mobilink GSM, Pakistan Mobile Communication Ltd.	Dataplane-Dichte
 AS50850	13	512	2.54%	nein	Altes-R Ltd	Dataplane-Dichte
 AS197490	13	512	2.54%	nein	SIRIUS VP LLC	NERD-Dichte
 AS142400	13	512	2.54%	nein	PT Inovasi Digital Telekomunikasi	Honeypot-Feeds-Dichte
@@ -169,24 +169,23 @@ AS206378	13	512	2.54%	ja	Stolitomson Company DOO	Honeypot-Feeds-Dichte
 AS200475	39	1536	2.54%	nein	ET VESELIN JELQZKOV	NERD-Dichte
 AS214396	13	512	2.54%	nein	Sudolio a.s.	USOM-Dichte
 AS49813	200	7936	2.52%	nein	Innova Co S.A.R.L.	Dataplane-Dichte
-AS58470	129	5120	2.52%	nein	Mobilink GSM, Pakistan Mobile Communication Ltd.	Dataplane-Dichte
-AS6768	32	1280	2.50%	nein	"EUROTELE-PLUS" LLC	Dataplane-Dichte
-AS151648	25	1024	2.44%	nein	ALPINES INTERNET (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
 AS216472	231	9472	2.44%	nein	High Speed For Internet Services L.L.C	NERD-Dichte
 AS402253	106	4352	2.44%	ja	SKN Subnet & Telecom Ltd	Bitwire-Outbound-Dichte
-AS141071	31	1280	2.42%	nein	PT Jembatan Data Pangrango	NERD-Dichte
 AS138590	99	4096	2.42%	nein	Prime Networks	FireHOL-Abusers-Dichte
-AS35048	725	30208	2.40%	nein	Biterika Group LLC	FireHOL-Abusers-Dichte
-AS270207	97	4096	2.37%	nein	MULTICARRIER JE S. DE R.L. DE C.V.	NERD-Dichte
-AS26548	1444	61440	2.35%	nein	PureVoltage Hosting Inc.	FireHOL-Abusers-Dichte
+AS270207	98	4096	2.39%	nein	MULTICARRIER JE S. DE R.L. DE C.V.	NERD-Dichte
+AS35048	720	30208	2.38%	nein	Biterika Group LLC	FireHOL-Abusers-Dichte
 AS401362	6	256	2.34%	nein	HOST4NERD LLC	ThreatFox C2-Dichte
 AS267784	18	768	2.34%	ja	Flyservers S.A.	Bitwire-Outbound-Dichte
 AS211860	18	768	2.34%	ja	Nerushenko Vyacheslav Nikolaevich	FireHOL-Abusers-Dichte
 AS207812	6	256	2.34%	ja	DM AUTO EOOD	Bitwire-Outbound-Dichte
 AS211607	18	768	2.34%	nein	Securitytrails, LLC	Honeypot-Feeds-Dichte
+AS50219	12	512	2.34%	nein	LNK SYSTEMS MUNTENIA SRL	Dataplane-Dichte
 AS152014	12	512	2.34%	nein	PT. Mitra Kita Brilian	NERD-Dichte
+AS141071	30	1280	2.34%	nein	PT Jembatan Data Pangrango	NERD-Dichte
 AS9465	6	256	2.34%	nein	AGOTOZ PTE. LTD.	Dataplane-Dichte
+AS140989	12	512	2.34%	nein	Broad Band Nepal Pvt. Ltd.	Dataplane-Dichte
 AS208241	6	256	2.34%	ja	"RADIO-LINK PLUS" LLC	NERD-Dichte
+AS151648	24	1024	2.34%	nein	ALPINES INTERNET (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
 AS206791	6	256	2.34%	nein	Slobozhenyuk B.Y. PE	FireHOL-Abusers-Dichte
 AS208637	6	256	2.34%	nein	4 Vendeta Ltd	Bitwire-Outbound-Dichte
 AS209160	6	256	2.34%	nein	Miti 2000 EOOD	Bitwire-Outbound-Dichte
@@ -195,28 +194,25 @@ AS56838	24	1024	2.34%	nein	PUH Vatus Rafal Wejman	NERD-Dichte
 AS265790	24	1024	2.34%	nein	COOP. DE PROV. DE SERV. ELECTRICOS Y OTROS SERV. PUB. DE SERV. SOCIALES, CRED. Y	Bitwire-Outbound-Dichte
 AS47484	6	256	2.34%	nein	ABJP SERVICES SAS	NERD-Dichte
 AS150501	6	256	2.34%	nein	PT Haci Telekomunikasi Indonesia	NERD-Dichte
-AS138974	6	256	2.34%	nein	MESH NETWORK	NERD-Dichte
 AS141417	6	256	2.34%	nein	M/S Bhola Dot Net	NERD-Dichte
 AS272876	6	256	2.34%	nein	AS272876 - EDWIN RAYMUNDO HERNANDEZ PEC (IMPORTADORA Y EXPORTADORA INTERCEL)	NERD-Dichte
-AS274061	6	256	2.34%	nein	PAREDES YOEL TOMAS (FIBERGO)	NERD-Dichte
 AS42293	6	256	2.34%	nein	ET PAVLIN ILIEV - AVALA	NERD-Dichte
 AS139742	6	256	2.34%	nein	PT Ryndo Jaringan Nusantara	NERD-Dichte
+AS26548	1418	61440	2.31%	nein	PureVoltage Hosting Inc.	FireHOL-Abusers-Dichte
 AS200313	162	7168	2.26%	ja	IT WEB LTD	USOM-Dichte
 AS266136	23	1024	2.25%	nein	R.A INTERNET	Honigtopf-Dichte
 AS51396	178	7936	2.24%	ja	Pfcloud UG (haftungsbeschrankt)	Bitwire-Outbound-Dichte
 AS205380	17	768	2.21%	nein	GeekTeam L.L.C-FZ	FireHOL-Abusers-Dichte
 AS207043	163	7424	2.20%	ja	DEDIK SERVICES LIMITED	Bitwire-Outbound-Dichte
 AS20499	11	512	2.15%	nein	IP Connect LLC	Bitwire-Outbound-Dichte
-AS202538	11	512	2.15%	nein	Private Enterprise TRK "ATV-PLUS"	NERD-Dichte
-AS264932	22	1024	2.15%	nein	STAYNET SERVICOS DE INTERNET LTDA - ME	Dataplane-Dichte
 AS269630	22	1024	2.15%	nein	Jose Carlos Santana Junior-ME	NERD-Dichte
 AS272405	22	1024	2.15%	nein	Jair Lozano	NERD-Dichte
 AS57523	32	1536	2.08%	ja	changway-as Chang Way Technologies Co. Limited	Bitwire-Outbound-Dichte
-AS207889	16	768	2.08%	nein	Unetco Ltd.	Dataplane-Dichte
+AS50049	196	9472	2.07%	nein	RedSwitches Pty LTD.	ThreatFox C2-Dichte
 AS49447	21	1024	2.05%	nein	Nice IT Services Group Inc.	USOM-Dichte
+AS264932	21	1024	2.05%	nein	STAYNET SERVICOS DE INTERNET LTDA - ME	Dataplane-Dichte
 AS266274	21	1024	2.05%	nein	NETWEST TELECOM	Bitwire-Outbound-Dichte
-AS135572	52	2560	2.03%	nein	ACT International Telecom Limited	Dataplane-Dichte
-AS50049	192	9472	2.03%	nein	RedSwitches Pty LTD.	ThreatFox C2-Dichte
+AS135572	51	2560	1.99%	nein	ACT International Telecom Limited	Dataplane-Dichte
 AS265770	56	2816	1.99%	nein	GRUPO LANA, S.A.	NERD-Dichte
 AS25369	2246	113152	1.98%	nein	Hydra Communications Ltd	NERD-Dichte
 AS401739	10	512	1.95%	ja	RedLuff, LLC	ThreatFox C2-Dichte
@@ -225,16 +221,16 @@ AS211971	10	512	1.95%	nein	Goodhost.KZ LLP	ThreatFox C2-Dichte
 AS197767	5	256	1.95%	nein	ZgoShop, Inc.	ThreatFox C2-Dichte
 AS197194	10	512	1.95%	ja	Rakan Alsulaiman trading as Kayan Establishment For Information Technology	ThreatFox C2-Dichte
 AS153600	5	256	1.95%	nein	PT VESAKHA SECEPAT KILAT	threat.live-Dichte
-AS134728	10	512	1.95%	nein	PT SANET MEDIA TEKNOLOGI	NERD-Dichte
 AS141077	25	1280	1.95%	nein	RSTNET	NERD-Dichte
-AS52045	5	256	1.95%	nein	PTRC-VIZIT	Dataplane-Dichte
+AS134728	10	512	1.95%	nein	PT SANET MEDIA TEKNOLOGI	NERD-Dichte
+AS202538	10	512	1.95%	nein	Private Enterprise TRK "ATV-PLUS"	NERD-Dichte
+AS207889	15	768	1.95%	nein	Unetco Ltd.	Dataplane-Dichte
 AS215416	5	256	1.95%	nein	VIGEN PETROSYAN trading as "SAMVELI"	Dataplane-Dichte
 AS272133	5	256	1.95%	nein	A&A COMUNICACIONES SRL	Dataplane-Dichte
 AS271990	5	256	1.95%	nein	AIRNET, COPROPIEDAD	Honeypot-Feeds-Dichte
 AS27284	30	1536	1.95%	nein	Fourplex Telecom LLC	NERD-Dichte
 AS53514	5	256	1.95%	nein	UHQ Services LLC	Honeypot-Feeds-Dichte
 AS50284	15	768	1.95%	nein	Goroshko Evgeniy Andreevich	FireHOL-Abusers-Dichte
-AS153596	15	768	1.95%	nein	SWIS	FireHOL-Abusers-Dichte
 AS153991	10	512	1.95%	nein	Future Express	FireHOL-Abusers-Dichte
 AS61254	15	768	1.95%	ja	ESTOXY OU	USOM-Dichte
 AS206272	5	256	1.95%	nein	Bluvisio GmbH	USOM-Dichte
@@ -244,41 +240,43 @@ AS215208	5	256	1.95%	ja	PT Citra Celebas Multimedia	NERD-Dichte
 AS209741	5	256	1.95%	nein	ABDUKARIMOV ABDURAUF	NERD-Dichte
 AS329409	5	256	1.95%	nein	JIJI FIBER LTD	NERD-Dichte
 AS329261	5	256	1.95%	nein	NEXT THING NETWORKS Limited	NERD-Dichte
-AS133181	5	256	1.95%	nein	Quick Online Dot Net	NERD-Dichte
 AS138953	5	256	1.95%	nein	Top Network	NERD-Dichte
+AS138974	5	256	1.95%	nein	MESH NETWORK	NERD-Dichte
 AS214838	5	256	1.95%	nein	OSIOM AGENCY SAS	NERD-Dichte
+AS134216	5	256	1.95%	nein	GLERCIMOR NETWORK AND DATA SOLUTION	NERD-Dichte
+AS52045	5	256	1.95%	nein	PTRC-VIZIT	NERD-Dichte
+AS142647	74	3840	1.93%	nein	Nasstec Airnet Networks Private Limited	NERD-Dichte
 AS204861	39	2048	1.90%	nein	Codisa Telco Solutions S.L.	Dataplane-Dichte
 AS206728	39	2048	1.90%	ja	Media Land LLC	Bitwire-Outbound-Dichte
-AS142647	73	3840	1.90%	nein	Nasstec Airnet Networks Private Limited	NERD-Dichte
 AS41329	86	4608	1.87%	nein	"Sky Mobile" LLC	FireHOL-Abusers-Dichte
 AS43175	19	1024	1.86%	nein	LUX.NET, LLC	NERD-Dichte
 AS29203	19	1024	1.86%	nein	House Information Technology Ltd.	Dataplane-Dichte
-AS329244	19	1024	1.86%	nein	Connect, Surf and Smile Limited	Dataplane-Dichte
-AS147049	490	26624	1.84%	nein	PacketHub S.A.	FireHOL-Abusers-Dichte
+AS56526	19	1024	1.86%	nein	PC Media Zmijov	Dataplane-Dichte
+AS147049	486	26624	1.83%	nein	PacketHub S.A.	FireHOL-Abusers-Dichte
 AS215286	14	768	1.82%	nein	IXROOT LTD	ThreatFox C2-Dichte
+AS153596	14	768	1.82%	nein	SWIS	FireHOL-Abusers-Dichte
 AS202226	60	3328	1.80%	ja	Emil Vitukhnovskii trading as Great Flower	ThreatFox C2-Dichte
-AS47890	177	9984	1.77%	ja	UNMANAGED LTD	NERD-Dichte
 AS214209	18	1024	1.76%	nein	Internet Magnate (Pty) Ltd	Bitwire-Outbound-Dichte
 AS152485	9	512	1.76%	ja	Hosterdaddy Private Limited	ThreatFox C2-Dichte
 AS151540	9	512	1.76%	nein	PT Digital Netcom Solution	NERD-Dichte
 AS42014	9	512	1.76%	nein	Chumachenko Dmytro Stepanovych	NERD-Dichte
 AS48411	9	512	1.76%	nein	FOP Samoylenko Oleksandr Volodymirovich	Dataplane-Dichte
-AS56526	18	1024	1.76%	nein	PC Media Zmijov	Dataplane-Dichte
-AS212463	9	512	1.76%	nein	FOP Polischyk O.V	Dataplane-Dichte
+AS212463	9	512	1.76%	nein	FOP Polischyk O.V	NERD-Dichte
+AS266725	27	1536	1.76%	nein	SOLUTION LAN S.A	NERD-Dichte
 AS150324	9	512	1.76%	nein	DOTSIS NETWORK	FireHOL-Abusers-Dichte
 AS149445	9	512	1.76%	nein	Patriot Technologies	FireHOL-Abusers-Dichte
 AS213461	9	512	1.76%	nein	Igor Andreevich Nemtsov	USOM-Dichte
 AS142399	9	512	1.76%	nein	PT Zona Kolektif Indonesia	NERD-Dichte
+AS47913	215	12288	1.75%	nein	Moshonkin Ilia Sergeevich	FireHOL-Abusers-Dichte
 AS211190	40	2304	1.74%	nein	QUICKNET LLC	Dataplane-Dichte
-AS47913	213	12288	1.73%	nein	Moshonkin Ilia Sergeevich	FireHOL-Abusers-Dichte
+AS47890	173	9984	1.73%	ja	UNMANAGED LTD	NERD-Dichte
 AS203557	22	1280	1.72%	ja	SIA RixHost	Bitwire-Outbound-Dichte
-AS18526	132	7680	1.72%	ja	DDPS Networks, LLC	FireHOL-Abusers-Dichte
-AS266725	26	1536	1.69%	nein	SOLUTION LAN S.A	NERD-Dichte
+AS6768	22	1280	1.72%	nein	"EUROTELE-PLUS" LLC	Dataplane-Dichte
+AS18526	131	7680	1.71%	ja	DDPS Networks, LLC	FireHOL-Abusers-Dichte
 AS151983	39	2304	1.69%	nein	Orbit Internet Service Provider Pvt Ltd	FireHOL-Abusers-Dichte
-AS149280	13	768	1.69%	nein	Duos links	FireHOL-Abusers-Dichte
+AS42991	43	2560	1.68%	nein	BioNet LLC	NERD-Dichte
 AS139043	43	2560	1.68%	nein	WellNetworks (Private) Limited	FireHOL-Abusers-Dichte
 AS211443	30	1792	1.67%	ja	SINO WORLDWIDE TRADING LIMITED	Bitwire-Outbound-Dichte
-AS141039	222	13312	1.67%	nein	PacketHub S.A.	FireHOL-Abusers-Dichte
 AS213850	17	1024	1.66%	ja	Justin Harth	ThreatFox C2-Dichte
 AS141216	17	1024	1.66%	nein	GREAT GOLDEN HORSE COMPANY LIMITED	Dataplane-Dichte
 AS266348	17	1024	1.66%	nein	REDE UNICON	Dataplane-Dichte
@@ -286,84 +284,90 @@ AS210238	34	2048	1.66%	nein	Dieffeitalia.it S.r.l.	NERD-Dichte
 AS328223	34	2048	1.66%	nein	VOIPTECH LIMITADA	Bitwire-Outbound-Dichte
 AS52469	34	2048	1.66%	nein	Offshore Racks S.A	USOM-Dichte
 AS328214	17	1024	1.66%	nein	Bioniq (Pty) Ltd	NERD-Dichte
-AS48004	55	3328	1.65%	nein	PE Tsibrankov Konstantin Igorevich	Dataplane-Dichte
-AS10617	1016	62208	1.63%	nein	SION S.A	threat.live-Dichte
-AS37004	116	7168	1.62%	nein	Suburban Broadband Ltd	Dataplane-Dichte
+AS141039	220	13312	1.65%	nein	PacketHub S.A.	FireHOL-Abusers-Dichte
+AS37004	118	7168	1.65%	nein	Suburban Broadband Ltd	Dataplane-Dichte
+AS10617	1021	62208	1.64%	nein	SION S.A	threat.live-Dichte
+AS264631	33	2048	1.61%	nein	RED PARAGUAYA DE TELECOMUNICACIONES SA	NERD-Dichte
 AS397044	70	4352	1.61%	nein	My Tec Sa	NERD-Dichte
 AS265798	37	2304	1.61%	nein	LEVEL SEVEN SRL	NERD-Dichte
 AS396190	2049	131072	1.56%	nein	Leaseweb USA, Inc.	NERD-Dichte
 AS215659	36	2304	1.56%	nein	Aokigahara SRL	Bitwire-Outbound-Dichte
 AS215929	20	1280	1.56%	ja	Data Campus Limited	Honeypot-Feeds-Dichte
 AS203861	16	1024	1.56%	ja	Miteflux Technologies Ltd	Bitwire-Outbound-Dichte
-AS42991	40	2560	1.56%	nein	BioNet LLC	NERD-Dichte
+AS151330	60	3840	1.56%	nein	PLAY BROADBAND (PRIVATE) LIMITED	Honeypot-Feeds-Dichte
 AS271936	16	1024	1.56%	nein	SERVICIOS DE TELECOMUNICACIONES ATVCABLE CIA. LTDA.	Dataplane-Dichte
+AS329244	16	1024	1.56%	nein	Connect, Surf and Smile Limited	Dataplane-Dichte
 AS141524	8	512	1.56%	nein	Imperium Digital Network	Dataplane-Dichte
 AS209702	8	512	1.56%	nein	SOLDATOV ALEXEY VALEREVICH	Honeypot-Feeds-Dichte
 AS139604	16	1024	1.56%	nein	Arrow Net	Honigtopf-Dichte
-AS214574	80	5120	1.56%	nein	Biterika Group LLC	FireHOL-Abusers-Dichte
-AS264631	32	2048	1.56%	nein	RED PARAGUAYA DE TELECOMUNICACIONES SA	NERD-Dichte
 AS266860	16	1024	1.56%	nein	CONEXION DIGITAL EXPRESS S.A.S.	FireHOL-Abusers-Dichte
 AS134968	32	2048	1.56%	nein	Maya Cyber World	FireHOL-Abusers-Dichte
-AS266515	16	1024	1.56%	nein	robson galassi - me	NERD-Dichte
+AS149280	12	768	1.56%	nein	Duos links	FireHOL-Abusers-Dichte
 AS207656	8	512	1.56%	nein	Epinatura LLC	NERD-Dichte
 AS139762	8	512	1.56%	nein	Solution	CVE-Exploit-Dichte
 AS132924	16	1024	1.56%	nein	Ero Wide Comm Private Limited	NERD-Dichte
 AS201409	12	768	1.56%	nein	HOSTSHIELD LTD	Bitwire-Outbound-Dichte
+AS273207	8	512	1.56%	nein	WIFI-PRADO C.A	NERD-Dichte
 AS267810	8	512	1.56%	nein	INTERMEGAMUNDO PARTNERS S.A.S.	NERD-Dichte
 AS139387	8	512	1.56%	nein	Pemerintah Kabupaten Gresik	NERD-Dichte
 AS147096	8	512	1.56%	nein	PT Jaya Sejahtra Nugraha	NERD-Dichte
-AS152329	8	512	1.56%	nein	Aon Kham Network Company Limited	NERD-Dichte
-AS29576	16	1024	1.56%	nein	PP "Poisk-Lugansk"	NERD-Dichte
 AS39297	8	512	1.56%	nein	Netgroup-Kalush Ltd.	NERD-Dichte
-AS151330	59	3840	1.54%	nein	PLAY BROADBAND (PRIVATE) LIMITED	Honeypot-Feeds-Dichte
+AS208172	265	17344	1.53%	nein	Proton AG	FireHOL-Abusers-Dichte
+AS214574	78	5120	1.52%	nein	Biterika Group LLC	FireHOL-Abusers-Dichte
 AS394380	768	50432	1.52%	nein	Leaseweb USA, Inc.	NERD-Dichte
-AS48030	27	1792	1.51%	nein	Martynova Irina Nikolaevna	FireHOL-Abusers-Dichte
-AS208172	260	17344	1.50%	nein	Proton AG	FireHOL-Abusers-Dichte
+AS138655	104	6912	1.50%	nein	Trans World Enterprise Services (Private) Limited	FireHOL-Abusers-Dichte
+AS209442	19	1280	1.48%	nein	FASTNET ALBANIA Sh.p.k	NERD-Dichte
 AS58322	34	2304	1.48%	nein	Hala Al Rafidain Company for Communications and Internet LTD.	Dataplane-Dichte
-AS138655	102	6912	1.48%	nein	Trans World Enterprise Services (Private) Limited	FireHOL-Abusers-Dichte
 AS211736	15	1024	1.46%	ja	FOP Dmytro Nedilskyi	Bitwire-Outbound-Dichte
-AS52449	60	4096	1.46%	nein	My Tech BZ	NERD-Dichte
+AS266515	15	1024	1.46%	nein	robson galassi - me	NERD-Dichte
+AS29576	15	1024	1.46%	nein	PP "Poisk-Lugansk"	NERD-Dichte
+AS48030	26	1792	1.45%	nein	Martynova Irina Nikolaevna	FireHOL-Abusers-Dichte
+AS52449	59	4096	1.44%	nein	My Tech BZ	NERD-Dichte
+AS149360	44	3072	1.43%	nein	PT Indo Telemedia Solusi	NERD-Dichte
+AS140900	44	3072	1.43%	nein	Getlinks (SMC-Private) Limited	FireHOL-Abusers-Dichte
 AS134480	11	768	1.43%	nein	Sunlit Network	FireHOL-Abusers-Dichte
 AS152436	11	768	1.43%	nein	PT Erajaya Telco Indonesia	NERD-Dichte
 AS136555	11	768	1.43%	nein	BK Online	NERD-Dichte
 AS42082	73	5120	1.43%	nein	JSC "Silknet"	FireHOL-Abusers-Dichte
 AS399629	246	17408	1.41%	ja	BL Networks	USOM-Dichte
+AS48004	47	3328	1.41%	nein	PE Tsibrankov Konstantin Igorevich	Dataplane-Dichte
 AS140457	36	2560	1.41%	nein	PT Ikhlas Cipta Teknologi	NERD-Dichte
-AS209442	18	1280	1.41%	nein	FASTNET ALBANIA Sh.p.k	NERD-Dichte
-AS149360	43	3072	1.40%	nein	PT Indo Telemedia Solusi	NERD-Dichte
 AS140631	7	512	1.37%	nein	Global Digital Management Solutions Co Ltd	ThreatFox C2-Dichte
 AS138862	7	512	1.37%	nein	PT. DIGITAL NETWORK SETIAWAN	NERD-Dichte
-AS140900	42	3072	1.37%	nein	Getlinks (SMC-Private) Limited	FireHOL-Abusers-Dichte
+AS141551	7	512	1.37%	nein	Creative Networks	Dataplane-Dichte
 AS263790	14	1024	1.37%	nein	RED POWER INTERNET SRL	NERD-Dichte
 AS209132	7	512	1.37%	nein	Alviva Holding Limited	USOM-Dichte
 AS402402	7	512	1.37%	nein	Infoecell Tech LLC	FireHOL-Abusers-Dichte
-AS135407	252	18432	1.37%	nein	Trans World Enterprise Services (Private) Limited	FireHOL-Abusers-Dichte
 AS56962	21	1536	1.37%	nein	RHS s.r.l.	FireHOL-Abusers-Dichte
 AS141460	7	512	1.37%	nein	SNS IT	FireHOL-Abusers-Dichte
 AS142063	7	512	1.37%	nein	Grand Tel Private Limited	FireHOL-Abusers-Dichte
+AS149451	7	512	1.37%	nein	Unique Online	FireHOL-Abusers-Dichte
 AS33368	28	2048	1.37%	nein	Visual Trading Systems, LLC	FireHOL-Abusers-Dichte
 AS272025	14	1024	1.37%	nein	NETV SPA	FireHOL-Abusers-Dichte
 AS211250	7	512	1.37%	nein	TELECOM TRADE LLC	FireHOL-Abusers-Dichte
 AS133693	7	512	1.37%	nein	Sri Krishna Internet Services Private Limited	CVE-Exploit-Dichte
 AS399820	7	512	1.37%	nein	SPARKED HOST LLC	Bitwire-Outbound-Dichte
 AS214295	7	512	1.37%	ja	SKYNET NETWORK LTD	Bitwire-Outbound-Dichte
+AS154258	7	512	1.37%	nein	Tackyon Limited	NERD-Dichte
+AS266743	14	1024	1.37%	nein	GEO S.A.	NERD-Dichte
 AS142352	14	1024	1.37%	nein	PT. PRATAMA HASTA UTAMA SOLUSINDO	NERD-Dichte
 AS139381	7	512	1.37%	nein	PT.CITRA BERDIKARI NUSANTARA	NERD-Dichte
 AS141921	7	512	1.37%	nein	PT Jaringan Keluarga Bersama	NERD-Dichte
 AS149350	7	512	1.37%	nein	PT Pusaka Kreasi Mandiri	NERD-Dichte
 AS150517	7	512	1.37%	nein	PT Media Grasi Internet	NERD-Dichte
-AS152606	7	512	1.37%	nein	LINK4 COMMUNICATION	NERD-Dichte
+AS152329	7	512	1.37%	nein	Aon Kham Network Company Limited	NERD-Dichte
 AS152775	7	512	1.37%	nein	PT Taska Sarana Nusantara	NERD-Dichte
 AS152767	7	512	1.37%	nein	PT SAMUDRA DIGITAL NETWORK	NERD-Dichte
 AS142158	7	512	1.37%	nein	Fast Net Rajbari	NERD-Dichte
 AS272954	7	512	1.37%	nein	VUELATECHNOLOGY S.A.S.	NERD-Dichte
 AS47898	45	3328	1.35%	nein	RPC HomeNet Ltd.	Dataplane-Dichte
+AS135407	249	18432	1.35%	nein	Trans World Enterprise Services (Private) Limited	FireHOL-Abusers-Dichte
 AS152605	76	5632	1.35%	nein	Z COM NETWORKS	FireHOL-Abusers-Dichte
-AS9541	3062	227072	1.35%	nein	Cyber Internet Services (Private) Limited	Dataplane-Dichte
-AS138311	158	11776	1.34%	nein	Limerick Technologies Pvt Ltd	Dataplane-Dichte
+AS9541	3064	227072	1.35%	nein	Cyber Internet Services (Private) Limited	Dataplane-Dichte
 AS214668	41	3072	1.33%	nein	AxusHost B.V.	Honeypot-Feeds-Dichte
 AS215428	17	1280	1.33%	ja	Mykyta Skorobohatko	ThreatFox C2-Dichte
 AS209380	17	1280	1.33%	nein	Arat Telekominikasyon Tek. Bil.Hiz.San. ve Tic. Ltd.Sti	NERD-Dichte
+AS138311	156	11776	1.32%	nein	Limerick Technologies Pvt Ltd	Dataplane-Dichte
 AS213373	44	3328	1.32%	ja	IP Connect Inc	CVE-Exploit-Dichte
 AS205119	27	2048	1.32%	nein	TELEKS DOOEL Skopje	FireHOL-Abusers-Dichte
 AS39622	27	2048	1.32%	nein	ZERGRUSH SRL	USOM-Dichte
@@ -371,77 +375,78 @@ AS216151	67	5120	1.31%	nein	S.S NETSHOP INTERNET SERVICES LTD	Honigtopf-Dichte
 AS213186	20	1536	1.30%	ja	Yanoor Islam Khan	Bitwire-Outbound-Dichte
 AS206257	30	2304	1.30%	nein	LLC LANA-IT	Dataplane-Dichte
 AS141114	10	768	1.30%	nein	PT Super Media Indonesia	NERD-Dichte
-AS136280	23	1792	1.28%	nein	Costel Networks P Ltd	FireHOL-Abusers-Dichte
-AS140869	213	16640	1.28%	ja	Turing Group Limited	ThreatFox C2-Dichte
+AS140869	214	16640	1.29%	ja	Turing Group Limited	ThreatFox C2-Dichte
 AS7488	307	24064	1.28%	nein	CNServer LLC	CVE-Exploit-Dichte
-AS134375	238	18688	1.27%	nein	Fusionnet Web Services Private Limited	FireHOL-Abusers-Dichte
-AS149675	13	1024	1.27%	nein	PT Garuda Lintas Cakrawala	Dataplane-Dichte
+AS205960	114	8960	1.27%	ja	HDTIDC LIMITED	ThreatFox C2-Dichte
 AS267648	13	1024	1.27%	nein	SPEEDNETMAIS TELECOMUNICACOES LTDA - ME	Dataplane-Dichte
+AS270291	13	1024	1.27%	nein	Bertolini & Guzzo Ltda	Dataplane-Dichte
 AS268305	13	1024	1.27%	nein	T & I TELECOMUNICACOES LTDA ME	NERD-Dichte
 AS135723	13	1024	1.27%	nein	Prime Fibernet	FireHOL-Abusers-Dichte
-AS266743	13	1024	1.27%	nein	GEO S.A.	NERD-Dichte
+AS266798	26	2048	1.27%	nein	UNE COMUNICACIONES SRL	NERD-Dichte
+AS134375	236	18688	1.26%	nein	Fusionnet Web Services Private Limited	FireHOL-Abusers-Dichte
 AS40662	16	1280	1.25%	nein	Layer7 Technologies Inc	Bitwire-Outbound-Dichte
+AS136280	22	1792	1.23%	nein	Costel Networks P Ltd	FireHOL-Abusers-Dichte
 AS14789	679	55808	1.22%	nein	Cloudflare, Inc.	Honeypot-Feeds-Dichte
 AS25211	132	11008	1.20%	nein	"Euro Crypt" EOOD	Honeypot-Feeds-Dichte
 AS273091	127	10752	1.18%	nein	GRUPO INAN SPA	FireHOL-Abusers-Dichte
 AS16584	6	512	1.17%	nein	IonSwitch, LLC	Bitwire-Outbound-Dichte
 AS34327	9	768	1.17%	nein	JSC "E-Publish"	ThreatFox C2-Dichte
 AS141065	6	512	1.17%	nein	PT Arozak Bima Yudho Sangkara	threat.live-Dichte
-AS141551	6	512	1.17%	nein	Creative Networks	Dataplane-Dichte
 AS25403	6	512	1.17%	nein	Firm Delta PE	Dataplane-Dichte
-AS43633	42	3584	1.17%	nein	Gigabit-Online LLC	Dataplane-Dichte
-AS50012	39	3328	1.17%	nein	LLC "BEST-LINK"	Dataplane-Dichte
-AS138166	6	512	1.17%	nein	MASCOTS TECHNOLOGIES AND TELECOMMUNICATION COMPANY LIMITED	NERD-Dichte
+AS149675	12	1024	1.17%	nein	PT Garuda Lintas Cakrawala	Dataplane-Dichte
 AS206435	6	512	1.17%	nein	Individual Entrepreneur Umarov Huseyn Suleimanovich	Dataplane-Dichte
 AS211621	6	512	1.17%	nein	West-TV LLC	Dataplane-Dichte
 AS271822	12	1024	1.17%	nein	INNO FIBER INFI CIA LTDA	Dataplane-Dichte
-AS270291	12	1024	1.17%	nein	Bertolini & Guzzo Ltda	Dataplane-Dichte
 AS48602	12	1024	1.17%	nein	Connect plus s.r.o.	Dataplane-Dichte
 AS56446	6	512	1.17%	nein	PC Kherson Telecom	Honeypot-Feeds-Dichte
-AS132386	12	1024	1.17%	nein	Usman Internet Service Provider Private Limited	FireHOL-Abusers-Dichte
+AS151917	6	512	1.17%	nein	Jupiter Media Joint Stock Company	Honeypot-Feeds-Dichte
 AS207560	6	512	1.17%	nein	Zubritska Valeriia Nikolaevna	Honeypot-Feeds-Dichte
 AS135258	12	1024	1.17%	nein	Sdh Network Pvt Ltd	FireHOL-Abusers-Dichte
 AS141421	15	1280	1.17%	nein	MUX BROADBAND (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
+AS136708	12	1024	1.17%	nein	F2h Networks Pvt Ltd	FireHOL-Abusers-Dichte
 AS151048	6	512	1.17%	nein	Win Broadband (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS141209	6	512	1.17%	nein	Skynet Broadband Service	FireHOL-Abusers-Dichte
 AS140594	15	1280	1.17%	nein	New Pakistan Cable Network (Firm)	FireHOL-Abusers-Dichte
-AS152857	6	512	1.17%	nein	Karim Hosting Services	NERD-Dichte
-AS149451	6	512	1.17%	nein	Unique Online	FireHOL-Abusers-Dichte
-AS149501	6	512	1.17%	nein	Palashbari Online	NERD-Dichte
 AS154457	6	512	1.17%	nein	Shahadot Online	FireHOL-Abusers-Dichte
 AS205565	12	1024	1.17%	nein	Base Telecommunications LLP	FireHOL-Abusers-Dichte
 AS17763	6	512	1.17%	nein	number for Mid Nort Coast Internet,	FireHOL-Abusers-Dichte
 AS269771	6	512	1.17%	nein	PRINTER-NET-SERVICE, C.A.	NERD-Dichte
 AS208965	6	512	1.17%	nein	I.NET ltd	NERD-Dichte
-AS329437	15	1280	1.17%	nein	VENNET SOLUTIONS LIMITED	NERD-Dichte
+AS212641	6	512	1.17%	nein	Incom Net Ltd	NERD-Dichte
 AS139245	6	512	1.17%	nein	3Technology	NERD-Dichte
+AS140664	6	512	1.17%	nein	Cogent Broadband	NERD-Dichte
 AS140448	6	512	1.17%	nein	PT Acces Prima Nusantara	NERD-Dichte
+AS140957	6	512	1.17%	nein	Universal Multimedia Center	NERD-Dichte
+AS152857	6	512	1.17%	nein	Karim Hosting Services	NERD-Dichte
 AS141595	6	512	1.17%	nein	PT Akbar Prima Media	NERD-Dichte
 AS141522	6	512	1.17%	nein	Byte Technologies	NERD-Dichte
 AS142373	6	512	1.17%	nein	PT Multi Network Indonesia	NERD-Dichte
-AS147078	6	512	1.17%	nein	PT Serayu Multi Connection	NERD-Dichte
+AS152606	6	512	1.17%	nein	LINK4 COMMUNICATION	NERD-Dichte
+AS138166	6	512	1.17%	nein	MASCOTS TECHNOLOGIES AND TELECOMMUNICATION COMPANY LIMITED	NERD-Dichte
 AS47735	12	1024	1.17%	nein	NOWIRE s.r.l.	NERD-Dichte
 AS142201	6	512	1.17%	nein	PT Axindo Infinitas Network	NERD-Dichte
 AS272149	6	512	1.17%	nein	DLD SERVICIO SRL	NERD-Dichte
-AS205960	104	8960	1.16%	ja	HDTIDC LIMITED	ThreatFox C2-Dichte
 AS39798	71	6144	1.16%	ja	MivoCloud SRL	USOM-Dichte
+AS263821	112	9728	1.15%	nein	Soluciones Favorables	FireHOL-Abusers-Dichte
+AS43633	41	3584	1.14%	nein	Gigabit-Online LLC	Dataplane-Dichte
 AS394814	82	7168	1.14%	nein	ISP4Life INC	FireHOL-Abusers-Dichte
-AS50648	66	5888	1.12%	nein	PE UAinet	Dataplane-Dichte
-AS394474	223	19968	1.12%	nein	WhiteLabelColo	FireHOL-Abusers-Dichte
+AS50012	37	3328	1.11%	nein	LLC "BEST-LINK"	Dataplane-Dichte
+AS141031	74	6656	1.11%	nein	Connect Communication	FireHOL-Abusers-Dichte
 AS58580	105	9472	1.11%	nein	Managed Data Solutions	Bitwire-Outbound-Dichte
 AS197960	17	1536	1.11%	nein	LIMITED LIABILITY COMPANY "INTERNET SERVICE PROVIDER "MEGA"	NERD-Dichte
 AS137959	17	1536	1.11%	nein	Vision Technologies Ltd.	FireHOL-Abusers-Dichte
-AS263821	107	9728	1.10%	nein	Soluciones Favorables	FireHOL-Abusers-Dichte
+AS50648	65	5888	1.10%	nein	PE UAinet	Dataplane-Dichte
 AS62384	90	8192	1.10%	nein	Radio Service Ltd.	NERD-Dichte
-AS141031	73	6656	1.10%	nein	Connect Communication	FireHOL-Abusers-Dichte
 AS399486	199	18176	1.09%	ja	12651980 CANADA INC.	CVE-Exploit-Dichte
 AS142386	14	1280	1.09%	nein	PT JARINGAN LINTAS ARTHA	NERD-Dichte
+AS329437	14	1280	1.09%	nein	VENNET SOLUTIONS LIMITED	NERD-Dichte
+AS394474	217	19968	1.09%	nein	WhiteLabelColo	FireHOL-Abusers-Dichte
 AS25198	212	19712	1.08%	nein	INTERKVM HOST SRL	Honeypot-Feeds-Dichte
 AS271618	11	1024	1.07%	nein	EDYSEFER DE OLIVEIRA FERREIRA	threat.live-Dichte
 AS271817	11	1024	1.07%	nein	S.E.A. COMPUTACION SOLUCIONES TECNOLOGICAS SPA	threat.live-Dichte
 AS204889	11	1024	1.07%	nein	Online Business Technologies Ltd.	Dataplane-Dichte
-AS329415	22	2048	1.07%	nein	Savanna Fibre Limited	FireHOL-Abusers-Dichte
-AS136708	11	1024	1.07%	nein	F2h Networks Pvt Ltd	FireHOL-Abusers-Dichte
+AS132386	11	1024	1.07%	nein	Usman Internet Service Provider Private Limited	Honeypot-Feeds-Dichte
+AS210003	11	1024	1.07%	nein	SKY ELBASAN sh.p.k	NERD-Dichte
 AS263983	11	1024	1.07%	nein	CIT INFORMATICA	NERD-Dichte
 AS329618	11	1024	1.07%	nein	Mpaps Internet Solution Limited	NERD-Dichte
 AS137952	11	1024	1.07%	nein	ANGKOR E & C (CAMBODIA) Co.,Ltd.	NERD-Dichte
@@ -450,43 +455,39 @@ AS152373	11	1024	1.07%	nein	PT Anugerah Media Data Nusantara	NERD-Dichte
 AS210107	11	1024	1.07%	nein	Mahsum Celik trading as ServerPlusInternet Sunucu Hizmetleri	NERD-Dichte
 AS34665	519	48384	1.07%	ja	Petersburg Internet Network ltd.	NERD-Dichte
 AS135738	38	3584	1.06%	nein	Adn Broadband	FireHOL-Abusers-Dichte
-AS215373	62	5888	1.05%	nein	Sabiedriba ar ierobezotu atbildibu DELSKA Latvia	FireHOL-Abusers-Dichte
 AS263740	172	16384	1.05%	nein	Corporacion Laceibanetsociety	NERD-Dichte
 AS51079	43	4096	1.05%	nein	P.H.U. MOKADI Wieslawa Kazmierczak	NERD-Dichte
-AS58893	59	5632	1.05%	nein	Gemnet Enterprise Solutions Pvt Ltd	FireHOL-Abusers-Dichte
 AS216312	8	768	1.04%	nein	Gezim Cerri	USOM-Dichte
 AS139808	8	768	1.04%	nein	Sony Cyber Net	FireHOL-Abusers-Dichte
 AS213010	8	768	1.04%	ja	Gening Nikita Dmitrievich	Bitwire-Outbound-Dichte
-AS141955	8	768	1.04%	nein	PT Timor Lintas Nusantara	NERD-Dichte
+AS215373	61	5888	1.04%	nein	Sabiedriba ar ierobezotu atbildibu DELSKA Latvia	FireHOL-Abusers-Dichte
 AS53667	376	36352	1.03%	ja	FranTech Solutions	Bitwire-Outbound-Dichte
-AS133982	530	51456	1.03%	nein	Excitel Broadband Private Limited	FireHOL-Abusers-Dichte
 AS202799	29	2816	1.03%	nein	SYSECT D.O.O.	ThreatFox C2-Dichte
-AS135300	50	4864	1.03%	nein	Myanmar Broadband Telecom Co., Ltd	Dataplane-Dichte
+AS58893	58	5632	1.03%	nein	Gemnet Enterprise Solutions Pvt Ltd	FireHOL-Abusers-Dichte
 AS50360	63	6144	1.03%	ja	Tamatiya EOOD	Bitwire-Outbound-Dichte
-AS266798	21	2048	1.03%	nein	UNE COMUNICACIONES SRL	NERD-Dichte
+AS137120	21	2048	1.03%	nein	Nas Internet Services Private Limited	Dataplane-Dichte
 AS209207	26	2560	1.02%	ja	Digital Hosting Provider LLC	Bitwire-Outbound-Dichte
 AS48874	13	1280	1.02%	ja	HOSTMAZE INC SRL-D	CVE-Exploit-Dichte
-AS152479	26	2560	1.02%	nein	DELTA SOFTWARE AND COMMUNICATION LIMITED	NERD-Dichte
 AS142370	13	1280	1.02%	nein	PT Master Star Network	NERD-Dichte
-AS43060	58	5888	0.99%	nein	IPLUS LLC	Dataplane-Dichte
+AS133982	522	51456	1.01%	nein	Excitel Broadband Private Limited	FireHOL-Abusers-Dichte
+AS203451	57	5632	1.01%	nein	K-telekom LLC	NERD-Dichte
+AS135300	48	4864	0.99%	nein	Myanmar Broadband Telecom Co., Ltd	Dataplane-Dichte
 AS131366	20	2048	0.98%	nein	Lanit Technology and Communication Joint Stock Company	CVE-Exploit-Dichte
 AS209946	25	2560	0.98%	ja	ALINDA LLC	Bitwire-Outbound-Dichte
 AS48753	40	4096	0.98%	nein	AVA HOST SRL	Bitwire-Outbound-Dichte
 AS201097	5	512	0.98%	ja	KVANTA LLC	ThreatFox C2-Dichte
 AS52292	20	2048	0.98%	nein	Fiber2home S.A	threat.live-Dichte
 AS152073	5	512	0.98%	nein	PT Media Balai Nusa	threat.live-Dichte
-AS133450	10	1024	0.98%	nein	University Of Chittagong	NERD-Dichte
 AS140164	10	1024	0.98%	nein	ConnectSpacelink Infomedia Pvt Ltd	Dataplane-Dichte
 AS210924	5	512	0.98%	nein	ssd networks limited	Dataplane-Dichte
-AS137120	20	2048	0.98%	nein	Nas Internet Services Private Limited	Dataplane-Dichte
 AS201302	5	512	0.98%	nein	LLC "VOLNA"	Dataplane-Dichte
-AS203451	55	5632	0.98%	nein	K-telekom LLC	NERD-Dichte
 AS213348	15	1536	0.98%	nein	PE Andrey Slesarev	NERD-Dichte
 AS213389	5	512	0.98%	ja	Podolskie opticheskie seti Ltd.	Dataplane-Dichte
-AS151917	5	512	0.98%	nein	Jupiter Media Joint Stock Company	Honeypot-Feeds-Dichte
-AS210003	10	1024	0.98%	nein	SKY ELBASAN sh.p.k	NERD-Dichte
+AS268915	10	1024	0.98%	nein	PROVEDOR CLICNET	Dataplane-Dichte
 AS211072	5	512	0.98%	nein	MFI INVESTMENTS LIMITED	Honeypot-Feeds-Dichte
+AS45700	190	19456	0.98%	nein	PT. NAP Info Lintas Nusa	FireHOL-Abusers-Dichte
 AS269906	10	1024	0.98%	nein	Chaco Digital SA	FireHOL-Abusers-Dichte
+AS329415	20	2048	0.98%	nein	Savanna Fibre Limited	FireHOL-Abusers-Dichte
 AS150552	5	512	0.98%	nein	PT Link Data Sumber Barokah	FireHOL-Abusers-Dichte
 AS138551	5	512	0.98%	nein	Skyinfo Online	FireHOL-Abusers-Dichte
 AS140093	5	512	0.98%	nein	Virtual Communications	FireHOL-Abusers-Dichte
@@ -497,10 +498,10 @@ AS142065	5	512	0.98%	nein	Wifi Nepal Private Limited	FireHOL-Abusers-Dichte
 AS142124	5	512	0.98%	nein	Shubas Broadband Internet Service	FireHOL-Abusers-Dichte
 AS137078	5	512	0.98%	nein	A one online	FireHOL-Abusers-Dichte
 AS138958	5	512	0.98%	nein	Tandag Electric & Telephone Company Inc.	FireHOL-Abusers-Dichte
-AS133368	5	512	0.98%	nein	Net 3 Link	FireHOL-Abusers-Dichte
+AS149501	5	512	0.98%	nein	Palashbari Online	FireHOL-Abusers-Dichte
 AS214661	5	512	0.98%	nein	ALICE NETWORKS LTD	FireHOL-Abusers-Dichte
-AS153191	5	512	0.98%	nein	DNS NETWORK AND DATA SOLUTION	FireHOL-Abusers-Dichte
 AS4224	5	512	0.98%	nein	The Calyx Institute	FireHOL-Abusers-Dichte
+AS149844	5	512	0.98%	nein	Connect Communication	FireHOL-Abusers-Dichte
 AS267463	10	1024	0.98%	nein	ALL CONECTA INTERNET LTDA - ME	FireHOL-Abusers-Dichte
 AS141123	5	512	0.98%	nein	PT Puskomedia Indonesia Kreatif	CVE-Exploit-Dichte
 AS208885	5	512	0.98%	nein	Noyobzoda Faridduni Saidilhom	Bitwire-Outbound-Dichte
@@ -508,20 +509,19 @@ AS49254	20	2048	0.98%	nein	Alternet Ltd	NERD-Dichte
 AS214576	5	512	0.98%	ja	Berdiev Ruslan Mukhabatovich	Bitwire-Outbound-Dichte
 AS47303	5	512	0.98%	nein	Cyfrowy Polsat S.A.	USOM-Dichte
 AS47673	5	512	0.98%	nein	BershNet Ltd.	NERD-Dichte
+AS270075	35	3584	0.98%	nein	SUPER REDES S.A.S	NERD-Dichte
 AS269741	30	3072	0.98%	nein	INVERSIONES RED NET 2030, C.A	NERD-Dichte
-AS154258	5	512	0.98%	nein	Tackyon Limited	NERD-Dichte
 AS267869	5	512	0.98%	nein	CABLE Y TELECOMUNICACIONES DE COLOMBIA S.A.S (CABLETELCO)	NERD-Dichte
-AS212641	5	512	0.98%	nein	Incom Net Ltd	NERD-Dichte
-AS200200	10	1024	0.98%	nein	Iraq Al-wataniyah Co. for Telecom Services Ltd.	NERD-Dichte
+AS266704	10	1024	0.98%	nein	TELEVISION ORIENTADA S.A.	NERD-Dichte
 AS62327	5	512	0.98%	nein	Yuriichuk Vatalii	NERD-Dichte
 AS138760	5	512	0.98%	nein	Bharat Computers	NERD-Dichte
 AS139963	5	512	0.98%	nein	PT.MURNI MAKMUR ABADI	NERD-Dichte
-AS140664	5	512	0.98%	nein	Cogent Broadband	NERD-Dichte
-AS140957	5	512	0.98%	nein	Universal Multimedia Center	NERD-Dichte
+AS140644	5	512	0.98%	nein	Skylark Network	NERD-Dichte
 AS134424	10	1024	0.98%	nein	Orange Communication	NERD-Dichte
 AS149930	10	1024	0.98%	nein	PT Replay Inti Media	NERD-Dichte
 AS142341	5	512	0.98%	nein	PT Alfa Omega Interkoneksi	NERD-Dichte
 AS146917	5	512	0.98%	nein	JD ALLDAY NETSOL PRIVATE LIMITED	NERD-Dichte
+AS147078	5	512	0.98%	nein	PT Serayu Multi Connection	NERD-Dichte
 AS149873	5	512	0.98%	nein	Mobile Care	NERD-Dichte
 AS147006	5	512	0.98%	nein	Star IT	NERD-Dichte
 AS152825	5	512	0.98%	nein	PT Teradata Bintang Selaras	NERD-Dichte
@@ -529,18 +529,16 @@ AS153889	5	512	0.98%	nein	PT Media Central Access	NERD-Dichte
 AS153664	5	512	0.98%	nein	PT NAOMI AURORA TEKNOLOGI	NERD-Dichte
 AS270587	10	1024	0.98%	nein	figueiredo provedores eireli	NERD-Dichte
 AS35166	5	512	0.98%	nein	PE Shtanhret Taras Orestovych	NERD-Dichte
-AS45700	189	19456	0.97%	nein	PT. NAP Info Lintas Nusa	FireHOL-Abusers-Dichte
+AS23888	237	24320	0.97%	nein	National Telecommunication Corporation	Dataplane-Dichte
+AS43060	57	5888	0.97%	nein	IPLUS LLC	Dataplane-Dichte
 AS52048	42	4352	0.97%	nein	SIA RixHost	Bitwire-Outbound-Dichte
 AS270035	32	3328	0.96%	nein	CELSIA COLOMBIA S.A. E.S.P.	FireHOL-Abusers-Dichte
 AS210457	27	2816	0.96%	ja	Kyonix Networks Limited	Bitwire-Outbound-Dichte
-AS263744	54	5632	0.96%	nein	Udasha S.A.	FireHOL-Abusers-Dichte
-AS142393	22	2304	0.95%	nein	PT Media Solusi Sukses	NERD-Dichte
+AS197131	22	2304	0.95%	nein	Ketnet Telecom Ltd	NERD-Dichte
 AS56812	88	9216	0.95%	nein	CHP Zarko Alexandr Ivanovich	NERD-Dichte
-AS23888	232	24320	0.95%	nein	National Telecommunication Corporation	Dataplane-Dichte
+AS141342	122	12800	0.95%	nein	FIBERISH (PVT) LTD	Dataplane-Dichte
 AS42237	17	1792	0.95%	nein	w1n ltd	NERD-Dichte
 AS207558	17	1792	0.95%	nein	Sergey Kus	Dataplane-Dichte
-AS270075	34	3584	0.95%	nein	SUPER REDES S.A.S	NERD-Dichte
-AS141342	121	12800	0.95%	nein	FIBERISH (PVT) LTD	Dataplane-Dichte
 AS205326	29	3072	0.94%	nein	rost ROST LLC	USOM-Dichte
 AS400097	12	1280	0.94%	nein	National Wi-Fi	CVE-Exploit-Dichte
 AS204300	36	3840	0.94%	nein	D2CLOUD NETWORK SERVICES (PTY) LTD	NERD-Dichte
@@ -553,63 +551,61 @@ AS61002	33	3584	0.92%	nein	Smart Solutions & Soft SRL	FireHOL-Abusers-Dichte
 AS134489	47	5120	0.92%	nein	S. B Link Network	Honeypot-Feeds-Dichte
 AS18254	7	768	0.91%	nein	KLAYER LLC	ThreatFox C2-Dichte
 AS209272	14	1536	0.91%	nein	Alviva Holding Limited	USOM-Dichte
+AS142393	21	2304	0.91%	nein	PT Media Solusi Sukses	NERD-Dichte
 AS136290	14	1536	0.91%	nein	Country Online Services PVT LTD	NERD-Dichte
-AS50043	7	768	0.91%	nein	Korzhos Oleg	Dataplane-Dichte
 AS58485	14	1536	0.91%	nein	WIFIAN ID	NERD-Dichte
 AS207408	7	768	0.91%	ja	servinga GmbH	Bitwire-Outbound-Dichte
 AS59580	7	768	0.91%	nein	Batterflyai Media ltd.	USOM-Dichte
 AS139884	7	768	0.91%	nein	Apeiron Global Pvt. Ltd.	USOM-Dichte
+AS141955	7	768	0.91%	nein	PT Timor Lintas Nusantara	NERD-Dichte
 AS63393	7	768	0.91%	nein	BOOM NET	NERD-Dichte
-AS206206	138	15360	0.90%	nein	Kurdistan Net Company for Computer and Internet Ltd.	FireHOL-Abusers-Dichte
+AS263744	51	5632	0.91%	nein	Udasha S.A.	FireHOL-Abusers-Dichte
+AS206206	139	15360	0.90%	nein	Kurdistan Net Company for Computer and Internet Ltd.	FireHOL-Abusers-Dichte
 AS135392	25	2816	0.89%	ja	MillenialHost Limited	ThreatFox C2-Dichte
+AS132116	280	31744	0.88%	nein	Anonet Network Private Limited	FireHOL-Abusers-Dichte
 AS269957	9	1024	0.88%	nein	LOGANET SRL	threat.live-Dichte
-AS268915	9	1024	0.88%	nein	PROVEDOR CLICNET	Dataplane-Dichte
+AS133450	9	1024	0.88%	nein	University Of Chittagong	Dataplane-Dichte
+AS134113	18	2048	0.88%	nein	Millennium Computers & Networking	NERD-Dichte
 AS264178	9	1024	0.88%	nein	Coonexao Telecom e Informatica EIRELI	FireHOL-Abusers-Dichte
 AS271325	9	1024	0.88%	nein	LACKNET SERVICOS DE TELECOMUNICACOES	NERD-Dichte
 AS265260	9	1024	0.88%	nein	JOSE APARECIDO PEREIRA DA SILVA TELNET - ME	NERD-Dichte
 AS216332	9	1024	0.88%	nein	Advanced Placement Technologies LLC	USOM-Dichte
-AS266704	9	1024	0.88%	nein	TELEVISION ORIENTADA S.A.	NERD-Dichte
+AS265868	9	1024	0.88%	nein	GETCOM SAS	NERD-Dichte
 AS266742	9	1024	0.88%	nein	SOLUCIONES DCN NETWORK C.A	NERD-Dichte
 AS137579	9	1024	0.88%	nein	BOL System	NERD-Dichte
-AS269897	9	1024	0.88%	nein	C Y M INTERNET S.R.L.	NERD-Dichte
-AS132116	277	31744	0.87%	nein	Anonet Network Private Limited	FireHOL-Abusers-Dichte
+AS60017	9	1024	0.88%	nein	FASTLINES SRL	NERD-Dichte
 AS327991	89	10240	0.87%	nein	Megasurf Wireless Internet CC	NERD-Dichte
 AS49870	60	6912	0.87%	ja	Alsycon B.V.	Bitwire-Outbound-Dichte
-AS150683	40	4608	0.87%	nein	FASTTEL BROADBAND (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
-AS197131	20	2304	0.87%	nein	Ketnet Telecom Ltd	NERD-Dichte
 AS60567	11	1280	0.86%	ja	SIA RixHost	Bitwire-Outbound-Dichte
 AS35293	11	1280	0.86%	nein	E-Card Ltd.	USOM-Dichte
 AS265676	11	1280	0.86%	nein	INTERSAT S.A.	NERD-Dichte
+AS152479	22	2560	0.86%	nein	DELTA SOFTWARE AND COMMUNICATION LIMITED	NERD-Dichte
 AS272928	11	1280	0.86%	nein	P&C ON LINE S.R.L. (NETWAY INTERNET)	FireHOL-Abusers-Dichte
 AS197515	11	1280	0.86%	nein	CELL MOBILE S.A	Bitwire-Outbound-Dichte
-AS201884	11	1280	0.86%	nein	ISP SUPPORT LLC	NERD-Dichte
 AS207830	11	1280	0.86%	nein	LIMNET , LLC	NERD-Dichte
-AS8193	641	75520	0.85%	nein	"Uzbektelekom" Joint Stock Company	NERD-Dichte
+AS8193	647	75520	0.86%	nein	"Uzbektelekom" Joint Stock Company	NERD-Dichte
+AS131275	35	4096	0.85%	nein	Logon Broadband Pvt. Limited	Dataplane-Dichte
+AS150683	39	4608	0.85%	nein	FASTTEL BROADBAND (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
 AS206499	13	1536	0.85%	nein	LOCIX LIMITED	FireHOL-Abusers-Dichte
+AS272066	69	8192	0.84%	nein	FIBRAZUL INTERNET S.R.L.	NERD-Dichte
 AS266192	15	1792	0.84%	nein	LP PROVEDORA DE INTERNET E INSTALACOES DE REDES TE	NERD-Dichte
-AS131275	34	4096	0.83%	nein	Logon Broadband Pvt. Limited	Dataplane-Dichte
 AS204929	17	2048	0.83%	nein	Television, Telephony, Internet of Ukraine Ltd.	Dataplane-Dichte
 AS400463	822	99328	0.83%	nein	DynaNode LLC	FireHOL-Abusers-Dichte
-AS266702	19	2304	0.82%	ja	MEGALINK S.R.L.	Honeypot-Feeds-Dichte
 AS209557	19	2304	0.82%	nein	Jesse Roehsler	FireHOL-Abusers-Dichte
+AS264628	97	11776	0.82%	nein	CORPORACION FIBEX TELECOM, C.A.	NERD-Dichte
 AS142036	64	7936	0.81%	nein	Hosteons Pte. Ltd.	Bitwire-Outbound-Dichte
 AS153656	33	4096	0.81%	nein	OWGELS INTERNATIONAL CO., LIMITED	ThreatFox C2-Dichte
-AS272066	66	8192	0.81%	nein	FIBRAZUL INTERNET S.R.L.	NERD-Dichte
 AS208185	105	13056	0.80%	ja	Net Gate Telecom S.R.L.	Honeypot-Feeds-Dichte
-AS264628	94	11776	0.80%	nein	CORPORACION FIBEX TELECOM, C.A.	NERD-Dichte
-AS58965	89	11264	0.79%	nein	ANJANI BROADBAND SOLUTIONS PVT.LTD.	FireHOL-Abusers-Dichte
+AS150750	119	14848	0.80%	nein	IN CABLE INTERNET (PRIVATE) LIMITED	NERD-Dichte
 AS55953	6	768	0.78%	nein	XIMBO Internet Limited	ThreatFox C2-Dichte
 AS210083	18	2304	0.78%	nein	Privex Inc.	Bitwire-Outbound-Dichte
 AS209274	8	1024	0.78%	ja	Kraken Network ISP LTD	Honeypot-Feeds-Dichte
-AS201579	14	1792	0.78%	nein	HOSTGNOME LTD	NERD-Dichte
 AS209101	14	1792	0.78%	nein	IP Vendetta Inc.	Bitwire-Outbound-Dichte
 AS215136	8	1024	0.78%	ja	Finn Hess trading as Ryzehosting	Honeypot-Feeds-Dichte
 AS141275	12	1536	0.78%	nein	Maxnet Digital Pvt Ltd	threat.live-Dichte
 AS135687	8	1024	0.78%	nein	Qwistel Network Service Private Limited	threat.live-Dichte
-AS12662	8	1024	0.78%	nein	FOP Petrushenko Sergiy Petrovich	Dataplane-Dichte
 AS29186	8	1024	0.78%	nein	LLC Rivne Telecom	Dataplane-Dichte
-AS51357	14	1792	0.78%	nein	LLC "SMARTCOM"	NERD-Dichte
-AS133384	34	4352	0.78%	nein	Global Technology Co., Ltd.	NERD-Dichte
+AS50043	6	768	0.78%	nein	Korzhos Oleg	Dataplane-Dichte
 AS196906	6	768	0.78%	nein	PE Brunarsky Andrey Romanovich	NERD-Dichte
 AS262820	24	3072	0.78%	nein	OnLine Assis Telecomunicacoes Ltda-EPP	Dataplane-Dichte
 AS265157	8	1024	0.78%	nein	MICROTELL SCM LTDA	Dataplane-Dichte
@@ -621,11 +617,10 @@ AS58400	8	1024	0.78%	nein	Universitas Negeri Semarang	Dataplane-Dichte
 AS35042	18	2304	0.78%	nein	Layer7 Networks GmbH	USOM-Dichte
 AS213438	36	4608	0.78%	ja	ColocaTel Inc.	Bitwire-Outbound-Dichte
 AS210006	12	1536	0.78%	ja	Shereverov Marat Ahmedovich	Honeypot-Feeds-Dichte
-AS134113	16	2048	0.78%	nein	Millennium Computers & Networking	NERD-Dichte
-AS212913	34	4352	0.78%	nein	TIME-HOST LTD	FireHOL-Abusers-Dichte
+AS266702	18	2304	0.78%	ja	MEGALINK S.R.L.	Honeypot-Feeds-Dichte
 AS267882	8	1024	0.78%	nein	AGENCIA DE CIENCIA, TECNOLOGIA Y SOCIEDAD SAN LUIS	FireHOL-Abusers-Dichte
 AS266769	8	1024	0.78%	nein	ISPCOM S.A.	FireHOL-Abusers-Dichte
-AS329211	8	1024	0.78%	nein	Novia East Africa Ltd	FireHOL-Abusers-Dichte
+AS329014	8	1024	0.78%	nein	Vilcom Networks Limited	NERD-Dichte
 AS140711	8	1024	0.78%	nein	Deshnet Broadband	FireHOL-Abusers-Dichte
 AS136598	8	1024	0.78%	nein	HN Telecom Limited	FireHOL-Abusers-Dichte
 AS134734	10	1280	0.78%	nein	Velocity Networks Limited	NERD-Dichte
@@ -636,57 +631,63 @@ AS267251	8	1024	0.78%	nein	TELEFONARNET TELECOMUNICACOES	Bitwire-Outbound-Dichte
 AS270458	8	1024	0.78%	nein	Agility Telecom	Bitwire-Outbound-Dichte
 AS142192	12	1536	0.78%	nein	RRRL NET	NERD-Dichte
 AS268144	8	1024	0.78%	nein	IMPLANTAR TELECOM SOCIEDADE LIMITADA	NERD-Dichte
-AS265868	8	1024	0.78%	nein	GETCOM SAS	NERD-Dichte
 AS265545	8	1024	0.78%	nein	OPSICOME SA DE CV	NERD-Dichte
-AS140962	10	1280	0.78%	nein	IDEA TEC LTD	NERD-Dichte
+AS200200	8	1024	0.78%	nein	Iraq Al-wataniyah Co. for Telecom Services Ltd.	NERD-Dichte
 AS141412	6	768	0.78%	nein	RAMDIA ONLINE	NERD-Dichte
 AS142331	6	768	0.78%	nein	PT Boombas Carlo Medianet	NERD-Dichte
 AS147131	10	1280	0.78%	nein	PT Global Sarana Elektronika	NERD-Dichte
+AS214095	6	768	0.78%	nein	E Sim international LLC	NERD-Dichte
+AS263716	8	1024	0.78%	nein	SIDECOM SRL	NERD-Dichte
 AS61500	6	768	0.78%	nein	ParkNet SRL	NERD-Dichte
 AS207506	6	768	0.78%	nein	"NEWNET" LLC	NERD-Dichte
-AS272030	18	2304	0.78%	nein	SMARTNET S.R.L.	NERD-Dichte
-AS266430	8	1024	0.78%	nein	Victor.net Telecom Ltda ME	NERD-Dichte
-AS60017	8	1024	0.78%	nein	FASTLINES SRL	NERD-Dichte
+AS266338	8	1024	0.78%	nein	HDL SOLUCOES EM TECNOLOGIA LTDA	NERD-Dichte
+AS269897	8	1024	0.78%	nein	C Y M INTERNET S.R.L.	NERD-Dichte
 AS25288	14	1792	0.78%	ja	DEMENIN B.V.	NERD-Dichte
+AS267540	8	1024	0.78%	nein	ITACELL TELECOM LTDA	NERD-Dichte
+AS136525	174	22528	0.77%	nein	Wancom (Pvt) Ltd.	FireHOL-Abusers-Dichte
+AS58965	87	11264	0.77%	nein	ANJANI BROADBAND SOLUTIONS PVT.LTD.	FireHOL-Abusers-Dichte
 AS213702	67	8704	0.77%	ja	QWINS LTD	Bitwire-Outbound-Dichte
-AS152584	55	7168	0.77%	nein	Infinivan Incorporated	Dataplane-Dichte
+AS264850	63	8192	0.77%	nein	TODAS LAS REDES SA	FireHOL-Abusers-Dichte
 AS46918	39	5120	0.76%	nein	GLOBALHOSTINGSOLUTIONS INC	NERD-Dichte
-AS136525	171	22528	0.76%	nein	Wancom (Pvt) Ltd.	FireHOL-Abusers-Dichte
-AS264850	62	8192	0.76%	nein	TODAS LAS REDES SA	FireHOL-Abusers-Dichte
+AS216253	33	4352	0.76%	nein	Interhive OU	FireHOL-Abusers-Dichte
+AS212913	33	4352	0.76%	nein	TIME-HOST LTD	FireHOL-Abusers-Dichte
 AS60602	31	4096	0.76%	nein	Inovare-Prim SRL	CVE-Exploit-Dichte
 AS202425	116	15360	0.76%	ja	IP Volume inc	Bitwire-Outbound-Dichte
-AS140952	25	3328	0.75%	nein	Strong Technology, LLC	FireHOL-Abusers-Dichte
 AS139879	50	6656	0.75%	nein	Galaxy Broadband (pvt.) Ltd.	FireHOL-Abusers-Dichte
 AS263331	23	3072	0.75%	nein	Netvox Telecomunicacoes LTDA	Bitwire-Outbound-Dichte
 AS328961	23	3072	0.75%	nein	NET99 (PTY) LTD	FireHOL-Abusers-Dichte
 AS152032	19	2560	0.74%	nein	PT Putra Garsel Interkoneksi	NERD-Dichte
-AS216253	32	4352	0.74%	nein	Interhive OU	FireHOL-Abusers-Dichte
+AS152584	53	7168	0.74%	nein	Infinivan Incorporated	Dataplane-Dichte
+AS272030	17	2304	0.74%	nein	SMARTNET S.R.L.	NERD-Dichte
+AS133384	32	4352	0.74%	nein	Global Technology Co., Ltd.	NERD-Dichte
 AS24389	173	23552	0.73%	nein	grameenphone limited	FireHOL-Abusers-Dichte
-AS150750	109	14848	0.73%	nein	IN CABLE INTERNET (PRIVATE) LIMITED	NERD-Dichte
 AS270353	15	2048	0.73%	ja	Tyna Host - Datacenter no Brasil	Bitwire-Outbound-Dichte
 AS213200	15	2048	0.73%	ja	Ferdinand Zink trading as Tube-Hosting	ThreatFox C2-Dichte
 AS147302	15	2048	0.73%	nein	FALCON BROADBAND (PRIVATE) LIMITED	FireHOL-Abusers-Dichte
-AS135377	1406	192768	0.73%	nein	UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED	NERD-Dichte
 AS16628	134	18432	0.73%	nein	DedFiberCo	FireHOL-Abusers-Dichte
 AS62874	541	74496	0.73%	nein	Web2Objects LLC	FireHOL-Abusers-Dichte
+AS201579	13	1792	0.73%	nein	HOSTGNOME LTD	Honeypot-Feeds-Dichte
+AS51357	13	1792	0.73%	nein	LLC "SMARTCOM"	NERD-Dichte
 AS328451	13	1792	0.73%	nein	IP Express Ltd	NERD-Dichte
-AS62651	150	20736	0.72%	nein	Strong Technology, LLC.	FireHOL-Abusers-Dichte
 AS200651	74	10240	0.72%	ja	FlokiNET ehf	Bitwire-Outbound-Dichte
 AS141167	61	8448	0.72%	nein	AgotoZ HK Limited	Honeypot-Feeds-Dichte
+AS140952	24	3328	0.72%	nein	Strong Technology, LLC	FireHOL-Abusers-Dichte
+AS135377	1386	192768	0.72%	nein	UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED	NERD-Dichte
 AS56587	11	1536	0.72%	nein	Citadel Crimea Ltd.	NERD-Dichte
 AS265547	22	3072	0.72%	nein	GigNet, S.A. de C.V.	Dataplane-Dichte
 AS142299	42	5888	0.71%	nein	CLOUDFOREST CO.,LTD	Bitwire-Outbound-Dichte
 AS62370	31	4352	0.71%	nein	Snel.com B.V.	CVE-Exploit-Dichte
+AS8814	120	16896	0.71%	nein	Aztelekom LLC	NERD-Dichte
 AS52613	47	6656	0.71%	nein	GIGA MAIS FIBRA TELECOMUNICACOES S.A.	Dataplane-Dichte
-AS17762	1605	227584	0.71%	nein	Tata Teleservices (Maharashtra) Ltd	Dataplane-Dichte
 AS201670	9	1280	0.70%	nein	S.C. INFOTECH-GRUP S.R.L.	ThreatFox C2-Dichte
 AS269729	9	1280	0.70%	nein	GRUPO MULTICABLES DE CORTES S.R.L de C.V	Dataplane-Dichte
 AS135227	9	1280	0.70%	nein	Foxcell Communication Pvt Ltd	FireHOL-Abusers-Dichte
-AS140210	9	1280	0.70%	nein	ConnectX	FireHOL-Abusers-Dichte
-AS149419	18	2560	0.70%	nein	A.A Networks PVT Ltd	FireHOL-Abusers-Dichte
 AS60831	9	1280	0.70%	nein	Arkadia Spolka Cywilna Krysztof Rozmus Barbara Rozmus	NERD-Dichte
 AS135375	27	3840	0.70%	nein	Today Communication Co.,Ltd	NERD-Dichte
-AS8814	118	16896	0.70%	nein	Aztelekom LLC	NERD-Dichte
+AS201884	9	1280	0.70%	nein	ISP SUPPORT LLC	NERD-Dichte
+AS57354	18	2560	0.70%	nein	SYSTEMA Ltd	NERD-Dichte
+AS140962	9	1280	0.70%	nein	IDEA TEC LTD	NERD-Dichte
+AS17762	1594	227584	0.70%	nein	Tata Teleservices (Maharashtra) Ltd	Dataplane-Dichte
 AS22295	16	2304	0.69%	ja	Advin Services LLC	FireHOL-Abusers-Dichte
 AS10489	16	2304	0.69%	nein	Armour Cloud, LLC	NERD-Dichte
 AS132817	142	20480	0.69%	nein	DZCRD Networks Ltd	FireHOL-Abusers-Dichte
@@ -696,71 +697,66 @@ AS35876	7	1024	0.68%	nein	VoltNet inc	Bitwire-Outbound-Dichte
 AS142637	7	1024	0.68%	nein	STAR FAX GROUP PTE LTD	ThreatFox C2-Dichte
 AS266508	7	1024	0.68%	nein	PONTO WIFI LTDA ME	Dataplane-Dichte
 AS201688	7	1024	0.68%	nein	Bilgi Teknolojileri ve iletisim Kurumu	Dataplane-Dichte
-AS44443	7	1024	0.68%	nein	LLC Inovatsiyni Telekomunikatsii	NERD-Dichte
+AS12662	7	1024	0.68%	nein	FOP Petrushenko Sergiy Petrovich	Dataplane-Dichte
+AS62419	7	1024	0.68%	nein	I.Q Online for Internet Services and Communications LLC	Dataplane-Dichte
 AS212994	7	1024	0.68%	nein	MEDIA INVESTCOM LLC	Dataplane-Dichte
 AS265936	7	1024	0.68%	nein	TURBONET CE	Honeypot-Feeds-Dichte
 AS266764	7	1024	0.68%	nein	TERAN JORGE LUIS (Social Datos)	Dataplane-Dichte
 AS141983	7	1024	0.68%	nein	PT Rajeg Media Telekomunikasi	NERD-Dichte
 AS45904	14	2048	0.68%	nein	Banglalion Communications Ltd	FireHOL-Abusers-Dichte
-AS32987	7	1024	0.68%	nein	Clnetworks Inc	FireHOL-Abusers-Dichte
 AS328397	14	2048	0.68%	nein	LUCKY CONNECT TECHNOLOGIES (PTY) LTD	FireHOL-Abusers-Dichte
 AS329535	7	1024	0.68%	nein	ONSITE AFRICA LIMITED	FireHOL-Abusers-Dichte
-AS329014	7	1024	0.68%	nein	Vilcom Networks Limited	FireHOL-Abusers-Dichte
+AS329211	7	1024	0.68%	nein	Novia East Africa Ltd	FireHOL-Abusers-Dichte
 AS134812	7	1024	0.68%	nein	Red Network Ltd	FireHOL-Abusers-Dichte
 AS140077	7	1024	0.68%	nein	C Net Broadband	FireHOL-Abusers-Dichte
 AS135683	7	1024	0.68%	nein	Netncr Technology Pvt. Ltd.	FireHOL-Abusers-Dichte
 AS133770	7	1024	0.68%	nein	H M COMMUNICATION	FireHOL-Abusers-Dichte
 AS264385	7	1024	0.68%	nein	Itop Internet e Servicos LTDA	FireHOL-Abusers-Dichte
 AS264796	7	1024	0.68%	nein	CABLEMAS SAS	FireHOL-Abusers-Dichte
+AS40444	14	2048	0.68%	nein	Constant Contact, Inc	FireHOL-Abusers-Dichte
 AS273134	14	2048	0.68%	nein	HOLA TELECOMUNICACINES COLOMBIA S.A.S	NERD-Dichte
 AS267843	7	1024	0.68%	nein	TCA SERVICES C.A.	NERD-Dichte
-AS266829	7	1024	0.68%	nein	MAGALAJO S.A.	NERD-Dichte
+AS266673	7	1024	0.68%	nein	FLYTEC TELECOM SOCIEDAD ANONIMA	NERD-Dichte
 AS198072	7	1024	0.68%	nein	GTnet sp.j. Tomasz Gajewski Grzegorz Mazurek	NERD-Dichte
-AS198640	7	1024	0.68%	nein	ASDnet-AS Shutov Iuriy Nikolaevich	NERD-Dichte
 AS139972	7	1024	0.68%	nein	PT. Putra Lebak Banten	NERD-Dichte
 AS138487	7	1024	0.68%	nein	FNF NETWORK	NERD-Dichte
 AS141314	7	1024	0.68%	nein	Wi5 Internet Services Private Limited	NERD-Dichte
-AS38783	7	1024	0.68%	nein	PT. Simaya Jejaring Mandiri	NERD-Dichte
-AS270857	7	1024	0.68%	nein	G.F. SERVICOS DE COMUNICACAO LTDA	NERD-Dichte
-AS263716	7	1024	0.68%	nein	SIDECOM SRL	NERD-Dichte
-AS265359	7	1024	0.68%	nein	gotcha net internet provider	NERD-Dichte
+AS266430	7	1024	0.68%	nein	Victor.net Telecom Ltda ME	NERD-Dichte
 AS269930	7	1024	0.68%	nein	CAMPOS FARIAS GUILHERME	NERD-Dichte
-AS267540	7	1024	0.68%	nein	ITACELL TELECOM LTDA	NERD-Dichte
 AS269924	7	1024	0.68%	nein	CREA SERVICIOS TECNOLOGICOS SAPEM	NERD-Dichte
+AS266732	47	6912	0.68%	nein	FIBERTEL PERU S.A.	Dataplane-Dichte
+AS137409	863	126976	0.68%	nein	GSL Networks Pty LTD	FireHOL-Abusers-Dichte
 AS206216	33	4864	0.68%	nein	Advin Services LLC	Bitwire-Outbound-Dichte
+AS62651	140	20736	0.68%	nein	Strong Technology, LLC.	FireHOL-Abusers-Dichte
+AS134674	100	14848	0.67%	nein	Tata Play Broadband Private Limited	FireHOL-Abusers-Dichte
 AS12764	103	15360	0.67%	nein	AKNET Ltd.	Dataplane-Dichte
 AS397966	12	1792	0.67%	nein	ReadyDedis, LLC	ThreatFox C2-Dichte
+AS149240	24	3584	0.67%	nein	Megatel Networks Private Limited	FireHOL-Abusers-Dichte
 AS211709	12	1792	0.67%	nein	TURBO NET TELEKOMUNIKASYON ELEKTRONIK HABERLESME BILISIM HIZMETLERI SANAYI TICA	NERD-Dichte
-AS137409	848	126976	0.67%	nein	GSL Networks Pty LTD	FireHOL-Abusers-Dichte
-AS266732	46	6912	0.67%	nein	FIBERTEL PERU S.A.	Dataplane-Dichte
-AS57354	17	2560	0.66%	nein	SYSTEMA Ltd	NERD-Dichte
-AS134674	97	14848	0.65%	nein	Tata Play Broadband Private Limited	FireHOL-Abusers-Dichte
+AS149419	17	2560	0.66%	nein	A.A Networks PVT Ltd	FireHOL-Abusers-Dichte
+AS55701	39	5888	0.66%	nein	PT. Usaha Adisanggoro	NERD-Dichte
+AS134840	49	7424	0.66%	nein	Myanmar Country Co., Ltd.	NERD-Dichte
 AS134677	30	4608	0.65%	nein	Dromatics Systems Pte Ltd	Bitwire-Outbound-Dichte
 AS402349	5	768	0.65%	nein	Gatewaysentry LLC	ThreatFox C2-Dichte
 AS206479	5	768	0.65%	nein	AceRDP Ltd	ThreatFox C2-Dichte
 AS135225	20	3072	0.65%	nein	SMART NET INDIA PVT LTD	NERD-Dichte
 AS42441	5	768	0.65%	nein	CHP Shmatko Sergey Leonidovic	Dataplane-Dichte
+AS273069	10	1536	0.65%	nein	MINET, C.A	Dataplane-Dichte
 AS264685	20	3072	0.65%	nein	REDES DEL OESTE S.A	FireHOL-Abusers-Dichte
 AS269853	10	1536	0.65%	nein	CBVISION S.A.	FireHOL-Abusers-Dichte
 AS400587	10	1536	0.65%	nein	Ryamer, LLC	FireHOL-Abusers-Dichte
+AS150696	5	768	0.65%	nein	Ms Online	FireHOL-Abusers-Dichte
 AS134259	10	1536	0.65%	nein	Skynet	FireHOL-Abusers-Dichte
 AS138509	5	768	0.65%	nein	RELATION CABLE NETWORK	FireHOL-Abusers-Dichte
 AS137961	5	768	0.65%	nein	Abuzz IT Limited	FireHOL-Abusers-Dichte
 AS135325	5	768	0.65%	nein	EWS DS Networks Inc	FireHOL-Abusers-Dichte
-AS272955	5	768	0.65%	nein	GRUPO TECNOLIFE, C.A.	NERD-Dichte
 AS269804	15	2304	0.65%	nein	SEPCOM COMUNICACIONES SAS	NERD-Dichte
 AS274032	5	768	0.65%	nein	SERVICIOS FEMAROCA TV SOCIEDAD ANONIMA	NERD-Dichte
 AS269149	5	768	0.65%	nein	Saracuruna Digital Servicos de Comunicacao Multimi	NERD-Dichte
 AS138983	5	768	0.65%	nein	Round Network	NERD-Dichte
 AS153283	5	768	0.65%	nein	Softcrop It	NERD-Dichte
-AS265746	5	768	0.65%	nein	BVCOM INTERNET CONSULTORIA IT S.A.S.	NERD-Dichte
-AS214095	5	768	0.65%	nein	E Sim international LLC	NERD-Dichte
 AS264946	5	768	0.65%	nein	PLANETA TURBO WI FI COMUNICACOES LTDA	NERD-Dichte
-AS55286	2049	315648	0.65%	nein	B2 Net Solutions Inc.	FireHOL-Abusers-Dichte
-AS134840	48	7424	0.65%	nein	Myanmar Country Co., Ltd.	NERD-Dichte
-AS55701	38	5888	0.65%	nein	PT. Usaha Adisanggoro	NERD-Dichte
-AS138640	28	4352	0.64%	nein	HelloTech Limited	NERD-Dichte
-AS149240	23	3584	0.64%	nein	Megatel Networks Private Limited	FireHOL-Abusers-Dichte
+AS55286	2043	315648	0.65%	nein	B2 Net Solutions Inc.	FireHOL-Abusers-Dichte
 AS137526	18	2816	0.64%	nein	Plusnet inc.	FireHOL-Abusers-Dichte
 AS215117	13	2048	0.63%	ja	HosterDaddy Private Limited	ThreatFox C2-Dichte
 AS268605	13	2048	0.63%	nein	SRG TELECOM LTDA	Dataplane-Dichte
@@ -770,44 +766,43 @@ AS328490	13	2048	0.63%	nein	Unwired Communications Limited	NERD-Dichte
 AS136429	13	2048	0.63%	nein	BAS Network	FireHOL-Abusers-Dichte
 AS136515	13	2048	0.63%	nein	Dasca Cable Services, Inc.	FireHOL-Abusers-Dichte
 AS273019	13	2048	0.63%	nein	DIRECTV CHILE TELEVISION LIMITADA	FireHOL-Abusers-Dichte
-AS40444	13	2048	0.63%	nein	Constant Contact, Inc	FireHOL-Abusers-Dichte
 AS140481	13	2048	0.63%	nein	PT Tonggak Teknologi Netikom	NERD-Dichte
-AS64466	13	2048	0.63%	nein	UNIVERSAL MOBILE SYSTEMS LCC	NERD-Dichte
-AS46475	828	131072	0.63%	nein	Limestone Networks, Inc.	FireHOL-Abusers-Dichte
-AS267205	8	1280	0.62%	nein	JOTAZO TELECOM	NERD-Dichte
+AS25159	568	89856	0.63%	nein	PJSC MegaFon	FireHOL-Abusers-Dichte
+AS209366	8	1280	0.62%	nein	SEMrush CY LTD	AbuseIPDB-Dichte
 AS265330	8	1280	0.62%	nein	Ponto a Ponto Telecomunicacoes	Dataplane-Dichte
 AS141120	8	1280	0.62%	nein	PT Warna Data Multimedia	Honeypot-Feeds-Dichte
+AS140210	8	1280	0.62%	nein	ConnectX	FireHOL-Abusers-Dichte
 AS205318	8	1280	0.62%	nein	Limited Liability Company AVATOR ISP	NERD-Dichte
 AS24529	8	1280	0.62%	nein	PT. Infotama Lintas Global	NERD-Dichte
 AS142271	8	1280	0.62%	nein	DoubleSquare Networks Inc.	NERD-Dichte
 AS401701	339	54272	0.62%	ja	cognetcloud INC	Bitwire-Outbound-Dichte
+AS138089	27	4352	0.62%	nein	PT.Global Media Data Prima	NERD-Dichte
+AS138640	27	4352	0.62%	nein	HelloTech Limited	NERD-Dichte
+AS46475	813	131072	0.62%	nein	Limestone Networks, Inc.	FireHOL-Abusers-Dichte
 AS206385	19	3072	0.62%	nein	OOO "SPETSTELECOM-YUG"	Dataplane-Dichte
 AS141767	19	3072	0.62%	nein	C G Communications Ltd	FireHOL-Abusers-Dichte
-AS272882	19	3072	0.62%	nein	BITNET DOMINICANA, S.R.L.	NERD-Dichte
 AS212441	33	5376	0.61%	nein	Cloud assets LLC	Bitwire-Outbound-Dichte
 AS197015	11	1792	0.61%	nein	Individual Entrepreneur Antipov Andrey Vyacheslavovich	Dataplane-Dichte
 AS208570	11	1792	0.61%	nein	Spark for Information Technology Services Ltd	NERD-Dichte
 AS132168	22	3584	0.61%	nein	ESUN TECHNOLOGY INTERNATIONAL CO., LIMITED	Dataplane-Dichte
+AS134153	11	1792	0.61%	nein	Xplore Net BD	FireHOL-Abusers-Dichte
 AS49645	11	1792	0.61%	nein	Soft Expert SRL	NERD-Dichte
 AS58821	36	5888	0.61%	nein	PT Lintas Jaringan Nusantara	NERD-Dichte
-AS25159	547	89856	0.61%	nein	PJSC MegaFon	FireHOL-Abusers-Dichte
-AS134204	28	4608	0.61%	nein	Business Network	NERD-Dichte
+AS134863	25	4096	0.61%	nein	SP INTERNET TECHNOLOGIES PRIVATE LTD	NERD-Dichte
 AS211619	48	7936	0.60%	ja	MAXKO d.o.o.	Bitwire-Outbound-Dichte
 AS153706	34	5632	0.60%	nein	Stack Network Sdn. Bhd.	ThreatFox C2-Dichte
 AS207137	195	32768	0.60%	nein	PacketHub S.A.	FireHOL-Abusers-Dichte
-AS24812	109	18432	0.59%	nein	RPC HomeNet Ltd.	Dataplane-Dichte
 AS30619	194	33024	0.59%	nein	TMCEL - Mocambique Telecom, SA	threat.live-Dichte
 AS398357	6	1024	0.59%	nein	Ethernic LLC	ThreatFox C2-Dichte
-AS62419	6	1024	0.59%	nein	I.Q Online for Internet Services and Communications LLC	Dataplane-Dichte
+AS24812	108	18432	0.59%	nein	RPC HomeNet Ltd.	Dataplane-Dichte
+AS44443	6	1024	0.59%	nein	LLC Inovatsiyni Telekomunikatsii	NERD-Dichte
 AS138113	6	1024	0.59%	nein	PT Amron Citinet	Dataplane-Dichte
 AS200582	6	1024	0.59%	nein	LLC O-NET	NERD-Dichte
 AS263995	6	1024	0.59%	nein	LINK BRASIL LTDA	Dataplane-Dichte
-AS264500	6	1024	0.59%	nein	SoulTelecom - Provedor de Acesso a Internet	Dataplane-Dichte
 AS267235	6	1024	0.59%	nein	MR NETWORKS - INTERNET BANDA LARGA LTDA	Dataplane-Dichte
 AS268201	6	1024	0.59%	nein	IGP FIBRA	Dataplane-Dichte
 AS268390	6	1024	0.59%	nein	ALISSON HENRIQUE DUARTE SERVICOS - ME	Dataplane-Dichte
 AS7568	6	1024	0.59%	nein	CS Loxinfo Public Company Limited	Dataplane-Dichte
-AS51630	6	1024	0.59%	nein	OPS TELECOM	Dataplane-Dichte
 AS139531	9	1536	0.59%	nein	Syncbroad Networks Private Limited	Dataplane-Dichte
 AS263633	6	1024	0.59%	nein	Wconect Wireless Informatica LTDA - ME	Dataplane-Dichte
 AS265268	6	1024	0.59%	nein	Smart Solucoes Tecnologicas	Dataplane-Dichte
@@ -816,9 +811,11 @@ AS272869	6	1024	0.59%	nein	INTERCOMM DE NARINO SAS	FireHOL-Abusers-Dichte
 AS268158	6	1024	0.59%	nein	S.P. TELECOM LTDA	FireHOL-Abusers-Dichte
 AS269499	6	1024	0.59%	nein	FIBRALINK INTERNET E TELECOMUNICACOES LTDA	FireHOL-Abusers-Dichte
 AS266880	6	1024	0.59%	nein	BENALCAZAR ROMERO LEONARDO ISRAEL (MAXXNET)	FireHOL-Abusers-Dichte
+AS32987	6	1024	0.59%	nein	Clnetworks Inc	FireHOL-Abusers-Dichte
 AS50321	6	1024	0.59%	ja	FOP "Reznichenko Sergey Mykolayovich"	FireHOL-Abusers-Dichte
 AS328856	18	3072	0.59%	nein	VIJIJI CONNECT LIMITED	FireHOL-Abusers-Dichte
 AS140045	6	1024	0.59%	nein	MultiCity Broad Band Pvt Ltd	FireHOL-Abusers-Dichte
+AS134204	27	4608	0.59%	nein	Business Network	NERD-Dichte
 AS135450	6	1024	0.59%	nein	PT Berkah Solusi Teknologi Informasi	FireHOL-Abusers-Dichte
 AS150589	6	1024	0.59%	nein	NM PARIBAS PRIVATE LIMITED	FireHOL-Abusers-Dichte
 AS147259	6	1024	0.59%	nein	HASTEN NETWORK PVT LTD	FireHOL-Abusers-Dichte
@@ -832,111 +829,114 @@ AS272870	6	1024	0.59%	nein	LYC SOLUCIONES EN CONECTIVIDAD SRL	NERD-Dichte
 AS37141	12	2048	0.59%	nein	ETI SA	NERD-Dichte
 AS268683	6	1024	0.59%	nein	rede banda larga	NERD-Dichte
 AS268106	6	1024	0.59%	nein	LINK SPEED	NERD-Dichte
-AS268873	6	1024	0.59%	nein	Luiza Maria de Souza Sindelar ME	NERD-Dichte
+AS269854	6	1024	0.59%	nein	LILA SUSANA FERREYRA(LA CUMBRE TV)	NERD-Dichte
+AS266829	6	1024	0.59%	nein	MAGALAJO S.A.	NERD-Dichte
 AS149359	12	2048	0.59%	nein	PT Persada Data Multimedia	NERD-Dichte
+AS210315	6	1024	0.59%	nein	Arpinet LLC	NERD-Dichte
 AS329422	6	1024	0.59%	nein	SAFHOME FIBRE LIMITED	NERD-Dichte
 AS140947	6	1024	0.59%	nein	SnTHostings	NERD-Dichte
-AS134863	24	4096	0.59%	nein	SP INTERNET TECHNOLOGIES PRIVATE LTD	NERD-Dichte
+AS38783	6	1024	0.59%	nein	PT. Simaya Jejaring Mandiri	NERD-Dichte
 AS265743	6	1024	0.59%	nein	COMERCIAL WASHINGTON ERNESTO OYARCE SAZO E.I.R.L. (SENALMAX)	NERD-Dichte
 AS61470	6	1024	0.59%	nein	MUSURIT	NERD-Dichte
+AS270857	6	1024	0.59%	nein	G.F. SERVICOS DE COMUNICACAO LTDA	NERD-Dichte
 AS264566	6	1024	0.59%	nein	INTERNET O SUL COMERCIO E SERVICOS LTDA	NERD-Dichte
 AS264206	6	1024	0.59%	nein	Mixconect Telecom Ltda ME	NERD-Dichte
+AS265359	6	1024	0.59%	nein	gotcha net internet provider	NERD-Dichte
 AS264965	6	1024	0.59%	nein	R PARMIGIANI COMERCIO DE INFORMATICA LTDA	NERD-Dichte
-AS266338	6	1024	0.59%	nein	HDL SOLUCOES EM TECNOLOGIA LTDA	NERD-Dichte
 AS266434	6	1024	0.59%	nein	MASTER DATA TELECOMUNICACOES LTDA - ME	NERD-Dichte
-AS205244	6	1024	0.59%	nein	NEXT-TV SHPK	NERD-Dichte
 AS272418	6	1024	0.59%	nein	INFORLIMA TELECOMUNICACAO EIRELI	NERD-Dichte
 AS263348	6	1024	0.59%	nein	DESEMPENHO PROVEDOR DE INTERNET	NERD-Dichte
 AS4229	46	7936	0.58%	nein	Zenlayer Inc	FireHOL-Abusers-Dichte
 AS48492	31	5376	0.58%	nein	I.Q Online for Internet Services and Communications LLC	FireHOL-Abusers-Dichte
-AS138089	25	4352	0.57%	nein	PT.Global Media Data Prima	NERD-Dichte
 AS24432	67	11776	0.57%	nein	Axiata (Bangladesh) Limited	FireHOL-Abusers-Dichte
-AS62040	13	2304	0.56%	nein	Innovative Telecommunications LLC	NERD-Dichte
 AS45925	13	2304	0.56%	nein	Teletalk Bangladesh Ltd.	FireHOL-Abusers-Dichte
 AS264619	13	2304	0.56%	nein	Wireless Provider	NERD-Dichte
 AS201814	111	19712	0.56%	nein	MEVSPACE sp. z o.o.	Bitwire-Outbound-Dichte
+AS134732	49	8704	0.56%	nein	Dot Internet	FireHOL-Abusers-Dichte
 AS136141	20	3584	0.56%	nein	SK Traders	FireHOL-Abusers-Dichte
-AS134153	10	1792	0.56%	nein	Xplore Net BD	FireHOL-Abusers-Dichte
 AS150208	10	1792	0.56%	nein	PT Internusa Duta Makmur	NERD-Dichte
 AS397731	202	36352	0.56%	nein	EliteWork LLC	FireHOL-Abusers-Dichte
-AS62227	17	3072	0.55%	nein	CLOUDHELIX LIMITED	Dataplane-Dichte
-AS61317	468	84992	0.55%	nein	Hivelocity Inc	FireHOL-Abusers-Dichte
+AS272882	17	3072	0.55%	nein	BITNET DOMINICANA, S.R.L.	NERD-Dichte
 AS402169	298	54272	0.55%	nein	Uscloud Inc	ThreatFox C2-Dichte
 AS14956	294	53760	0.55%	ja	RouterHosting LLC	Bitwire-Outbound-Dichte
 AS207847	7	1280	0.55%	nein	CloudBlast LLC	ThreatFox C2-Dichte
 AS204875	7	1280	0.55%	nein	ISTEC UKRAINE LLC	Dataplane-Dichte
+AS267205	7	1280	0.55%	nein	JOTAZO TELECOM	NERD-Dichte
 AS64037	7	1280	0.55%	nein	First n Fast IT Ltd	FireHOL-Abusers-Dichte
 AS60154	7	1280	0.55%	nein	Connectria, LLC	Bitwire-Outbound-Dichte
 AS138064	14	2560	0.55%	nein	PT. Jinom Network Indonesia	NERD-Dichte
 AS136121	7	1280	0.55%	nein	PT Digital Media Telematika	NERD-Dichte
-AS265086	7	1280	0.55%	nein	Infinyt Alpha S.A	NERD-Dichte
-AS63969	74	13568	0.55%	nein	Race Online Limited	FireHOL-Abusers-Dichte
-AS134732	47	8704	0.54%	nein	Dot Internet	FireHOL-Abusers-Dichte
-AS49827	11	2048	0.54%	nein	IE KHOMA YURY ROMANOVICH	Dataplane-Dichte
+AS61317	462	84992	0.54%	nein	Hivelocity Inc	FireHOL-Abusers-Dichte
+AS63969	73	13568	0.54%	nein	Race Online Limited	FireHOL-Abusers-Dichte
+AS206804	84	15616	0.54%	nein	EstNOC OU	FireHOL-Abusers-Dichte
 AS262571	11	2048	0.54%	nein	SM Networks	Dataplane-Dichte
 AS136180	11	2048	0.54%	nein	Beijing Tiantexin Tech. Co., Ltd.	Honeypot-Feeds-Dichte
 AS137047	11	2048	0.54%	nein	TELECOMMUNICATION AND TECHNOLOGY MASTERS (PVT.) LIMITED	FireHOL-Abusers-Dichte
 AS135876	11	2048	0.54%	nein	AT Broadband Pvt Ltd	FireHOL-Abusers-Dichte
 AS52485	44	8192	0.54%	nein	networksdelmanana.com	FireHOL-Abusers-Dichte
 AS135872	78	14592	0.53%	nein	GTPL KCBPL BROADBAND PVT LTD	FireHOL-Abusers-Dichte
+AS63996	30	5632	0.53%	nein	Mazeda Networks Limited	NERD-Dichte
 AS58906	15	2816	0.53%	nein	Shivansh Infotech pvt Ltd	FireHOL-Abusers-Dichte
-AS206804	83	15616	0.53%	nein	EstNOC OU	FireHOL-Abusers-Dichte
 AS138277	38	7168	0.53%	nein	Radinet Info Solutions Private Limited	FireHOL-Abusers-Dichte
 AS142002	111	20992	0.53%	ja	Scloud Pte Ltd	Bitwire-Outbound-Dichte
 AS58087	46	8704	0.53%	ja	Florian Kolb	Bitwire-Outbound-Dichte
 AS209155	23	4352	0.53%	nein	Onehostplanet s.r.o.	FireHOL-Abusers-Dichte
 AS30823	50	9472	0.53%	ja	aurologic GmbH	CVE-Exploit-Dichte
+AS41820	39	7424	0.53%	nein	New Information Systems PP	Dataplane-Dichte
 AS262560	16	3072	0.52%	nein	A Telecom	Honigtopf-Dichte
 AS50662	8	1536	0.52%	nein	PP "Scientific-industrial enterprise 'Leokom'	NERD-Dichte
 AS60612	8	1536	0.52%	nein	Albatros Ltd.	Dataplane-Dichte
+AS62040	12	2304	0.52%	nein	Innovative Telecommunications LLC	Dataplane-Dichte
 AS139982	8	1536	0.52%	nein	PT Buana Visualnet Sentra	NERD-Dichte
-AS273069	8	1536	0.52%	nein	MINET, C.A	Dataplane-Dichte
 AS137449	8	1536	0.52%	nein	SKYNET CHOWMUHANI	FireHOL-Abusers-Dichte
 AS267578	8	1536	0.52%	nein	WILLIAN MENDES DE OLIVEIRA ­ ME	FireHOL-Abusers-Dichte
 AS133706	12	2304	0.52%	nein	Gigantic Internet Services Pvt. Ltd.	FireHOL-Abusers-Dichte
-AS132298	28	5376	0.52%	nein	Antaranga Dot Com Ltd	FireHOL-Abusers-Dichte
 AS136014	8	1536	0.52%	nein	SS Online	FireHOL-Abusers-Dichte
 AS141212	8	1536	0.52%	nein	MyNet Broadband (Pvt.) Ltd	FireHOL-Abusers-Dichte
 AS40663	16	3072	0.52%	nein	IncogNet LLC	Bitwire-Outbound-Dichte
 AS199239	8	1536	0.52%	nein	Khodor Kanso trading as Access Lebanon	Bitwire-Outbound-Dichte
 AS37540	8	1536	0.52%	nein	Winrock Nigeria Limited	NERD-Dichte
-AS271835	11	2112	0.52%	nein	P Y D TELECOM S.R.L.	NERD-Dichte
 AS62563	57	11008	0.52%	nein	GLOBALTELEHOST Corp.	ThreatFox C2-Dichte
 AS49581	50	9728	0.51%	ja	Ferdinand Zink trading as Tube-Hosting	Bitwire-Outbound-Dichte
-AS41820	38	7424	0.51%	nein	New Information Systems PP	Dataplane-Dichte
 AS395470	13	2560	0.51%	nein	Nymlyria LLC	FireHOL-Abusers-Dichte
 AS134562	13	2560	0.51%	nein	Discovery Internet	FireHOL-Abusers-Dichte
 AS52371	13	2560	0.51%	nein	XF Comunicaciones S.A.	NERD-Dichte
 AS39822	62	12288	0.50%	nein	Center for Information Technologies "Fobos" Ltd.	FireHOL-Abusers-Dichte
 AS56899	18	3584	0.50%	nein	Granat Ukraine LLC	Dataplane-Dichte
+AS37136	9	1792	0.50%	nein	ETISALAT BENIN	FireHOL-Abusers-Dichte
+AS132298	27	5376	0.50%	nein	Antaranga Dot Com Ltd	FireHOL-Abusers-Dichte
 AS212512	9	1792	0.50%	ja	Detai Prosperous Technologies Limited	Bitwire-Outbound-Dichte
 AS52008	9	1792	0.50%	nein	NesterTelecom LLC	USOM-Dichte
 AS273045	9	1792	0.50%	nein	DATAHOME S.A.	USOM-Dichte
-AS58800	9	1792	0.50%	nein	ACE IT Networks Limited	NERD-Dichte
+AS264758	45	8960	0.50%	nein	ISP GROUP SRL	NERD-Dichte
 AS215311	28	5632	0.50%	ja	Regxa Company for Information Technology Ltd	Honeypot-Feeds-Dichte
 AS398256	14	2816	0.50%	nein	Ultahost, Inc.	ThreatFox C2-Dichte
 AS400897	14	2816	0.50%	nein	PETROSKY CLOUD LLC	ThreatFox C2-Dichte
-AS63996	28	5632	0.50%	nein	Mazeda Networks Limited	NERD-Dichte
 AS46997	14	2816	0.50%	nein	Black Mesa Corporation	FireHOL-Abusers-Dichte
 AS44925	28	5632	0.50%	nein	1984 ehf	Bitwire-Outbound-Dichte
-AS397477	34	6912	0.49%	nein	WGIX	NERD-Dichte
-AS264758	44	8960	0.49%	nein	ISP GROUP SRL	NERD-Dichte
 AS133199	322	65792	0.49%	nein	SonderCloud Limited	ThreatFox C2-Dichte
+AS135607	214	43776	0.49%	nein	Infinivan Incorporated	Dataplane-Dichte
 AS133201	15	3072	0.49%	nein	ABCDE GROUP COMPANY LIMITED	ThreatFox C2-Dichte
+AS398019	35	7168	0.49%	nein	Dynu Systems Incorporated	Honeypot-Feeds-Dichte
 AS211673	5	1024	0.49%	nein	Mynymbox Hosting LLC	ThreatFox C2-Dichte
 AS138123	5	1024	0.49%	nein	PT. ADEAKSA INDO JAYATAMA	threat.live-Dichte
 AS271967	5	1024	0.49%	nein	TURBONET S.A.	threat.live-Dichte
+AS49827	10	2048	0.49%	nein	IE KHOMA YURY ROMANOVICH	Dataplane-Dichte
 AS51874	5	1024	0.49%	nein	PE Ulianynskiy Oleksandr	Dataplane-Dichte
 AS61786	10	2048	0.49%	nein	E. D. SERVICOS DE COMUNICACOES LTDA	Dataplane-Dichte
+AS63998	5	1024	0.49%	nein	Kinetic Myanmar Technology Co. ltd	Dataplane-Dichte
 AS138388	5	1024	0.49%	nein	Pokhara Internet Pvt. Ltd.	Dataplane-Dichte
 AS196977	5	1024	0.49%	nein	Private Entrepreneur Bubley Igor Yurievich	Dataplane-Dichte
+AS205375	5	1024	0.49%	nein	Jose Antonio Ruiz Zamore	Dataplane-Dichte
+AS264500	5	1024	0.49%	nein	SoulTelecom - Provedor de Acesso a Internet	Dataplane-Dichte
 AS264959	5	1024	0.49%	nein	Torres Telecom	Dataplane-Dichte
 AS265329	5	1024	0.49%	nein	B.B. NET UP EIRELI -ME	Dataplane-Dichte
-AS266635	5	1024	0.49%	nein	SOFIA NET	Dataplane-Dichte
 AS268559	5	1024	0.49%	nein	O.I ADEYEYE COMERCIO	Dataplane-Dichte
 AS270044	5	1024	0.49%	nein	CORRIENTES TELECOMUNICACIONES S.A.P.E.M.	Dataplane-Dichte
 AS271129	5	1024	0.49%	nein	Rt Comunicacoes LTDA	Dataplane-Dichte
 AS271392	5	1024	0.49%	nein	Expressnet Telecom	Dataplane-Dichte
+AS51630	5	1024	0.49%	nein	OPS TELECOM	Dataplane-Dichte
+AS62227	15	3072	0.49%	nein	CLOUDHELIX LIMITED	Dataplane-Dichte
 AS132956	5	1024	0.49%	nein	V NET NETWORKS PVT LTD	Dataplane-Dichte
 AS135810	10	2048	0.49%	nein	Srk Network	Dataplane-Dichte
 AS137122	5	1024	0.49%	nein	Imperium Digital Network Pvt Ltd	Dataplane-Dichte
@@ -953,10 +953,8 @@ AS136671	5	1024	0.49%	nein	Osbnet Broadband Pvt Ltd	FireHOL-Abusers-Dichte
 AS137530	5	1024	0.49%	nein	TRISHALNET	FireHOL-Abusers-Dichte
 AS137095	10	2048	0.49%	nein	Dm Lot Infotech Solutions Private Limited	FireHOL-Abusers-Dichte
 AS138600	5	1024	0.49%	nein	Achiever Broadband Internet	FireHOL-Abusers-Dichte
-AS138694	5	1024	0.49%	nein	SyncIT Bangladesh	FireHOL-Abusers-Dichte
 AS141351	5	1024	0.49%	nein	Rural Development Project Network	FireHOL-Abusers-Dichte
 AS141372	5	1024	0.49%	nein	Logitech Cable (Private) Limited	FireHOL-Abusers-Dichte
-AS138786	5	1024	0.49%	nein	Crystal Clear Broadband Services Pvt. Ltd.	FireHOL-Abusers-Dichte
 AS263791	5	1024	0.49%	nein	REFSA TELECOMUNICACIONES	FireHOL-Abusers-Dichte
 AS39845	5	1024	0.49%	nein	2 Cloud Ltd.	FireHOL-Abusers-Dichte
 AS271586	5	1024	0.49%	nein	MR Digital Servicos e Comunicacoes Ltda	FireHOL-Abusers-Dichte
@@ -966,25 +964,19 @@ AS133285	10	2048	0.49%	nein	CNS Infotel Services Pvt. Ltd.	NERD-Dichte
 AS135953	5	1024	0.49%	nein	Vietnam Online Network Solution Joint Stock Compnay	USOM-Dichte
 AS270485	5	1024	0.49%	nein	ICARO RAFAEL MENDES CAMPOS	NERD-Dichte
 AS151006	5	1024	0.49%	nein	PT Nesta Indo Media	NERD-Dichte
-AS272864	5	1024	0.49%	nein	CIDATA, C.A	NERD-Dichte
 AS268565	5	1024	0.49%	nein	Odete A dos Santos ME	NERD-Dichte
 AS268643	5	1024	0.49%	nein	ga de matos	NERD-Dichte
 AS263067	5	1024	0.49%	nein	VNT FIBRAS	NERD-Dichte
-AS268072	5	1024	0.49%	nein	BNT TELECOM SERVICOS DE TELECOMUNICACOES LTDA	NERD-Dichte
+AS269138	5	1024	0.49%	nein	MOV TELECOM SERVICOS DE PROVEDORES DE INTERNET LTD	NERD-Dichte
+AS269734	5	1024	0.49%	nein	CABLE VISION POR SATELITE S.A. DE C.V.	NERD-Dichte
 AS269797	5	1024	0.49%	nein	LOCH TEL SRL (GOLOCHTEL)	NERD-Dichte
-AS269360	5	1024	0.49%	nein	Internet Tecnologia Ltda	NERD-Dichte
 AS269272	5	1024	0.49%	nein	NEWNET TECNOLOGIA E PROJETOS LTDA	NERD-Dichte
 AS269846	5	1024	0.49%	nein	T.V ZAMORA, C.A.	NERD-Dichte
-AS270237	5	1024	0.49%	nein	Mult3 Telecom	NERD-Dichte
-AS269854	5	1024	0.49%	nein	LILA SUSANA FERREYRA(LA CUMBRE TV)	NERD-Dichte
-AS266934	5	1024	0.49%	nein	G5 TELECOM	NERD-Dichte
 AS266710	5	1024	0.49%	nein	Gimenez Pedro Santiago (Clorindaconectada)	NERD-Dichte
 AS267201	5	1024	0.49%	nein	Fiber One Telecomunicacoes EIRELI	NERD-Dichte
-AS266754	5	1024	0.49%	nein	FUENSALIDA SERGIO ANDRES(INTERFLASH)	NERD-Dichte
 AS266779	5	1024	0.49%	nein	ANMAX TELECOMUNICACIONES MAXIMILIANO BIONDI EIRL	NERD-Dichte
-AS268311	5	1024	0.49%	nein	Dconnect Telecom	NERD-Dichte
 AS203726	10	2048	0.49%	nein	Wirlab srl	NERD-Dichte
-AS210315	5	1024	0.49%	nein	Arpinet LLC	NERD-Dichte
+AS198640	5	1024	0.49%	nein	ASDnet-AS Shutov Iuriy Nikolaevich	NERD-Dichte
 AS327829	10	2048	0.49%	nein	SKYTIC TELECOM	NERD-Dichte
 AS134353	5	1024	0.49%	ja	Netcocloud Technology	NERD-Dichte
 AS138130	5	1024	0.49%	nein	PT PHATRIA INTI PERSADA	NERD-Dichte
@@ -992,138 +984,139 @@ AS142381	5	1024	0.49%	nein	PT Media Access Telematika	NERD-Dichte
 AS141082	5	1024	0.49%	nein	PT Trika Global Media	NERD-Dichte
 AS134016	5	1024	0.49%	nein	Velocity Internet India Private Ltd	NERD-Dichte
 AS131686	10	2048	0.49%	nein	Computer Complex Network	NERD-Dichte
-AS264369	5	1024	0.49%	nein	IOL REDE DE PROVEDORES LTDA	NERD-Dichte
-AS263852	5	1024	0.49%	nein	3M DE MAGE INFORMATICA LTDA-ME	NERD-Dichte
-AS264634	5	1024	0.49%	nein	Coop de Prov.Serv.Telef.Obras y Serv Pub y Soc Virrey del Pino Ltda	NERD-Dichte
 AS265166	5	1024	0.49%	nein	SuperNetwork Telecom	NERD-Dichte
+AS266468	5	1024	0.49%	nein	ACESSANET TELECON LTDA	NERD-Dichte
+AS271202	5	1024	0.49%	nein	NavegNet Telecom	NERD-Dichte
+AS64466	10	2048	0.49%	nein	UNIVERSAL MOBILE SYSTEMS LCC	NERD-Dichte
 AS51362	5	1024	0.49%	nein	OPERADORA GREDOS SL	NERD-Dichte
+AS205244	5	1024	0.49%	nein	NEXT-TV SHPK	NERD-Dichte
 AS211720	5	1024	0.49%	ja	Datashield, Inc.	NERD-Dichte
-AS270713	5	1024	0.49%	nein	GUILHERME PORTUGAL FREIXO ME	NERD-Dichte
-AS270419	5	1024	0.49%	nein	FIBER WEB SERVICES LTDA	NERD-Dichte
-AS263492	5	1024	0.49%	nein	VIPMAX INTERNET LTDA	NERD-Dichte
 AS44175	5	1024	0.49%	nein	PC Serwis Athletic Studio s.c.	NERD-Dichte
 AS270815	5	1024	0.49%	nein	ISP PROVERNET INFORMATICA LTDA - ME	NERD-Dichte
 AS61941	10	2048	0.49%	nein	Enove Solucoes em Comunicacao Ltda	NERD-Dichte
-AS39351	84	17408	0.48%	nein	31173 Services AB	FireHOL-Abusers-Dichte
-AS266181	42	8704	0.48%	nein	GOLDEN LINK	NERD-Dichte
-AS58689	37	7680	0.48%	nein	ICC Communication	NERD-Dichte
-AS135607	210	43776	0.48%	nein	Infinivan Incorporated	Dataplane-Dichte
 AS401696	219	45824	0.48%	ja	cognetcloud INC	Bitwire-Outbound-Dichte
 AS396073	115	24064	0.48%	nein	Majestic Hosting Solutions, LLC	CVE-Exploit-Dichte
 AS139923	11	2304	0.48%	nein	ABCCLOUD SDN.BHD.	ThreatFox C2-Dichte
 AS215381	11	2304	0.48%	nein	ROCKHOSTER PRIVATE LIMITED	Bitwire-Outbound-Dichte
 AS9825	11	2304	0.48%	nein	SDNP Bangladesh	FireHOL-Abusers-Dichte
+AS397477	33	6912	0.48%	nein	WGIX	NERD-Dichte
 AS45588	111	23296	0.48%	nein	Bangladesh Telegraph & Telephone Board	FireHOL-Abusers-Dichte
-AS398019	34	7168	0.47%	nein	Dynu Systems Incorporated	Honeypot-Feeds-Dichte
+AS132165	219	46080	0.48%	nein	Connect Communication	FireHOL-Abusers-Dichte
 AS8899	35	7424	0.47%	nein	inexio Informationstechnologie und Telekommunikation Gmbh	NERD-Dichte
-AS132165	217	46080	0.47%	nein	Connect Communication	FireHOL-Abusers-Dichte
+AS39351	82	17408	0.47%	nein	31173 Services AB	FireHOL-Abusers-Dichte
 AS53724	12	2560	0.47%	nein	EXTRAVM LLC	FireHOL-Abusers-Dichte
 AS22160	6	1280	0.47%	nein	INIsmart Technology Ltd.	ThreatFox C2-Dichte
-AS138109	6	1280	0.47%	nein	PT. Rasi Bintang Perkasa	NERD-Dichte
 AS138871	12	2560	0.47%	nein	PT. Trans Indonesia Superkoridor	Dataplane-Dichte
 AS268467	6	1280	0.47%	nein	Voa Internet	Dataplane-Dichte
-AS44620	12	2560	0.47%	nein	Netlen Internet Hizmetleri Ltd. Sti.	Honeypot-Feeds-Dichte
+AS58689	36	7680	0.47%	nein	ICC Communication	FireHOL-Abusers-Dichte
 AS30893	12	2560	0.47%	nein	No ACK Group Holding AB	Bitwire-Outbound-Dichte
 AS273217	18	3840	0.47%	nein	ACOLME TECH, SRL	NERD-Dichte
 AS205547	6	1280	0.47%	nein	Flexnet LLC	NERD-Dichte
+AS265086	6	1280	0.47%	nein	Infinyt Alpha S.A	NERD-Dichte
+AS137967	55	11776	0.47%	nein	Digicon Telecommunication Ltd	FireHOL-Abusers-Dichte
 AS40861	123	26368	0.47%	ja	Paradise Networks LLC	ThreatFox C2-Dichte
 AS138608	26	5632	0.46%	nein	Cloud Host Pte Ltd	NERD-Dichte
 AS134806	20	4352	0.46%	nein	Sky View Online Limited	FireHOL-Abusers-Dichte
+AS266181	40	8704	0.46%	nein	GOLDEN LINK	NERD-Dichte
 AS263735	94	20480	0.46%	nein	SOCIEDAD BUENA HOSTING, S.A.	FireHOL-Abusers-Dichte
-AS137967	54	11776	0.46%	nein	Digicon Telecommunication Ltd	FireHOL-Abusers-Dichte
 AS138423	82	17920	0.46%	nein	CMPak Limited	FireHOL-Abusers-Dichte
 AS61272	83	18176	0.46%	nein	Informacines sistemos ir technologijos, UAB	Bitwire-Outbound-Dichte
+AS44941	21	4608	0.46%	nein	ZAO Astrakhan Digital Television	Dataplane-Dichte
 AS133692	7	1536	0.46%	ja	Fastnet Communication Pvt. Ltd.	Dataplane-Dichte
 AS202147	7	1536	0.46%	nein	VPSUS LTD	FireHOL-Abusers-Dichte
 AS133605	7	1536	0.46%	nein	Bright Technologies Limited	FireHOL-Abusers-Dichte
 AS202984	14	3072	0.46%	nein	Chernyshov Aleksandr Aleksandrovich	Bitwire-Outbound-Dichte
 AS209588	7	1536	0.46%	ja	Flyservers S.A.	Bitwire-Outbound-Dichte
-AS150279	7	1536	0.46%	nein	PT Lintas Network Solusi	NERD-Dichte
+AS137059	7	1536	0.46%	nein	EasyNet	NERD-Dichte
 AS205634	22	4864	0.45%	nein	Prime Formation GmbH	FireHOL-Abusers-Dichte
+AS42905	22	4864	0.45%	nein	LIMANET Ltd.	NERD-Dichte
 AS38562	15	3328	0.45%	nein	Innovative Online Ltd.	FireHOL-Abusers-Dichte
 AS60530	15	3328	0.45%	nein	ALCONN SRL	NERD-Dichte
-AS49491	8	1792	0.45%	nein	PE Sukonnik Mukola Valeriyovuch	Dataplane-Dichte
-AS197275	16	3584	0.45%	nein	Link Telecom NN Ltd.	Dataplane-Dichte
-AS37136	8	1792	0.45%	nein	ETISALAT BENIN	FireHOL-Abusers-Dichte
+AS209439	45	9984	0.45%	nein	BRENAC EURL	NERD-Dichte
+AS51020	23	5120	0.45%	nein	Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	NERD-Dichte
+AS134417	8	1792	0.45%	nein	Nanjing	Dataplane-Dichte
+AS139994	40	8960	0.45%	nein	PT XL Axiata Tbk	FireHOL-Abusers-Dichte
 AS134032	32	7168	0.45%	nein	INFONET COMM ENTERPRISES	NERD-Dichte
+AS58800	8	1792	0.45%	nein	ACE IT Networks Limited	NERD-Dichte
 AS200918	24	5376	0.45%	nein	Pavel Zizka	NERD-Dichte
+AS58065	424	96000	0.44%	nein	Orion Network Limited	FireHOL-Abusers-Dichte
 AS201147	9	2048	0.44%	nein	Abdurakhmanov Magomed Zikrulaevich	Dataplane-Dichte
 AS203828	9	2048	0.44%	nein	DSS OPERATOR SPOLKA AKCYJNA	Dataplane-Dichte
 AS132447	9	2048	0.44%	nein	Hutchison Telecommunications Lanka (Private) Limited	NERD-Dichte
 AS58655	9	2048	0.44%	nein	SkyTel Communications Limited	FireHOL-Abusers-Dichte
 AS135003	9	2048	0.44%	nein	Multan Cable & Internet Services (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS136514	9	2048	0.44%	nein	Onesky Communications Limited.	FireHOL-Abusers-Dichte
-AS141642	9	2048	0.44%	nein	PT Ring Media Nusantara	NERD-Dichte
-AS45722	9	2048	0.44%	nein	Widya Intersat Nusantara, PT	NERD-Dichte
-AS58065	421	96000	0.44%	nein	Orion Network Limited	FireHOL-Abusers-Dichte
+AS59362	27	6144	0.44%	nein	KS Network Limited	NERD-Dichte
+AS28342	9	2048	0.44%	nein	IMICRO PROVEDORES DE INTERNET LTDA	NERD-Dichte
 AS137453	28	6400	0.44%	nein	Orange Communication	FireHOL-Abusers-Dichte
-AS139994	39	8960	0.44%	nein	PT XL Axiata Tbk	FireHOL-Abusers-Dichte
-AS212238	4328	995584	0.43%	nein	Datacamp Limited	FireHOL-Abusers-Dichte
-AS44941	20	4608	0.43%	nein	ZAO Astrakhan Digital Television	Dataplane-Dichte
+AS212238	4338	995584	0.44%	nein	Datacamp Limited	FireHOL-Abusers-Dichte
+AS48950	49	11264	0.44%	nein	Global Custom Data Limited	FireHOL-Abusers-Dichte
 AS135341	30	6912	0.43%	nein	Orange Communication	NERD-Dichte
-AS18053	30	6912	0.43%	nein	Special Communication Organization	FireHOL-Abusers-Dichte
-AS136284	21	4864	0.43%	nein	Paradise Telecom Pvt Ltd	Dataplane-Dichte
-AS42905	21	4864	0.43%	nein	LIMANET Ltd.	NERD-Dichte
-AS39486	32	7424	0.43%	nein	HostRoyale Technologies Pvt Ltd	FireHOL-Abusers-Dichte
+AS51346	10	2304	0.43%	nein	Opened Joint Stock Company "Tojiktelecom"	NERD-Dichte
 AS215365	11	2560	0.43%	nein	Tom Gewiese	Bitwire-Outbound-Dichte
-AS51020	22	5120	0.43%	nein	Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	NERD-Dichte
-AS201341	332	77568	0.43%	nein	trafficforce, UAB	FireHOL-Abusers-Dichte
+AS44620	11	2560	0.43%	nein	Netlen Internet Hizmetleri Ltd. Sti.	Bitwire-Outbound-Dichte
 AS3920	23	5376	0.43%	nein	PUSHPKT OU	USOM-Dichte
 AS27800	70	16384	0.43%	nein	Digicel Trinidad and Tobago Ltd.	FireHOL-Abusers-Dichte
-AS142488	12	2816	0.43%	nein	Nextia Broadband Pvt Ltd	FireHOL-Abusers-Dichte
-AS48950	48	11264	0.43%	nein	Global Custom Data Limited	FireHOL-Abusers-Dichte
-AS59257	186	43776	0.42%	nein	CMPak Limited	FireHOL-Abusers-Dichte
+AS201341	331	77568	0.43%	nein	trafficforce, UAB	FireHOL-Abusers-Dichte
+AS271835	9	2112	0.43%	nein	P Y D TELECOM S.R.L.	NERD-Dichte
 AS399804	13	3072	0.42%	nein	Hostodo	Bitwire-Outbound-Dichte
 AS52495	52	12288	0.42%	nein	Cotel Ltda.	Bitwire-Outbound-Dichte
 AS58597	13	3072	0.42%	nein	M.S. Info Web Pvt. Ltd.	NERD-Dichte
-AS27901	219	51968	0.42%	nein	Pacifico Cable SPA.	FireHOL-Abusers-Dichte
+AS59257	184	43776	0.42%	nein	CMPak Limited	FireHOL-Abusers-Dichte
+AS18053	29	6912	0.42%	nein	Special Communication Organization	FireHOL-Abusers-Dichte
+AS27901	218	51968	0.42%	nein	Pacifico Cable SPA.	FireHOL-Abusers-Dichte
 AS133731	15	3584	0.42%	ja	Cloudie Limited	Bitwire-Outbound-Dichte
+AS197275	15	3584	0.42%	nein	Link Telecom NN Ltd.	Dataplane-Dichte
 AS213990	15	3584	0.42%	nein	AOFB Telecom Networks Ltd	NERD-Dichte
-AS58895	176	42240	0.42%	nein	E Bone Network (Pvt.) Limited	FireHOL-Abusers-Dichte
+AS150820	30	7168	0.42%	nein	LIENVPS TECHNOLOGY COMPANY LIMITED	FireHOL-Abusers-Dichte
 AS52870	17	4096	0.42%	nein	Disk Sistema Tele-Informatica Ltda- ME	FireHOL-Abusers-Dichte
 AS52626	17	4096	0.42%	nein	NovaNet Provedor e Web Ltda	NERD-Dichte
-AS59497	36	8704	0.41%	nein	Buknet LLC	Dataplane-Dichte
+AS63023	460	110848	0.41%	nein	GTHost	FireHOL-Abusers-Dichte
+AS58895	175	42240	0.41%	nein	E Bone Network (Pvt.) Limited	FireHOL-Abusers-Dichte
+AS136557	93	22528	0.41%	nein	Host Universal Pty Ltd	FireHOL-Abusers-Dichte
 AS133652	19	4608	0.41%	nein	Zapbytes Technologies Pvt. Ltd.	FireHOL-Abusers-Dichte
-AS150371	19	4608	0.41%	nein	Pace Telecom and Brodcasting Private Limited	NERD-Dichte
 AS135761	19	4608	0.41%	nein	Userlinks Netcom Pvt. Ltd.	FireHOL-Abusers-Dichte
 AS136873	19	4608	0.41%	nein	MEGADATA-ISP	NERD-Dichte
-AS63023	456	110848	0.41%	nein	GTHost	FireHOL-Abusers-Dichte
+AS136284	20	4864	0.41%	nein	Paradise Telecom Pvt Ltd	Dataplane-Dichte
 AS56322	22	5376	0.41%	ja	ServerAstra Kft.	ThreatFox C2-Dichte
 AS41564	205	50176	0.41%	nein	Orion Network Limited	FireHOL-Abusers-Dichte
-AS136557	92	22528	0.41%	nein	Host Universal Pty Ltd	FireHOL-Abusers-Dichte
 AS328200	46	11264	0.41%	nein	Al Madar Al Jadeed Joint Stock Company	Bitwire-Outbound-Dichte
 AS52393	75	18432	0.41%	nein	Corporacion Dana S.A.	FireHOL-Abusers-Dichte
-AS59362	25	6144	0.41%	nein	KS Network Limited	NERD-Dichte
-AS150820	29	7168	0.40%	nein	LIENVPS TECHNOLOGY COMPANY LIMITED	FireHOL-Abusers-Dichte
+AS39486	30	7424	0.40%	nein	HostRoyale Technologies Pvt Ltd	FireHOL-Abusers-Dichte
 AS150895	64	15872	0.40%	nein	EZ TECHNOLOGY COMPANY LIMITED	Bitwire-Outbound-Dichte
+AS59497	35	8704	0.40%	nein	Buknet LLC	Dataplane-Dichte
 AS17747	35	8704	0.40%	nein	SITI NETWORKS LIMITED	FireHOL-Abusers-Dichte
 AS52341	88	22272	0.40%	nein	WOM S.A.	FireHOL-Abusers-Dichte
 AS199021	8	2048	0.39%	nein	Greenline Ltd.	Bitwire-Outbound-Dichte
 AS399471	6	1536	0.39%	ja	Des Equity LLC	Bitwire-Outbound-Dichte
 AS329225	6	1536	0.39%	nein	Lexistar Alliance Ltd.	threat.live-Dichte
 AS328847	6	1536	0.39%	nein	THE KONZA TECHNOPOLIS DEVELOPMENT AUTHORITY	Dataplane-Dichte
-AS24440	35	8960	0.39%	nein	Cyber Internet Services (Private) Limited	Dataplane-Dichte
-AS35586	6	1536	0.39%	nein	VOLYN OPTICAL NETWORKS LLC	NERD-Dichte
+AS35586	6	1536	0.39%	nein	VOLYN OPTICAL NETWORKS LLC	Honeypot-Feeds-Dichte
+AS38901	105	26880	0.39%	nein	EZECOM CO., LTD.	Dataplane-Dichte
 AS48909	8	2048	0.39%	nein	CityLine LLC	Dataplane-Dichte
+AS49491	7	1792	0.39%	nein	PE Sukonnik Mukola Valeriyovuch	Dataplane-Dichte
 AS57270	5	1280	0.39%	nein	FOP Kushnir Aleksandr Andreevich	Dataplane-Dichte
-AS136442	12	3072	0.39%	nein	Ocean Wave Communication Co., Ltd	NERD-Dichte
+AS138109	5	1280	0.39%	nein	PT. Rasi Bintang Perkasa	Dataplane-Dichte
 AS202011	6	1536	0.39%	nein	EN+ TELECOM LLC	Dataplane-Dichte
 AS273953	9	2304	0.39%	nein	TV COLOMBIA DIGITAL SAS	Dataplane-Dichte
-AS134417	7	1792	0.39%	nein	Nanjing	Dataplane-Dichte
 AS142430	5	1280	0.39%	ja	DIGI VPS	Honeypot-Feeds-Dichte
-AS201135	5	1280	0.39%	nein	Dream Net Ltd	Honeypot-Feeds-Dichte
 AS41281	5	1280	0.39%	nein	KeFF Networks Ltd	Honeypot-Feeds-Dichte
 AS394353	5	1280	0.39%	nein	B.Root-Server-OPS	Honeypot-Feeds-Dichte
 AS40355	7	1792	0.39%	nein	Sundance International LLC	Honeypot-Feeds-Dichte
+AS57724	39	9984	0.39%	nein	DDOS-GUARD LTD	FireHOL-Abusers-Dichte
+AS147180	6	1536	0.39%	nein	LR International	FireHOL-Abusers-Dichte
 AS200105	12	3072	0.39%	nein	JUNGLELABS LTD	FireHOL-Abusers-Dichte
 AS198890	7	1792	0.39%	nein	Albanian Fiber Telecommunications SHPK	FireHOL-Abusers-Dichte
 AS207802	6	1536	0.39%	nein	Provider "Setka" LLC	FireHOL-Abusers-Dichte
 AS201767	9	2304	0.39%	nein	"Uzbektelekom" Joint Stock Company	FireHOL-Abusers-Dichte
 AS136969	28	7168	0.39%	ja	KK Networks (Pvt) Ltd.	FireHOL-Abusers-Dichte
+AS150371	18	4608	0.39%	nein	Pace Telecom and Brodcasting Private Limited	NERD-Dichte
+AS142488	11	2816	0.39%	nein	Nextia Broadband Pvt Ltd	FireHOL-Abusers-Dichte
 AS139029	5	1280	0.39%	nein	AKNetworks	FireHOL-Abusers-Dichte
 AS137396	5	1280	0.39%	nein	B-Baria Net	FireHOL-Abusers-Dichte
 AS147277	5	1280	0.39%	nein	C FIBER COMMUNICATIONS PVT LTD	FireHOL-Abusers-Dichte
-AS151396	8	2048	0.39%	nein	Sajilo Net Pvt Ltd	FireHOL-Abusers-Dichte
+AS151396	8	2048	0.39%	nein	Sajilo Net Pvt Ltd	NERD-Dichte
+AS137385	8	2048	0.39%	nein	Asian Network	NERD-Dichte
 AS140934	6	1536	0.39%	nein	Unique Internet	FireHOL-Abusers-Dichte
 AS135037	5	1280	0.39%	nein	Techno Asia Infotech Limited	FireHOL-Abusers-Dichte
 AS214669	15	3840	0.39%	nein	STARLIGHT TECH TRADING CO., LIMITED	FireHOL-Abusers-Dichte
@@ -1132,7 +1125,6 @@ AS50132	5	1280	0.39%	nein	3nt solutions LLP	FireHOL-Abusers-Dichte
 AS42474	5	1280	0.39%	nein	SmartApe OU	FireHOL-Abusers-Dichte
 AS209103	6	1536	0.39%	nein	Proton AG	FireHOL-Abusers-Dichte
 AS36113	5	1280	0.39%	nein	Netopia	FireHOL-Abusers-Dichte
-AS269931	6	1536	0.39%	nein	WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L	NERD-Dichte
 AS263715	8	2048	0.39%	nein	EMPRESA DE SERVICIOS Y APLICACIONES TECNOLOGICAS SRL	NERD-Dichte
 AS48245	6	1536	0.39%	nein	ULTRANET GROUP LLC	Bitwire-Outbound-Dichte
 AS263108	8	2048	0.39%	nein	OPANET TELECOMUNICACOES LTDA - ME	Bitwire-Outbound-Dichte
@@ -1143,37 +1135,34 @@ AS39421	6	1536	0.39%	nein	Sapinet SAS	USOM-Dichte
 AS47464	5	1280	0.39%	nein	Address Management Inc.	USOM-Dichte
 AS213953	5	1280	0.39%	nein	Mizban Dadeh Pardis .Ltd	USOM-Dichte
 AS150179	5	1280	0.39%	nein	KAAL TECH CO., LIMITED	USOM-Dichte
+AS141642	8	2048	0.39%	nein	PT Ring Media Nusantara	NERD-Dichte
 AS272137	8	2048	0.39%	nein	CONEXION COMERCIALIZACION DE SERVICIOS DE TELECOMUNICACIONES EMPALMERIA Y CONSTR	NERD-Dichte
-AS141083	5	1280	0.39%	nein	PT Filltech Antar Nusa	NERD-Dichte
 AS57695	5	1280	0.39%	nein	Misaka Network, Inc.	NERD-Dichte
+AS265768	7	1792	0.39%	nein	ELEVATE S.R.L.	NERD-Dichte
+AS267900	20	5120	0.39%	nein	ESTABLECIMIENTO CASCADA BLANCA S.A	NERD-Dichte
 AS151066	9	2304	0.39%	nein	Imperial network inc	NERD-Dichte
-AS205368	10	2560	0.39%	nein	Fnet LLC	NERD-Dichte
-AS64043	8	2048	0.39%	nein	EUROtelbd Online Ltd.	NERD-Dichte
-AS209366	5	1280	0.39%	nein	SEMrush CY LTD	NERD-Dichte
-AS51346	9	2304	0.39%	nein	Opened Joint Stock Company "Tojiktelecom"	NERD-Dichte
 AS328987	8	2048	0.39%	nein	Lime Emerging Solutions Limited	NERD-Dichte
-AS137059	6	1536	0.39%	nein	EasyNet	NERD-Dichte
 AS139841	5	1280	0.39%	nein	STAR COMMUNICATION	NERD-Dichte
 AS138346	16	4096	0.39%	nein	NETX	NERD-Dichte
 AS133360	8	2048	0.39%	nein	PT Awinet Global Mandiri	NERD-Dichte
+AS150279	6	1536	0.39%	nein	PT Lintas Network Solusi	NERD-Dichte
 AS15870	5	1280	0.39%	nein	Bst Ltd.	NERD-Dichte
 AS152769	6	1536	0.39%	nein	PT Gopal Network Solusindo	NERD-Dichte
 AS269788	5	1280	0.39%	nein	DISTRIBUIDORA OFIC TECH DE VENEZUELA C.A.	NERD-Dichte
-AS209439	39	9984	0.39%	nein	BRENAC EURL	NERD-Dichte
 AS272134	6	1536	0.39%	nein	POWER LINK CORP, C.A.	NERD-Dichte
 AS197152	6	1536	0.39%	nein	Comfort XXI Century Ltd.	NERD-Dichte
-AS44209	5	1280	0.39%	nein	fop_lytsik_vitaliy_yaroslavovich	NERD-Dichte
-AS52413	8	2048	0.39%	nein	MADACOM SRL	NERD-Dichte
+AS201135	5	1280	0.39%	nein	Dream Net Ltd	NERD-Dichte
 AS51852	137	35328	0.39%	ja	Private Layer INC	Bitwire-Outbound-Dichte
-AS38901	104	26880	0.39%	nein	EZECOM CO., LTD.	Dataplane-Dichte
 AS57976	256	66816	0.38%	nein	Blizzard Entertainment, Inc	Dataplane-Dichte
 AS396319	92	24064	0.38%	nein	Oxylabs	FireHOL-Abusers-Dichte
 AS197706	36	9472	0.38%	nein	Keminet SHPK	FireHOL-Abusers-Dichte
-AS17072	318	83712	0.38%	nein	TOTAL PLAY TELECOMUNICACIONES SA DE CV	FireHOL-Abusers-Dichte
-AS37248	31	8192	0.38%	nein	Phase3 Telecom Limited	Dataplane-Dichte
+AS24440	34	8960	0.38%	nein	Cyber Internet Services (Private) Limited	Dataplane-Dichte
+AS17072	317	83712	0.38%	nein	TOTAL PLAY TELECOMUNICACIONES SA DE CV	FireHOL-Abusers-Dichte
+AS139009	27	7168	0.38%	nein	Windstream Communication Ltd	NERD-Dichte
 AS215730	50	13312	0.38%	ja	H2NEXUS LTD	Bitwire-Outbound-Dichte
 AS36913	25	6656	0.38%	nein	TELEKOM NETWORKS MALAWI LTD	NERD-Dichte
-AS45305	47	12544	0.37%	nein	Lintas Data Prima, PT	NERD-Dichte
+AS150671	24	6400	0.38%	nein	MANSOORAH TELECOMMUNICATIONS	FireHOL-Abusers-Dichte
+AS13332	46	12288	0.37%	nein	Hype Enterprises	FireHOL-Abusers-Dichte
 AS398391	45	12032	0.37%	nein	Check Point Software Technologies Inc.	Bitwire-Outbound-Dichte
 AS56701	21	5632	0.37%	nein	LLC "AVANTA TELECOM"	Dataplane-Dichte
 AS29303	20	5376	0.37%	nein	Perm Internet Company LLC	Dataplane-Dichte
@@ -1182,89 +1171,83 @@ AS44259	18	4864	0.37%	nein	Ultahost, Inc.	ThreatFox C2-Dichte
 AS131464	18	4864	0.37%	nein	Digi Jadoo Broadband Ltd	FireHOL-Abusers-Dichte
 AS24556	18	4864	0.37%	nein	Bijoy Online Ltd	FireHOL-Abusers-Dichte
 AS60754	16	4352	0.37%	nein	Dianet Ltd.	FireHOL-Abusers-Dichte
-AS13332	45	12288	0.37%	nein	Hype Enterprises	FireHOL-Abusers-Dichte
+AS45305	46	12544	0.37%	nein	Lintas Data Prima, PT	NERD-Dichte
+AS37248	30	8192	0.37%	nein	Phase3 Telecom Limited	Dataplane-Dichte
 AS45905	30	8192	0.37%	nein	Stargate Communications Ltd.	FireHOL-Abusers-Dichte
 AS262702	15	4096	0.37%	nein	Granadanet Servicos de Informatica S/C. Ltda.	Bitwire-Outbound-Dichte
+AS271253	15	4096	0.37%	nein	LINK BRASIL TELECOMUNICACOES LTDA	NERD-Dichte
 AS198616	15	4096	0.37%	nein	MediaKvant Ltd.	NERD-Dichte
 AS263333	15	4096	0.37%	nein	VIPTURBO COMERCIO & SERVICOS DE INFORMATICA LTDA	NERD-Dichte
-AS64267	316	86528	0.37%	nein	Sprious LLC	FireHOL-Abusers-Dichte
 AS39378	14	3840	0.36%	nein	servinga GmbH	USOM-Dichte
 AS34143	27	7424	0.36%	nein	Freenet LTD	Dataplane-Dichte
+AS64267	314	86528	0.36%	nein	Sprious LLC	FireHOL-Abusers-Dichte
 AS60711	13	3584	0.36%	nein	Fernando Perez Morales	Dataplane-Dichte
 AS267708	13	3584	0.36%	nein	SP SISTEMAS PALACIOS LTDA	FireHOL-Abusers-Dichte
-AS139009	26	7168	0.36%	nein	Windstream Communication Ltd	NERD-Dichte
 AS50751	12	3328	0.36%	nein	CHKS LLC	NERD-Dichte
-AS57724	36	9984	0.36%	nein	DDOS-GUARD LTD	FireHOL-Abusers-Dichte
 AS198550	35	9728	0.36%	nein	NODE HOST LIMITED	Honeypot-Feeds-Dichte
 AS394256	23	6400	0.36%	nein	Tech Futures Interactive Inc.	FireHOL-Abusers-Dichte
-AS150671	23	6400	0.36%	nein	MANSOORAH TELECOMMUNICATIONS	FireHOL-Abusers-Dichte
 AS154376	33	9216	0.36%	nein	CLOUDVALLEY SDN. BHD.	ThreatFox C2-Dichte
-AS50257	11	3072	0.36%	nein	JV A-Mobile Ltd.	NERD-Dichte
 AS202044	33	9216	0.36%	nein	Getechbrothers, MB	FireHOL-Abusers-Dichte
 AS133398	22	6144	0.36%	ja	Tele Asia Limited	Bitwire-Outbound-Dichte
 AS131706	11	3072	0.36%	nein	PT SELARAS CITRA TERABIT	NERD-Dichte
-AS264238	11	3072	0.36%	nein	Link Net-Igarapava	NERD-Dichte
+AS50257	11	3072	0.36%	nein	JV A-Mobile Ltd.	NERD-Dichte
 AS8870	20	5632	0.36%	nein	Overseas Technologies LLC	Dataplane-Dichte
 AS41608	10	2816	0.36%	nein	NextGenWebs, S.L.	Honeypot-Feeds-Dichte
 AS35004	19	5376	0.35%	nein	Branch Enterprise "Netgroup-Service"	NERD-Dichte
 AS44901	75	21248	0.35%	ja	Belcloud LTD	USOM-Dichte
-AS136255	84	23808	0.35%	nein	Telecom International Myanmar Company Limited	Dataplane-Dichte
 AS53167	28	7936	0.35%	nein	SEBRATEL TECNOLOGIA LTDA	FireHOL-Abusers-Dichte
 AS58212	63	17920	0.35%	nein	dataforest GmbH	Bitwire-Outbound-Dichte
-AS273007	9	2560	0.35%	nein	SPEEDNET, C.A	Honeypot-Feeds-Dichte
-AS267900	18	5120	0.35%	nein	ESTABLECIMIENTO CASCADA BLANCA S.A	NERD-Dichte
+AS273007	9	2560	0.35%	nein	SPEEDNET, C.A	Dataplane-Dichte
+AS205368	9	2560	0.35%	nein	Fnet LLC	NERD-Dichte
 AS52040	9	2560	0.35%	nein	LLC MediaKvant	NERD-Dichte
-AS24499	78	22272	0.35%	nein	Telenor Pakistan (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS48347	109	31232	0.35%	nein	JSC Mediasoft ekspert	Bitwire-Outbound-Dichte
+AS136255	83	23808	0.35%	nein	Telecom International Myanmar Company Limited	Dataplane-Dichte
 AS202375	8	2304	0.35%	nein	Digital Albox SL	NERD-Dichte
 AS201637	8	2304	0.35%	nein	Tomasz Naruszewicz trading as "BARTNET" NARUSZEWICZ I KRAWCZUN sp.j.	NERD-Dichte
+AS24499	77	22272	0.35%	nein	Telenor Pakistan (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS216368	23	6656	0.35%	nein	Petersburg Internet Network ltd.	Bitwire-Outbound-Dichte
-AS31593	15	4352	0.34%	nein	TV Company "Black Sea" Ltd	Dataplane-Dichte
 AS213791	15	4352	0.34%	nein	Marco Rossi trading as XeniaHosting	NERD-Dichte
 AS60404	71	20736	0.34%	nein	The Infrastructure Group B.V.	Honeypot-Feeds-Dichte
 AS211066	7	2048	0.34%	ja	Simon Mariacher	ThreatFox C2-Dichte
+AS206961	7	2048	0.34%	nein	Riccardo Gori	threat.live-Dichte
+AS267398	7	2048	0.34%	nein	mega ip connect	threat.live-Dichte
 AS215623	7	2048	0.34%	nein	OOO "LUGALINK"	Dataplane-Dichte
 AS265198	7	2048	0.34%	nein	BLUE3 TECNOLOGIA EIRELI	Dataplane-Dichte
-AS264732	7	2048	0.34%	nein	NETLATIN S.R.L.	NERD-Dichte
+AS264732	7	2048	0.34%	nein	NETLATIN S.R.L.	Honeypot-Feeds-Dichte
 AS137114	7	2048	0.34%	nein	Kwikzo Telecomm Pvt Ltd	Honeypot-Feeds-Dichte
 AS272102	7	2048	0.34%	nein	BESSER SOLUTIONS C.A.	FireHOL-Abusers-Dichte
 AS265849	7	2048	0.34%	nein	HONDURAS ADELANTE SA	FireHOL-Abusers-Dichte
-AS329530	7	2048	0.34%	nein	Savanna Fibre (Tanzania) Ltd	NERD-Dichte
-AS137385	7	2048	0.34%	nein	Asian Network	FireHOL-Abusers-Dichte
 AS264186	7	2048	0.34%	nein	AGT NETWORKS	FireHOL-Abusers-Dichte
 AS52238	7	2048	0.34%	nein	SPEEDYCOM	FireHOL-Abusers-Dichte
 AS47172	28	8192	0.34%	nein	Greenhost BV	FireHOL-Abusers-Dichte
 AS13357	7	2048	0.34%	nein	Ampernet Telecomunicacoes Ltda	FireHOL-Abusers-Dichte
 AS204641	7	2048	0.34%	nein	HOSTGW SRL	USOM-Dichte
 AS197846	14	4096	0.34%	nein	Radovan Ochvat trading as SAO Computers	NERD-Dichte
+AS41202	21	6144	0.34%	nein	UNITEL LLC	NERD-Dichte
 AS270062	7	2048	0.34%	nein	FIBERNET TV SAS	NERD-Dichte
-AS267552	7	2048	0.34%	nein	Turbonet Telecom Ltda ME	NERD-Dichte
-AS271253	14	4096	0.34%	nein	LINK BRASIL TELECOMUNICACOES LTDA	NERD-Dichte
 AS265432	7	2048	0.34%	nein	Rappid Telecom	NERD-Dichte
+AS64043	7	2048	0.34%	nein	EUROtelbd Online Ltd.	NERD-Dichte
 AS328555	7	2048	0.34%	nein	Timeless Network Services Ltd	NERD-Dichte
 AS138881	7	2048	0.34%	nein	PT INDONESIA TRANS NETWORK	NERD-Dichte
 AS328098	7	2048	0.34%	nein	JENY SAS	NERD-Dichte
+AS270884	7	2048	0.34%	nein	TRIX NETWORK SERVICOS DE COMUNICACAO MULT EIRELI	NERD-Dichte
 AS263224	7	2048	0.34%	nein	EMPRESA DE TELECOMUNICACIONES MULTIMEDIA ALFA	NERD-Dichte
 AS267178	7	2048	0.34%	nein	UNO INTERNET LTDA	NERD-Dichte
-AS52300	7	2048	0.34%	nein	Internet Local	NERD-Dichte
+AS45722	7	2048	0.34%	nein	Widya Intersat Nusantara, PT	NERD-Dichte
 AS37323	21	6144	0.34%	nein	Netpage Company Limited	NERD-Dichte
+AS52413	7	2048	0.34%	nein	MADACOM SRL	NERD-Dichte
+AS393886	95	27904	0.34%	nein	Leaseweb USA, Inc.	FireHOL-Abusers-Dichte
 AS149440	147	43264	0.34%	ja	Evoxt Sdn. Bhd.	Bitwire-Outbound-Dichte
 AS134022	20	5888	0.34%	nein	Genstar Network Solutions Pvt Ltd.	FireHOL-Abusers-Dichte
 AS48300	20	5888	0.34%	nein	Pipe Networks LLC	FireHOL-Abusers-Dichte
 AS134319	20	5888	0.34%	nein	Elyzium Technologies Pvt. Ltd.	NERD-Dichte
 AS45433	53	15616	0.34%	nein	Kappa Internet Services Private Limited	NERD-Dichte
 AS932	77	22784	0.34%	nein	XNNET LLC	CVE-Exploit-Dichte
-AS199995	19	5632	0.34%	nein	Omega Telecom LLC	NERD-Dichte
-AS393886	94	27904	0.34%	nein	Leaseweb USA, Inc.	FireHOL-Abusers-Dichte
 AS134829	6	1792	0.33%	nein	PPIP Associated Communication Limited	Dataplane-Dichte
 AS135698	6	1792	0.33%	nein	Hi Speed Internet And Internet Solutions	FireHOL-Abusers-Dichte
-AS132608	18	5376	0.33%	nein	Mango Teleservices Limited (ISP)	NERD-Dichte
 AS51177	12	3584	0.33%	nein	TIPZOR MEDIA SRL	USOM-Dichte
-AS268424	6	1792	0.33%	nein	GIGA MAIS FIBRA TELECOMUNICACOES S.A.	NERD-Dichte
-AS265768	6	1792	0.33%	nein	ELEVATE S.R.L.	NERD-Dichte
 AS199276	6	1792	0.33%	nein	Tele.Co.Albania SHPK	NERD-Dichte
-AS37148	89	26624	0.33%	nein	Globacom Limited	Dataplane-Dichte
-AS152194	653	196096	0.33%	ja	CTG Server Limited	CVE-Exploit-Dichte
+AS152194	655	196096	0.33%	ja	CTG Server Limited	ThreatFox C2-Dichte
 AS200019	144	43264	0.33%	ja	ALEXHOST SRL	Bitwire-Outbound-Dichte
 AS263019	17	5120	0.33%	nein	QUICKNET TELECOM LTDA	Dataplane-Dichte
 AS135746	17	5120	0.33%	nein	Cityline Networks Pvt Ltd	FireHOL-Abusers-Dichte
@@ -1275,105 +1258,117 @@ AS198178	11	3328	0.33%	nein	365.partners INC	USOM-Dichte
 AS133279	11	3328	0.33%	nein	SPEED4NET	NERD-Dichte
 AS43641	76	23040	0.33%	nein	SOLLUTIUM EU Sp z.o.o.	Bitwire-Outbound-Dichte
 AS35251	21	6400	0.33%	nein	Zhihua Lu	ThreatFox C2-Dichte
+AS37148	87	26624	0.33%	nein	Globacom Limited	Dataplane-Dichte
 AS216039	10	3072	0.33%	nein	EdgeSec Technologies Limited	Bitwire-Outbound-Dichte
 AS215898	5	1536	0.33%	nein	Saganetwork Telekomunikasyon A.S.	ThreatFox C2-Dichte
 AS214431	5	1536	0.33%	nein	Mizban Gostar Dade Alvand Ltd	ThreatFox C2-Dichte
 AS57981	5	1536	0.33%	nein	Kachanovskiy Sergey Sergeevich	Dataplane-Dichte
+AS135660	10	3072	0.33%	nein	ROUTE 1 DIGITAL (PVT.) LIMITED	Dataplane-Dichte
+AS136442	10	3072	0.33%	nein	Ocean Wave Communication Co., Ltd	NERD-Dichte
 AS136355	5	1536	0.33%	nein	Suntech Sanchar Private Limited	Dataplane-Dichte
 AS205196	5	1536	0.33%	nein	BIG CORE LLC	Honeypot-Feeds-Dichte
-AS60068	440	135168	0.33%	nein	Datacamp Limited	FireHOL-Abusers-Dichte
 AS51944	15	4608	0.33%	nein	DARIUSZ WESOLOWSKI trading as PROMEDIA NOWICKI WESOLOWSKI Sp.J.	FireHOL-Abusers-Dichte
-AS147180	5	1536	0.33%	nein	LR International	FireHOL-Abusers-Dichte
-AS28762	5	1536	0.33%	nein	Citytelecom LLC	FireHOL-Abusers-Dichte
+AS138774	5	1536	0.33%	nein	skynet internet	FireHOL-Abusers-Dichte
 AS134345	5	1536	0.33%	nein	Giga5 Fiber Network Private Limited	FireHOL-Abusers-Dichte
 AS136664	5	1536	0.33%	nein	D D Telecom Pvt. Ltd	FireHOL-Abusers-Dichte
 AS135130	5	1536	0.33%	nein	Anik Computer & Networking	FireHOL-Abusers-Dichte
 AS400384	15	4608	0.33%	nein	Hostings House	FireHOL-Abusers-Dichte
+AS269931	5	1536	0.33%	nein	WIRELESS MULTI SERVICE VARGAS CABRERA, S. R. L	CVE-Exploit-Dichte
 AS210356	15	4608	0.33%	nein	KAUA REIS DA SILVA trading as BattleHost	Bitwire-Outbound-Dichte
 AS203493	5	1536	0.33%	nein	Egor Timoshenko	USOM-Dichte
-AS41202	20	6144	0.33%	nein	UNITEL LLC	NERD-Dichte
-AS328658	5	1536	0.33%	nein	De Choicetech Integrated Ltd	NERD-Dichte
 AS137645	10	3072	0.33%	nein	Macro Signal Pvt Ltd	NERD-Dichte
+AS264238	10	3072	0.33%	nein	Link Net-Igarapava	NERD-Dichte
 AS266213	5	1536	0.33%	nein	PLANETCLICK TELECOMUNICACOES LTDA	NERD-Dichte
-AS270007	5	1536	0.33%	nein	MORENO YANOC NEMIAS BERNARDO	NERD-Dichte
+AS272549	5	1536	0.33%	nein	Connect LP - SERVICO DE COMUNICACAO MULTIMIDIA LTD	NERD-Dichte
+AS60068	438	135168	0.32%	nein	Datacamp Limited	FireHOL-Abusers-Dichte
+AS31593	14	4352	0.32%	nein	TV Company "Black Sea" Ltd	Dataplane-Dichte
 AS21378	37	11520	0.32%	nein	PJSC Rostelecom	Dataplane-Dichte
 AS63213	18	5632	0.32%	nein	Astute Hosting Inc.	FireHOL-Abusers-Dichte
+AS138797	9	2816	0.32%	nein	Coastal Broadband And Online Services Pvt. Ltd.	FireHOL-Abusers-Dichte
 AS139922	18	5632	0.32%	nein	DISH MEDIA NETWORK PUBLIC LIMITED	NERD-Dichte
 AS211908	13	4096	0.32%	nein	Horizon Scope Mobile Telecom WLL	FireHOL-Abusers-Dichte
 AS136224	13	4096	0.32%	nein	City Online Ltd.	NERD-Dichte
+AS27717	154	48640	0.32%	nein	Corporacion Digitel C.A.	Dataplane-Dichte
 AS59577	17	5376	0.32%	nein	LinkCom Networks LLC	Dataplane-Dichte
-AS27717	153	48640	0.31%	nein	Corporacion Digitel C.A.	Dataplane-Dichte
+AS132996	17	5376	0.32%	nein	Threesa Infoway Pvt.Ltd.	Dataplane-Dichte
+AS138415	355	113408	0.31%	nein	YANCY LIMITED	ThreatFox C2-Dichte
 AS35298	8	2560	0.31%	nein	PJSC MegaFon	Dataplane-Dichte
 AS328988	16	5120	0.31%	nein	SAFARICOM TELECOMMUNICATIONS ETHIOPIA PLC	FireHOL-Abusers-Dichte
+AS263829	12	3840	0.31%	nein	HOST PARA TU VIDA S.A.	FireHOL-Abusers-Dichte
 AS47585	8	2560	0.31%	nein	Yigit Hosting Bilisim E-Ticaret Gida Sanayi Ticaret Limited Sirketi	NERD-Dichte
 AS51447	8	2560	0.31%	ja	RootLayer Web Services Ltd.	Bitwire-Outbound-Dichte
 AS62033	8	2560	0.31%	nein	CLOUDEUS SL	USOM-Dichte
-AS138415	352	113408	0.31%	nein	YANCY LIMITED	ThreatFox C2-Dichte
+AS137076	19	6144	0.31%	nein	TTSL-ISP DIVISION	Dataplane-Dichte
 AS34304	34	11008	0.31%	nein	Teen Telecom SRL	FireHOL-Abusers-Dichte
 AS132541	11	3584	0.31%	nein	Better Web Co., Ltd	ThreatFox C2-Dichte
 AS134488	11	3584	0.31%	nein	CTJ's Global Network	FireHOL-Abusers-Dichte
 AS395339	11	3584	0.31%	nein	Donnelley Financial, LLC.	Bitwire-Outbound-Dichte
-AS45766	25	8192	0.31%	nein	Triangle Services	FireHOL-Abusers-Dichte
 AS204914	7	2304	0.30%	nein	LABIXE LTD	ThreatFox C2-Dichte
 AS41084	7	2304	0.30%	nein	DIAVA ISP LLC	Dataplane-Dichte
 AS401243	7	2304	0.30%	nein	Komi LLC	FireHOL-Abusers-Dichte
 AS42861	7	2304	0.30%	nein	Foton Telecom CJSC	USOM-Dichte
-AS132996	16	5376	0.30%	nein	Threesa Infoway Pvt.Ltd.	Dataplane-Dichte
+AS199995	17	5632	0.30%	nein	Omega Telecom LLC	NERD-Dichte
+AS35608	10	3328	0.30%	nein	R-LINE 1 LLC	NERD-Dichte
+AS153371	23	7680	0.30%	nein	BACK WAVES LIMITED	FireHOL-Abusers-Dichte
+AS132608	16	5376	0.30%	nein	Mango Teleservices Limited (ISP)	FireHOL-Abusers-Dichte
 AS48955	47	15872	0.30%	nein	Internet Resources Management SRL	FireHOL-Abusers-Dichte
+AS9441	25	8448	0.30%	nein	Next Online Ltd.	NERD-Dichte
 AS19084	37	12544	0.29%	nein	ColoUp	FireHOL-Abusers-Dichte
+AS49532	52	17664	0.29%	nein	Eonix Corporation	FireHOL-Abusers-Dichte
 AS6698	39	13312	0.29%	nein	Virtual Systems LLC	Bitwire-Outbound-Dichte
-AS267398	6	2048	0.29%	nein	mega ip connect	threat.live-Dichte
 AS58376	12	4096	0.29%	nein	PT Angkasa Komunikasi Global Utama	Dataplane-Dichte
-AS137076	18	6144	0.29%	nein	TTSL-ISP DIVISION	Dataplane-Dichte
 AS42723	6	2048	0.29%	nein	TRK Vektor Ltd.	Dataplane-Dichte
-AS135660	9	3072	0.29%	nein	ROUTE 1 DIGITAL (PVT.) LIMITED	Dataplane-Dichte
 AS266366	6	2048	0.29%	nein	GIGA NET TELECOMUNICACOES EIRELI - ME	Dataplane-Dichte
 AS61670	6	2048	0.29%	nein	New Net Informatica e Telecomunicacoes	Dataplane-Dichte
 AS138985	9	3072	0.29%	nein	CITS PVT (LTD)	FireHOL-Abusers-Dichte
+AS45766	24	8192	0.29%	nein	Triangle Services	FireHOL-Abusers-Dichte
+AS329530	6	2048	0.29%	nein	Savanna Fibre (Tanzania) Ltd	FireHOL-Abusers-Dichte
 AS135846	6	2048	0.29%	nein	Nirav Infotech	FireHOL-Abusers-Dichte
 AS132622	6	2048	0.29%	nein	Combined Soft	FireHOL-Abusers-Dichte
 AS16190	6	2048	0.29%	nein	LIR LLC	Bitwire-Outbound-Dichte
 AS55427	9	3072	0.29%	nein	BroadLink Networks and Communications	NERD-Dichte
+AS134186	6	2048	0.29%	nein	Paradise Technologies Limited	NERD-Dichte
+AS207810	9	3072	0.29%	nein	"Virus Net" LLC	NERD-Dichte
+AS267552	6	2048	0.29%	nein	Turbonet Telecom Ltda ME	NERD-Dichte
 AS266044	15	5120	0.29%	nein	Nicnet Telecom Ltda.	NERD-Dichte
 AS267124	6	2048	0.29%	nein	Paulino Perreira Dos Santos Eireli	NERD-Dichte
 AS269800	18	6144	0.29%	nein	NTERCONEXION HN S.A	NERD-Dichte
 AS137135	6	2048	0.29%	nein	Pc Care Airway Infratel Private Limited	NERD-Dichte
+AS138926	6	2048	0.29%	nein	Netpoint IT & Communications Pvt. Ltd	NERD-Dichte
+AS150001	6	2048	0.29%	nein	Sixty Four Networks Limited.	NERD-Dichte
 AS135071	6	2048	0.29%	nein	VIDEO ELEPHANT	NERD-Dichte
-AS52783	39	13312	0.29%	nein	ALCANS TELECOM LTDA	NERD-Dichte
 AS271069	6	2048	0.29%	nein	A4 TELECOM SERVICOS DE TELECOMUNICACAO LTDA	NERD-Dichte
 AS271968	6	2048	0.29%	nein	CENTRIC MOBILITY (CEMO), S.R.L	NERD-Dichte
-AS270884	6	2048	0.29%	nein	TRIX NETWORK SERVICOS DE COMUNICACAO MULT EIRELI	NERD-Dichte
 AS198151	6	2048	0.29%	nein	NETON SA	NERD-Dichte
-AS28342	6	2048	0.29%	nein	IMICRO PROVEDORES DE INTERNET LTDA	NERD-Dichte
 AS52773	6	2048	0.29%	nein	INTERMICRO INFORMATICA DE ITAPERUNA LTDA	NERD-Dichte
+AS263035	6	2048	0.29%	nein	PORTAL QUEOPS TELECOMUNICACOES E SERVICOS	NERD-Dichte
 AS52758	12	4096	0.29%	nein	Global Network Telecomunicacoes do Brasil Ltda.	NERD-Dichte
-AS52737	6	2048	0.29%	nein	Floriani Servicos de Telecomunicacao Ltda ME	NERD-Dichte
+AS52300	6	2048	0.29%	nein	Internet Local	NERD-Dichte
 AS52235	6	2048	0.29%	nein	IPV6 SRL	NERD-Dichte
 AS31960	6	2048	0.29%	nein	Eduardo Mondlane University	NERD-Dichte
 AS215703	29	9984	0.29%	nein	FREAKHOSTING LTD	Bitwire-Outbound-Dichte
 AS37292	29	9984	0.29%	nein	Omnium des Telecom et de l'Internet (OTI Telecom)	NERD-Dichte
 AS61053	26	8960	0.29%	nein	UAB ESNET	USOM-Dichte
-AS49532	51	17664	0.29%	nein	Eonix Corporation	FireHOL-Abusers-Dichte
+AS52436	26	8960	0.29%	nein	Cable Televisora Color	NERD-Dichte
 AS135799	17	5888	0.29%	nein	Rapidnet Private Limited	FireHOL-Abusers-Dichte
 AS64249	65	22528	0.29%	nein	Charles River Operation	FireHOL-Abusers-Dichte
 AS57858	140	48640	0.29%	nein	Angelnet Limited	FireHOL-Abusers-Dichte
-AS215540	182	63488	0.29%	ja	GLOBAL CONNECTIVITY SOLUTIONS LLP	NERD-Dichte
 AS399461	44	15360	0.29%	nein	HostSNAP LLC	Bitwire-Outbound-Dichte
-AS153371	22	7680	0.29%	nein	BACK WAVES LIMITED	FireHOL-Abusers-Dichte
 AS133648	22	7680	0.29%	nein	MNR Broadband Services Pvt. Ltd.	FireHOL-Abusers-Dichte
-AS263829	11	3840	0.29%	nein	HOST PARA TU VIDA S.A.	FireHOL-Abusers-Dichte
 AS135477	11	3840	0.29%	nein	PT. Java Digital Nusantara	NERD-Dichte
 AS44493	19	6656	0.29%	nein	Chelyabinsk-Signal LLC	USOM-Dichte
-AS138797	8	2816	0.28%	nein	Coastal Broadband And Online Services Pvt. Ltd.	FireHOL-Abusers-Dichte
+AS52783	38	13312	0.29%	nein	ALCANS TELECOM LTDA	NERD-Dichte
+AS215540	181	63488	0.29%	ja	GLOBAL CONNECTIVITY SOLUTIONS LLP	NERD-Dichte
+AS206011	8	2816	0.28%	nein	Freedom LLC	Honeypot-Feeds-Dichte
 AS216444	8	2816	0.28%	nein	UAB Cherry Servers	Bitwire-Outbound-Dichte
 AS216188	8	2816	0.28%	nein	Bieber IT GmbH	USOM-Dichte
-AS9441	24	8448	0.28%	nein	Next Online Ltd.	NERD-Dichte
+AS268952	8	2816	0.28%	nein	MZ NET FIBRA	NERD-Dichte
 AS141673	8	2816	0.28%	nein	PT Mamura Inter Media	NERD-Dichte
 AS50581	58	20480	0.28%	nein	Ukrainian Telecommunication Group LLC	Dataplane-Dichte
+AS38136	79	27904	0.28%	nein	Akari Networks Limited	FireHOL-Abusers-Dichte
 AS150423	13	4608	0.28%	nein	Server Galactic Private Limited	FireHOL-Abusers-Dichte
 AS132883	26	9216	0.28%	nein	Hong Kong San Ai Net Int'l Limited	Bitwire-Outbound-Dichte
 AS58762	23	8192	0.28%	nein	Candor infosolution Pvt Ltd	FireHOL-Abusers-Dichte
-AS38136	78	27904	0.28%	nein	Akari Networks Limited	FireHOL-Abusers-Dichte
 AS1030	5	1792	0.28%	nein	Domain Privacy LLC	Honigtopf-Dichte
 AS201217	5	1792	0.28%	nein	RADISHCLOUD TECHNOLOGY LLC	FireHOL-Abusers-Dichte
 AS272854	5	1792	0.28%	nein	TELECOMUNICACIONES SILVERDATA, C.A.	FireHOL-Abusers-Dichte
@@ -1383,15 +1378,18 @@ AS33582	10	3584	0.28%	nein	Digicel St.Lucia Ltd	FireHOL-Abusers-Dichte
 AS28530	5	1792	0.28%	nein	Mexico Red de Telecomunicaciones, S. de R.L. de C.V.	FireHOL-Abusers-Dichte
 AS51722	5	1792	0.28%	ja	PIXOOF TEKNOLOJI ANONIM SIRKETI	USOM-Dichte
 AS52173	10	3584	0.28%	nein	Sia Nano IT	USOM-Dichte
+AS268424	5	1792	0.28%	nein	GIGA MAIS FIBRA TELECOMUNICACOES S.A.	NERD-Dichte
 AS43330	5	1792	0.28%	nein	Individual Entrepreneur Dmitriy Fokin	NERD-Dichte
 AS140659	5	1792	0.28%	nein	Vonet technology Co., Ltd.	NERD-Dichte
 AS140475	5	1792	0.28%	nein	PT Citra Celebas Multimedia	NERD-Dichte
 AS141480	5	1792	0.28%	nein	Haash Media	NERD-Dichte
-AS52436	25	8960	0.28%	nein	Cable Televisora Color	NERD-Dichte
+AS141607	5	1792	0.28%	nein	PT Gayatri Lintas Nusantara	NERD-Dichte
 AS28536	5	1792	0.28%	nein	Mexico Red de Telecomunicaciones, S. de R.L. de C.V.	NERD-Dichte
 AS62610	176	63232	0.28%	nein	Zenlayer Inc	ThreatFox C2-Dichte
 AS137235	27	9728	0.28%	nein	Kami Mobile Services	FireHOL-Abusers-Dichte
 AS35091	68	24576	0.28%	nein	Teledata, Ghana	NERD-Dichte
+AS134858	12	4352	0.28%	nein	iForce Networks	FireHOL-Abusers-Dichte
+AS147314	12	4352	0.28%	nein	IP Communications Limited	NERD-Dichte
 AS136052	64	23296	0.27%	nein	PT Cloud Hosting Indonesia	NERD-Dichte
 AS44092	110	40192	0.27%	nein	HAL Service SpA	FireHOL-Abusers-Dichte
 AS35213	7	2560	0.27%	nein	TOV "Kompjuternie Merezhi"	Dataplane-Dichte
@@ -1406,34 +1404,38 @@ AS63501	7	2560	0.27%	nein	PT Mega Mentari Mandiri	NERD-Dichte
 AS61663	7	2560	0.27%	nein	INFOLINE BANDA LARGA	NERD-Dichte
 AS212280	7	2560	0.27%	nein	Storm for Information Technology, Internet Services, Communications, Electronic	NERD-Dichte
 AS27895	93	34048	0.27%	nein	Nucleo S.A.	FireHOL-Abusers-Dichte
+AS9988	65	23808	0.27%	nein	Myanma Post & Telecommunication	NERD-Dichte
 AS205659	44	16128	0.27%	nein	UAB code200	FireHOL-Abusers-Dichte
 AS50495	23	8448	0.27%	nein	web2objects GmbH	FireHOL-Abusers-Dichte
 AS211273	32	11776	0.27%	nein	Cloud Software - FZCO	CVE-Exploit-Dichte
+AS198589	16	5888	0.27%	nein	Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	NERD-Dichte
 AS50077	32	11776	0.27%	nein	SYN LTD	FireHOL-Abusers-Dichte
+AS24342	175	64512	0.27%	nein	BRACNet Limited	Dataplane-Dichte
+AS23674	392	144640	0.27%	nein	Nayatel (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS23729	9	3328	0.27%	nein	Alo Communications limited	FireHOL-Abusers-Dichte
 AS45232	18	6656	0.27%	nein	Spacenet Internet Services Pvt. Ltd.	NERD-Dichte
-AS23674	390	144640	0.27%	nein	Nayatel (Pvt) Ltd	FireHOL-Abusers-Dichte
 AS59668	40	14848	0.27%	nein	Turon Media XK	FireHOL-Abusers-Dichte
-AS9988	64	23808	0.27%	nein	Myanma Post & Telecommunication	NERD-Dichte
 AS57871	11	4096	0.27%	nein	TeleCentr Ltd.	Dataplane-Dichte
 AS205987	11	4096	0.27%	nein	PLAYABLEAD	FireHOL-Abusers-Dichte
+AS12993	78	29120	0.27%	nein	Sabiedriba ar ierobezotu atbildibu DELSKA Latvia	Honeypot-Feeds-Dichte
 AS209641	58	21760	0.27%	nein	IHOR HOSTING LTD	USOM-Dichte
 AS42159	15	5632	0.27%	nein	Zemlyaniy Dmitro Leonidovich	USOM-Dichte
 AS139952	15	5632	0.27%	nein	PT Trisari Data Indonusa	NERD-Dichte
 AS153038	15	5632	0.27%	nein	Business Zone Limited	NERD-Dichte
 AS27725	507	190464	0.27%	nein	Empresa de Telecomunicaciones de Cuba, S.A.	Dataplane-Dichte
 AS213250	34	12800	0.27%	nein	Dominic Scholz trading as ITP-Solutions GmbH & Co. KG	Bitwire-Outbound-Dichte
-AS24342	171	64512	0.27%	nein	BRACNet Limited	Dataplane-Dichte
 AS62068	23	8704	0.26%	nein	SpectraIP B.V.	USOM-Dichte
 AS49276	6	2304	0.26%	nein	Zemlyaniy Dmitro Leonidovich	ThreatFox C2-Dichte
+AS271303	8	3072	0.26%	nein	Brayo LTDA	Dataplane-Dichte
 AS51497	8	3072	0.26%	nein	Innova Co S.A.R.L.	Dataplane-Dichte
+AS131210	22	8448	0.26%	nein	2713/4 lakshmi building adipampa road v.v.mohalla	Dataplane-Dichte
 AS153233	6	2304	0.26%	nein	TOSHAM TELECOM PRIVATE LIMITED	Honeypot-Feeds-Dichte
 AS271791	16	6144	0.26%	nein	CABLE NORTE CA.	FireHOL-Abusers-Dichte
 AS56380	6	2304	0.26%	nein	''IT FRUIT'' S.R.L.	Bitwire-Outbound-Dichte
 AS207994	6	2304	0.26%	ja	Blockchain Creek B.V.	Bitwire-Outbound-Dichte
 AS209193	24	9216	0.26%	nein	SUPER CELL NETWORK FOR INTERNET SERVICES LTD	NERD-Dichte
 AS272106	6	2304	0.26%	nein	CORPORACION TARAZONA CATV S.A.C.	NERD-Dichte
-AS207810	8	3072	0.26%	nein	"Virus Net" LLC	NERD-Dichte
+AS55828	8	3072	0.26%	nein	Drik ICT Ltd	NERD-Dichte
 AS269597	8	3072	0.26%	nein	STALKER ENGENHARIA EIRELI	NERD-Dichte
 AS203695	6	2304	0.26%	nein	Saypudinov Ayatula	NERD-Dichte
 AS57248	8	3072	0.26%	nein	Wisper s.r.o.	NERD-Dichte
@@ -1441,27 +1443,22 @@ AS137425	6	2304	0.26%	nein	INCOMIT SOLUTION	NERD-Dichte
 AS135851	6	2304	0.26%	nein	Excogitate Technologies Pvt Ltd	NERD-Dichte
 AS142387	6	2304	0.26%	nein	PT Integrasi Jaringan Ekosistem	NERD-Dichte
 AS263801	32	12288	0.26%	nein	LINKEAR SRL	NERD-Dichte
-AS263196	8	3072	0.26%	nein	Infosport SA	NERD-Dichte
+AS262606	16	6144	0.26%	nein	MICROTELL SCM LTDA	NERD-Dichte
 AS49981	193	74240	0.26%	nein	WorldStream B.V.	FireHOL-Abusers-Dichte
 AS47674	23	8960	0.26%	nein	Net Solutions - Consultoria Em Tecnologias De Informacao, Sociedade Unipessoal 	USOM-Dichte
-AS24309	522	203520	0.26%	nein	Atria Convergence Technologies Pvt. Ltd.,	Dataplane-Dichte
 AS41436	21	8192	0.26%	nein	Kamatera Inc	Bitwire-Outbound-Dichte
 AS138754	120	46848	0.26%	nein	Kerala Vision Broad Band Private Limited	FireHOL-Abusers-Dichte
-AS150008	112	43776	0.26%	nein	Pioneer Elabs Ltd.	Dataplane-Dichte
 AS399275	17	6656	0.26%	nein	Solid Systems LLC	FireHOL-Abusers-Dichte
-AS198589	15	5888	0.25%	nein	Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	FireHOL-Abusers-Dichte
+AS24309	519	203520	0.26%	nein	Atria Convergence Technologies Pvt. Ltd.,	Dataplane-Dichte
 AS138699	15	5888	0.25%	nein	TIKTOK PTE. LTD.	NERD-Dichte
-AS52363	15	5888	0.25%	nein	Jumpnet Soluciones de Internet S.R.L.	NERD-Dichte
-AS12993	74	29120	0.25%	nein	Sabiedriba ar ierobezotu atbildibu DELSKA Latvia	Honigtopf-Dichte
-AS62240	937	369664	0.25%	nein	Clouvider Limited	FireHOL-Abusers-Dichte
+AS62240	939	369664	0.25%	nein	Clouvider Limited	FireHOL-Abusers-Dichte
+AS271023	13	5120	0.25%	nein	TERA SOLUCOES	Dataplane-Dichte
+AS263966	13	5120	0.25%	nein	WORLD WIFI TELECOMUNICACOES LTDA - ME	Dataplane-Dichte
 AS44032	22	8704	0.25%	nein	PP "TRC"City TV center"	Dataplane-Dichte
-AS134858	11	4352	0.25%	nein	iForce Networks	FireHOL-Abusers-Dichte
 AS397270	11	4352	0.25%	nein	NetInformatik Inc.	CVE-Exploit-Dichte
 AS51247	11	4352	0.25%	nein	Serverio technologijos MB	Bitwire-Outbound-Dichte
-AS153252	44	17408	0.25%	nein	ELXIRE	NERD-Dichte
-AS147314	11	4352	0.25%	nein	IP Communications Limited	NERD-Dichte
+AS216071	395	156672	0.25%	nein	SERVERS TECH FZCO	FireHOL-Abusers-Dichte
 AS42960	40	15872	0.25%	nein	VH-GLOBAL	CVE-Exploit-Dichte
-AS216071	394	156672	0.25%	nein	SERVERS TECH FZCO	FireHOL-Abusers-Dichte
 AS152900	9	3584	0.25%	nein	Onidel Pty Ltd	ThreatFox C2-Dichte
 AS63025	9	3584	0.25%	nein	NOHAVPS LLC	ThreatFox C2-Dichte
 AS210402	18	7168	0.25%	nein	Hala Al Rafidain Company for Communications and Internet LTD.	Honeypot-Feeds-Dichte
@@ -1469,4 +1466,6 @@ AS212136	9	3584	0.25%	nein	NUBES LLC	Bitwire-Outbound-Dichte
 AS51173	9	3584	0.25%	nein	Premier Data Networks LTD	NERD-Dichte
 AS140825	9	3584	0.25%	nein	Thien Quang Digital technology joint stock company	NERD-Dichte
 AS11693	25	9984	0.25%	nein	WideOpenWest Finance LLC	Dataplane-Dichte
+AS45916	225	89856	0.25%	nein	Gujarat Telelink Pvt Ltd	FireHOL-Abusers-Dichte
+AS199739	139	55552	0.25%	nein	Earthlink Telecommunications Equipment Trading & Services DMCC	FireHOL-Abusers-Dichte
 AS154049	32	12800	0.25%	nein	EXA TECH PTE. LTD.	FireHOL-Abusers-Dichte
