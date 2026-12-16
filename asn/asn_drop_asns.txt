@@ -4,7 +4,7 @@
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-16 15:04 UTC | ASNs: 3292 (Spamhaus 498 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2559 + ASN-Risiko 73, aktiv: 2969)
+# Aktualisiert: 2026-12-16 15:28 UTC | ASNs: 3292 (Spamhaus 498 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2559 + ASN-Risiko 73, aktiv: 2969)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.34%
@@ -1190,7 +1190,7 @@ AS139418		PT Gasatek Bintang Nusantara	NERD-Dichte (Haltezeit, zuletzt auffaelli
 AS139449		PT Lintas Data Multimedia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS139508		Wide Netcom India	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS139531		Syncbroad Networks Private Limited	Dataplane-Dichte 0.59%
-AS139604		Arrow Net	Honigtopf-Dichte 1.56%
+AS139604		Arrow Net	Honigtopf-Dichte 1.27%
 AS139611		Bharari.net	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
 AS139638	HK	ANTBOX1-AS-AP	antboxnetwork.com
 AS139642			ASN-Risiko 2026-11
@@ -1877,7 +1877,7 @@ AS206804		EstNOC OU	FireHOL-Abusers-Dichte 0.54%
 AS206813		4830.org e. V.	NERD-Dichte 24.90%
 AS206873		GalaxyStar LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
 AS206932		MIRhosting B.V.	BPH_Research T1-Confirmed BPH / flagged
-AS206961		Riccardo Gori	threat.live-Dichte 0.34%
+AS206961		Riccardo Gori	threat.live-Dichte 0.39%
 AS207028		ASSOCIAZIONE DI PROMOZIONE SOCIALE SENZA FILI SENZA CONFINI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-03)
 AS207043	LV	DEDIK-IO	dedik.io
 AS207088	RO	ADOARD	adoard.com
@@ -2274,7 +2274,7 @@ AS262503		WIKI TELECOMUNICACOES EIRELI	Dataplane-Dichte (Haltezeit, zuletzt auff
 AS262521		pgf telecomunicacoes ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS262543		BRMOM CONSTRUINDO CONEXOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS262546		NetCintra Telecomunicacoes Ltda.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
-AS262560		A Telecom	Honigtopf-Dichte 0.52%
+AS262560		A Telecom	threat.live-Dichte 0.52%
 AS262567		TELECOM FOZ	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS262571		SM Networks	Dataplane-Dichte 0.54%
 AS262578		EASY EMBRANET SERVICOS DE COMUNICACAO LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
@@ -2974,7 +2974,7 @@ AS270725		INOVE TELECOMUNICACOES E SERVICOS LTDA	NERD-Dichte (Haltezeit, zuletzt
 AS270727		Web Connect	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
 AS270738		R&R comercio de informartica e equipamentos LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS270753		NAVEX INTERNET LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
-AS270757		VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	Honigtopf-Dichte 2.66%
+AS270757		VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	Honigtopf-Dichte 3.05%
 AS270796		ENZEN TELECOM LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS270815		ISP PROVERNET INFORMATICA LTDA - ME	NERD-Dichte 0.49%
 AS270817		Gigante Net Group Inf Ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)

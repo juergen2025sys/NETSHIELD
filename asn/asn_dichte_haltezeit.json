@@ -2046,7 +2046,7 @@
 "why": "Dataplane-Dichte"
 },
 "139604": {
-"density": 1.56,
+"density": 1.27,
 "last_seen": "2026-12-16",
 "name": "Arrow Net",
 "why": "Honigtopf-Dichte"
@@ -4320,7 +4320,7 @@
 "why": "NERD-Dichte"
 },
 "197170": {
-"density": 6.25,
+"density": 6.29,
 "last_seen": "2026-12-16",
 "name": "TechTies Inc.",
 "why": "Honeypot-Feeds-Dichte"
@@ -5388,7 +5388,7 @@
 "why": "NERD-Dichte"
 },
 "206961": {
-"density": 0.34,
+"density": 0.39,
 "last_seen": "2026-12-16",
 "name": "Riccardo Gori",
 "why": "threat.live-Dichte"
@@ -7077,7 +7077,7 @@
 "density": 0.52,
 "last_seen": "2026-12-16",
 "name": "A Telecom",
-"why": "Honigtopf-Dichte"
+"why": "threat.live-Dichte"
 },
 "262567": {
 "density": 0.29,
@@ -11268,7 +11268,7 @@
 "why": "NERD-Dichte"
 },
 "270757": {
-"density": 2.66,
+"density": 3.05,
 "last_seen": "2026-12-16",
 "name": "VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA",
 "why": "Honigtopf-Dichte"
@@ -13723,9 +13723,9 @@
 },
 "42397": {
 "density": 0.65,
-"last_seen": "2026-12-15",
+"last_seen": "2026-12-16",
 "name": "Bunea TELECOM SRL",
-"why": "Honeypot-Feeds-Dichte"
+"why": "USOM-Dichte"
 },
 "42441": {
 "density": 0.65,
