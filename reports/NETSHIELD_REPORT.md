@@ -1,5 +1,5 @@
 # 🛡 NETSHIELD Report
-**Aktualisiert:** 2026-12-16 10:58 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-16 13:01 CET (Europe/Berlin)
 
 ---
 ## 📊 Listen-Übersicht
@@ -11,22 +11,22 @@
 | ✅ [blacklist_confidence40_ipv4_part1.txt](../blacklist_confidence40_ipv4_part1.txt) + [blacklist_confidence40_ipv4_part2.txt](../blacklist_confidence40_ipv4_part2.txt) | Mittleres/Hohes Vertrauen (≥40/100) → OPNsense | **7,875,369** | 2026-12-16 10:13 CET (Europe/Berlin) |
 | ✅ [watchlist_confidence25to39_ipv4.txt](../watchlist_confidence25to39_ipv4.txt) | Watchlist (Score 25-39/100) | **3,429,620** | 2026-12-16 10:13 CET (Europe/Berlin) |
 | ✅ [cve_exploit_ips.txt](../cve_exploit_ips.txt) | CVE Exploit IPs | **50,892** | 2026-12-16 09:31 CET (Europe/Berlin) |
-| ✅ [bot_detector_blacklist_ipv4.txt](../bot_detector_blacklist_ipv4.txt) | Bot-Detector Blacklist | **1,139,389** | 2026-12-16 10:56 CET (Europe/Berlin) |
-| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,117,612** | 2026-12-16 10:22 CET (Europe/Berlin) |
+| ✅ [bot_detector_blacklist_ipv4.txt](../bot_detector_blacklist_ipv4.txt) | Bot-Detector Blacklist | **1,139,410** | 2026-12-16 12:56 CET (Europe/Berlin) |
+| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,117,971** | 2026-12-16 10:58 CET (Europe/Berlin) |
 | ✅ [honigtopf_ips.txt](../honigtopf_ips.txt) | Honigtopf Community Honeypot (API) | **23,218** | 2026-12-16 10:22 CET (Europe/Berlin) |
 
 ---
-## 🔍 Feed Health: ✅ 116 OK | ⚠️ 1 leer | ❌ 1 Fehler
+## 🔍 Feed Health: ✅ 114 OK | ⚠️ 2 leer | ❌ 2 Fehler
 
-**❌ Ausgefallen:** `tn3w_opendata`
+**❌ Ausgefallen:** `greensnow`, `tn3w_opendata`
 
-**⚠️ Leer:** `greedybear_recur`
+**⚠️ Leer:** `greedybear_recur`, `isc_webscanner`
 
 **🧊 Eingefroren (1):** `hezhidong_scanguard` 14T
 
 *Noch unter der 21-Tage-Quarantäne-Schwelle – nur beobachtet. Details: [reports/stale_feed_report.md](reports/stale_feed_report.md)*
 
-*Letzter Check: 2026-12-15 20:56 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
+*Letzter Check: 2026-12-16 13:00 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
 
 ---
 ## ⚙️ Workflow Health
@@ -34,4 +34,4 @@
 *Details: [reports/workflow_health_report.md](reports/workflow_health_report.md)*
 
 ---
-*Automatisch generiert von NETSHIELD Report Generator · 2026-12-16 10:58 CET (Europe/Berlin)*
+*Automatisch generiert von NETSHIELD Report Generator · 2026-12-16 13:01 CET (Europe/Berlin)*
