@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797380804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797386204)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-16 00:52 UTC | ASNs: 3262 (Spamhaus 497 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2530 + ASN-Risiko 73, aktiv: 2939)
-# IPv4-Netze: 25546
+# Aktualisiert: 2026-12-16 02:25 UTC | ASNs: 3267 (Spamhaus 497 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2535 + ASN-Risiko 73, aktiv: 2944)
+# IPv4-Netze: 25555
 
 1.32.192.0/18
 1.247.4.0/24
@@ -2067,6 +2067,7 @@
 38.210.176.0/22
 38.210.184.0/23
 38.210.186.0/24
+38.210.200.0/22
 38.211.6.0/24
 38.211.24.0/23
 38.211.32.0/24
@@ -3871,6 +3872,7 @@
 45.183.92.0/22
 45.183.116.0/22
 45.183.184.0/22
+45.183.216.0/22
 45.183.224.0/22
 45.183.240.0/22
 45.183.248.0/22
@@ -13872,6 +13874,7 @@
 141.11.137.0/24
 141.11.141.0/24
 141.11.152.0/23
+141.11.155.0/24
 141.11.164.0/24
 141.11.167.0/24
 141.11.173.0/24
@@ -17396,6 +17399,8 @@
 168.228.45.0/24
 168.228.46.0/23
 168.228.104.0/22
+168.228.136.0/24
+168.228.139.0/24
 168.228.212.0/22
 168.232.12.0/22
 168.232.160.0/22
@@ -21483,6 +21488,7 @@
 190.112.192.0/22
 190.112.200.0/22
 190.114.32.0/19
+190.115.64.0/22
 190.115.92.0/22
 190.115.104.0/22
 190.115.208.0/22
@@ -23670,10 +23676,13 @@
 200.15.14.0/23
 200.15.16.0/21
 200.23.6.0/24
+200.23.120.0/24
+200.23.126.0/24
 200.24.96.0/22
 200.24.133.0/24
 200.26.184.0/24
 200.26.187.0/24
+200.33.72.0/24
 200.35.152.0/22
 200.36.136.0/24
 200.36.138.0/23
