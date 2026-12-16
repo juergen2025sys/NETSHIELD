@@ -1,10 +1,10 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797379004)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797380804)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-16 00:27 UTC | ASNs: 3262 (Spamhaus 497 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2530 + ASN-Risiko 73, aktiv: 2939)
+# Aktualisiert: 2026-12-16 00:52 UTC | ASNs: 3262 (Spamhaus 497 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2530 + ASN-Risiko 73, aktiv: 2939)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.33%
@@ -58,7 +58,7 @@ AS9988		Myanma Post & Telecommunication	NERD-Dichte (Haltezeit, zuletzt auffaell
 AS10075		Fiber@Home Global Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS10439		CariNet, Inc.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS10489		Armour Cloud, LLC	NERD-Dichte 0.39%
-AS10617		SION S.A	threat.live-Dichte 1.59%
+AS10617		SION S.A	threat.live-Dichte 1.60%
 AS11527	US	NOVABROADBAND	ipswat.com
 AS11693		WideOpenWest Finance LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS11878		tzulo, inc.	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
@@ -1266,7 +1266,7 @@ AS141127		PT Anugerah Cimanuk Raya	NERD-Dichte 0.59%
 AS141137		PT Media Cepat Indonesia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS141140		PT Jinde Grup Indonesia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS141145		PT Giga Digital Nusantara	NERD-Dichte 0.98%
-AS141167		AgotoZ HK Limited	Honeypot-Feeds-Dichte 0.70%
+AS141167		AgotoZ HK Limited	Honeypot-Feeds-Dichte 0.71%
 AS141209		Skynet Broadband Service	FireHOL-Abusers-Dichte 1.17%
 AS141212		MyNet Broadband (Pvt.) Ltd	FireHOL-Abusers-Dichte 0.52%
 AS141216		GREAT GOLDEN HORSE COMPANY LIMITED	Dataplane-Dichte 1.66%
@@ -1942,7 +1942,7 @@ AS209319	US	Spectriot	ipswat.com
 AS209334		Modat B.V.	NERD-Dichte 23.44%
 AS209353		Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI	NERD-Dichte 6.74%
 AS209360		Bulud Telecom LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
-AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 0.62%
+AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 1.17%
 AS209373	IR	SWISSNET-AS	swissnetwork.io
 AS209375	MD	Contrust-Solutions	kontrast.md
 AS209380		Arat Telekominikasyon Tek. Bil.Hiz.San. ve Tic. Ltd.Sti	NERD-Dichte 1.17%
