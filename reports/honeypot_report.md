@@ -1,58 +1,58 @@
 # Honeypot Monitor – Report
-**Aktualisiert:** 2026-12-16 20:08 CET (Berlin)
+**Aktualisiert:** 2026-12-16 22:03 CET (Berlin)
 
 ---
 | Quelle | IPs | Neu | Frische |
 |---|---|---|---|
-| ✅ `ipsum_level4` | 8484 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 18 Laeufe unveraendert) |
-| ✅ `blocklist_de_bots` | 2940 | +77 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `blocklist_de_bruteforce` | 780 | +15 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `jamesbrine_honeypot` | 9 | +0 | 🔴 EINGEFROREN (seit 2026-11-25 03:36 CET (Berlin), 447 Laeufe unveraendert) |
-| ✅ `honeysec_ip_all` | 59330 | +0 | 🟡 traege (seit 2026-12-16 07:03 CET (Berlin), 13 Laeufe unveraendert) |
-| ✅ `turris_greylist` | 11630 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 19 Laeufe unveraendert) |
-| ✅ `abuseip_org` | 1088 | +46 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `jacobrakai_honeypot` | 244 | +0 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `im_forsale_probing` | 23892 | +0 | 🟡 traege (seit 2026-12-16 05:30 CET (Berlin), 15 Laeufe unveraendert) |
-| ✅ `knock_knock_30d` | 38561 | +76 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `carpathian_threat_intel` | 2721 | +1 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
+| ✅ `ipsum_level4` | 8484 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 19 Laeufe unveraendert) |
+| ✅ `blocklist_de_bots` | 2919 | +106 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `blocklist_de_bruteforce` | 1038 | +297 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `jamesbrine_honeypot` | 9 | +0 | 🔴 EINGEFROREN (seit 2026-11-25 03:36 CET (Berlin), 448 Laeufe unveraendert) |
+| ✅ `honeysec_ip_all` | 59330 | +0 | 🟡 traege (seit 2026-12-16 07:03 CET (Berlin), 14 Laeufe unveraendert) |
+| ✅ `turris_greylist` | 11630 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 20 Laeufe unveraendert) |
+| ✅ `abuseip_org` | 1153 | +90 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `jacobrakai_honeypot` | 243 | +0 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `im_forsale_probing` | 23892 | +0 | 🟡 traege (seit 2026-12-16 05:30 CET (Berlin), 16 Laeufe unveraendert) |
+| ✅ `knock_knock_30d` | 38529 | +78 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `carpathian_threat_intel` | 2722 | +1 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
 | ❌ `sblam` | 0 | – | – |
-| ✅ `timgerstel_suspicious_ips` | 945 | +0 | 🟢 aktuell (seit 2026-12-16 19:24 CET (Berlin)) |
-| ✅ `sniffcat` | 8819 | +43 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `siberkapan` | 35720 | +15 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `reportedip` | 9786 | +38 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `ipinsights` | 671333 | +0 | 🟢 aktuell (seit 2026-12-16 18:24 CET (Berlin)) |
-| ✅ `opendbl_darknet` | 21661 | +482 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `opendbl_all_threats` | 37073 | +489 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
+| ✅ `timgerstel_suspicious_ips` | 949 | +4 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `sniffcat` | 8822 | +64 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `siberkapan` | 35761 | +41 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `reportedip` | 9815 | +64 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `ipinsights` | 672359 | +1527 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `opendbl_darknet` | 22051 | +1231 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `opendbl_all_threats` | 37303 | +1645 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
 | ✅ `bitwire_ip_list_fetch` | 16162 | +0 | 🟢 aktuell (seit 2026-12-16 13:02 CET (Berlin)) |
-| ✅ `configserverapps_365d` | 173348 | +0 | 🟢 aktuell (seit 2026-12-16 10:58 CET (Berlin)) |
-| ✅ `kamalmjt_emerging_attackers` | 105498 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 19 Laeufe unveraendert) |
-| ✅ `ipblocklist_eu` | 1442128 | +1291 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `zenmorro_scanner_list` | 3206 | +0 | 🟡 traege (seit 2026-12-16 05:30 CET (Berlin), 15 Laeufe unveraendert) |
-| ✅ `mattyroberts_threatlist` | 30736 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 18 Laeufe unveraendert) |
-| ✅ `intrusionlabs` | 1423 | +12 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
+| ✅ `configserverapps_365d` | 173965 | +639 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `kamalmjt_emerging_attackers` | 105498 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 20 Laeufe unveraendert) |
+| ✅ `ipblocklist_eu` | 1442301 | +1290 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `zenmorro_scanner_list` | 3206 | +0 | 🟡 traege (seit 2026-12-16 05:30 CET (Berlin), 16 Laeufe unveraendert) |
+| ✅ `mattyroberts_threatlist` | 30736 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 19 Laeufe unveraendert) |
+| ✅ `intrusionlabs` | 1422 | +14 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
 | ✅ `threatcluster` | 146 | +0 | 🟢 aktuell (seit 2026-12-16 19:24 CET (Berlin)) |
-| ✅ `techtools` | 1159 | +1 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `apnic_ssh_bruteforce` | 1775 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 19 Laeufe unveraendert) |
-| ✅ `apnic_telnet_bruteforce` | 3910 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 19 Laeufe unveraendert) |
+| ✅ `techtools` | 1166 | +7 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `apnic_ssh_bruteforce` | 1775 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 20 Laeufe unveraendert) |
+| ✅ `apnic_telnet_bruteforce` | 3910 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 20 Laeufe unveraendert) |
 | ✅ `ismalicious_critical` | 14019 | +0 | 🟢 aktuell (seit 2026-12-16 16:46 CET (Berlin)) |
-| ✅ `lurescope_7d` | 500 | +0 | 🟢 aktuell (seit 2026-12-16 19:24 CET (Berlin)) |
-| ✅ `tarpit_pro` | 36401 | +100 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `honeypottracker_7d` | 1176 | +1 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `ipthreat_30` | 1988 | +0 | 🟢 aktuell (seit 2026-12-16 18:24 CET (Berlin)) |
-| ✅ `etnetera_aggressive` | 1284 | +18 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `interserver_rbl` | 11758 | +21 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `offseq_mirage_30d` | 8972 | +0 | 🟡 traege (seit 2026-12-16 04:57 CET (Berlin), 16 Laeufe unveraendert) |
-| ✅ `threatfox_export` | 41973 | +0 | 🟢 aktuell (seit 2026-12-16 19:01 CET (Berlin)) |
-| ✅ `urlhaus_export` | 6370 | +4 | 🟢 neu (2026-12-16 20:08 CET (Berlin)) |
-| ✅ `criminalip_c2` | 50 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 19 Laeufe unveraendert) |
-| ✅ `haas_ssh` | 1349 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 18 Laeufe unveraendert) |
+| ✅ `lurescope_7d` | 500 | +15 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `tarpit_pro` | 36546 | +195 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `honeypottracker_7d` | 1177 | +3 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `ipthreat_30` | 1941 | +50 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `etnetera_aggressive` | 1283 | +20 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `interserver_rbl` | 11808 | +51 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `offseq_mirage_30d` | 8972 | +0 | 🟡 traege (seit 2026-12-16 04:57 CET (Berlin), 17 Laeufe unveraendert) |
+| ✅ `threatfox_export` | 41975 | +2 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `urlhaus_export` | 6382 | +12 | 🟢 neu (2026-12-16 22:03 CET (Berlin)) |
+| ✅ `criminalip_c2` | 50 | +0 | 🟡 traege (seit 2026-12-16 02:00 CET (Berlin), 20 Laeufe unveraendert) |
+| ✅ `haas_ssh` | 1349 | +0 | 🟡 traege (seit 2026-12-16 03:26 CET (Berlin), 19 Laeufe unveraendert) |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honeypot-IPs | **2118306** |
-| Neu | **+1849** |
-| Entfernt | **-1687** |
+| Gesamt Honeypot-IPs | **2118917** |
+| Neu | **+3558** |
+| Entfernt | **-2947** |
 
 ---
-*Generiert: 2026-12-16 20:08 CET (Berlin)*
+*Generiert: 2026-12-16 22:03 CET (Berlin)*
