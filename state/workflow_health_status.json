@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-16 09:56 CET (Europe/Berlin)",
+  "updated": "2026-12-16 13:20 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
-  "warn": 2,
+  "warn": 3,
   "error": 1,
   "errors": [
     {
@@ -26,11 +26,16 @@
       "file": "Cross-Workflow",
       "check": "Doppelte Feed-URLs",
       "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
+    },
+    {
+      "file": "Production Health",
+      "check": "Feed-Ausf\u00e4lle",
+      "detail": "2 von 118 Feeds ausgefallen: greensnow, tn3w_opendata"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "da1e38366e68f3cf6ab1b86c53612cdad3527a42",
+    "sha": "ea54de9f5e7c12cd7d6e565b588e1477eb7b005b",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +47,23 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5820113,
-    "active_blacklist_ipv4.txt": 560561,
-    "blacklist_confidence40_ipv4_part1.txt": 3936937,
+    "combined_threat_blacklist_ipv4_part1.txt": 5822731,
+    "active_blacklist_ipv4.txt": 562226,
+    "blacklist_confidence40_ipv4_part1.txt": 3937685,
     "cve_exploit_ips.txt": 50892,
-    "honeypot_ips.txt": 2117539,
-    "bot_detector_blacklist_ipv4.txt": 1139398
+    "honeypot_ips.txt": 2117527,
+    "bot_detector_blacklist_ipv4.txt": 1139410
   },
   "production_health": {
     "critical": 0,
-    "warn": 0,
-    "checks": []
+    "warn": 1,
+    "checks": [
+      {
+        "level": "WARN",
+        "check": "Feed-Ausf\u00e4lle",
+        "detail": "2 von 118 Feeds ausgefallen: greensnow, tn3w_opendata"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
