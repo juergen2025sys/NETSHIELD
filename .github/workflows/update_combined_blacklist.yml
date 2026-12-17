@@ -273,14 +273,35 @@ jobs:
             window_minutes=${RUN_WINDOW_MINUTES}
           fi
           cutoff_iso=$(date -u -d "${window_minutes} minutes ago" +%Y-%m-%dT%H:%M:%SZ)
-          success_count=$(gh run list \
+          # ── FIX GATE-WARTEN-ZAEHLT-ALS-ECHT (17.12.2026): Seit FIX
+          # SELBST-WARTEN kann dieser gate-Job selbst bis 15 min warten und
+          # danach update ueberspringen. Solche Laeufe dauern > 60 s und
+          # zaehlten hier faelschlich als echter Combined-Lauf (17.12. 03:03:
+          # 192 s, update=skipped -> Honigtopf-Anstoss 03:56 geblockt, Luecke
+          # 5,7 h). Jetzt zaehlt ein Lauf nur, wenn sein Job "update"
+          # erfolgreich war. Die Dauer-Schwelle bleibt als Vorfilter.
+          # Kann die Job-Abfrage nicht gelesen werden, zaehlt der Lauf nicht
+          # (lieber ein Lauf zu viel als eine Luecke).
+          _kandidaten=$(gh run list \
             --repo "${{ github.repository }}" \
             --workflow=update_combined_blacklist.yml \
             --status=success \
             --created=">${cutoff_iso}" \
             --limit=20 \
-            --json startedAt,updatedAt \
-            --jq "[.[] | select(((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601)) > ${MIN_REAL_RUN_SECONDS})] | length")
+            --json databaseId,startedAt,updatedAt \
+            --jq ".[] | select(((.updatedAt | fromdateiso8601) - (.startedAt | fromdateiso8601)) > ${MIN_REAL_RUN_SECONDS}) | .databaseId" \
+            2>/dev/null || true)
+          success_count=0
+          for _rid in $_kandidaten; do
+            _upd=$(gh api "repos/${{ github.repository }}/actions/runs/${_rid}/jobs" \
+              --jq '[.jobs[] | select(.name=="update" and .conclusion=="success")] | length' \
+              2>/dev/null || echo 0)
+            if [ "${_upd:-0}" -gt 0 ]; then
+              success_count=$((success_count + 1))
+            else
+              echo "Run #${_rid} zaehlt nicht (update nicht gelaufen - nur Gate/Warten)"
+            fi
+          done
           if [ "$success_count" -gt 0 ]; then
             echo "already_ran=true" >> "$GITHUB_OUTPUT"
             echo "In den letzten ${window_minutes}min bereits $success_count echte(r) Run(s) (>${MIN_REAL_RUN_SECONDS}s) – Skip dieses Triggers"
