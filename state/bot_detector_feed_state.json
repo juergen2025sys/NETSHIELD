@@ -20,7 +20,7 @@
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "75e54269411b4ac20185821695ade81eb60baa02",
+  "fp": "9da7ba382cfc93cce054c43dc2d023c4b918b4ab",
   "since": "2026-12-17"
  },
  "dxc_0_malicious_robots": {
@@ -32,7 +32,7 @@
   "since": "2026-12-17"
  },
  "hookzof_socks5_list": {
-  "fp": "c8676e118505fd54f5e576e0dfecbf6492ed36f9",
+  "fp": "28746f251f696383e581c8562a13ab47acf3bb5e",
   "since": "2026-12-17"
  },
  "ian_lusule_proxies": {
@@ -44,16 +44,16 @@
   "since": "2026-12-17"
  },
  "mehdi_hexing_http_proxy": {
-  "fp": "51df85f709835f33044b8c71b0daff03ae7fe07b",
+  "fp": "0fb5c5b0f0dd7778fbf10838e5868ce4ba420b9e",
   "since": "2026-12-17"
  },
  "mehdi_hexing_http_proxy_raw_http_tls": {
-  "fp": "38394cf97c60fa0166df429a3f75ef426b1ac39c",
+  "fp": "ed11de1c9993ffec8ad22fbc2a49959c9ec74c42",
   "since": "2026-12-17"
  },
  "mitchellkrogza_nginx_ultimate_bad_bot_blocker": {
-  "fp": "09d5bfa56c697fffcf8f1d97ad7c365a32d5ddbd",
-  "since": "2026-12-16"
+  "fp": "06c4c754036329ef5b0751347d69e4b6e56041c3",
+  "since": "2026-12-17"
  },
  "mohammedcha_proxripper_http": {
   "fp": "504c67c8203f13f45bc55bf68f279c8ed98ee9b3",
@@ -68,11 +68,11 @@
   "since": "2026-12-17"
  },
  "mrmarble_proxy_list": {
-  "fp": "989fe07261db6838be97bf8bbd8127619210a513",
+  "fp": "b6e13ebb0f885918ab502b20eeb78d88febd65ca",
   "since": "2026-12-17"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "6262a002e7aac41e2fab52cb4265a42f65258968",
+  "fp": "c3a280060979c5639c0f6fdbe602903d72587e76",
   "since": "2026-12-17"
  },
  "nasiadkamaciej_web_abusers": {
@@ -112,15 +112,15 @@
   "since": "2026-12-17"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "a31976dfcb64cb5af9d4067c35c054157a7665c3",
+  "fp": "56afe5ecd71cdcf4a67d0a96b4764b005621fdf2",
   "since": "2026-12-17"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "05f0e4b6aa34cb7b0fa49d84a0cace01a58e3d70",
+  "fp": "5aa335c289ff7f77391ff04f3df504e2d7407464",
   "since": "2026-12-17"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "4d9edea6b698ddc16012e89f4ef5c338db5d27da",
+  "fp": "3445b6e53c84466e714cdd5b812144d9f7b09243",
   "since": "2026-12-17"
  },
  "zenmorro_scanner_list": {
