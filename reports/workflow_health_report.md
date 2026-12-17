@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-16 22:41 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-17 01:54 CET (Europe/Berlin)
 
 **Workflows:** 37 | ✅ 35 OK | ⚠️ 3 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `215e76ad575a7b509506c294d62315bbf270d70b`
+✅ Commit: `8df76a9629fbfe7a7f93d35c143915998529445f`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -78,4 +78,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-16 22:41 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-17 01:54 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
