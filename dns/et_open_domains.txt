@@ -1,7 +1,7 @@
 # Title: Emerging Threats Open - Domains aus DNS-Regeln (MALWARE, PHISHING, MOBILE_MALWARE, EXPLOIT_KIT, CURRENT_EVENTS)
 # Quelle: https://rules.emergingthreats.net/open/suricata-8.0/emerging.rules.tar.gz
-# Aktualisiert: 2026-12-15 22:45 CET
-# Eintraege: 8776
+# Aktualisiert: 2026-12-17 23:25 CET
+# Eintraege: 8779
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 00704ae865ee.ngrok.app
@@ -1675,6 +1675,7 @@ civitasu.run
 ckforward.one
 cl-api.israel-wealth.com
 cladwybn.digital
+clafvom.qpon
 claimconcessionrebe.shop
 claimpassivedebatw.pw
 claimsj.cyou
@@ -2605,6 +2606,7 @@ ejk.li
 ekb.tanzedrom.ru
 ekkov.workers.dev
 elasticbeanstalk.tech
+elasticeffes.cam
 elaxo.org
 elcapolis.com
 eldercity.xyz
@@ -5320,6 +5322,7 @@ new.apl-org.online
 new.filetea.me
 new.listenmusic.pw
 new.odgarsupport.world
+newflux75.xyz
 newforsomething.rest
 newgame.bazar
 newgoodfoodmarket.com
