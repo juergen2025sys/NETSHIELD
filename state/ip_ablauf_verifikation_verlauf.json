@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 22:29 CET (Europe/Berlin)",
+  "updated": "2026-12-17 01:00 CET (Europe/Berlin)",
   "zyklus_start": "2026-11-21",
   "laeufe": [
     {
@@ -1276,6 +1276,18 @@
     },
     {
       "zeitpunkt": "2026-12-16 22:29 CET (Europe/Berlin)",
+      "gesamt_ips_seen_db": 11329801,
+      "watchlist_liste_groesse": 1388415,
+      "active_liste_groesse": 5049465,
+      "rueckfall_ip_anzahl": 0,
+      "neu_angelegt": 2180237,
+      "expired_removed": 0,
+      "expired_watchlist": 0,
+      "expired_active": 0,
+      "cleanup_updated_utc_iso": "2026-12-16T21:25:24.670395+00:00"
+    },
+    {
+      "zeitpunkt": "2026-12-17 01:00 CET (Europe/Berlin)",
       "gesamt_ips_seen_db": 11329801,
       "watchlist_liste_groesse": 1388415,
       "active_liste_groesse": 5049465,
