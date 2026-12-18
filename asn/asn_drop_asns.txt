@@ -1,10 +1,10 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797587804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797589604)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-18 10:39 UTC | ASNs: 3494 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2761 + ASN-Risiko 68, aktiv: 3167)
+# Aktualisiert: 2026-12-18 11:00 UTC | ASNs: 3494 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2761 + ASN-Risiko 68, aktiv: 3167)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.35%
@@ -548,7 +548,7 @@ AS52238		SPEEDYCOM	FireHOL-Abusers-Dichte 0.34%
 AS52284		Panamaserver.com	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS52288		PrivateAlps / Private Layer	BPH_Research T1-Confirmed BPH / active
 AS52292		Fiber2home S.A	threat.live-Dichte 0.98%
-AS52300		Internet Local	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
+AS52300		Internet Local	Honeypot-Feeds-Dichte 0.29%
 AS52341		WOM S.A.	FireHOL-Abusers-Dichte 0.40%
 AS52362		Servicios Innovadores de Comunicacion y Entretenimiento, S.A.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-09)
 AS52363		Jumpnet Soluciones de Internet S.R.L.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
@@ -1532,7 +1532,7 @@ AS151048		Win Broadband (Pvt) Ltd	FireHOL-Abusers-Dichte 1.17%
 AS151049		ATSS NETWORK AND DATA SOLUTION	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS151066		Imperial network inc	NERD-Dichte 0.48%
 AS151317		Librify Information Technology Solutions	NERD-Dichte 0.98%
-AS151330		PLAY BROADBAND (PRIVATE) LIMITED	Honeypot-Feeds-Dichte 1.41%
+AS151330		PLAY BROADBAND (PRIVATE) LIMITED	Honeypot-Feeds-Dichte 1.38%
 AS151351		NICO ZERO THREE TRADING & SERVICES	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS151389		Synergy Cross Corporation	FireHOL-Abusers-Dichte 0.27%
 AS151391		Varendra IT	NERD-Dichte 4.30%
@@ -2093,7 +2093,7 @@ AS211619			Maltrail worst_asns
 AS211621		West-TV LLC	Dataplane-Dichte 1.17%
 AS211663	HK	GALEON-AS	changway.hk
 AS211673		Mynymbox Hosting LLC	ThreatFox C2-Dichte 0.49%
-AS211680		NSEC - Sistemas Informaticos, S.A.	threat.live-Dichte 10.42%
+AS211680		NSEC - Sistemas Informaticos, S.A.	threat.live-Dichte 10.61%
 AS211709		TURBO NET TELEKOMUNIKASYON ELEKTRONIK HABERLESME BILISIM HIZMETLERI SANAYI TICA	NERD-Dichte 0.67%
 AS211720		Datashield, Inc.	Bulletproof Hosting Watch 2026-12-14
 AS211736			Maltrail worst_asns
@@ -3133,7 +3133,7 @@ AS270738		R&R comercio de informartica e equipamentos LTDA	NERD-Dichte 0.49%
 AS270751		RNET TELECOM LTDA ­ ME	NERD-Dichte 1.17%
 AS270753		NAVEX INTERNET LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-04)
 AS270755		GLOBAL TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
-AS270757		VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	threat.live-Dichte 3.20%
+AS270757		VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	threat.live-Dichte 3.28%
 AS270791		icaro oliveira neder informatica	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS270796		ENZEN TELECOM LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS270815		ISP PROVERNET INFORMATICA LTDA - ME	NERD-Dichte 0.98%
@@ -3408,7 +3408,7 @@ AS395747		Cloudflare, Inc.	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 
 AS395839		HOSTKEY	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS395904		Servury	ThreatFox C2-Dichte 2.73%
 AS396073		Majestic Hosting Solutions, LLC	CVE-Exploit-Dichte 0.49%
-AS396120		DonutSMP	Honeypot-Feeds-Dichte 0.49%
+AS396120		DonutSMP	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS396190		Leaseweb USA, Inc.	NERD-Dichte 1.56%
 AS396319		Oxylabs	FireHOL-Abusers-Dichte 0.37%
 AS396507		Emerald Onion	NERD-Dichte 9.38%
