@@ -37,7 +37,8 @@ name: IP-Ablauf
 # einer aktuellen Output-Datei auftauchen. Genau DAS war der Bug vor dem Fix
 # (Loeschung -> Wiederauftauchen Stunden spaeter mit zurueckgesetzter Uhr).
 # Schreibt reports/ip_ablauf_verifikation_report.md + reports/ip_ablauf_
-# verifikation_report.zip (fester Pfad, ueberschreibt sich selbst - siehe
+# verifikation_report.zip (fester Download als Release-Asset
+# "ip-ablauf-report", ueberschreibt sich selbst - siehe
 # Kommentare im Job) sowie state/ip_ablauf_verifikation_verlauf.json als
 # 30-Tage-Zyklus-Zeitreihe (Reset alle 30 Tage, kein endloses Wachstum).
 # ============================================================================
@@ -2691,7 +2692,8 @@ jobs:
                       _status_zeilen.append(f"| {fname} | {len(ips)} | {beispiele} |")
               _status_zeilen += [
                   "",
-                  f"Voller Bericht: `{REPORT_FILE}` bzw. `reports/ip_ablauf_verifikation_report.zip` im Repo.",
+                  f"Voller Bericht: `{REPORT_FILE}` bzw. ZIP unter "
+                  f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', '')}/releases/download/ip-ablauf-report/ip_ablauf_verifikation_report.zip",
               ]
           else:
               _status_zeilen = [
@@ -2712,9 +2714,13 @@ jobs:
           # das nach retention-days verfaellt und nur ueber die jeweilige
           # Run-Seite auffindbar ist. Wer nur alle paar Tage reinschaut,
           # muesste sich sonst den richtigen Run raussuchen. Deshalb
-          # zusaetzlich an einem FESTEN Pfad im Repo, der bei JEDEM Lauf
+          # zusaetzlich an einem FESTEN Ort, der bei JEDEM Lauf
           # ueberschrieben wird - ein Download-Link, immer aktuell, keine
-          # Suche noetig. Enthaelt (via VERLAUF_FILE) die laufende 30-Tage-
+          # Suche noetig. CHANGE ZIP-OFF-GIT (2026-12-18): dieser feste Ort
+          # ist jetzt das Release-Asset "ip-ablauf-report" (siehe Step
+          # "Report-ZIP als festen Release-Download veroeffentlichen"), nicht
+          # mehr Git - jede ZIP-Fassung (~31 MB, kaum komprimierbar) blieb
+          # sonst dauerhaft in der Git-History. Enthaelt (via VERLAUF_FILE) die laufende 30-Tage-
           # Zyklus-Historie (siehe Zyklus-Reset-Logik oben) - startet alle
           # 30 Tage bewusst wieder bei 0, statt endlos weiterzuwachsen.
           import zipfile
@@ -2763,8 +2769,8 @@ jobs:
         # oben) soll das ZIP zum Download verfuegbar sein, gerade DANN ist
         # es fuer die Fehlersuche am wichtigsten.
         # WICHTIG: Das ist NUR eine Kopie dieses einen Laufs, 30 Tage gueltig.
-        # Fuer den "immer aktuellen" Stand siehe reports/ip_ablauf_
-        # verifikation_report.zip im Repo (wird unten mitcommittet).
+        # Fuer den "immer aktuellen" Stand siehe Release-Asset
+        # "ip-ablauf-report" (naechster Step, CHANGE ZIP-OFF-GIT).
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -2773,13 +2779,46 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
 
+      # CHANGE ZIP-OFF-GIT (2026-12-18): fester, immer aktueller Download-
+      # Link jetzt als Release-Asset statt Git-Commit (gleiches Muster wie
+      # seen-db-sqlite-backup). Link:
+      # https://github.com/<repo>/releases/download/ip-ablauf-report/ip_ablauf_verifikation_report.zip
+      # MUSS vor "Commit and Push" laufen (dessen git rm entfernt die
+      # lokale Datei). Fehler hier brechen den Lauf nicht ab.
+      - name: Report-ZIP als festen Release-Download veroeffentlichen
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          Z=reports/ip_ablauf_verifikation_report.zip
+          TAG=ip-ablauf-report
+          REPO="${{ github.repository }}"
+          if [ ! -s "$Z" ]; then
+            echo "::warning::${Z} fehlt - kein Release-Upload."
+            exit 0
+          fi
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" \
+              --title "NETSHIELD IP-Ablauf-Verifikation (aktueller Bericht)" \
+              --notes "Wird von ip_ablauf.yml bei jedem Lauf ueberschrieben (statt Git-Commit, spart Repo-Groesse)." \
+              --latest=false >/dev/null 2>&1 || true
+          fi
+          if gh release upload "$TAG" "$Z" --repo "$REPO" --clobber; then
+            echo "Report-ZIP veroeffentlicht: https://github.com/${REPO}/releases/download/${TAG}/ip_ablauf_verifikation_report.zip"
+          else
+            echo "::warning::Release-Upload des Report-ZIP fehlgeschlagen (Run-Artifact ist trotzdem vorhanden)."
+          fi
+
       - name: Commit and Push
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # CHANGE ZIP-OFF-GIT (2026-12-18): ZIP einmalig aus Git entfernen
+          # (liegt jetzt im Release). Idempotent: --ignore-unmatch.
+          git rm -q --cached --ignore-unmatch reports/ip_ablauf_verifikation_report.zip 2>/dev/null || true
           git add reports/ip_ablauf_verifikation_report.md \
-            reports/ip_ablauf_verifikation_report.zip \
             state/ip_ablauf_verifikation_verlauf.json \
             state/ip_ablauf_forecast_verlauf.json 2>/dev/null || true
           if git diff --staged --quiet; then
@@ -2803,11 +2842,9 @@ jobs:
               else
                 git stash pop 2>/dev/null || true
                 git checkout --theirs reports/ip_ablauf_verifikation_report.md \
-                  reports/ip_ablauf_verifikation_report.zip \
                   state/ip_ablauf_verifikation_verlauf.json \
                   state/ip_ablauf_forecast_verlauf.json 2>/dev/null || true
                 git add reports/ip_ablauf_verifikation_report.md \
-                  reports/ip_ablauf_verifikation_report.zip \
                   state/ip_ablauf_verifikation_verlauf.json \
                   state/ip_ablauf_forecast_verlauf.json 2>/dev/null || true
                 GIT_EDITOR=true git rebase --continue 2>/dev/null || git rebase --skip

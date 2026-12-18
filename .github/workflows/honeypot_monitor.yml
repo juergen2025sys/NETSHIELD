@@ -36,6 +36,58 @@ jobs:
         with:
           persist-credentials: true
 
+      # CHANGE FRESHNESS-OFF-GIT (2026-12-18): state/honeypot_feed_freshness.json
+      # (~65 MB, ~29 Commits/Tag) liegt nicht mehr in Git, sondern - wie
+      # seen_db und Anti-Churn-Ledger (CHANGE LEDGER-OFF-GIT) - als
+      # Release-Asset "honeypot-freshness-state". Dieser Step legt die Datei
+      # an genau demselben lokalen Pfad ab, den der Python-Code unten
+      # erwartet - an der Freshness-Logik selbst aendert sich NICHTS.
+      # Status fuer den Sicherungs-Step am Ende:
+      #   ok     = aus Release geladen
+      #   umzug  = Release fehlt noch, Datei kommt (letztmalig) aus dem Checkout
+      #   neu    = es gibt noch gar keinen Stand (Tracking startet bei 0)
+      #   fehler = Release/Asset da, aber nicht ladbar -> am Ende NICHT
+      #            hochladen, damit der gute Stand im Release erhalten bleibt
+      - name: Freshness-Zustand aus Release laden
+        id: freshness_laden
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -uo pipefail
+          mkdir -p state
+          F=state/honeypot_feed_freshness.json
+          TAG=honeypot-freshness-state
+          REPO="${{ github.repository }}"
+          status=fehler
+          info=$(gh api "repos/${REPO}/releases/tags/${TAG}" --jq '[.assets[].name] | join(" ")' 2>&1)
+          rc=$?
+          if [ $rc -ne 0 ] && printf '%s' "$info" | grep -q "HTTP 404"; then
+            if [ -s "$F" ]; then
+              status=umzug
+              echo "Release ${TAG} fehlt noch - nutze letztmalig die Datei aus dem Checkout (Umzug)."
+            else
+              status=neu
+              echo "Kein Freshness-Zustand vorhanden - Tracking startet neu."
+            fi
+          elif [ $rc -ne 0 ]; then
+            echo "::warning::Release ${TAG} nicht abfragbar (${info}) - Lauf nutzt leeren Zustand, Upload am Ende wird uebersprungen."
+            rm -f "$F"
+          elif ! printf ' %s ' "$info" | grep -q " honeypot_feed_freshness.json.gz "; then
+            status=neu
+            rm -f "$F"
+            echo "::warning::Release ${TAG} ohne Asset - Freshness-Tracking startet neu."
+          elif gh release download "$TAG" --repo "$REPO" \
+                --pattern "honeypot_feed_freshness.json.gz" --dir state --clobber \
+             && gzip -df "${F}.gz" \
+             && python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$F"; then
+            status=ok
+            echo "Freshness-Zustand aus Release geladen ($(du -h "$F" | cut -f1))."
+          else
+            echo "::warning::Freshness-Asset nicht ladbar - Lauf nutzt leeren Zustand, Upload am Ende wird uebersprungen."
+            rm -f "$F" "${F}.gz"
+          fi
+          echo "status=${status}" >> "$GITHUB_OUTPUT"
+
       - name: Fetch Honeypot IPs
         env:
           SNIFFCAT_TOKEN: ${{ secrets.SNIFFCAT_TOKEN }}
@@ -1722,6 +1774,44 @@ jobs:
           print(f"Fertig: {len(final_ips)} Honeypot-IPs")
           EOF
 
+      # CHANGE FRESHNESS-OFF-GIT (2026-12-18): Freshness-Zustand als
+      # Release-Asset sichern statt committen. MUSS vor "Commit" laufen:
+      # dessen Rebase kann die (jetzt git-ignorierte) Datei im Arbeits-
+      # verzeichnis entfernen. if: always() - auch nach Leerungsschutz-Exit
+      # ist die Datei bereits geschrieben (Freshness-Block liegt davor).
+      # Fehler hier brechen den Lauf nicht ab (nur Warnung).
+      - name: Freshness-Zustand als Release-Asset sichern
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LADE_STATUS: ${{ steps.freshness_laden.outputs.status }}
+        run: |
+          set -uo pipefail
+          F=state/honeypot_feed_freshness.json
+          TAG=honeypot-freshness-state
+          REPO="${{ github.repository }}"
+          if [ "${LADE_STATUS:-fehler}" = "fehler" ]; then
+            echo "::warning::Freshness-Zustand wurde zu Beginn nicht geladen - kein Upload, der Stand im Release bleibt erhalten."
+            exit 0
+          fi
+          if [ ! -s "$F" ] || ! python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$F"; then
+            echo "::warning::${F} fehlt oder ist kein gueltiges JSON - kein Upload."
+            exit 0
+          fi
+          if ! gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$REPO" \
+              --title "NETSHIELD Honeypot-Freshness-Zustand" \
+              --notes "Automatisch gepflegt von honeypot_monitor.yml (statt Git-Commit, spart Repo-Groesse)." \
+              --latest=false >/dev/null 2>&1 || true
+          fi
+          gzip -9 -c "$F" > "${F}.gz"
+          if gh release upload "$TAG" "${F}.gz" --repo "$REPO" --clobber; then
+            echo "Freshness-Zustand gesichert ($(du -h "${F}.gz" | cut -f1) komprimiert)."
+          else
+            echo "::warning::Upload des Freshness-Zustands fehlgeschlagen - naechster Lauf nutzt den vorigen Stand."
+          fi
+          rm -f "${F}.gz"
+
       - name: Commit
         if: always()  # FIX: auch bei Leerungsschutz-Exit den Report committen
         run: |
@@ -1731,7 +1821,11 @@ jobs:
           # Workflow die neue reports///logs/-Version committet (atomar im
           # selben Commit). Idempotent: --ignore-unmatch nach 1. Lauf.
           git rm -q --ignore-unmatch honeypot_report.md 2>/dev/null || true
-          git add honeypot_ips.txt reports/honeypot_report.md state/honeypot_feed_freshness.json
+          # CHANGE FRESHNESS-OFF-GIT (2026-12-18): Freshness-Datei einmalig
+          # aus Git entfernen (bleibt lokal, liegt jetzt im Release).
+          # Idempotent: --ignore-unmatch nach dem 1. Lauf.
+          git rm -q --cached --ignore-unmatch state/honeypot_feed_freshness.json 2>/dev/null || true
+          git add honeypot_ips.txt reports/honeypot_report.md
           if git diff --staged --quiet; then
             echo "Keine Änderungen"
           else
@@ -1753,8 +1847,8 @@ jobs:
                 fi
               else
                 git stash pop 2>/dev/null || true
-                git checkout --theirs honeypot_ips.txt reports/honeypot_report.md state/honeypot_feed_freshness.json 2>/dev/null || true
-                git add honeypot_ips.txt reports/honeypot_report.md state/honeypot_feed_freshness.json 2>/dev/null || true
+                git checkout --theirs honeypot_ips.txt reports/honeypot_report.md 2>/dev/null || true
+                git add honeypot_ips.txt reports/honeypot_report.md 2>/dev/null || true
                 GIT_EDITOR=true git rebase --continue 2>/dev/null || git rebase --skip
               fi
               sleep $((attempt * 3))
