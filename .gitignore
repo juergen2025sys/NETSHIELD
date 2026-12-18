@@ -66,3 +66,10 @@ blacklist_confidence40_ipv4.txt
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# CHANGE FRESHNESS-OFF-GIT / ZIP-OFF-GIT (2026-12-18): diese beiden grossen,
+# staendig neu geschriebenen Dateien liegen jetzt als Release-Assets
+# (honeypot-freshness-state, ip-ablauf-report) statt in Git. Schutz davor,
+# dass sie z. B. ueber 'git add -A' (history_fresh_start.yml) zurueckwandern.
+state/honeypot_feed_freshness.json
+reports/ip_ablauf_verifikation_report.zip
