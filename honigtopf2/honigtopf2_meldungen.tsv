@@ -1,90 +1,89 @@
 meldung	einreicher	begriff	seiten	eintraege	ipv4	sek	anfragen	wdh	fehler	fertig	titel_ip
-M-7d7920	E-3c36ce	honeypot	12	10003	10003	63.6	12	0		1	0
-M-4b073b	E-ea0b7a	honeypot	34	32461	30945	39.7	34	0		1	0
-M-0a63aa	E-d8d93c	brute force	1	3	3	18.1	2	1	HTTP502	1	0
-M-dc85fd	E-26a606	honeypot	5	4477	4474	5.4	5	0		1	0
-M-641150	E-aa4ea6	honeypot	8	6512	6512	5.3	8	0		1	0
-M-f29615	E-ea0b7a	honeypot	12	11091	10702	5.2	12	0		1	0
-M-5a3add	E-ea0b7a	honeypot	12	11293	11293	5.1	12	0		1	0
-M-a092ed	E-d8d93c	botnet	1	9	9	4.0	1	0		1	0
-M-a5c2b2	E-1b683a	honeypot	1	15	15	2.5	1	0		1	0
-M-bb5258	E-3e2293	ip list	1	507	0	1.7	1	0		1	0
-M-883dc7	E-d8d93c	botnet	4	3430	3430	1.4	4	0		1	0
-M-bfb878	E-26a606	honeypot	3	2088	2088	1.3	3	0		1	0
-M-6030b1	E-e61940	honeypot	3	2889	2889	1.3	3	0		1	0
-M-595d0b	E-ab4b7c	honeypot	4	3488	3488	1.2	4	0		1	0
-M-760b03	E-ea0b7a	honeypot	3	2981	2981	1.1	3	0		1	0
-M-15e0ec	E-ea0b7a	honeypot	3	2766	2766	1.1	3	0		1	0
-M-fe381a	E-ea0b7a	honeypot	3	2004	2004	1.1	3	0		1	0
-M-45f74e	E-19bdd9	mirai	2	1000	0	1.1	2	0		1	0
-M-e36f58	E-ea0b7a	honeypot	4	3113	3113	1.1	4	0		1	0
-M-27cf3b	E-290874	c2	2	1610	1606	1.0	2	0		1	0
-M-1dd209	E-577c56	exploit	2	1000	0	1.0	2	0		1	0
-M-792495	E-577c56	smb	2	1000	0	1.0	2	0		1	0
-M-fcd3da	E-3e2293	ip list	1	507	0	1.0	1	0		1	0
-M-9299df	E-ea0b7a	honeypot	3	2334	2334	1.0	3	0		1	0
-M-b2a7c3	E-577c56	scanning	2	1000	0	0.9	2	0		1	0
-M-2f27cc	E-26a606	honeypot	2	1438	1438	0.9	2	0		1	0
-M-703446	E-577c56	mirai	2	1000	0	0.8	2	0		1	0
-M-abc527	E-577c56	rdp	2	1000	0	0.8	2	0		1	0
-M-0e0061	E-19bdd9	mirai	2	1000	0	0.8	2	0		1	0
-M-22401c	E-577c56	iot	2	1000	0	0.7	2	0		1	0
-M-eb7805	E-a9ac0b	mirai	2	1000	0	0.7	2	0		1	0
-M-9ddbea	E-a9ac0b	mirai	2	1000	0	0.7	2	0		1	0
-M-d5396c	E-6bd39f	honeypot	1	968	713	0.6	1	0		1	0
-M-8082fe	E-e0eb33	ssh brute force	2	1243	1057	0.5	2	0		1	0
-M-8ef957	E-ea0b7a	honeypot	1	756	756	0.4	1	0		1	0
-M-1b4490	E-ea0b7a	honeypot	1	705	697	0.4	1	0		1	0
-M-53013b	E-19bdd9	sensor	2	1000	0	0.4	2	0		1	0
-M-34506d	E-ea0b7a	honeypot	1	851	851	0.4	1	0		1	0
-M-17a509	E-26a606	honeypot	1	876	876	0.3	1	0		1	0
-M-6f9ba3	E-ea0b7a	honeypot	1	591	570	0.3	1	0		1	0
-M-4140f8	E-e206dd	fail2ban	1	3	3	0.2	1	0		1	0
-M-32c31a	E-d7af14	exploit	1	1	1	0.2	1	0		1	1
-M-3bf26a	E-47064c	scanning	1	228	225	0.2	1	0		1	0
-M-0f40f0	E-d8d93c	botnet	1	3	3	0.2	1	0		1	0
-M-82ef5b	E-d8d93c	botnet	1	2	2	0.2	1	0		1	0
-M-744e56	E-d8d93c	botnet	1	2	2	0.2	1	0		1	0
-M-14f061	E-d8d93c	botnet	1	7	7	0.2	1	0		1	0
-M-d52163	E-d8d93c	botnet	1	14	14	0.2	1	0		1	0
-M-bba9b6	E-d8d93c	botnet	1	3	3	0.2	1	0		1	0
+M-7d7920	E-3c36ce	honeypot	12	10964	10964	63.9	12	0		1	0
+M-4b073b	E-ea0b7a	honeypot	34	32330	30820	34.2	34	0		1	0
+M-5a3add	E-ea0b7a	honeypot	12	11290	11290	6.5	12	0		1	0
+M-641150	E-aa4ea6	honeypot	8	6503	6503	4.4	8	0		1	0
+M-2f27cc	E-26a606	honeypot	2	1437	1437	3.4	2	0		1	0
+M-f29615	E-ea0b7a	honeypot	12	11218	10824	3.2	12	0		1	0
+M-9299df	E-ea0b7a	honeypot	3	2339	2339	1.3	3	0		1	0
+M-82f374	E-ca0a6a	ssh brute force	1	6	6	1.1	1	0		1	0
+M-9cd9c7	E-d8d93c	botnet	3	2176	2176	1.0	3	0		1	0
+M-bb5258	E-3e2293	ip list	1	507	0	0.9	1	0		1	0
+M-fcd3da	E-3e2293	ip list	1	507	0	0.9	1	0		1	0
+M-e36f58	E-ea0b7a	honeypot	4	3119	3119	0.9	4	0		1	0
+M-595d0b	E-ab4b7c	honeypot	4	3500	3500	0.9	4	0		1	0
+M-bfb878	E-26a606	honeypot	3	2092	2092	0.8	3	0		1	0
+M-dc85fd	E-26a606	honeypot	5	4481	4478	0.8	5	0		1	0
+M-6030b1	E-e61940	honeypot	3	2861	2861	0.7	3	0		1	0
+M-760b03	E-ea0b7a	honeypot	3	2998	2998	0.6	3	0		1	0
+M-15e0ec	E-ea0b7a	honeypot	3	2745	2745	0.6	3	0		1	0
+M-7f9495	E-d8d93c	botnet	1	10	10	0.5	1	0		1	0
+M-fe381a	E-ea0b7a	honeypot	2	2000	2000	0.5	2	0		1	0
+M-eb7805	E-a9ac0b	mirai	2	1000	0	0.4	2	0		1	0
+M-9ddbea	E-a9ac0b	mirai	2	1000	0	0.4	2	0		1	0
+M-778654	E-d8d93c	botnet	1	0	0	0.4	1	0		1	0
+M-0e0061	E-19bdd9	mirai	2	1000	0	0.4	2	0		1	0
+M-45f74e	E-19bdd9	mirai	2	1000	0	0.4	2	0		1	0
+M-17a509	E-26a606	honeypot	1	876	876	0.4	1	0		1	0
+M-6f9ba3	E-ea0b7a	honeypot	1	588	567	0.3	1	0		1	0
+M-53013b	E-19bdd9	sensor	2	1000	0	0.3	2	0		1	0
+M-d5396c	E-6bd39f	honeypot	1	973	717	0.3	1	0		1	0
+M-8082fe	E-e0eb33	ssh brute force	2	1239	1052	0.3	2	0		1	0
 M-021531	E-7a1f74	honeypot	1	77	76	0.2	1	0		1	0
-M-1d8229	E-c2164e	c2	1	90	23	0.2	1	0		1	0
-M-5dc935	E-2abdd8	abuse	1	15	0	0.1	1	0		1	0
-M-ebda22	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-3a1b11	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-930785	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-d0a47e	E-d8d93c	botnet	1	4	4	0.1	1	0		1	0
-M-3aea88	E-d8d93c	ssh brute force	1	2	2	0.1	1	0		1	0
-M-30a425	E-d8d93c	telnet	1	19	19	0.1	1	0		1	0
-M-7ec093	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-2bd1e7	E-d8d93c	botnet	1	60	60	0.1	1	0		1	0
-M-21eb2e	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-03b740	E-1f1a22	c2	1	62	0	0.1	1	0		1	0
-M-222ea6	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-27feb3	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-aae43a	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-86b1f8	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-1d8bf7	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-de7d48	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
-M-23d376	E-d7af14	exploit	1	1	1	0.1	1	0		1	0
-M-9f2c6a	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
+M-1b4490	E-ea0b7a	honeypot	1	705	697	0.2	1	0		1	0
+M-f79a12	E-879030	scanning	1	42	42	0.2	1	0		1	0
+M-011a0c	E-d8d93c	botnet	1	1	1	0.2	1	0		1	0
+M-a3135b	E-d8d93c	botnet	1	19	19	0.2	1	0		1	0
+M-79798c	E-d8d93c	botnet	1	40	40	0.2	1	0		1	0
+M-0ffa61	E-1b683a	honeypot	1	75	12	0.2	1	0		1	0
+M-c268bd	E-9099b3	honeypot	1	292	292	0.2	1	0		1	0
+M-8ef957	E-ea0b7a	honeypot	1	755	755	0.2	1	0		1	0
+M-956e9d	E-e50be6	scanner	1	94	0	0.2	1	0		1	0
 M-4729be	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-274150	E-1f1a22	c2	1	109	49	0.1	1	0		1	0
 M-8f37ac	E-1e9e18	scanner	1	2	0	0.1	1	0		1	0
 M-41c026	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-1d8229	E-c2164e	c2	1	90	23	0.1	1	0		1	0
 M-8d002d	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-7e3174	E-c2c76b	honeypot	1	17	17	0.1	1	0		1	0
-M-06c2f4	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-9452c4	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-06c2f4	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-992c8b	E-747a7c	attacker ips	1	15	0	0.1	1	0		1	0
 M-6bf6c1	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-daffc0	E-656f0e	botnet	1	38	0	0.1	1	0		1	0
-M-abd3fa	E-ef1f39	brute force	1	43	43	0.1	1	0		1	0
-M-82f374	E-ca0a6a	ssh brute force	1	7	7	0.1	1	0		1	0
-M-8d9d2b	E-ea0b7a	honeypot	1	80	80	0.1	1	0		1	0
-M-956e9d	E-e50be6	scanner	1	91	0	0.1	1	0		1	0
-M-3c39bb	E-747a7c	c2	1	9	2	0.1	1	0		1	0
 M-f74d8c	E-747a7c	scanner	1	4	3	0.1	1	0		1	0
-M-0ffa61	E-1b683a	honeypot	1	77	12	0.1	1	0		1	0
-M-f79a12	E-879030	scanning	1	42	42	0.1	1	0		1	0
+M-3c39bb	E-747a7c	c2	1	9	2	0.1	1	0		1	0
+M-5bf17b	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-c94468	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
+M-adcf74	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
+M-563c27	E-d8d93c	telnet	1	14	14	0.1	1	0		1	0
+M-d4d4b2	E-d8d93c	brute force	1	3	3	0.1	1	0		1	0
+M-05fa70	E-d8d93c	ssh brute force	1	1	1	0.1	1	0		1	0
+M-2fb95f	E-d8d93c	botnet	1	13	13	0.1	1	0		1	0
+M-387d2c	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-09ea47	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-82fa73	E-d8d93c	ssh brute force	1	0	0	0.1	1	0		1	0
+M-539a03	E-d8d93c	brute force	1	0	0	0.1	1	0		1	0
+M-721f88	E-d8d93c	telnet	1	0	0	0.1	1	0		1	0
+M-06fb4b	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-97e307	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-6ec1ae	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-f9016e	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-731645	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-30c734	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-e24029	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-9f3efe	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-85a86d	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-6fa389	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-06d1de	E-569cad	c2	1	13	0	0.1	1	0		1	0
+M-34506d	E-ea0b7a	honeypot	1	859	859	0.1	1	0		1	0
+M-deeb3b	E-9099b3	honeypot	1	8	8	0.1	1	0		1	0
+M-2d3899	E-9099b3	honeypot	1	10	10	0.1	1	0		1	0
+M-ea2752	E-9099b3	honeypot	1	31	31	0.1	1	0		1	0
+M-089803	E-9099b3	honeypot	1	88	68	0.1	1	0		1	0
+M-07359b	E-9099b3	honeypot	1	10	10	0.1	1	0		1	0
+M-dcff1c	E-9099b3	honeypot	1	56	45	0.1	1	0		1	0
+M-abd3fa	E-ef1f39	brute force	1	46	46	0.1	1	0		1	0
+M-d173e7	E-c2c76b	honeypot	1	31	31	0.1	1	0		1	0
+M-3eeb98	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
+M-8d9d2b	E-ea0b7a	honeypot	1	80	80	0.1	1	0		1	0
