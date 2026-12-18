@@ -1,20 +1,20 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-18 15:13 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-18 16:53 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 131 |
-| Erfolgreich frisch geladen | 123 |
+| Erfolgreich frisch geladen | 122 |
 | Aus vorherigem Snapshot erhalten | 0 |
 | Ohne Daten/Fallback | 3 |
-| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 5 |
+| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 6 |
 | Proxy/Bot/Scanner ausgeschlossen | 30 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,159,415 |
-| Eindeutige IP/CIDR-Eintraege | 4,705,510 |
-| Neu ggü. vorherigem Snapshot | 478 |
-| Entfernt ggü. vorherigem Snapshot | 8 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,171,245 |
+| Eindeutige IP/CIDR-Eintraege | 4,706,885 |
+| Neu ggü. vorherigem Snapshot | 3,250 |
+| Entfernt ggü. vorherigem Snapshot | 1,875 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -32,4 +32,5 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `configserverapps_service_blocklists_highrisk` | 19 | 5,631 |
 | `mannan_adnan_c2_honeypot` | 17 | 152 |
 | `beartester34_bearbuilds_honeynet` | 16 | 22,129 |
+| `kotivahdit_blocklist_ipv4_high_7d` | 14 | 9,072 |
 | `raven_gt_ai_agent_attack_signatures` | 14 | 1,156 |
