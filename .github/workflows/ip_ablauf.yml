@@ -2790,6 +2790,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set +e  # FIX BASH-E: Fehler werden unten selbst behandelt
           set -uo pipefail
           Z=reports/ip_ablauf_verifikation_report.zip
           TAG=ip-ablauf-report

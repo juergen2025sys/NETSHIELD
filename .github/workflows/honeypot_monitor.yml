@@ -53,6 +53,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # FIX BASH-E (18.12.2026): GitHub startet run-Bloecke mit "bash -e".
+          # Die erwartete 404-Antwort (Release gibt es noch nicht) hat den
+          # Step sonst sofort abgebrochen -> Fetch wurde uebersprungen.
+          set +e
           set -uo pipefail
           mkdir -p state
           F=state/honeypot_feed_freshness.json
@@ -66,8 +70,20 @@ jobs:
               status=umzug
               echo "Release ${TAG} fehlt noch - nutze letztmalig die Datei aus dem Checkout (Umzug)."
             else
-              status=neu
-              echo "Kein Freshness-Zustand vorhanden - Tracking startet neu."
+              # Datei ist schon aus Git entfernt, Release fehlt noch: letzten
+              # Stand aus der Git-Historie holen (Elternstand des Commits,
+              # der die Datei entfernt hat).
+              prev=$(gh api "repos/${REPO}/commits?path=${F}&per_page=1" --jq '.[0].parents[0].sha' 2>/dev/null)
+              if [ -n "$prev" ] \
+                 && curl -fsSL --max-time 180 -o "$F" "https://raw.githubusercontent.com/${REPO}/${prev}/${F}" \
+                 && python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$F"; then
+                status=umzug
+                echo "Freshness-Zustand aus Git-Historie (${prev:0:7}) wiederhergestellt ($(du -h "$F" | cut -f1))."
+              else
+                rm -f "$F"
+                status=neu
+                echo "Kein Freshness-Zustand vorhanden - Tracking startet neu."
+              fi
             fi
           elif [ $rc -ne 0 ]; then
             echo "::warning::Release ${TAG} nicht abfragbar (${info}) - Lauf nutzt leeren Zustand, Upload am Ende wird uebersprungen."
@@ -1786,6 +1802,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LADE_STATUS: ${{ steps.freshness_laden.outputs.status }}
         run: |
+          set +e  # FIX BASH-E: Fehler werden unten selbst behandelt
           set -uo pipefail
           F=state/honeypot_feed_freshness.json
           TAG=honeypot-freshness-state
