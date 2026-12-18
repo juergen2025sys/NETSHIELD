@@ -1,7 +1,7 @@
 # Title: NETSHIELD FRITZ!Box-Filterliste: ThreatFox + Emerging Threats Open
 # Quelle: dns/threatfox_domains.txt + dns/et_open_domains.txt
-# Aktualisiert: 2026-12-18 16:42 CET
-# Eintraege: 36768
+# Aktualisiert: 2026-12-18 18:59 CET
+# Eintraege: 36805
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 004wisu6.habbofutbol.com
@@ -198,6 +198,30 @@
 1074866879-2-4.v3d05v08sbqm3p7hmfpbrquumhsg92gc5fa7r3vu6irjf3oiiuthuociov2s.t1.ghost-relay.net
 1074866879-3-4.3sqpel64n8bu605pqiupssa7it22a5la44avprrgdm8hel34nb63hbkr7l2a.t1.ghost-relay.net
 1074866879-4-4.4higprtm80ti4ic1o3rtbfqhojf0abv312o5ehib343jsjt0c.t1.ghost-relay.net
+1076070761-1-5.9l7k4i259h64ucb9h4hrejkv3llg000000d1dceev72mtq0g2hpkrfik303a.t1.ghost-relay.net
+1076070761-2-5.rgnfdm45or2r50shjeu0m9fdgpbccomn6obechh6uu00m7625s5qfjndk03j.t1.ghost-relay.net
+1076070761-3-5.j18b6pln2o7ivpq1hrf0pgve51km5cgoqhfd5v3p0lafs6sjgth0s6n8spg3.t1.ghost-relay.net
+1076070761-4-5.h4it4aqo6mgn6haovp8qkmjcjgsicuhk0elh0675a5cca726vo20vecuq9i3.t1.ghost-relay.net
+1076070761-5-5.edinrvuqo22fp6o76d2m91uecqdl4ogpaitn487vgo1g.t1.ghost-relay.net
+1076070762-1-4.9l7k4l259gomj293mt79u7bb0000005s1mm120306u3mj293mtkde6kohg3j.t1.ghost-relay.net
+1076070762-2-4.pov0e9dhaipcppsrd56ka1n4vqteke06b32vpm6bd8vf7le0op314sv4qdv0.t1.ghost-relay.net
+1076070762-3-4.nocal9qqb7b7drt2elabcenhf5mouf8bp1vmej9a5n7glfkmuu5n2sr1r1q2.t1.ghost-relay.net
+1076070762-4-4.00ivinr1kibi2h7dc4eh2vnslbp7hiaihartr7hu0uhhrjp0i.t1.ghost-relay.net
+1076070763-1-6.9l7k4kq385732qc94erl77otdc000000gc07m8j5eoh3k8jedti6anr3c5o2.t1.ghost-relay.net
+1076070763-2-6.4b12dpnm8p9278pj0dpi6kqjid1m6km24q3gcch3kc1c49hmusj5ech3kchc.t1.ghost-relay.net
+1076070763-3-6.49mmaravdlkm48hq64sjed1c49pmar36bthn0t9278o2sc1g60m24pjfe9im.t1.ghost-relay.net
+1076070763-4-6.iprebthn0t9278o2sc1h68m24tbjclp768hq60m24t3j48t32dpp6soj0cpk.t1.ghost-relay.net
+1076070763-5-6.6gpnq5297lbrpltcdsg84ec2rgh6uo61v9u6lmgs5tjmq3ljoiadis68ruol.t1.ghost-relay.net
+1076070763-6-6.m56p8edqvuo7k4bh88jdtpovlscg63e5g193bh8isguqtg0g.t1.ghost-relay.net
+1076070764-1-5.9l7k4i259h64ucb9h4hreokv3llg000000d1dceev72mtq0g2hpkrfik303a.t1.ghost-relay.net
+1076070764-2-5.rgnfdm45or2r50shjeu0m9fdgpbccomn6obechh6uu007vuh4ucufmlg79us.t1.ghost-relay.net
+1076070764-3-5.s98jjp9m013cftpkrjuvicdsmqfu5ds17auo3loht5l1f6kctt31pdgtjbdn.t1.ghost-relay.net
+1076070764-4-5.97gvjt4qrhfuhpspt9f5g1esf9gieujmmoavp4mvlr09b82anh0k50t45khf.t1.ghost-relay.net
+1076070764-5-5.7fbe99gkips461lpacssbcutuvl77orchh1q9tqahc7g.t1.ghost-relay.net
+1076070765-1-4.9l7k4l259gomj293mth9u7bb000000753sklipjuknu6j293mv4epca3o3ve.t1.ghost-relay.net
+1076070765-2-4.l6937u5osfuhcac4fp5v60s65g9cet6re1jki1ta44adu6v0b0jbsnpodl4r.t1.ghost-relay.net
+1076070765-3-4.7o150e8015t95ktss7irvtoh6fi9hjssh145l9sr18m91cctqsksi9hs697h.t1.ghost-relay.net
+1076070765-4-4.fv5g4i9q397501jbdj4jucs8969vvpbi6nvnte4f12tq4o60c.t1.ghost-relay.net
 1076600780-1-5.9l7k4i259h64ucecjslngckv3llg000001sl71s5ba2ub9rre5uu67avtj56.t1.ghost-relay.net
 1076600780-2-5.qoni30l8unj10728jpk7b38j0pbccomn6obechh6uu00k5ifb0617c1fcsbt.t1.ghost-relay.net
 1076600780-3-5.ca1ro2cnv6gedtri95maqs5tgqad0qr3bu78ascnb7ddl9ei348thjor1a2i.t1.ghost-relay.net
@@ -4008,6 +4032,7 @@ asoigdnonasfgds.it.com
 aspbin.net
 aspecqo.top
 aspecteirs.lat
+aspenbts.com
 aspencore18.com
 aspenriver6.com
 aspentraverse.co
@@ -4041,6 +4066,7 @@ associationokeo.shop
 assurena.fr
 astana-city.club
 asteara.org
+astepforwardeducation.ca
 aster-lubaczow.pl
 asterchildrenshoes.com
 astervell.fun
@@ -4076,6 +4102,7 @@ atalowh.sbs
 ataoipat.bossbeymax.click
 ataraitoto.org
 ataturk.sbs
+atauto39.com
 atc5j2vt.coletteloire.rest
 ate-folders-fog-kate.trycloudflare.com
 atechniques.com
@@ -10461,6 +10488,7 @@ ebutrat.digital
 ebuxsfresh.duckdns.org
 ebv.infos3000.com
 ec-hasslau.de
+ec2-18-170-92-212.eu-west-2.compute.amazonaws.com
 ec2-3-22-66-152.us-east-2.compute.amazonaws.com
 ec2-3-91-200-79.compute-1.amazonaws.com
 ec2-aws.ddns.net
@@ -16759,6 +16787,7 @@ jarayemaleyhamval.xyz
 jardiconcept.fr
 jardinemajorelle.mom
 jardins-do-mar.com
+jarkasolution.ws
 jarry-deatile.bond
 jarry-fixxer.bond
 jarvcza.com
@@ -17079,6 +17108,7 @@ joymagnutwy.cyou
 joyousczx.live
 joysaketshops.com
 joziba.in
+jp-maimai.com
 jp-sec.kitten443.dev
 jp.imonitorsoft.com
 jp.yelove.xyz
@@ -17404,6 +17434,7 @@ kabaduz-nakliyat.com.tr
 kabardinskymonasticismradicalism.digital
 kaben.store
 kachoro.tokyo
+kadeaacademy.congopubservice.com
 kafai.net
 kafeprog7.com
 kaffka.com.br
@@ -21290,6 +21321,7 @@ mparivahan.nextgenn.site
 mparivahan772.s.gy
 mparivahanchallan.org
 mparivahangov.duckdns.org
+mparivahangovs.digital
 mparivahangovt.duckdns.org
 mparivahangovt.org
 mparivahaninfo.services
@@ -28191,6 +28223,7 @@ sfzfzyeb.btyek.site
 sg.bcekwin.org
 sg02vvao.midwayammunition.com
 sg03wupc.brexcavatingllc.com
+sg2-maimai.com
 sg3.apisyncs.com
 sg4.apisyncs.com
 sg5.apisyncs.com
@@ -28610,6 +28643,7 @@ sjc3.sabad724.bio
 sjgejs29.itsport.ir
 sjhofpgpz.rahmagrill.com
 sjidt.dk
+sjkol.cc
 sjn9cbzs.betvarzeshkade.online
 sjnszmy.hi-lo.bet
 sjpwlsr.mbperformanceonline.com
@@ -30299,6 +30333,7 @@ taysour6lakut2.duckdns.org
 tb.barber77login.org
 tb4awyc7.vip1xbet.net
 tb5591e01.task.t1.ghost-relay.net
+tb7238969.task.t1.ghost-relay.net
 tb9zdnny.warmwaffles.com
 tbank.click
 tbczyczdp.eza
@@ -32785,6 +32820,7 @@ viaductanthology.top
 viagrapillerpris.top
 vibe.cryptonodex.lat
 vibemedia.me
+vibenova11.com
 vibhe0.tattoo
 vibranktdream.top
 vibrantmariners.com
@@ -33677,6 +33713,7 @@ wellnesshub-chefparadise.shop
 wellnessretreatstop.top
 wellofflyric.click
 welltodobaoz.shop
+weloveuhaze.lol
 wemgnno.com
 wemivqe.shop-gutdrops.us
 wemkt360.com
