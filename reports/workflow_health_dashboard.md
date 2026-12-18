@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-18 06:07 CET (Europe/Berlin)
+**Stand:** 2026-12-18 13:32 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -8,7 +8,7 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 ## Letzte 24h
 
-- **Echte Combined-Runs:** 10 / 8 erwartet
+- **Echte Combined-Runs:** 8 / 8 erwartet
 - **Skip-Runs (Idempotenz-Guard):** 20
 - **Lucken (>210min zwischen echten Runs):** 1
   - 2026-12-18 01:08 CET (Europe/Berlin) -> 2026-12-18 05:30 CET (Europe/Berlin) (262 min)
@@ -16,23 +16,23 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 ## Letzte 7 Tage
 
 - **Echte Combined-Runs:** 61
-- **Skip-Runs:** 94
+- **Skip-Runs:** 93
 - **Fehlgeschlagene Runs:** 1
 - **Lucken >210min:** 7
 - **Groesste Lucke:** 2026-12-12 01:55 CET (Europe/Berlin) -> 2026-12-12 07:18 CET (Europe/Berlin) (323 min = 5h 23min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 299
+- **Watchdog-Laeufe insgesamt:** 307
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 116
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 115
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-17 21:54 CET (Europe/Berlin) (Run #50155272725, Laufzeit 20m 26s)
-- 2026-12-17 23:43 CET (Europe/Berlin) (Run #50175696396, Laufzeit 9s)
-- 2026-12-18 00:42 CET (Europe/Berlin) (Run #50185531128, Laufzeit 9s)
-- 2026-12-18 00:45 CET (Europe/Berlin) (Run #50186137669, Laufzeit 22m 19s)
-- 2026-12-18 05:30 CET (Europe/Berlin) (Run #50225213697, Laufzeit 23m 5s)
+- 2026-12-18 06:31 CET (Europe/Berlin) (Run #50232894117, Laufzeit 16s)
+- 2026-12-18 08:00 CET (Europe/Berlin) (Run #50244587100, Laufzeit 15s)
+- 2026-12-18 08:15 CET (Europe/Berlin) (Run #50246563163, Laufzeit 24m 33s)
+- 2026-12-18 10:56 CET (Europe/Berlin) (Run #50271096743, Laufzeit 14s)
+- 2026-12-18 12:01 CET (Europe/Berlin) (Run #50281575740, Laufzeit 11s)
 
 ## Fehlgeschlagene Combined-Runs (7d)
 
