@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-18 08:22 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-18 09:43 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -8,8 +8,8 @@
 | Metrik | Wert |
 |---|---|
 | Gesamt IPs | **1,125,799** |
-| Neu (heute) | **+197** |
-| Entfernt | **-573** |
+| Neu (heute) | **+153** |
+| Entfernt | **-153** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 32 |
@@ -31,12 +31,12 @@
 | ✅ `openprx_prx_sd_signatures` | 153,065 |
 | ⚠️ `alsyundawy_mikrotik_blacklist` | 0 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,796 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,729 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,052 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,677 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,909 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,401 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 921 |
 | ✅ `tuanminpay_live_proxy` | 15,734 |
-| ✅ `gitrecon1455_fresh_proxy_list` | 219,686 |
+| ✅ `gitrecon1455_fresh_proxy_list` | 219,809 |
 | ✅ `noctiro_getproxy` | 3,680 |
 | ✅ `noctiro_getproxy_socks5` | 7,958 |
 | ✅ `mohammedcha_proxripper_socks4` | 112,370 |
@@ -48,8 +48,8 @@
 | ✅ `hookzof_socks5_list` | 6,292 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 3,964 |
 | ✅ `lula73_bot_detector` | 236,594 |
-| ✅ `mrmarble_proxy_list` | 1,191 |
-| ✅ `mrmarble_proxy_list_http` | 260 |
+| ✅ `mrmarble_proxy_list` | 1,152 |
+| ✅ `mrmarble_proxy_list_http` | 217 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 778 |
 | ✅ `dxc_0_malicious_robots` | 4 |
 | ✅ `zenmorro_scanner_list` | 3,246 |
@@ -65,4 +65,4 @@
 > Diese 32 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-18 08:22 CET (Europe/Berlin)*
+*Generiert: 2026-12-18 09:43 CET (Europe/Berlin)*
