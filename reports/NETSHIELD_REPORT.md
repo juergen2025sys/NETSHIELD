@@ -1,5 +1,5 @@
 # 🛡 NETSHIELD Report
-**Aktualisiert:** 2026-12-19 06:30 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-19 07:57 CET (Europe/Berlin)
 
 ---
 ## 📊 Listen-Übersicht
@@ -12,21 +12,21 @@
 | ✅ [watchlist_confidence25to39_ipv4.txt](../watchlist_confidence25to39_ipv4.txt) | Watchlist (Score 25-39/100) | **3,401,848** | 2026-12-19 06:24 CET (Europe/Berlin) |
 | ✅ [cve_exploit_ips.txt](../cve_exploit_ips.txt) | CVE Exploit IPs | **53,337** | 2026-12-19 06:23 CET (Europe/Berlin) |
 | ✅ [bot_detector_blacklist_ipv4.txt](../bot_detector_blacklist_ipv4.txt) | Bot-Detector Blacklist | **1,123,973** | 2026-12-19 05:56 CET (Europe/Berlin) |
-| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,122,396** | 2026-12-19 06:02 CET (Europe/Berlin) |
+| ✅ [honeypot_ips.txt](../honeypot_ips.txt) | Honeypot IPs | **2,122,757** | 2026-12-19 06:32 CET (Europe/Berlin) |
 | ✅ [honigtopf_ips.txt](../honigtopf_ips.txt) | Honigtopf Community Honeypot (API) | **25,635** | 2026-12-19 06:18 CET (Europe/Berlin) |
 
 ---
-## 🔍 Feed Health: ✅ 116 OK | ⚠️ 1 leer | ❌ 1 Fehler
+## 🔍 Feed Health: ✅ 115 OK | ⚠️ 1 leer | ❌ 2 Fehler
 
-**❌ Ausgefallen:** `tn3w_opendata`
+**❌ Ausgefallen:** `herrbischoff_ipbl`, `tn3w_opendata`
 
 **⚠️ Leer:** `greedybear_recur`
 
-**🧊 Eingefroren (1):** `hezhidong_scanguard` 16T
+**🧊 Eingefroren (1):** `hezhidong_scanguard` 17T
 
 *Noch unter der 21-Tage-Quarantäne-Schwelle – nur beobachtet. Details: [reports/stale_feed_report.md](reports/stale_feed_report.md)*
 
-*Letzter Check: 2026-12-18 07:04 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
+*Letzter Check: 2026-12-19 06:52 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
 
 ---
 ## ⚙️ Workflow Health
@@ -34,4 +34,4 @@
 *Details: [reports/workflow_health_report.md](reports/workflow_health_report.md)*
 
 ---
-*Automatisch generiert von NETSHIELD Report Generator · 2026-12-19 06:30 CET (Europe/Berlin)*
+*Automatisch generiert von NETSHIELD Report Generator · 2026-12-19 07:57 CET (Europe/Berlin)*
