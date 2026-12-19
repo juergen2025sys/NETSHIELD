@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19 07:09 CET (Europe/Berlin)",
+  "updated": "2026-12-19 14:13 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 3,
@@ -35,7 +35,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "25baf5fed69ae2f88f04c5ddb6d081619775f52b",
+    "sha": "cac5dcfd8ae53b25cd6227e848b7864ef7688628",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -47,12 +47,12 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5859596,
-    "active_blacklist_ipv4.txt": 667800,
-    "blacklist_confidence40_ipv4_part1.txt": 3987537,
-    "cve_exploit_ips.txt": 53337,
-    "honeypot_ips.txt": 2122757,
-    "bot_detector_blacklist_ipv4.txt": 1123973
+    "combined_threat_blacklist_ipv4_part1.txt": 5880177,
+    "active_blacklist_ipv4.txt": 682417,
+    "blacklist_confidence40_ipv4_part1.txt": 3994394,
+    "cve_exploit_ips.txt": 53392,
+    "honeypot_ips.txt": 2120075,
+    "bot_detector_blacklist_ipv4.txt": 1130052
   },
   "production_health": {
     "critical": 0,
