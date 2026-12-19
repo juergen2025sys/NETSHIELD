@@ -19,8 +19,12 @@
   "fp": "369ba8d9366af27b6d51b31de3097f0351f04951",
   "since": "2026-12-19"
  },
+ "error7_ip_lists": {
+  "fp": "c774d0a8fb258f31076b10ea9cc065098adde3d0",
+  "since": "2026-12-19"
+ },
  "gitrecon1455_fresh_proxy_list": {
-  "fp": "69b123a000eed04cd58dcb031a8619a42f9d6cb8",
+  "fp": "7e859144e588a02bf0bdee3e3ad19cfd24f44af6",
   "since": "2026-12-19"
  },
  "hookzof_socks5_list": {
@@ -60,11 +64,11 @@
   "since": "2026-12-19"
  },
  "mrmarble_proxy_list": {
-  "fp": "9b560dc90b49ea3ad81740ca2445ffa7884df468",
+  "fp": "ba806b6a9e8a31fe72802d02b394bb724ca0a4d7",
   "since": "2026-12-19"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "72976aac8f98d4d2ff8d8fa9069432edbe8065d5",
+  "fp": "9d556168fcebc57176404807e929d82ca7db806e",
   "since": "2026-12-19"
  },
  "nasiadkamaciej_web_abusers": {
@@ -81,6 +85,10 @@
  },
  "openprx_prx_sd_signatures": {
   "fp": "06f48ba220f5a9a0ce8269c15bbd935c5631a881",
+  "since": "2026-12-19"
+ },
+ "openprx_prx_sd_signatures_url_blocklist": {
+  "fp": "5d837aa129737dadad7a26cc7e027aeb6be968be",
   "since": "2026-12-19"
  },
  "sky_poppy_fwfeed_hosts_vulnerability_scanners_list": {
@@ -104,15 +112,15 @@
   "since": "2026-12-19"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "8120728beed2c2963ba378fbd99995431452c65e",
+  "fp": "1661c56e37e02ec2044c7ecc8aaa91cb4bd3d55c",
   "since": "2026-12-19"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "9a4249b0d9305ace0164d7f7cb4eb86d28818c44",
+  "fp": "170beaed4383fc6e6cca74ddeb396dbfa468c581",
   "since": "2026-12-19"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "51c63508403de4bbaddaadf872a76cb4f0687e71",
+  "fp": "a0f5095a9ff970ee1ad2249deffcf7a4190562bb",
   "since": "2026-12-19"
  },
  "zenmorro_scanner_list": {
