@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797681404)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797686804)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-19 12:19 UTC | ASNs: 3572 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2839 + ASN-Risiko 68, aktiv: 3242)
-# IPv6-Netze: 6960
+# Aktualisiert: 2026-12-19 13:46 UTC | ASNs: 3580 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2847 + ASN-Risiko 68, aktiv: 3250)
+# IPv6-Netze: 6969
 
 2001:470:139::/48
 2001:470:491::/48
@@ -1482,6 +1482,7 @@
 2403:6840::/32
 2403:6940::/32
 2403:6a40:1::/48
+2403:6ec0::/32
 2403:72c0:a100::/40
 2403:72c0:a200::/39
 2403:72c0:a400::/38
@@ -2945,6 +2946,7 @@
 2804:b3c:4000::/34
 2804:b3c:c000::/35
 2804:bac::/32
+2804:bb4::/32
 2804:bd8::/32
 2804:bf4::/32
 2804:c44::/34
@@ -3103,6 +3105,7 @@
 2804:2474::/32
 2804:24b0::/32
 2804:24b4::/32
+2804:2558::/32
 2804:256c::/32
 2804:2588::/32
 2804:25b4::/32
@@ -3113,6 +3116,7 @@
 2804:2644::/32
 2804:2694::/32
 2804:26a8::/32
+2804:26ac::/32
 2804:26b8::/32
 2804:26ec::/32
 2804:26fc::/32
@@ -3379,6 +3383,7 @@
 2804:47fc::/32
 2804:4828::/32
 2804:483c::/32
+2804:4858::/32
 2804:486c::/32
 2804:4870::/32
 2804:487c::/32
@@ -3466,7 +3471,10 @@
 2804:5364:e000::/35
 2804:5378::/32
 2804:5380::/32
+2804:5390::/34
+2804:5390:8000::/33
 2804:53a4::/32
+2804:53ac::/32
 2804:53c4::/32
 2804:53e0::/32
 2804:53f0::/32
@@ -3675,6 +3683,7 @@
 2804:6c0c::/32
 2804:6c24::/32
 2804:6c4c::/32
+2804:6c60::/32
 2804:6cb0::/32
 2804:6d04::/32
 2804:6d38::/32
