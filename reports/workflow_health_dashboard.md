@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-20 12:59 CET (Europe/Berlin)
+**Stand:** 2026-12-20 18:14 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -8,31 +8,31 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 ## Letzte 24h
 
-- **Echte Combined-Runs:** 10 / 8 erwartet
-- **Skip-Runs (Idempotenz-Guard):** 18
+- **Echte Combined-Runs:** 9 / 8 erwartet
+- **Skip-Runs (Idempotenz-Guard):** 19
 - **Lucken (>210min zwischen echten Runs):** 1
   - 2026-12-20 01:30 CET (Europe/Berlin) -> 2026-12-20 05:44 CET (Europe/Berlin) (253 min)
 
 ## Letzte 7 Tage
 
-- **Echte Combined-Runs:** 69
-- **Skip-Runs:** 104
+- **Echte Combined-Runs:** 68
+- **Skip-Runs:** 108
 - **Fehlgeschlagene Runs:** 1
 - **Lucken >210min:** 6
 - **Groesste Lucke:** 2026-12-18 01:08 CET (Europe/Berlin) -> 2026-12-18 05:30 CET (Europe/Berlin) (262 min = 4h 22min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 390
+- **Watchdog-Laeufe insgesamt:** 401
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 119
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 120
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-20 05:53 CET (Europe/Berlin) (Run #50583009900, Laufzeit 31s)
-- 2026-12-20 07:48 CET (Europe/Berlin) (Run #50593059793, Laufzeit 1m 17s)
-- 2026-12-20 09:16 CET (Europe/Berlin) (Run #50600826668, Laufzeit 20m 59s)
-- 2026-12-20 11:14 CET (Europe/Berlin) (Run #50612060263, Laufzeit 17m 26s)
-- 2026-12-20 11:17 CET (Europe/Berlin) (Run #50612420151, Laufzeit 15s)
+- 2026-12-20 13:28 CET (Europe/Berlin) (Run #50625122020, Laufzeit 19m 41s)
+- 2026-12-20 13:58 CET (Europe/Berlin) (Run #50628219589, Laufzeit 17s)
+- 2026-12-20 14:52 CET (Europe/Berlin) (Run #50633781379, Laufzeit 16s)
+- 2026-12-20 15:43 CET (Europe/Berlin) (Run #50639122219, Laufzeit 12s)
+- 2026-12-20 17:03 CET (Europe/Berlin) (Run #50647720467, Laufzeit 29m 28s)
 
 ## Fehlgeschlagene Combined-Runs (7d)
 
