@@ -1,10 +1,11 @@
 # Title: ThreatFox Domain-IOCs (Confidence >= 50)
 # Quelle: https://threatfox.abuse.ch (Full-Export + Recent-API)
-# Aktualisiert: 2026-12-20 13:48 CET
-# Eintraege: 27985
+# Aktualisiert: 2026-12-20 16:59 CET
+# Eintraege: 28051
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 004wisu6.habbofutbol.com
+0089.mywbe3.com
 00kx2b6w.enus-heroup.com
 00pq7d1j.1xboropartners.com
 00rr59n2.en-pegasus.com
@@ -606,6 +607,7 @@
 212uqd371gsar.com
 215ogi8v.levoya.store
 2169tae0hhtd6.net
+218.77.196.35.bc.googleusercontent.com
 21ene.ip-ddns.com
 21grscompany.com
 21mvlvyy.free.tryportwarp.cc
@@ -614,6 +616,7 @@
 222.blue
 222align.noip.at
 226c6tcnujin1.app
+227.177.97.34.bc.googleusercontent.com
 2280.cantdown.su
 228fsijc.therodeoroundup.com
 22bahis-tr.com
@@ -1087,6 +1090,7 @@
 50bhn8al.incidentalseventy.co.uk
 50f71294.pawrangers.com
 50plusblogging.com
+50rhsnrj.sepcleat.com
 517hbfo8.free.tryportwarp.cc
 519trguq.gorti.store
 51amiyqh.biodenttix.us
@@ -1311,6 +1315,7 @@
 6c6nbaa5.us-us-us-geniusbrainsignal.com
 6cbfarwv.telizant.com
 6cnxgj35.cyclingjordan.co
+6cs5mksw.rajaeropavallian.xyz
 6cyzeu86.bettilt90.com
 6e023wyi.bossbey.store
 6ek8lbik.sagex.store
@@ -1749,6 +1754,7 @@
 9eqccu8w.vitalitymission.com
 9f4akq5z.yanok.store
 9gul6aad.mon-iam-espace-esa-lia.online
+9gyo69ky.rajaeropajoyuse.xyz
 9h5e0vbd.jadoou.club
 9haaqrsv.ryanposocco.com
 9hh8nsbn.bittu.store
@@ -2867,6 +2873,7 @@ apg3but9.zjz-service.cn
 aphuarxedlktfmdgkl.mamaspizzansubsmenu.com
 api-app.uppercrafteroom.com
 api-c.cfd
+api-cdn.net
 api-cf.com
 api-check-one.vercel.app
 api-com.cfd
@@ -2948,6 +2955,7 @@ api.ruanwan.top
 api.spx-auth-google.com
 api.startservicefounds.com
 api.tech-site70.today
+api.telemetry-edge.net
 api.teloce.cc
 api.terral.cc
 api.trione.cc
@@ -3117,6 +3125,7 @@ arezooletafat.com
 argazimprod.com
 argennnta.mom
 argnetta.mom
+argon-client.com
 arhipenkolenagenesh.com
 aria-style.co.il
 ariesit.in
@@ -3312,6 +3321,7 @@ aspnetcenter.com
 aspserv.top
 asqmvmastt.com
 ass-ecuadorian.digital
+assd3.xyz
 asseload.com
 asset-images-konoha.us
 asset-trades.com
@@ -3919,6 +3929,7 @@ bayantavsan.com
 bayatogel.org
 bayberrygalleon.cc
 baydohardwoodfloor.com
+bazaarflipper.com
 bazarquasetudo.com.br
 baziieenfejar.com
 bazikeno.com
@@ -4698,6 +4709,7 @@ boornsupersonics.com
 boos2-graph.oppo5it.bet
 boost-19.com
 boost-90.com
+boost-91.com
 boostamber7.com
 boot.kernelunk.workers.dev
 bootstrap-css-framework.cfd
@@ -4873,6 +4885,9 @@ bre-rednitzhembach.sbs
 breackhave11.buzz
 breakneckridgefarm.com
 brechfo.cyou
+breeze-client.com
+breezeclient.com
+breezeclient.org
 brem-55418.portmap.host
 brenisa.shop
 brentwoodautoupholstery.com
@@ -5245,6 +5260,7 @@ c2.rplix.cc
 c2.rr88vipa.com
 c2.saintpetersburgresident.ru
 c2.taunahi.sbs
+c2.telemetry-edge.net
 c2.thesmith.online
 c2.u888ny.com
 c28vzpro.bet808.app
@@ -5359,6 +5375,7 @@ camstvm.org
 can0py-dock.luna2veth.bet
 canaisonline.lat
 canakkaleayvaciktdiosb.org.tr
+canaryspeech.com
 cancer-chamber-originally-movie.trycloudflare.com
 cancunbayfiesta.com
 candidati.modulogroup.com
@@ -5642,12 +5659,14 @@ centrum-efektywnosci.pl
 centurionautodetailing.com
 ceoasyigymmigmgi.xyz
 ceohdvj.bonos.promo
+ceoi.re
 ceoinsurancecorp.com
 ceomutual.com.mx
 cepliss.info
 cepot.store
 ceragpv.pjnphotography.com
 ceramibel.com.br
+ceramifacil.com
 ceranet.goliath.st
 ceritarakyatbima.com
 cerridwen.shop
@@ -5758,6 +5777,7 @@ charlottesvilleinteriordesign.com
 chasesafaris.com
 chat.mondeikin.com
 chat.tsukuru.my.id
+chateaudhotes.com
 chatgpt-backup.com
 chatgpt-web.vip
 chauvet.club
@@ -6045,6 +6065,7 @@ closeout-dubai.com
 cloud-atlas.digital
 cloud-beacon.digital
 cloud-browse.codes
+cloud-client.org
 cloud-files.api-cloud-security-node.in.net
 cloud-flare-authenticator.click
 cloud-flare-authenticator.link
@@ -6468,6 +6489,8 @@ cort-cargo.immer-weeping.garden
 cortemaestro.cl
 corvexia.shop
 corvus-infra.cc
+corz-client.net
+corzclient.cc
 cos.msdos.ru
 cos.v-panel.asia
 coslor.com
@@ -6603,7 +6626,10 @@ cryptobettingbrazil.com
 cryptonewskenya.co.ke
 cryptoview7node.glenmora.garden
 crypub.wiki
+crystalclient.org
 crystalpurefiltration.com.au
+crystalpvpclient.com
+crytwk.top
 cryztbbzl.site-shartbandi-farsi.com
 cs.rainbowrain.top
 cs.tpedu2metricstw.dpdns.org
@@ -7592,6 +7618,7 @@ dontworryv2.su
 donutbets.net
 donutcash.lol
 donutclients.st
+donutdupe.org
 doogle-pixel.buzz
 door-catherine-site-selecting.trycloudflare.com
 doostmanbashtaberemail.cfd
@@ -7891,6 +7918,8 @@ dyn-lithum.th0rniva.garden
 dynabot.monster
 dynalarme.fr
 dynamic-flows.com
+dynamic.serveftp.net
+dynamic236922.serveftp.net
 dynamicxx.com
 dynflux4or.lunave5.bet
 dynk.run
@@ -8116,6 +8145,7 @@ edeooigg.com
 edf-france.com
 edge-uptime.shop
 edge.amberreport.one
+edge.api-cdn.net
 edge.apricotrun.cc
 edge.ivorytexture.lol
 edge.kernelmonitor.cc
@@ -8572,6 +8602,7 @@ entertainok.com
 entityessence.com
 entralstationpoi.org
 entretiensol.com
+entropyclient.net
 entry-code-cdn.codes
 entry-verifed-cdn.codes
 entspannungsheld.de
@@ -9384,6 +9415,7 @@ firewai.biz
 firewall-sentinel.cc
 firewallwithadvancedserurity.com
 firgrove.cc
+firmamentclient.com
 firmwarekey.com
 firmwareupdatechecksdoidv2627.buzz
 firstagrotech.com
@@ -11815,6 +11847,7 @@ huu.holidaysm188.top
 huy9e25g.winnerbaz.bet
 huz6wkqi.mokatebatedari.xyz
 huzlrwhe.btyek.cloud
+huzz-client.com
 hv.bion189.org
 hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion
 hvao.jbgroup21.com
@@ -11851,6 +11884,7 @@ hyperliquid-dapp-v4.vstorag5.com
 hyperliquid-v3-app.vstorag4.com
 hypesquad.sbs
 hypixelapi.com
+hypixelrewardclaim.com
 hypnosisinstitute.net
 hyptoburn.com
 hyrhty5w.ayresandson.co.uk
@@ -12835,6 +12869,7 @@ jaskul.8kvn.cc
 jasminetumulus.net
 jasmrjbynyk3jp-50520.portmap.host
 jasper-automotives.com
+jasperclient.org
 jaspereye.cc
 jasperstays.com
 jasperwater.info
@@ -13891,6 +13926,7 @@ kryfgu.finkfamilyautomotive.com
 krz8atn6.avenue-laverie.fr
 krza2dpb.bossbeyalpha.click
 ks.ataraitoto.org
+ks.telemetry-edge.net
 ks30.org
 ks52m3wi.apmlandscaping.com
 ksms.therippleeffectcollc.com
@@ -14795,6 +14831,7 @@ lumennix.life
 lumennix.top
 lumennix.xyz
 luminal.com.br
+luminexclient.net
 lumisera.online
 lunabybodyshaping.com
 lunapizzaco.com
@@ -15221,6 +15258,8 @@ markfet.biz
 marknicholsoninc.com
 markol.pro
 markthunder.xyz
+marlowclient.com
+marlowclient.net
 marmelad.lat
 marmiorobicl.it
 marmoteilefinance.com
@@ -16384,6 +16423,7 @@ myslotgame.top
 mysoliq.lat
 mysqlserver.org
 mysqlupdate.anondns.net
+mystcore-client.com
 mysterygaming.de
 mystic-brews.com
 mystore-assets-wordpress.integrationsnetz.de
@@ -16565,6 +16605,7 @@ nduzuc.get-goldalign.com
 ne2.baridi4d.org
 ne2mfrw1604259fi.cfd
 ne4d.org
+nebulaclient.co
 nebuladatastream.lol
 nebulatraffichub.lol
 necedubd.com
@@ -16989,6 +17030,7 @@ nov231122.con-ip.com
 nova-49.com
 nova-75.com
 nova-client.com
+nova-client.st
 nova-lan.com
 nova.defilipimatrix.lol
 nova.insulariscache.lol
@@ -17074,6 +17116,7 @@ ns1.ns-apache.jo3.org
 ns1.nsebseshop.cloud
 ns1.translategoos.com
 ns1.twnic.top
+ns1.usaupload.co
 ns1.yexiaowei.icu
 ns1.yukklzwo.vip
 ns1cdnclaude.beer
@@ -17090,6 +17133,7 @@ ns2.msgkg.xyz
 ns2.newchatsits.ir
 ns2.nsebseshop.cloud
 ns2.translategoos.com
+ns2.usaupload.co
 ns2.yexiaowei.icu
 ns2.yukklzwo.vip
 ns3.admlistdel.com
@@ -17620,6 +17664,7 @@ onlyfansapk.se
 onlymaster.ru
 onmekcsdnvzwzvkynlt.happydragonchinesebistro.com
 onmservices.com
+ons.canimora.com
 onvacationvacaciones.com
 onwbp4kg.mdswpa.org.uk
 onyxatelier17.com
@@ -17682,6 +17727,7 @@ opqmbct.hectortm-plumbing.com
 ops.canvascampus.xyz
 ops4.coralpark.xyz
 opsbridge.digital
+opsecmod.st
 opserver-styles-svg.click
 opskey2005.com
 opticabergua.com
@@ -17771,6 +17817,8 @@ origin-apk.gbwhat.pro
 origin-apk.obwhatsappdownload.com
 origin-ug.whatsplus.online
 origin-www.whatsplus.online
+oringo-client.com
+oringo-client.net
 orionplus.biz
 orionstrategyconsulting.org
 orjrdtyn.site-shartbandi-khareji.com
@@ -18902,6 +18950,7 @@ premiumcloudguard.com
 preokcriix.live
 present.yupacino.net
 press98.com
+prestigeclient.net
 prestigediscoveries.com
 prestigeurgentcare.net
 pretunz.com
@@ -19383,6 +19432,7 @@ qgcoxsq.eng--sightfresh.com
 qghchil.edinacomfortcare.com
 qgypyyvvzeouq.mospoqkzvk.com
 qh.bandar35.org
+qh.bogelitos.org
 qh00u7b9.en-slimsounds.com
 qh3sff5j.thetrumptoken.org
 qh88.es
@@ -19792,6 +19842,7 @@ radiolaria.website
 radiopetrecaretzu.ro
 radiorddigital.com
 radiosandviken.se
+radium-client.net
 radovich-net.bubars.com
 radvane.shop
 raelagent.com
@@ -19817,6 +19868,8 @@ raises-oregon-fish-winner.trycloudflare.com
 rajaeropaclutch.xyz
 rajaeropagacor.com
 rajaeropahoki.com
+rajaeropajoyuse.xyz
+rajaeropavallian.xyz
 rajajudi33.org
 rajaslot321.site
 rajaslot777.world
@@ -20167,6 +20220,7 @@ repu1sivebrazen.digital
 requesting-necessary-altered-evaluated.trycloudflare.com
 reroutedigital.com
 rerrioara.live
+res.api-cdn.net
 res.cloudleb.cc
 res.explicittweak.cc
 res.gridstack.cc
@@ -21661,6 +21715,7 @@ skyblockop.site
 skyblockoverhaul.org
 skyblockriftmod.com
 skygatewholesale.net
+skyheaders.com
 skynet-i.asuscomm.com
 skynet1488.mywire.org
 skynetdabest.linkpc.net
@@ -22153,6 +22208,7 @@ sso.meshblueprint.cc
 sso.northjournal.one
 sso.sitecapture.com
 sso.spookilyaqua.cc
+sso.telemetry-edge.net
 sso.v-panel.asia
 ssobeampro.net
 ssoinfolink.com
@@ -22522,6 +22578,7 @@ svqta9j3.usa-us-goldalign.com
 svr.erc200.com
 svs-verificationdate.beer
 svwuxca.en-us-energyrevolution.com
+sw.api-cdn.net
 sw.bengbengtogel.net
 sw10j5d9.behtarin-site-shartbandi-football.com
 swaglabs.in
@@ -22941,6 +22998,7 @@ telehex1921.lol
 telembank.com
 telemetras.pro
 telemetrin.com
+telemetry-edge.net
 telemetry-grid.club
 telemetry-harbor.digital
 telemetry-nexus.digital
@@ -23600,6 +23658,7 @@ trustedwicky.com
 trustras.com
 truth-dialogue.com
 trwehop.shop
+trx9527.eu.cc
 try-boot.com
 try-bpzone.com
 tryclix.com
@@ -24800,6 +24859,7 @@ vjdvle.wasteoilparts.net
 vjher36j.en-us-en-cardioslim.com
 vjs8k4dd.betyek.bio
 vjscloudjsns.beer
+vk.api-cdn.net
 vk10.waizerfly.com
 vk88-vn.net
 vkawdwa.top
@@ -25160,6 +25220,7 @@ walk-this-way.com
 walkingpaws.co
 walkinwisdom.vision.edu
 wall.casajuanchos.com
+wallet-reward.net
 wallmona.com
 walmagua.cc
 walshtimberflooring.com
@@ -25901,6 +25962,7 @@ www.airlinesreservationsonline.com
 www.aj-vxvadzcbs26gxz.org
 www.akasia988.net
 www.akyasavunma.com.tr
+www.alexroberjinbu.com
 www.allefarbenkitchen.de
 www.allin-dia.com
 www.allltrucks.com
@@ -25998,9 +26060,11 @@ www.ceenux.com
 www.celvas.com.pk
 www.centroquirurgicointernacional.net
 www.centroservizitutela.it
+www.ceramictilesinfo.com
 www.cf-restapi-web.cfd
 www.cf-web-restapi.cfd
 www.chase6dice6nt7.net
+www.chat-bras-oui.com
 www.chefstablehub.com
 www.chefvoyage.com
 www.chicagowushu.com
@@ -26712,6 +26776,7 @@ x.ko155.net
 x.lurus.net
 x.mc108.cc
 x.ssssoo.top
+x.telemetry-edge.net
 x0.banteng79.com
 x089w0f5.btyek.boats
 x0ih2pfd.scottpwilliamslaw.com
@@ -27165,6 +27230,7 @@ yam.janou8kaburo1.com
 yamin4d.org
 yan0212.com
 yan0212.net
+yand0r14.rajaeroparonin.xyz
 yandexes.top
 yandexslot01.space
 yanepidor.mom

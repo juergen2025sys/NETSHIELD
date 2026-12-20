@@ -1,12 +1,13 @@
 # Title: NETSHIELD FRITZ!Box-Filterliste: ThreatFox + Emerging Threats Open
 # Quelle: dns/threatfox_domains.txt + dns/et_open_domains.txt
-# Aktualisiert: 2026-12-20 13:48 CET
-# Eintraege: 36561
+# Aktualisiert: 2026-12-20 16:59 CET
+# Eintraege: 36626
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 004wisu6.habbofutbol.com
 00704ae865ee.ngrok.app
 00857cca77b615c369f48ead5f8eb7f3.com
+0089.mywbe3.com
 00kx2b6w.enus-heroup.com
 00pq7d1j.1xboropartners.com
 00rr59n2.en-pegasus.com
@@ -676,6 +677,7 @@
 215ogi8v.levoya.store
 2169tae0hhtd6.net
 21736.xyz
+218.77.196.35.bc.googleusercontent.com
 21ene.ip-ddns.com
 21grscompany.com
 21k.website
@@ -685,6 +687,7 @@
 222.blue
 222align.noip.at
 226c6tcnujin1.app
+227.177.97.34.bc.googleusercontent.com
 2280.cantdown.su
 228fsijc.therodeoroundup.com
 22bahis-tr.com
@@ -1222,6 +1225,7 @@
 50bhn8al.incidentalseventy.co.uk
 50f71294.pawrangers.com
 50plusblogging.com
+50rhsnrj.sepcleat.com
 517hbfo8.free.tryportwarp.cc
 519trguq.gorti.store
 51amiyqh.biodenttix.us
@@ -1469,6 +1473,7 @@
 6c6nbaa5.us-us-us-geniusbrainsignal.com
 6cbfarwv.telizant.com
 6cnxgj35.cyclingjordan.co
+6cs5mksw.rajaeropavallian.xyz
 6cyzeu86.bettilt90.com
 6e023wyi.bossbey.store
 6ek8lbik.sagex.store
@@ -1948,6 +1953,7 @@
 9f4akq5z.yanok.store
 9gp.cc
 9gul6aad.mon-iam-espace-esa-lia.online
+9gyo69ky.rajaeropajoyuse.xyz
 9h5e0vbd.jadoou.club
 9haaqrsv.ryanposocco.com
 9hh8nsbn.bittu.store
@@ -3578,6 +3584,7 @@ api.ruanwan.top
 api.spx-auth-google.com
 api.startservicefounds.com
 api.tech-site70.today
+api.telemetry-edge.net
 api.teloce.cc
 api.terral.cc
 api.trione.cc
@@ -3822,6 +3829,7 @@ arezooletafat.com
 argazimprod.com
 argennnta.mom
 argnetta.mom
+argon-client.com
 arhipenkolenagenesh.com
 aria-style.co.il
 ariesit.in
@@ -4062,6 +4070,7 @@ asrararabiya.co
 asrararablya.com
 asrarrarabiya.com
 ass-ecuadorian.digital
+assd3.xyz
 asseload.com
 asset-images-konoha.us
 asset-trades.com
@@ -4868,6 +4877,7 @@ bayberrygalleon.cc
 baydohardwoodfloor.com
 bayerischemotorenwerke.nflfan.org
 baza.com
+bazaarflipper.com
 bazarquasetudo.com.br
 baziieenfejar.com
 bazikeno.com
@@ -5872,6 +5882,7 @@ boornsupersonics.com
 boos2-graph.oppo5it.bet
 boost-19.com
 boost-90.com
+boost-91.com
 boost-files.com
 boostamber7.com
 boot.kernelunk.workers.dev
@@ -6097,6 +6108,9 @@ breakneckridgefarm.com
 breakthenews.net
 brechfo.cyou
 breedertremnd.com
+breeze-client.com
+breezeclient.com
+breezeclient.org
 breezhymeadow.rest
 breezyarrogan.click
 brefif.run
@@ -6586,6 +6600,7 @@ c2.rplix.cc
 c2.rr88vipa.com
 c2.saintpetersburgresident.ru
 c2.taunahi.sbs
+c2.telemetry-edge.net
 c2.thesmith.online
 c2.u888ny.com
 c28vzpro.bet808.app
@@ -6725,6 +6740,7 @@ camstvm.org
 can0py-dock.luna2veth.bet
 canaisonline.lat
 canakkaleayvaciktdiosb.org.tr
+canaryspeech.com
 canaviva.org
 cancelledfirestarter.org
 cancer-chamber-originally-movie.trycloudflare.com
@@ -7135,12 +7151,14 @@ centurionautodetailing.com
 ceo.cowholesaling.com
 ceoasyigymmigmgi.xyz
 ceohdvj.bonos.promo
+ceoi.re
 ceoinsurancecorp.com
 ceomutual.com.mx
 cepliss.info
 cepot.store
 ceragpv.pjnphotography.com
 ceramibel.com.br
+ceramifacil.com
 ceranet.goliath.st
 cerasatvf.su
 cerebe.cyou
@@ -7296,6 +7314,7 @@ chat.mondeikin.com
 chat.pgcountyliving.com
 chat.tsukuru.my.id
 chat2hire.net
+chateaudhotes.com
 chatgpt-backup.com
 chatgpt-web.vip
 chatgptextension.site
@@ -7727,6 +7746,7 @@ cloud-apt.net
 cloud-atlas.digital
 cloud-beacon.digital
 cloud-browse.codes
+cloud-client.org
 cloud-document-edit.onrender.com
 cloud-documents.com
 cloud-files.api-cloud-security-node.in.net
@@ -8334,6 +8354,8 @@ cortemaestro.cl
 corushedk.store
 corvexia.shop
 corvus-infra.cc
+corz-client.net
+corzclient.cc
 cos.msdos.ru
 cos.v-panel.asia
 coslor.com
@@ -8573,12 +8595,15 @@ cryptyk.sytes.net
 crypub.wiki
 crystal-maker.com
 crystalaxishub.top
+crystalclient.org
 crystalfiles.ru
 crystalforgeway.top
 crystalmaker.pro
 crystalmarket.top
 crystalpurefiltration.com.au
+crystalpvpclient.com
 crystalrocketlab.top
+crytwk.top
 cryztbbzl.site-shartbandi-farsi.com
 cs.rainbowrain.top
 cs.tpedu2metricstw.dpdns.org
@@ -9947,6 +9972,7 @@ dontworryv2.su
 donutbets.net
 donutcash.lol
 donutclients.st
+donutdupe.org
 doodstream.shop
 doogle-pixel.buzz
 doonwload.fun
@@ -10335,6 +10361,8 @@ dyn-lithum.th0rniva.garden
 dynabot.monster
 dynalarme.fr
 dynamic-flows.com
+dynamic.serveftp.net
+dynamic236922.serveftp.net
 dynamicipaddress.linkpc.net
 dynamicjsdevelopers.com
 dynamiclanternsystem.com
@@ -10629,6 +10657,7 @@ edeooigg.com
 edf-france.com
 edge-uptime.shop
 edge.amberreport.one
+edge.api-cdn.net
 edge.apricotrun.cc
 edge.ivorytexture.lol
 edge.kernelmonitor.cc
@@ -11224,6 +11253,7 @@ entralstationpoi.org
 entrepreneurstop.top
 entreprisecommande.icu
 entretiensol.com
+entropyclient.net
 entry-code-cdn.codes
 entry-verifed-cdn.codes
 entspannungsheld.de
@@ -12307,6 +12337,7 @@ firewallsupports.com
 firewallwithadvancedserurity.com
 firgrove.cc
 firiaer.fun
+firmamentclient.com
 firmmydivideow.shop
 firmwarekey.com
 firmwareupdatechecksdoidv2627.buzz
@@ -15459,6 +15490,7 @@ huu.holidaysm188.top
 huy9e25g.winnerbaz.bet
 huz6wkqi.mokatebatedari.xyz
 huzlrwhe.btyek.cloud
+huzz-client.com
 hv.bion189.org
 hv5on6i3k3g24qtu3ac6vtbrcgl2imz3sasakhfslhbnbqbcri73mqad.onion
 hvao.jbgroup21.com
@@ -15500,6 +15532,7 @@ hyperliquid-v3-app.vstorag4.com
 hyperservice.ddns.net
 hypesquad.sbs
 hypixelapi.com
+hypixelrewardclaim.com
 hypnosisinstitute.net
 hyptoburn.com
 hypudyk.shop
@@ -16786,6 +16819,7 @@ jaskul.8kvn.cc
 jasminetumulus.net
 jasmrjbynyk3jp-50520.portmap.host
 jasper-automotives.com
+jasperclient.org
 jaspereye.cc
 jasperstays.com
 jasperwater.info
@@ -18092,6 +18126,7 @@ kryptoslogic-cve-2021-44228.com
 krz8atn6.avenue-laverie.fr
 krza2dpb.bossbeyalpha.click
 ks.ataraitoto.org
+ks.telemetry-edge.net
 ks30.org
 ks52m3wi.apmlandscaping.com
 ks8cb.cc
@@ -19266,6 +19301,7 @@ lumharmonyfields.shop
 lumhiddenforest.shop
 lumiapps.io
 luminal.com.br
+luminexclient.net
 luminosity.lol
 lumisera.online
 lumkecuq.shop
@@ -19845,6 +19881,8 @@ marktwx.cyou
 markydinnt.lat
 markzsa.cyou
 marle.io
+marlowclient.com
+marlowclient.net
 marmelad.lat
 marmelokpa.com
 marmiorobicl.it
@@ -21441,6 +21479,7 @@ myslotgame.top
 mysoliq.lat
 mysqlserver.org
 mysqlupdate.anondns.net
+mystcore-client.com
 mysterygaming.de
 mystic-brews.com
 mysticaltrekking.com
@@ -21722,6 +21761,7 @@ nearycrepso.shop
 nebibizi.ru
 nebiltech.shop
 nebtoizi.ru
+nebulaclient.co
 nebuladatastream.lol
 nebulatraffichub.lol
 nebulqj.cyou
@@ -22305,6 +22345,7 @@ nov231122.con-ip.com
 nova-49.com
 nova-75.com
 nova-client.com
+nova-client.st
 nova-lan.com
 nova-stream.site
 nova.defilipimatrix.lol
@@ -22404,6 +22445,7 @@ ns1.nsebseshop.cloud
 ns1.superman0x58.com
 ns1.translategoos.com
 ns1.twnic.top
+ns1.usaupload.co
 ns1.xssr.org
 ns1.yexiaowei.icu
 ns1.yukklzwo.vip
@@ -22424,6 +22466,7 @@ ns2.newchatsits.ir
 ns2.nsebseshop.cloud
 ns2.superman0x58.com
 ns2.translategoos.com
+ns2.usaupload.co
 ns2.xssr.org
 ns2.yexiaowei.icu
 ns2.yukklzwo.vip
@@ -23090,6 +23133,7 @@ onmservices.com
 onnetmais.org
 onoplainai.ink
 onoplanoai.ink
+ons.canimora.com
 onvacationvacaciones.com
 onwbp4kg.mdswpa.org.uk
 onyxatelier17.com
@@ -23180,6 +23224,7 @@ opqmbct.hectortm-plumbing.com
 ops.canvascampus.xyz
 ops4.coralpark.xyz
 opsbridge.digital
+opsecmod.st
 opserver-styles-svg.click
 opskey2005.com
 opsonm.cyou
@@ -23304,6 +23349,8 @@ originproducts.pw
 originproducts.xyz
 orijinalecza.net
 orijinalecza.org
+oringo-client.com
+oringo-client.net
 orionplus.biz
 orionstrategyconsulting.org
 orjinalecza.net
@@ -24791,6 +24838,7 @@ presentymusse.world
 president-gov-lk.donwloaded.net
 preslive.cn.alphastoned.pro
 press98.com
+prestigeclient.net
 prestigediscoveries.com
 prestigeurgentcare.net
 preston.melaniebest.com
@@ -25429,6 +25477,7 @@ qgcoxsq.eng--sightfresh.com
 qghchil.edinacomfortcare.com
 qgypyyvvzeouq.mospoqkzvk.com
 qh.bandar35.org
+qh.bogelitos.org
 qh00u7b9.en-slimsounds.com
 qh3sff5j.thetrumptoken.org
 qh88.es
@@ -25907,6 +25956,7 @@ radiopetrecaretzu.ro
 radiorddigital.com
 radiosandviken.se
 radishvpn.com
+radium-client.net
 radlantroots.com
 radovich-net.bubars.com
 radvane.shop
@@ -25940,6 +25990,8 @@ raises-oregon-fish-winner.trycloudflare.com
 rajaeropaclutch.xyz
 rajaeropagacor.com
 rajaeropahoki.com
+rajaeropajoyuse.xyz
+rajaeropavallian.xyz
 rajajudi33.org
 rajaslot321.site
 rajaslot777.world
@@ -26415,6 +26467,7 @@ requesting-necessary-altered-evaluated.trycloudflare.com
 requests.nicotine.surf
 reroutedigital.com
 rerrioara.live
+res.api-cdn.net
 res.cloudleb.cc
 res.explicittweak.cc
 res.gridstack.cc
@@ -28515,6 +28568,7 @@ skycloudcenter.com
 skydrive.agency
 skydrive.services
 skygatewholesale.net
+skyheaders.com
 skylum.store
 skynet-i.asuscomm.com
 skynet1488.mywire.org
@@ -29173,6 +29227,7 @@ sso.meshblueprint.cc
 sso.northjournal.one
 sso.sitecapture.com
 sso.spookilyaqua.cc
+sso.telemetry-edge.net
 sso.v-panel.asia
 ssobeampro.net
 ssofhoseuegsgrfnu.ru
@@ -29726,6 +29781,7 @@ svqta9j3.usa-us-goldalign.com
 svr.erc200.com
 svs-verificationdate.beer
 svwuxca.en-us-energyrevolution.com
+sw.api-cdn.net
 sw.bengbengtogel.net
 sw10j5d9.behtarin-site-shartbandi-football.com
 swaglabs.in
@@ -30277,6 +30333,7 @@ telemerty-cdn-cloud.host
 telemetras.pro
 telemetrin.com
 telemetry-defender.lol
+telemetry-edge.net
 telemetry-grid.club
 telemetry-harbor.digital
 telemetry-network.com
@@ -31224,6 +31281,7 @@ trustedwicky.com
 trustras.com
 truth-dialogue.com
 trwehop.shop
+trx9527.eu.cc
 trxh.xyz
 trxq.xyz
 trxu.xyz
@@ -32787,6 +32845,7 @@ vjdvle.wasteoilparts.net
 vjher36j.en-us-en-cardioslim.com
 vjs8k4dd.betyek.bio
 vjscloudjsns.beer
+vk.api-cdn.net
 vk10.waizerfly.com
 vk88-vn.net
 vkawdwa.top
@@ -33219,6 +33278,7 @@ wall.casajuanchos.com
 walla.link
 wallanews.publicvm.com
 wallanews.sytes.net
+wallet-reward.net
 wallmona.com
 wallymac.com
 walmagua.cc
@@ -34242,6 +34302,7 @@ www.airlinesreservationsonline.com
 www.aj-vxvadzcbs26gxz.org
 www.akasia988.net
 www.akyasavunma.com.tr
+www.alexroberjinbu.com
 www.allefarbenkitchen.de
 www.allin-dia.com
 www.allltrucks.com
@@ -34344,10 +34405,12 @@ www.ceenux.com
 www.celvas.com.pk
 www.centroquirurgicointernacional.net
 www.centroservizitutela.it
+www.ceramictilesinfo.com
 www.cf-restapi-web.cfd
 www.cf-web-restapi.cfd
 www.chamberscertifiedbookkeeping.com
 www.chase6dice6nt7.net
+www.chat-bras-oui.com
 www.chefstablehub.com
 www.chefvoyage.com
 www.chicagowushu.com
@@ -35112,6 +35175,7 @@ x.ko155.net
 x.lurus.net
 x.mc108.cc
 x.ssssoo.top
+x.telemetry-edge.net
 x0.banteng79.com
 x089w0f5.btyek.boats
 x0ih2pfd.scottpwilliamslaw.com
@@ -35606,6 +35670,7 @@ yamin4d.org
 yan0212.com
 yan0212.net
 yanaloop.shop
+yand0r14.rajaeroparonin.xyz
 yandexes.top
 yandexslot01.space
 yanepidor.mom
