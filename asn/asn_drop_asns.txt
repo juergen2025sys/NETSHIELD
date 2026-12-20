@@ -1,10 +1,10 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797758804)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797760604)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-20 10:13 UTC | ASNs: 3648 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2914 + ASN-Risiko 69, aktiv: 3315)
+# Aktualisiert: 2026-12-20 10:33 UTC | ASNs: 3648 (Spamhaus 503 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 2914 + ASN-Risiko 69, aktiv: 3315)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.36%
@@ -496,7 +496,7 @@ AS50049		RedSwitches Pty LTD.	ThreatFox C2-Dichte 2.35%
 AS50077		SYN LTD	FireHOL-Abusers-Dichte 0.27%
 AS50113		First Server Limited	BPH_Research T2-High Risk / flagged
 AS50132		3nt solutions LLP	FireHOL-Abusers-Dichte 0.39%
-AS50140		Nikita Sergienko	Honigtopf-Dichte 1.95%
+AS50140		Nikita Sergienko	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS50182			ASN-Risiko 2026-11
 AS50219		LNK SYSTEMS MUNTENIA SRL	NERD-Dichte 5.86%
 AS50223			ASN-Risiko 2026-11
@@ -1849,7 +1849,7 @@ AS203154	RU	MITELIS-DOWNSTREAM	play2go.cloud
 AS203168			Maltrail worst_asns
 AS203273	RU	NetCraftersOU	aeza.net
 AS203319	RU	GIR-AS-1	gir.network
-AS203451		K-telekom LLC	NERD-Dichte 0.99%
+AS203451		K-telekom LLC	Honigtopf-Dichte 0.99%
 AS203485		Noinet Societa Cooperativa	threat.live-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS203493		Egor Timoshenko	USOM-Dichte 0.33%
 AS203557		SIA RixHost	feste eigene Liste
@@ -1882,7 +1882,7 @@ AS204641		HOSTGW SRL	USOM-Dichte 0.34%
 AS204685		PE KRYVENKO SERGIY ANDRIYOVYCH	NERD-Dichte 6.25%
 AS204752		Delfi Internet LLC	Dataplane-Dichte 3.12%
 AS204794	MD	Contrust-Solutions	kontrast.md
-AS204829		Onet Group Ltd.	Honigtopf-Dichte 2.34%
+AS204829		Onet Group Ltd.	Honigtopf-Dichte 1.95%
 AS204861		Codisa Telco Solutions S.L.	NERD-Dichte 2.00%
 AS204868	MD	Contrust-Solutions	kontrast.md
 AS204872	MD	Contrust-Solutions	kontrast.md
@@ -2036,7 +2036,7 @@ AS209319	US	Spectriot	ipswat.com
 AS209334		Modat B.V.	NERD-Dichte 23.44%
 AS209353		Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI	NERD-Dichte 4.49%
 AS209360		Bulud Telecom LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
-AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 1.09%
+AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 0.94%
 AS209373	IR	SWISSNET-AS	swissnetwork.io
 AS209375	MD	Contrust-Solutions	kontrast.md
 AS209380		Arat Telekominikasyon Tek. Bil.Hiz.San. ve Tic. Ltd.Sti	NERD-Dichte 1.09%
@@ -3397,7 +3397,7 @@ AS272053		ANTUNES FLORES SERGIO OMAR (NUEVA NET)	NERD-Dichte 0.49%
 AS272066		FIBRAZUL INTERNET S.R.L.	NERD-Dichte 0.68%
 AS272073		SILKGLOBAL DOMINICANA SRL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
 AS272076		FIBRA100 S.A.S.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
-AS272090		ALDERETE RIVAS JORDAN TOMAS SEBASTIAN (COMUNICATE INTERNET)	threat.live-Dichte 16.02%
+AS272090		ALDERETE RIVAS JORDAN TOMAS SEBASTIAN (COMUNICATE INTERNET)	threat.live-Dichte 16.41%
 AS272099		WIRSCHKE MONGES RICARDO DANIEL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS272102		BESSER SOLUTIONS C.A.	FireHOL-Abusers-Dichte 0.34%
 AS272106		CORPORACION TARAZONA CATV S.A.C.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
