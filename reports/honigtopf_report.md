@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2026-12-20 23:59 CET (Berlin)  
+**Aktualisiert:** 2026-12-21 00:37 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,54 +17,54 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-20 23:59 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2026-12-21 00:37 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **20,211** |
-| Bad Hosts – Telnet | **2,928** |
-| Bad Hosts – SIP | **421** |
-| Bad Hosts – Telnet.IoT | **284** |
-| Bad Hosts – SSH | **5,240** |
-| Bad Hosts – VNC | **279** |
-| Bad Hosts – RDP | **836** |
-| Bad Hosts – HTTP | **4,473** |
-| Bad Hosts – LND | **121** |
-| Bad Hosts – MSSQL | **810** |
-| Bad Hosts – ProConOs | **95** |
-| Bad Hosts – SNMP | **331** |
-| Bad Hosts – Elasticsearch | **446** |
+| Bad Hosts (24h, alle Dienste) | **20,301** |
+| Bad Hosts – Telnet | **2,968** |
+| Bad Hosts – SIP | **424** |
+| Bad Hosts – Telnet.IoT | **282** |
+| Bad Hosts – SSH | **5,269** |
+| Bad Hosts – VNC | **280** |
+| Bad Hosts – RDP | **843** |
+| Bad Hosts – HTTP | **4,464** |
+| Bad Hosts – LND | **123** |
+| Bad Hosts – MSSQL | **819** |
+| Bad Hosts – ProConOs | **97** |
+| Bad Hosts – SNMP | **332** |
+| Bad Hosts – Elasticsearch | **431** |
 | Bad Hosts – TFTP | **62** |
-| Bad Hosts – FTP | **382** |
-| Bad Hosts – MySQL | **402** |
-| Bad Hosts – PostgreSQL | **309** |
-| Bad Hosts – Redis | **638** |
-| Bad Hosts – FridgeController.tls | **740** |
-| Bad Hosts – Kubernetes | **445** |
-| Bad Hosts – Echo | **107** |
-| Bad Hosts – CouchDB | **1,036** |
-| Bad Hosts – FridgeController | **586** |
-| Bad Hosts – MCP | **394** |
-| Bad Hosts – IPFS | **165** |
-| Bad Hosts – Gas | **116** |
-| Bad Hosts – BACnet | **196** |
+| Bad Hosts – FTP | **393** |
+| Bad Hosts – MySQL | **407** |
+| Bad Hosts – PostgreSQL | **316** |
+| Bad Hosts – Redis | **642** |
+| Bad Hosts – FridgeController.tls | **748** |
+| Bad Hosts – Kubernetes | **449** |
+| Bad Hosts – Echo | **108** |
+| Bad Hosts – CouchDB | **1,038** |
+| Bad Hosts – FridgeController | **594** |
+| Bad Hosts – MCP | **397** |
+| Bad Hosts – IPFS | **163** |
+| Bad Hosts – BACnet | **178** |
+| Bad Hosts – Gas | **114** |
 | Bad Hosts – ClickhouseHTTP | **274** |
-| Bad Hosts – Oracle | **189** |
-| Bad Hosts – LDAP | **159** |
-| Bad Hosts – MQTT | **225** |
-| Bad Hosts – Modbus | **154** |
-| Bad Hosts – Memcached | **224** |
-| Bad Hosts – RemoteAnything | **132** |
-| Bad Hosts – RAW | **94** |
+| Bad Hosts – Oracle | **185** |
+| Bad Hosts – LDAP | **177** |
+| Bad Hosts – MQTT | **224** |
+| Bad Hosts – Modbus | **153** |
+| Bad Hosts – Memcached | **225** |
+| Bad Hosts – RemoteAnything | **135** |
+| Bad Hosts – RAW | **96** |
 | Bad Hosts – IPP | **57** |
 | Bad Hosts – IEC104 | **113** |
-| Bad Hosts – MCP.Ollama | **89** |
-| Bad Hosts – ENIP | **71** |
+| Bad Hosts – MCP.Ollama | **90** |
+| Bad Hosts – ENIP | **72** |
 | Bad Hosts – LPD | **29** |
-| Bad Hosts – Docker | **28** |
+| Bad Hosts – Docker | **29** |
 | Bad Hosts – ENIPUDP | **91** |
 | Bad Hosts – HashCountRandom | **51** |
 | Bad Hosts – Random | **20** |
@@ -94,24 +94,24 @@
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2026-12-20)**: **19,644** IPs
+Davon **heute (2026-12-20)**: **20,084** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2026-12-20 | **19,644** |
-| 2026-12-19 | **567** |
+| 2026-12-20 | **20,084** |
+| 2026-12-19 | **217** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **20,335** |
-| Kandidaten dieses Abrufs | **20,335** |
+| Gesamt Honigtopf-IPs | **20,372** |
+| Kandidaten dieses Abrufs | **20,372** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+896** |
-| Entfernt | **-705** |
+| Neu | **+385** |
+| Entfernt | **-348** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2026-12-20 23:59 CET (Berlin)*
+*Generiert: 2026-12-21 00:37 CET (Berlin)*
