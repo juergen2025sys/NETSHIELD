@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-20 01:05 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-20 02:29 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 9 |
 | Proxy/Bot/Scanner ausgeschlossen | 31 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,192,779 |
-| Eindeutige IP/CIDR-Eintraege | 4,735,223 |
-| Neu ggü. vorherigem Snapshot | 1,926 |
-| Entfernt ggü. vorherigem Snapshot | 76,853 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,190,141 |
+| Eindeutige IP/CIDR-Eintraege | 4,734,602 |
+| Neu ggü. vorherigem Snapshot | 834 |
+| Entfernt ggü. vorherigem Snapshot | 1,455 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -33,7 +33,7 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `mannan_adnan_c2_honeypot` | 19 | 152 |
 | `beartester34_bearbuilds_honeynet` | 18 | 22,129 |
 | `raven_gt_ai_agent_attack_signatures` | 16 | 1,156 |
+| `runtechx_dns_runtech_ao` | 15 | 21,372 |
 | `kotivahdit_blocklist_ipv4_high_7d` | 15 | 9,072 |
-| `runtechx_dns_runtech_ao` | 14 | 21,372 |
 | `codingwithitrik_itrik_ip_reputation_checking` | 14 | 73 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 14 | 63 |
