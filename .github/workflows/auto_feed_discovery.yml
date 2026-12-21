@@ -7398,6 +7398,7 @@ jobs:
 
 
           sys.excepthook = _still
+          threading.excepthook = lambda a: _still(a.exc_type, None, None)       # gilt fuer Faeden, sys.excepthook nicht
           import yaml
 
           START = time.time()
@@ -7425,6 +7426,7 @@ jobs:
           PFAD = re.compile(r"(rule|detect|sigma|decoder|integration|wazuh|ruleset|content)", re.I)
           WEG = re.compile(r"(^|/)(\.github|node_modules|vendor|\.vscode|dist|locale|i18n)/|package(-lock)?\.json$|compose[^/]*\.ya?ml$", re.I)
           hinweise, _schloss, _tot = [], threading.Lock(), set()             # _tot: abgelehnte oder aufgebrauchte Token
+          LIVE = {"id": 0, "schritt": "Start", "suche": "", "aktiv": {}, "fertig": [], "von": 0, "halt": threading.Event(), "faden": None}
 
 
           def zeit_um(puffer=0):
@@ -7636,11 +7638,21 @@ jobs:
 
 
           def repo_sicher(name, sicher):
+              with _schloss:
+                  LIVE["aktiv"][name] = time.time()
+              r = None
               try:
-                  return repo_lesen(name, sicher)
+                  r = repo_lesen(name, sicher)
               except Exception:
                   hinweis("Repo nicht lesbar: " + name, 30)
-                  return None
+              with _schloss:
+                  LIVE["aktiv"].pop(name, None)
+                  LIVE["fertig"].insert(0, (name, len(r["funde"]) if r else 0))
+                  n, von = len(LIVE["fertig"]), LIVE["von"] or 1
+                  zehner = n * 10 // von
+                  if zehner > (n - 1) * 10 // von:                      # im oeffentlichen Protokoll nur Prozent, keine Anzahl
+                      print("Schritt 2 von 3: Quellen lesen, %d %%" % (zehner * 10))
+              return r
 
 
           def repo_lesen(name, sicher):
@@ -7740,9 +7752,9 @@ jobs:
               return fertig
 
 
-          def eigen_api(art, pfad, daten=None):
+          def eigen_api(art, pfad, daten=None, versuche=3):
               """Zugriff auf die Releases dieses Repos, nur mit dem Token des Laufs."""
-              for versuch in range(3):
+              for versuch in range(versuche):
                   try:
                       a = urllib.request.Request("%s/repos/%s/releases%s" % (API, REPO, pfad), method=art, data=None if daten is None else json.dumps(daten).encode(),
                                                  headers={"User-Agent": "netshield-regel-finder", "Accept": "application/vnd.github+json", "Content-Type": "application/json",
@@ -7751,7 +7763,7 @@ jobs:
                           b = r.read()
                       return json.loads(b) if b else None
                   except (OSError, ValueError, http.client.HTTPException):
-                      if versuch == 2:
+                      if versuch == versuche - 1:
                           raise
                       time.sleep(5 + 10 * versuch)
 
@@ -7774,20 +7786,104 @@ jobs:
                   eigen_api("DELETE", "/%d" % i)
 
 
+          def schritt(text, suche_nach=""):
+              """Fortschritt: das oeffentliche Protokoll bekommt nur den neutralen Text, den Rest zeigt die Live-Ansicht."""
+              print(text)
+              with _schloss:
+                  LIVE["schritt"], LIVE["suche"] = text, suche_nach
+
+
+          def live_text(ende=""):
+              with _schloss:
+                  aktiv, fertig = sorted(LIVE["aktiv"], key=LIVE["aktiv"].get), list(LIVE["fertig"])
+                  kopf, nach, von = LIVE["schritt"], LIVE["suche"], LIVE["von"]
+              def zeile(name, dazu=""):
+                  return "- [%s](%s)%s\n" % (md(name), adresse({"repo": name}), dazu)
+              t = "> [!CAUTION]\n> **Nicht auf \"Publish release\" klicken.** Solange das hier ein Entwurf ist, siehst nur du es.\n\n"
+              t += "**%s** · Stand %s UTC · Seite neu laden (F5) für den neuesten Stand\n\n" % (
+                  ende or kopf, datetime.datetime.now(datetime.timezone.utc).strftime("%H:%M:%S"))
+              if not ende:
+                  t += "Bleibt die Uhrzeit länger als eine Minute stehen, läuft die Suche nicht mehr.\n\n"
+              if nach:
+                  t += "Sucht gerade nach: %s\n\n" % md(nach)
+              if von:
+                  t += "%d von %d Repos fertig, %d mit Funden, %d Regeln und Decoder (mit Kopien)\n\n" % (
+                      len(fertig), von, sum(1 for _, n in fertig if n), sum(n for _, n in fertig))
+              if aktiv and not ende:
+                  t += "### Wird gerade durchsucht\n" + "".join(zeile(n) for n in aktiv[:12]) + "\n"
+              treffer = [x for x in fertig if x[1]]
+              if treffer:
+                  t += "### Funde bisher\n" + "".join(zeile(n, ": %d" % z) for n, z in treffer[:100]) + "\n"
+              if fertig:
+                  t += "### Zuletzt durchsucht\n" + "".join(zeile(n, "" if z else ": nichts") for n, z in fertig[:25])
+              return t
+
+
+          def live_senden(titel, ende=""):
+              """Eine Panne hier darf die Suche nie stoeren, deshalb nur ein Versuch und keine Weitergabe von Fehlern."""
+              try:
+                  daten = {"name": titel, "body": live_text(ende), "draft": True, "prerelease": True, "make_latest": "false"}
+                  if LIVE["id"]:
+                      eigen_api("PATCH", "/%d" % LIVE["id"], daten, 1)
+                      return
+                  neu = eigen_api("POST", "", dict(daten, tag_name="%s-live-%s" % (MARKE, os.environ.get("GITHUB_RUN_ID") or "0")), 1)
+                  if neu.get("draft") is not True:
+                      eigen_api("DELETE", "/%d" % neu["id"])
+                      return
+                  LIVE["id"] = neu["id"]
+              except Exception:
+                  hinweis("Die Live-Ansicht war zeitweise nicht erreichbar")
+
+
+          def live_lauf():
+              while not LIVE["halt"].wait(10):
+                  if LIVE["id"]:
+                      live_senden("LIVE: Wazuh-5-Regel-Suche läuft")
+
+
+          def live_start():
+              live_senden("LIVE: Wazuh-5-Regel-Suche läuft")
+              LIVE["faden"] = threading.Thread(target=live_lauf, daemon=True)
+              LIVE["faden"].start()
+              if LIVE["id"]:
+                  print("Live-Ansicht (nur mit Schreibrecht sichtbar): Releases, Entwurf LIVE")
+
+
+          def live_stopp():
+              LIVE["halt"].set()
+              if LIVE["faden"]:
+                  LIVE["faden"].join(40)
+
+
           def main():
+              live_start()
+              try:
+                  suchen()
+              except BaseException:
+                  live_stopp()
+                  if LIVE["id"]:
+                      live_senden("ABGEBROCHEN: Wazuh-5-Regel-Suche", "Der Lauf ist mit einem Fehler abgebrochen")
+                  raise
+
+
+          def suchen():
               kandidaten, eigen = {}, (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
-              for f in CODE_SUCHEN:
+              for n, f in enumerate(CODE_SUCHEN, 1):
+                  schritt("Schritt 1 von 3: Suche %d von %d" % (n, len(CODE_SUCHEN) + len(REPO_SUCHEN)), f)
                   for x in suche("code", f, 2):
                       kandidaten[x["repository"]["full_name"]] = True
-              for f in REPO_SUCHEN:
+              for n, f in enumerate(REPO_SUCHEN, len(CODE_SUCHEN) + 1):
+                  schritt("Schritt 1 von 3: Suche %d von %d" % (n, len(CODE_SUCHEN) + len(REPO_SUCHEN)), f)
                   for x in suche("repositories", f, 2):
                       kandidaten.setdefault(x["full_name"], False)
               namen = [n for n in kandidaten if n.split("/")[0].lower() not in (eigen, "wazuh")]   # die offiziellen Regeln sind schon in Wazuh
-              if not namen:                                             # steht nur im verschluesselten Bericht, nicht im Protokoll
+              if not namen:                                             # steht nur im Bericht, nicht im Protokoll
                   hinweis("Die Suche hat gar nichts geliefert (Kontingent oder Such-Token pruefen)")
               namen.sort(key=lambda n: not kandidaten[n])
               if len(namen) > MAX_REPOS:
                   hinweis("%d Repos gefunden, %d durchgesehen" % (len(namen), MAX_REPOS))
+              LIVE["von"] = len(namen[:MAX_REPOS])
+              schritt("Schritt 2 von 3: Quellen lesen")
               with concurrent.futures.ThreadPoolExecutor(12) as pool:
                   repos = [r for r in pool.map(lambda n: repo_sicher(n, kandidaten[n]), namen[:MAX_REPOS]) if r]
               # Kopien: dieselbe Erkennung zaehlt nur einmal, und zwar beim aeltesten Repo, das selbst keine Abspaltung ist
@@ -7803,7 +7899,9 @@ jobs:
                   r["doppelt"], r["funde"] = len(r["funde"]) - len(neu), neu
               repos = sorted((r for r in repos if r["funde"]), key=lambda r: r["stand"], reverse=True)       # frisch gepflegte zuerst
               repos.sort(key=lambda r: (r["kopie"], r["archiv"]))
-              ablegen(seiten(repos, len(namen[:MAX_REPOS])))
+              schritt("Schritt 3 von 3: Bericht ablegen")
+              live_stopp()
+              ablegen(seiten(repos, len(namen[:MAX_REPOS])))            # raeumt auch die Live-Ansicht weg, sie traegt dieselbe Marke
               print("fertig, Bericht liegt als Entwurf unter Releases")
 
 
