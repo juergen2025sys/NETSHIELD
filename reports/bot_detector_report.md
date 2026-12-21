@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-21 02:30 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-21 03:28 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,279,997** |
-| Neu (heute) | **+3** |
-| Entfernt | **-6** |
+| Gesamt IPs | **1,279,999** |
+| Neu (heute) | **+4** |
+| Entfernt | **-2** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,17 +29,17 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 108 |
 | ✅ `openprx_prx_sd_signatures` | 154,125 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,778 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,295 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,967 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,952 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,670 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,366 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,308 |
 | ✅ `tuanminpay_live_proxy` | 16,287 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 226,568 |
 | ✅ `noctiro_getproxy` | 5,085 |
 | ✅ `noctiro_getproxy_socks5` | 8,853 |
-| ✅ `mohammedcha_proxripper_socks4` | 113,395 |
-| ✅ `mohammedcha_proxripper_http` | 118,529 |
-| ✅ `mohammedcha_proxripper_socks5` | 115,661 |
+| ✅ `mohammedcha_proxripper_socks4` | 113,368 |
+| ✅ `mohammedcha_proxripper_http` | 118,622 |
+| ✅ `mohammedcha_proxripper_socks5` | 115,662 |
 | ✅ `ian_lusule_proxies` | 3,530 |
 | ✅ `configserverapps_service_blocklists_botscout_30d` | 2,715 |
 | ✅ `mitchellkrogza_nginx_ultimate_bad_bot_blocker` | 10,645 |
@@ -50,7 +50,7 @@
 | ✅ `mrmarble_proxy_list_http` | 313 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 780 |
 | ✅ `zenmorro_scanner_list` | 3,283 |
-| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 480 |
+| ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 481 |
 | ✅ `telekom_security_listbot` | 566 |
 | ✅ `nasiadkamaciej_web_abusers` | 7,562 |
 | ✅ `mehdi_hexing_http_proxy` | 12,843 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-21 02:30 CET (Europe/Berlin)*
+*Generiert: 2026-12-21 03:28 CET (Europe/Berlin)*
