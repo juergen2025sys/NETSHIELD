@@ -1,4 +1,6 @@
 name: Auto Feed Discovery
+# Der Laufname kennzeichnet Regel-Laeufe: der Idempotenz-Guard und der Oeffner am PC erkennen sie daran.
+run-name: ${{ inputs.suchmodus == 'Wazuh-5-Regeln' && 'Auto Feed Discovery (Wazuh-5-Regeln)' || 'Auto Feed Discovery' }}
 
 on:
   schedule:
@@ -16,7 +18,7 @@ on:
         required: false
         default: ""
       suchmodus:
-        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report, 'Angreifer-IPs' = sucht auf GitHub nach Dateien, in denen bekannte Angreifer-IPs stehen"
+        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report, 'Angreifer-IPs' = sucht auf GitHub nach Dateien, in denen bekannte Angreifer-IPs stehen, 'Wazuh-5-Regeln' = sucht keine Feeds, sondern Regeln fuer Wazuh 5 (Bericht verschluesselt)"
         required: false
         type: choice
         options:
@@ -24,6 +26,7 @@ on:
           - nur Honigtöpfe
           - HQ-Kandidaten
           - Angreifer-IPs
+          - Wazuh-5-Regeln
         default: alles
 
 env:
@@ -56,6 +59,8 @@ concurrency:
 
 jobs:
   discover:
+    # Der Suchmodus Wazuh-5-Regeln hat einen eigenen Job am Dateiende und fasst Feeds, Registry und Reports nicht an.
+    if: inputs.suchmodus != 'Wazuh-5-Regeln'
     runs-on: ubuntu-26.04
     # FIX RUNTIME-30MIN (2026-07-31): Von 60 auf 30 Min reduziert (Vorgabe:
     # FIX RUNTIME-40MIN (2026-08-02): Von 30 auf 40 Min angehoben, um mehr
@@ -87,9 +92,9 @@ jobs:
             --workflow=auto_feed_discovery.yml \
             --status=success \
             --created="$today" \
-            --limit=10 \
-            --json databaseId \
-            --jq 'length')
+            --limit=50 \
+            --json displayTitle \
+            --jq '[.[] | select(.displayTitle | contains("Wazuh-5-Regeln") | not)] | length')
           if [ "$success_count" -gt 0 ]; then
             echo "already_ran=true" >> "$GITHUB_OUTPUT"
             echo "Heute bereits $success_count erfolgreiche Run(s) – Skip dieses Backup-Triggers"
@@ -7356,3 +7361,342 @@ jobs:
           path: .trace/afd_trace.jsonl.gz
           retention-days: 30
           if-no-files-found: ignore
+
+  # Suchmodus "Wazuh-5-Regeln" (21.12.2026, Nutzerwunsch): nur von Hand, eigener Job ohne Schreibrechte.
+  # Die Funde soll nur der Nutzer sehen, Protokoll und Artefakte sind hier aber oeffentlich. Deshalb wird der
+  # Bericht mit dem oeffentlichen Schluessel unten verschluesselt; der private liegt nur auf dem PC des Nutzers.
+  wazuh5_regeln:
+    if: github.event_name == 'workflow_dispatch' && inputs.suchmodus == 'Wazuh-5-Regeln'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - name: Pakete installieren
+        run: |
+          python3 -m venv "$RUNNER_TEMP/regeln"
+          "$RUNNER_TEMP/regeln/bin/pip" install --quiet --disable-pip-version-check --only-binary=:all: PyYAML==6.0.3 cryptography==51.0.1
+
+      - name: Regeln suchen und Bericht verschluesseln
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AFD_SEARCH_TOKEN: ${{ secrets.AFD_SEARCH_TOKEN }}
+          REGEL_SCHLUESSEL: |
+            -----BEGIN PUBLIC KEY-----
+            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtHNQbigLPL51n56k/BXg
+            eZ1LfPyQ5nj9DV3GbkgirpK2k3ThMyMalLnqfCuZacP9PEkq4l/alwNJf3LN9C5b
+            XkuvphSpk3zqkjmTgjUxENKcHGQPXnEGmK1+NBUh1tRMhA2O7ArGJwWfgDKWunXn
+            4QlAeTlcztPYc9xs+k0D8oxjvqROJ9hDMOiv1GhNv4t/B3uMbXqnu25obcxmJ5CX
+            cCIfu5BvaPseZ7g9AIEjivjSIFNjQ+bzn0HBQ/UvZyO9gYjmY77hAHJngpAvLFj4
+            DMbDLqWNdvi2baF8rOgoyP8HY9YT4cyKH5FWje3rKRowj33stSbz9aar7OijeYyS
+            WxKz5j44ncjwn22Oq/OJxB5tirC9qkak3Xl7e/d1SG0hBahFez1qye3xC2hQYQml
+            VJ1cSEVusjdWgIuimpt+k/Rop5iufeFEe6JJP3cBiGgg2B14cbhiipN68NmT/2nK
+            kLOTtx31eO9K0teZpyVYgrZTE8yOjqp8H2txRBsiJ8E/AgMBAAE=
+            -----END PUBLIC KEY-----
+        run: |
+          "$RUNNER_TEMP/regeln/bin/python" -u - << 'EOF'
+          # Suchmodus "Wazuh-5-Regeln" (21.12.2026, Nutzerwunsch): sucht auf GitHub oeffentliche Regeln und Decoder im Format
+          # von Wazuh 5. Nur von Hand startbar. Der Bericht wird mit dem oeffentlichen Schluessel verschluesselt, lesbar ist er
+          # nur mit dem privaten Schluessel auf dem PC des Nutzers. Deshalb gilt hier: NIE Namen, Links oder Zahlen ausgeben,
+          # das Protokoll dieses Repos ist oeffentlich. Es wird nichts Fremdes ausgefuehrt, nur gelesen.
+          import base64, concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, threading, time
+          import urllib.error, urllib.parse, urllib.request
+
+
+          def _still(typ, wert, tb):
+              print("::error::Regel-Suche abgebrochen (%s)" % typ.__name__)      # ohne Text: der koennte einen Namen enthalten
+
+
+          sys.excepthook = _still
+          import yaml
+          from cryptography.fernet import Fernet
+          from cryptography.hazmat.primitives import hashes, serialization
+          from cryptography.hazmat.primitives.asymmetric import padding
+
+          START = time.time()
+          MAX_SEK = int(os.environ.get("REGEL_MAX_SEK") or 780)
+          OEFFENTLICH = os.environ["REGEL_SCHLUESSEL"]
+          ZIEL = os.environ.get("REGEL_ZIEL") or "wazuh5-regeln.bin"
+          TOKENS = [t for t in (os.environ.get("AFD_SEARCH_TOKEN"), os.environ.get("GH_TOKEN")) if t]
+          API = "https://api.github.com"
+          ROH = "https://raw.githubusercontent.com"
+          MAX_REPOS = 300                    # so viele Repos werden hoechstens durchgesehen
+          MAX_DATEIEN = 300                  # je Repo
+          MAX_BYTES = 400000                 # je Datei
+          MAX_REGELN = 20000
+          SEIT = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=150)).strftime("%Y-%m-%d")
+          CODE_SUCHEN = ['"wazuh.integration.name" extension:yml', '"wazuh.integration.name" extension:yaml', '"wazuh.integration.name" extension:json',
+                         '"wazuh.integration.name" extension:ndjson', '"wazuh.integration.name" detection condition path:rules',
+                         '"wazuh.agent.name" logsource detection extension:yml', '"wazuh.protocol.location" extension:yml',
+                         '"wazuh.protocol.queue" extension:yml', '"decoder/core-wazuh-message/0" extension:yml', '"wazuh.space.name" extension:json']
+          REPO_SUCHEN = ['wazuh5', '"wazuh 5" rules', '"wazuh 5.0"', '"wazuh 5" decoders', '"wazuh 5" detection', '"wazuh 5.x"', 'wazuh detection-as-code',
+                         'wazuh sigma rules pushed:>' + SEIT, 'wazuh rules pushed:>' + SEIT, 'wazuh integration decoder pushed:>' + SEIT,
+                         'topic:wazuh pushed:>' + SEIT, 'topic:wazuh-rules pushed:>' + SEIT]
+          PFAD = re.compile(r"(rule|detect|sigma|decoder|integration|wazuh|ruleset|content)", re.I)
+          WEG = re.compile(r"(^|/)(\.github|node_modules|vendor|\.vscode|dist|locale|i18n)/|package(-lock)?\.json$|compose[^/]*\.ya?ml$", re.I)
+          hinweise, _schloss, _tot = [], threading.Lock(), set()
+
+
+          def zeit_um(puffer=0):
+              return time.time() - START > MAX_SEK - puffer
+
+
+          def hinweis(text):
+              with _schloss:
+                  if text not in hinweise and len(hinweise) < 50:
+                      hinweise.append(text)
+
+
+          class KeinUmweg(urllib.request.HTTPRedirectHandler):
+              """Weiterleitungen nur innerhalb von api.github.com (umbenannte Repos): das Token geht nie an einen anderen Server."""
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if not newurl.startswith(API + "/"):
+                      return None
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+          OEFFNER = urllib.request.build_opener(KeinUmweg)
+
+
+          def hole(url, api=True, grenze=20000000):
+              if not url.startswith((API if api else ROH) + "/"):
+                  raise ValueError("Adresse")
+              for versuch in range(3):
+                  if zeit_um():
+                      return None
+                  kopf = {"User-Agent": "netshield-regel-finder"}
+                  tok = next((t for t in TOKENS if t not in _tot), None) if api else None
+                  if api:
+                      kopf.update({"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+                      if tok:
+                          kopf["Authorization"] = "Bearer " + tok
+                  try:
+                      with OEFFNER.open(urllib.request.Request(url, headers=kopf), timeout=20) as r:
+                          b = r.read(grenze + 1)
+                      return b if len(b) <= grenze else None
+                  except urllib.error.HTTPError as e:
+                      if e.code == 401 and tok:
+                          with _schloss:
+                              _tot.add(tok)
+                          hinweis("Ein Such-Token wurde von GitHub abgelehnt (abgelaufen?)")
+                          continue
+                      if e.code in (403, 429) and api:
+                          try:
+                              warten = int(e.headers.get("Retry-After") or 0) or (int(e.headers.get("X-RateLimit-Reset") or 0) - int(time.time()) + 1
+                                                                                 if e.headers.get("X-RateLimit-Remaining") == "0" else 20 * (versuch + 1))
+                          except ValueError:
+                              warten = 30
+                          if warten > 70:
+                              hinweis("GitHub-Kontingent aufgebraucht, der Lauf ist unvollstaendig")
+                              return None
+                          time.sleep(max(1, warten))
+                          continue
+                      if e.code < 500:
+                          return None
+                  except (OSError, ValueError):
+                      pass
+                  time.sleep(2 + 2 * versuch)
+              return None
+
+
+          def api(pfad):
+              b = hole(API + pfad)
+              if b is None:
+                  return None
+              try:
+                  return json.loads(b)
+              except ValueError:
+                  return None
+
+
+          def suche(art, frage, seiten):
+              for s in range(1, seiten + 1):
+                  if zeit_um(300):
+                      hinweis("Zeit knapp, nicht alle Suchen gelaufen")
+                      return
+                  d = api("/search/%s?per_page=100&page=%d&q=%s%s" % (art, s, urllib.parse.quote(frage), "&sort=updated" if art == "repositories" else ""))
+                  if not isinstance(d, dict) or not isinstance(d.get("items"), list):
+                      hinweis("Suche ohne Antwort: %s %s" % (art, frage))
+                      return
+                  yield from d["items"]
+                  time.sleep(6.5 if art == "code" else 2.2)            # Grenzen: Code-Suche 10 je Minute, Repo-Suche 30 je Minute
+                  if len(d["items"]) < 100:
+                      return
+
+
+          class OhneVerweise(yaml.SafeLoader):
+              """YAML ohne Anker-Verweise: eine kleine Datei kann sich damit nicht auf Gigabytes aufblaehen."""
+              def compose_node(self, parent, index):
+                  if self.check_event(yaml.events.AliasEvent):
+                      raise yaml.YAMLError("Verweis")
+                  return super().compose_node(parent, index)
+
+
+          def lies(text, pfad):
+              try:
+                  if pfad.endswith(".ndjson"):
+                      return [json.loads(z) for z in text.splitlines() if z.strip()]
+                  if pfad.endswith(".json"):
+                      return [json.loads(text)]
+                  return list(yaml.load_all(text, Loader=OhneVerweise))
+              except (ValueError, yaml.YAMLError, RecursionError, TypeError, AttributeError, OverflowError):
+                  return []
+
+
+          def teile(d, tiefe=0):
+              """Alle Tabellen in einem Dokument, die Regel oder Decoder sein koennten (Exporte sind verschachtelt)."""
+              if tiefe > 6:
+                  return
+              if isinstance(d, dict):
+                  if isinstance(d.get("detection"), dict) or isinstance(d.get("normalize"), list):
+                      yield d
+                      return
+                  d = list(d.values())
+              if isinstance(d, list):
+                  for x in d[:5000]:
+                      if isinstance(x, (dict, list)):
+                          yield from teile(x, tiefe + 1)
+
+
+          def kurz(w, n):
+              return re.sub(r"\s+", " ", str(w)).strip()[:n] if isinstance(w, (str, int, float, datetime.date)) else ""
+
+
+          def felder(d, tiefe=0):
+              if tiefe < 6 and isinstance(d, dict):
+                  for k, v in d.items():
+                      yield str(k)
+                      yield from felder(v, tiefe + 1)
+              elif tiefe < 6 and isinstance(d, list):
+                  for x in d[:200]:
+                      yield from felder(x, tiefe + 1)
+
+
+          def erkenne(d):
+              """Regel/Decoder im Format von Wazuh 5 -> Angaben, sonst None. Gewoehnliche Sigma-Regeln fallen durch."""
+              meta = d.get("metadata") if isinstance(d.get("metadata"), dict) else {}
+              if isinstance(d.get("detection"), dict):
+                  namen = [n.split("|")[0] for n in felder(d["detection"])]
+                  if not any(n.startswith("wazuh.") for n in namen) and not (meta.get("title") and isinstance(d.get("logsource"), dict) and "enabled" in d):
+                      return None
+                  titel = kurz(meta.get("title") or d.get("title"), 200)
+                  if not titel or "condition" not in d["detection"]:
+                      return None
+                  log = d.get("logsource") if isinstance(d.get("logsource"), dict) else {}
+                  mitre = d.get("mitre") if isinstance(d.get("mitre"), dict) else {}
+                  technik = mitre.get("technique") if isinstance(mitre.get("technique"), dict) else {}
+                  ids = technik.get("id") if isinstance(technik.get("id"), list) else [technik.get("id")]
+                  integ = []
+                  for v in d["detection"].values():
+                      for y in (v if isinstance(v, list) else [v]):
+                          w = y.get("wazuh.integration.name") if isinstance(y, dict) else None
+                          integ += [kurz(x, 60) for x in (w if isinstance(w, list) else [w]) if x]
+                  return {"art": "regel", "titel": titel, "text": kurz(meta.get("description") or d.get("description"), 500), "stufe": kurz(d.get("level"), 20),
+                          "produkt": kurz(log.get("product"), 60), "integration": sorted(set(integ))[:8], "status": kurz(d.get("status"), 20),
+                          "mitre": [kurz(x, 12) for x in ids if x][:8], "felder": sorted(set(namen) - {"condition"})[:25],
+                          "hash": hashlib.sha256(json.dumps(d["detection"], sort_keys=True, default=str).encode()).hexdigest()[:24]}
+              name = d.get("name")
+              if isinstance(name, str) and re.fullmatch(r"decoder/[A-Za-z0-9_.-]+/\d+", name):
+                  return {"art": "decoder", "titel": kurz(meta.get("title") or name, 200), "text": kurz(meta.get("description"), 500), "stufe": "",
+                          "produkt": name.split("/")[1][:60], "integration": [], "status": "", "mitre": [], "felder": [],
+                          "hash": hashlib.sha256(json.dumps(d["normalize"], sort_keys=True, default=str).encode()).hexdigest()[:24]}
+              return None
+
+
+          def datei(repo, sha, pfad):
+              if zeit_um(40):
+                  hinweis("Zeit um, nicht alle Dateien gelesen")
+                  return []
+              b = hole("%s/%s/%s/%s" % (ROH, repo, sha, urllib.parse.quote(pfad)), api=False, grenze=MAX_BYTES)
+              if not b or (b"detection" not in b and b"normalize" not in b):
+                  return []
+              fund = []
+              for dok in lies(b.decode("utf-8", "replace"), pfad):
+                  for t in teile(dok):
+                      e = erkenne(t)
+                      if e:
+                          fund.append(dict(e, pfad=pfad))
+              return fund
+
+
+          def repo_lesen(name, sicher):
+              """Ein Repo durchsehen. sicher=True: die Code-Suche hat dort schon ein Merkmal gefunden."""
+              if zeit_um(60):
+                  hinweis("Zeit um, nicht alle Repos durchgesehen")
+                  return None
+              info = api("/repos/" + name)
+              if not isinstance(info, dict) or info.get("private") or not isinstance(info.get("full_name"), str) or not info.get("size"):
+                  return None
+              name = info["full_name"]
+              baum = api("/repos/%s/git/trees/%s?recursive=1" % (name, urllib.parse.quote(str(info.get("default_branch")), safe="")))
+              if not isinstance(baum, dict) or not isinstance(baum.get("tree"), list):
+                  return None
+              if baum.get("truncated"):
+                  hinweis("Sehr grosses Repo nur teilweise gelesen: " + name)
+              pfade = [x["path"] for x in baum["tree"] if x.get("type") == "blob" and re.search(r"\.(ya?ml|json|ndjson)$", x.get("path", ""))
+                       and x.get("size", 0) <= MAX_BYTES and not WEG.search(x["path"]) and (PFAD.search(x["path"]) or PFAD.search(name))]
+              pfade.sort(key=lambda p: ("rule" not in p.lower(), "decoder" not in p.lower(), p))
+              if len(pfade) > MAX_DATEIEN:
+                  hinweis("Mehr als %d Dateien, Rest nicht gelesen: %s" % (MAX_DATEIEN, name))
+              fund = []
+              for n, p in enumerate(pfade[:MAX_DATEIEN]):
+                  fund += datei(name, baum["sha"], p)
+                  if n == 24 and not fund and not sicher:
+                      break                                             # 25 passende Dateien ohne Merkmal: kein Wazuh-5-Repo
+              if not fund:
+                  return None
+              lizenz = info.get("license") if isinstance(info.get("license"), dict) else {}
+              return {"repo": name, "sha": baum["sha"], "text": kurz(info.get("description"), 300), "sterne": info.get("stargazers_count", 0),
+                      "lizenz": kurz(lizenz.get("spdx_id"), 30), "angelegt": kurz(info.get("created_at"), 10), "stand": kurz(info.get("pushed_at"), 10),
+                      "kopie": bool(info.get("fork")), "archiv": bool(info.get("archived")), "funde": fund}
+
+
+          def main():
+              schluessel = serialization.load_pem_public_key(OEFFENTLICH.encode())
+              kandidaten, eigen = {}, (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
+              for f in CODE_SUCHEN:
+                  for x in suche("code", f, 2):
+                      kandidaten[x["repository"]["full_name"]] = True
+              for f in REPO_SUCHEN:
+                  for x in suche("repositories", f, 2):
+                      kandidaten.setdefault(x["full_name"], False)
+              namen = [n for n in kandidaten if n.split("/")[0].lower() not in (eigen, "wazuh")]   # die offiziellen Regeln sind schon in Wazuh
+              if not namen:
+                  sys.exit("Suche ohne Ergebnis (Kontingent oder Token pruefen)")
+              namen.sort(key=lambda n: not kandidaten[n])
+              if len(namen) > MAX_REPOS:
+                  hinweis("%d Repos gefunden, %d durchgesehen" % (len(namen), MAX_REPOS))
+              with concurrent.futures.ThreadPoolExecutor(12) as pool:
+                  repos = [r for r in pool.map(lambda n: repo_lesen(n, kandidaten[n]), namen[:MAX_REPOS]) if r]
+              # Kopien: dieselbe Erkennung zaehlt nur einmal, und zwar beim aeltesten Repo, das selbst keine Abspaltung ist
+              repos.sort(key=lambda r: (r["kopie"], r["angelegt"]))
+              gesehen, zahl = set(), 0
+              for r in repos:
+                  neu = []
+                  for f in r["funde"]:
+                      if f["hash"] not in gesehen and zahl < MAX_REGELN:
+                          gesehen.add(f["hash"])
+                          neu.append(f)
+                          zahl += 1
+                  r["doppelt"], r["funde"] = len(r["funde"]) - len(neu), neu
+              bericht = {"fassung": 1, "zeit": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "geprueft": len(namen[:MAX_REPOS]),
+                         "hinweise": hinweise, "repos": [r for r in repos if r["funde"]]}
+              k = Fernet.generate_key()
+              huelle = {"fassung": 1, "k": base64.b64encode(schluessel.encrypt(k, padding.OAEP(padding.MGF1(hashes.SHA256()), hashes.SHA256(), None))).decode(),
+                        "d": Fernet(k).encrypt(gzip.compress(json.dumps(bericht).encode())).decode()}
+              with open(ZIEL + ".tmp", "w") as f:
+                  json.dump(huelle, f)
+              os.replace(ZIEL + ".tmp", ZIEL)
+              print("fertig, Bericht verschluesselt")
+
+
+          main()
+          EOF
+
+      - name: Verschluesselten Bericht ablegen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wazuh5-regeln
+          path: wazuh5-regeln.bin
+          if-no-files-found: error
+          retention-days: 30
