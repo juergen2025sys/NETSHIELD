@@ -1,7 +1,7 @@
 # Title: ThreatFox Domain-IOCs (Confidence >= 50)
 # Quelle: https://threatfox.abuse.ch (Full-Export + Recent-API)
-# Aktualisiert: 2026-12-21 00:47 CET
-# Eintraege: 28117
+# Aktualisiert: 2026-12-21 01:00 CET
+# Eintraege: 28045
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 004wisu6.habbofutbol.com
@@ -103,7 +103,6 @@
 0oj9pa7x.1xbetlogin.co
 0pkit2tt.prozhedownload.net
 0pu7spir.bebaskanlah.com
-0q26dscq.anodaz.vip
 0qa0xgkt.retinaclr.com
 0qam1x6q.alobet.pro
 0qepx6f4.cdn-jbgroup.com
@@ -238,11 +237,6 @@
 1079582213-2-4.ooe552clmdlv97n5aohr5mke9g5o4nksq0k1c44q8hsfu9tugflm9oo03kc4.t1.ghost-relay.net
 1079582213-3-4.df34h5dcn45kjq1mctu3o5o666gleq598425mi95eldv1f1ki63nvgbf5bcg.t1.ghost-relay.net
 1079582213-4-4.b59988hprgrcg6mjvqcm9q2frf8rchvfup3rgic3iu0r65hgk.t1.ghost-relay.net
-1080863864-2-2.g4be344m41gg9rnld9m272hqsjsuc0qtlltdt1sb6kbfj6uugh.t1nga59bhbqe157d3jd2pu76b54d315f7sctq3hdpfn3rogrk6.vn9f8u2g8.t1.ghost-relay.net
-1080863865-2-2.mclvlp1lb5qne2kk3t9ctkjf6130k.t1.ghost-relay.net
-1080863866-3-3.3rq8fk7jk0o3oudnb07g.t1.ghost-relay.net
-1080863867-2-2.3tk1rg15s6c62tpr8jq0h0055tt1kbkdc9knl3qno5821mq5gn.6g3eefmq7i7gc79scbehklcjl1uvf043kh5korvfpr022u6nc0.iurlb5e00.t1.ghost-relay.net
-1080863868-2-2.7604dipobuq6uve9nkachvmsa5v08.t1.ghost-relay.net
 1082167070-1-5.9l7k4i259h64uc8uhu0feckv3llg000003r0trubj0afql2p3egv5l4o887r.t1.ghost-relay.net
 1082167070-2-5.27mbbcuan9umdl4673ifvn2tqpbccomn6obechh6uu003vvgf295epfga1g5.t1.ghost-relay.net
 1082167070-3-5.nk6t10dm5g33flk2e2gsm4ptfan44hhndon424ghnekha76mo52l5mu2pevj.t1.ghost-relay.net
@@ -386,7 +380,6 @@
 1328fdghhoo1.top
 1364170351-5ezc7c8ssf.ap-guangzhou.tencentscf.com
 1364170351-9enmkvd46p.ap-guangzhou.tencentscf.com
-1364170351-ivarm6apjz.ap-guangzhou.tencentscf.com
 1364170351-kld29tgkc1.ap-guangzhou.tencentscf.com
 1391364755-58nbyzw9lr.ap-singapore.tencentscf.com
 13d3c8zt.kick1bet.com
@@ -755,7 +748,6 @@
 2qww8z7zh33r1.com
 2r7klyjg.overtheitgirl.com
 2rhdb98z.comfortinnlaytonutah.com
-2rvmsbh4.bet303.download
 2rw7p1f0.en-us-en-bloodarmor.com
 2rzkuxmn.verticalrewards.com
 2sa10whu.bossbeymaster.click
@@ -981,7 +973,6 @@
 46fe21f9.eveningneighbor.com
 46imdg6k.blackjackonlineplay83.com
 46vm4qgb.www-glycofree.com
-47.144.151.34.bc.googleusercontent.com
 47377a1f.slotsensi138.com
 479ptsgv.galerie-esdac.com
 47jt59gp.us-en-us-heroup.com
@@ -1230,7 +1221,6 @@
 5v8ryehz.worknernorgram.rest
 5vi1zqn9.free.tryportwarp.cc
 5vjm0bsj.us-us-usa-lipovive.com
-5vmjqdfmmtkvk74uj2khkndrxjmgzbspzugk5a5rzd3upntc7wi5reyd.onion
 5vobauua3ojpklx.icu
 5vvt3f1m.descubredinamarca.com
 5w84syyg.en-bizopp.com
@@ -1458,7 +1448,6 @@
 7dfw4p3pzo3zlcy5hzm7y43z3kfke2rhd3eudncmvknwhsqqvseadkad.onion
 7dmigioj.financieringvinden.nl
 7e0pcdh8.taksim-fil.click
-7egbakn4anfwdtase7fnkgsdpywl4mtsxwpud4ou5lxjjhy4qthv4vid.onion
 7ejjnjb6.eng-usa-glycomute.com
 7ejr7j1s.icansbc.org
 7ejuc66d.hidupwisma.com
@@ -1848,7 +1837,6 @@ a.belgia88.org
 a.betogel168.xyz
 a.betung4d.org
 a.binatang88.org
-a.idn46.org
 a.kb200.org
 a.kda77.org
 a.ko155.net
@@ -1882,7 +1870,6 @@ a2-analytics.xyz
 a2.bandar35.org
 a28759fb9c.scan.leakix.org
 a29we0te.galaxy-bulantogel.cloud
-a2ahyvmwbfcw7vvdnaddwbvezlpcjvfszdnuer3l6aqnwdzermm7csyd.onion
 a2bfc593.cerridwen.shop
 a2rf9er0.bossbaba.store
 a2v4fh5o.evna.store
@@ -2993,8 +2980,6 @@ apitrxenergysaver.com
 apiupdate3921.lol
 apivuecomponent.com
 apk.alextyler.st
-apk.namagil.com
-apk.ns7-security.com
 apk.obwhatsappdownload.com
 apk.penpalapp.me
 apk.whatsplus.online
@@ -3453,7 +3438,6 @@ aujh.jadoobet.blog
 auk1vbv8.slavyera.com
 auk218.club
 auladeingles.co
-aulvud5j.dancebetyek.app
 aumiamciyyywkeai.xyz
 aumkar.in
 auokkscosqimmowa.xyz
@@ -3616,7 +3600,6 @@ ayehtlgp.systemcompass.top
 ayejessemakko.ddns.net
 ayelife57.rest
 ayfwnugk.pura--boost.us
-aygi86ej.tahlilsazeha.xyz
 aygjqdr4l2s88zi.icu
 ayhd.opulentbeautybarllc.com
 ayiofr.pegas-us.com
@@ -3756,7 +3739,6 @@ backdoor.rr88vipa.com
 backend-beta.com
 backlinkclub.com
 backlinkyek.com
-backoffice.ptbaconsulting.com
 backonys.lt
 backroncapital.com
 backtoblack7.com
@@ -4668,7 +4650,6 @@ boekhoudprogramma-gratis.nl
 bogelitos.org
 bogisibh.xyz
 bognervopi.icu
-bogota123.duckdns.org
 boisseliersafi.com
 bojk.bossynailspa.com
 boke.btccry.com
@@ -4735,7 +4716,6 @@ boouwer.lol
 bopbop.pro
 bopdifq.tethercars.com
 bopyq.myhillcountrygrass.com
-borb5c9q.megaparikade.com
 borcwefhl.esteglal.bet
 bordestan.com
 bore.pub
@@ -5028,6 +5008,7 @@ btlbbyxf.bet90forward.win
 btltgvt.yan303.com
 btmobv4.duckdns.org
 btorsercoyt31.cc
+btpofgod.com
 btqtgvs.bet1xiraq.com
 btrf36.cc
 bts-limited.com
@@ -5080,6 +5061,7 @@ bulanfull.space
 bulb.aeafh.workers.dev
 bulkcompressimages.com
 bulletpop.cyou
+bullseyemovingcompany.com
 bumblebeeutilities.com
 bumbumsha.mom
 bumradio018.rs
@@ -5092,6 +5074,7 @@ bureai.com
 burministr5123.icu
 burn-flow.com
 burnflowmarket.com
+burnout-und-sucht.de
 burnoutblog.lieselotmaes.be
 burnpeak.us.com
 burnpeakofficialsite.com
@@ -5103,6 +5086,7 @@ burro.in
 bursadireksiyonsende.com
 burunagangababagmakeodionweginoyekelegid.duckdns.org
 burunduktracker.xyz
+busanasansor.com
 business.adalinki.com
 businessclassdeals.com.au
 businessconsultantorlando.com
@@ -5198,11 +5182,12 @@ byte-lattice.digital
 bytecore.cc
 bytedrop.cc
 byteforj.cc
+bytesmx.com
 bytestream.cc
 bytestreem.cc
 bytiong.sbs
 byy3qdk9.rsfoodproducts.com
-byz28tfk.rasmfani.xyz
+byyakoba.com
 bz.berlian989.org
 bzd7mk6q.parsalip.bio
 bzeg.bikertlane.com
@@ -5347,7 +5332,9 @@ cafedebieb.com
 cafedeboesjer.nl
 cafedgrill.com
 cafeonthehillbrooklyn.com
+cafeoryansestao.com
 cafesdelacom.com
+cafeteriavirginia.com
 caffe-img.com
 caffe-store-like.beer
 cagohufe.com
@@ -5389,6 +5376,7 @@ can0py-dock.luna2veth.bet
 canaisonline.lat
 canakkaleayvaciktdiosb.org.tr
 canaryspeech.com
+canberk.com.tr
 cancer-chamber-originally-movie.trycloudflare.com
 cancunbayfiesta.com
 candidati.modulogroup.com
@@ -5457,6 +5445,7 @@ carfinancenow.co.uk
 carila.shop
 carlease-miyakonojo.jp
 carlislefi.com
+carlomahfouz.com
 carmirrorparts.com
 carnelianquay.info
 carnescovalen.es
@@ -5493,6 +5482,7 @@ cashorix.xyz
 cashoutooooh.ddns.net
 casinobahis.app
 casinobatdinh.co.uk
+casinocoupon.info
 casinodas.com
 casinohouse.co
 casinokade.online
@@ -5537,6 +5527,7 @@ cc01cuty.lasal.store
 cc666mzpsjhn3yi6t7hqkwi5thjeh7prxg3mndpceb7xtchsbsmct3ad.onion
 ccbcpickens.org
 ccc.0101011010010111001.com
+cccoworking.com
 ccczqxl6.blackjackonlineplay83.com
 cckoient.boroo.bet
 ccleanerupdate.mysynology.net
@@ -5604,7 +5595,6 @@ cdn.ghost-relay.net
 cdn.img.3b31adb2.pnalumni.dgitd.anchorbolnorth.com
 cdn.img.5a09f6f2.pnalumni.dgitd.anchorbolnorth.com
 cdn.img.76e1e5fa.pnalumni.dgitd.anchorbolnorth.com
-cdn.librarygrades.com
 cdn.livetv224.me
 cdn.mcsq.workers.dev
 cdn.pixelcss.org
@@ -5778,6 +5768,7 @@ chant98.com
 chantfern11.com
 chaomoinguoi.duckdns.org
 chapaan.lol
+chapadaweek.com.br
 chapsandbags.com
 charge0x.at
 charlestonlawncompany.com
@@ -5787,6 +5778,7 @@ charliesbritishcars.com
 charlotteawning.com
 charlottedefenseattorney.com
 charlottesvilleinteriordesign.com
+charmouniversity.org
 chasesafaris.com
 chat.mondeikin.com
 chat.tsukuru.my.id
@@ -5795,6 +5787,7 @@ chatgpt-backup.com
 chatgpt-web.vip
 chauthanhhotel.com
 chauvet.club
+chawlacards.com
 cheaperthan-dirt.com
 cheapoca.biz
 cheatscan.club
@@ -6475,7 +6468,6 @@ coral-weave-wren-veis.com
 coral-wren-friastquii.top
 coral-zephyr-koarseara.xyz
 coral21.com
-coraline.buzz
 corcep.store
 core-bit.net
 core-sync-io.tj
@@ -7928,7 +7920,6 @@ dy0iwfp0.privateautomation.com
 dy1h1rmc.thetrumplapelpin.com
 dy5q6qvp.zcode--system.com
 dy6t0cul.hazarat.now
-dy6t49rl.akhlagvaahkam.xyz
 dyar.store
 dybndxun.bet90forward.win
 dydmteto.bet90forward.win
@@ -7967,12 +7958,10 @@ e-alshifaa.com
 e-cardia.com
 e-renewable.com
 e-servicesolutions.com
-e-tax.fratiimicliuc.ro
 e.ataraitoto.org
 e.benkel69.com
 e.berlian988.org
 e.ibt44.net
-e.idn46.org
 e.kpods.org
 e.met29.org
 e.mi69.org
@@ -8065,7 +8054,6 @@ easymedicalcard.com
 easynet.beer
 easypremium.com.au
 easytaxrelief.com
-eaty6go0.anodaz.co
 eauviveinasia.com
 eavgroup.it
 eayuhgu.xbetone.com
@@ -8362,7 +8350,6 @@ eloakoa.crownconnectpk.com
 eloncod.com
 elpaladin.net
 elpolacopop.dynuddns.com
-elroiseeme02.ip-ddns.com
 els22gzs.bondbrandingco.com
 elsfpng.classicpontiac.org
 elsvanwijnen.nl
@@ -8419,7 +8406,6 @@ emporiumdelight987656.shop
 emporiumwave245768.shop
 emprdr4p7iwlhpky33tswt3k2qdeljyjcdpoysabudmmrz4z32laexad.onion
 emprdrcfhpvym7uwqvxky6ympquibzxfxuor6qeexk7lz3sxz5t2ubqd.onion
-emqlb.tahlilsazeha.xyz
 emqnmqv.drubenginecologo.com
 emtd.bcgame90.casino
 emwcx.kafekarachi.com
@@ -8773,6 +8759,7 @@ esed.bahiacafehotelsalvador.com
 esejgsfm.com
 eserverx.com
 esjaem.com
+esjaviation.com
 esjvtzn6.aloo.bet
 esmaymedia.com
 esoftwareupdates.com
@@ -8827,7 +8814,6 @@ eu-line.mondelezpolskaproduction.com
 eu.bebengtoto.org
 eu959ilm.eandrconstructionllc.com
 euappshopservices.com
-eub0atxx.tafsirnasiri.xyz
 eucyxv.sppartamax.com
 euevpre.jackpot88.de.com
 eueypy.sueltalapicotero.com
@@ -9252,8 +9238,6 @@ feather-24.com
 featherswallet.net
 feba4a84.linuxfortravelers.com
 fecif.run
-fed.harussm188.top
-fed.rzrrent.com
 federalentity.literalshowdownmevsfeds.tr
 fedij.com
 fedrvhjy.click
@@ -9332,7 +9316,6 @@ ffffffffffff-54100.portmap.host
 ffjdc.run
 ffla2g8z.geted.site
 fflupuez.smartwaterbox.us
-ffokikll.cliudbet.com
 fforket.shop
 ffs-downloads.pages.dev
 ffz.balangtoto.org
@@ -9567,7 +9550,6 @@ flowerqueensgirls.com
 flowersvest.xyz
 flowgistix.com
 flowlokset.com
-flowmasterservices.com
 flpquwu.enfejar-site.bet
 fluffypumpkin.com
 flumstoamellow.pro
@@ -10123,7 +10105,6 @@ future-zebec.com
 futuregreenpower.org
 futureproofsa.com
 futuretechnologyhub.com
-fuwtp.tafsirnasiri.xyz
 fuz.supportify360.io
 fuzy.store
 fv.bansos.org
@@ -10132,7 +10113,6 @@ fv1hcoo0.neuro-neurosharp.com
 fv3y26cp.bfun.store
 fvdoqk15.us-en-nervesoothe.com
 fvio4zdw.fourstarcampground.com
-fvkyh2up.testpaye.xyz
 fvo5vl1w.everythingisephemere.com
 fvrfq4s8.us-slimsplitsmethod.com
 fvz58dzt.memerylift.com
@@ -10513,7 +10493,6 @@ getgoapi.cc
 getignitra.com
 getimageinformation.com
 getin.v-panel.asia
-getmorphy.com
 getpumpedli.org
 getsafeblog.com
 getsightfresh.com
@@ -10566,7 +10545,6 @@ ggqmuksckqowmcog.xyz
 ggquyiaqciasiokc.xyz
 ggr.pelorsm188.top
 ggt.gerbongsm188.top
-ggt.glamisrent.com
 ggt.goturbo88.top
 ggumeqygucsgqiss.xyz
 ggweckyuqeygakyw.xyz
@@ -11951,7 +11929,6 @@ i.beartoto.net
 i.berlian989.org
 i.betogel168.xyz
 i.gckni.com
-i.jiancai008.com
 i.kb200.org
 i.lurus.net
 i.mc180.org
@@ -11960,8 +11937,6 @@ i.mg788.org
 i.msbet.org
 i.orkay.org
 i.peer4you.net
-i.vietnam852.com
-i.zhzy999.net
 i00c4ssg.liliagjerstad.com
 i01.banteng32.org
 i0bep9cj.medallionfoodsinctempura.com
@@ -11990,13 +11965,11 @@ i6uk81wh.djbpmstudio.com
 i79y6sn0.snaptigen.com
 i7get4qp.divaboutiquesulmona.com
 i7un01w0.xnburn.com
-i83pv2vx.ravabetensani.site
 i8ps3pme.aafimesuji.org
 i8tdljt4.pmeelectric.org
 i8uuptbx.georgelounge.com
 i9cru2wc.miriamjangmd.com
 i9weuy04.peacefulacrestx.com
-i9yfz7a0.asibshenasiyahya.shop
 ia-me.eu
 ia1m6hmw.aquasculptofficials.com
 ia72hr0j.aafibengkulu.org
@@ -12063,7 +12036,6 @@ identityoneexpress.net
 idjggeyqgjpda.zvx1.com
 idlmwh.shop-echoxen.us
 idmlandscapes.com
-idn46.org
 idn777.de.com
 idoemh9m.bossbeynetwork.click
 idolomoroeventos.com
@@ -12272,7 +12244,6 @@ immureprech.biz
 imnx.bet303.site
 imobiliare-olx.st
 imobilityes.cabvlliahermosa.com.mx
-imodobeness.at
 impactpromotionsclt.com
 impairment-carole.tun.ply.gg
 impairment-endowment.tun.ply.gg
@@ -12616,7 +12587,6 @@ ironwraithtower.top
 irricampo.com.br
 irsnota.com
 iruj70rd.funxbet.live
-iruledolical.org
 irvineinteriordesigner.com
 irwinchevy.com
 irzl46yh.bossbaba.store
@@ -12765,7 +12735,6 @@ izsv.1xgame.pro
 izvpbwe.eng-nitrilean.com
 izxeqac.kendallfit.com
 izyob7rickets.digital
-j.badai776.org
 j.bbmw777.org
 j.belandafc.org
 j.gam99.org
@@ -12876,6 +12845,7 @@ jahour7lamo2.duckdns.org
 jahour7lamo3.duckdns.org
 jahour7lamo4.duckdns.org
 jaiho-win.net
+jairosorio.com
 jaja00.duckdns.org
 jake-circles-sustainability-hawaii.trycloudflare.com
 jaksvaa.marcoymarco.com
@@ -13155,7 +13125,6 @@ jpnz.bahsegel90.com
 jpopdwg.vip1xbet.net
 jppxuuhae.imagederm.com
 jps9pmag.bw90bet.live
-jpsfinancial.co.uk
 jpsym.mystic-brews.com
 jq.kn666.org
 jq56ngqa.mdswpa.org.uk
@@ -13612,7 +13581,6 @@ kf7.bayangbola.org
 kfatmif.southwestautoupholstery.com
 kfbhnux.grannygshemporium.com
 kfdgkdfogdkf.ingestrelay.com
-kff3b66znolwznie6cinz2pecxrrxpeptwuzeudaed63viv4fbnketyd.onion
 kffd3.vexlatech.cc
 kffd3.vogueatelier.cc
 kfkwrfdd.xyz
@@ -13629,7 +13597,6 @@ kgv6by8c.eng--cognisurge.com
 kh2gtktp.bossbeyultra.click
 kh2xtohh.rudeusgreyrat.my
 kh765g0a.faff303.com
-khabarraja.com
 khcceg0f.elipsbet.poker
 khekev.eng-bettinggods.com
 khivoeg.en-usa-sightfresh.com
@@ -13874,7 +13841,6 @@ komunikasiibujanin.com
 koncgrjy.omec.store
 konfdsv.com
 konferencje.waw.pl
-kongographics.com
 konr.domirunway.com
 konradkertc2.website
 konradkertc3.website
@@ -14126,7 +14092,6 @@ l561if8k.capitol303.vip
 l63gj1o5.bahisbiz.com
 l65.bintang018.com
 l6jado4e.liliagjerstad.com
-l6tafmqurswrpajwgnvpnpnpd77xavfm4n52xqfsjfltnersjv2fxoqd.onion
 l7.atom80.org
 l70ett.51eim.net
 l74u0.ima8invika.garden
@@ -14437,7 +14402,6 @@ lgzydh2o.mmbtours.com
 lh3i8c4x.en-energyrevolution.com
 lh3wghxa.belly--flush.com
 lh5yl7g0.pegy.store
-lh7umyc5.riyazishahkilid.xyz
 lhgdnwmbf666.shop
 lhittledeluxe.com
 lhowdz.lockedinwestmont.com
@@ -14641,7 +14605,6 @@ lnfcdnclad.beer
 lnfl.behtarin-site-shartbandi.com
 lnlmotoring.com
 lnme6i80.tumarketexpress.com
-lntvtlvl6gn35aa4coklqubskx5r3d6j42onywz7llzf3anetqtoepyd.onion
 lnvhnjff.danya.store
 lnwmrko.buy-ignitra.com
 lnxrtusxx.yourheavensbest.com
@@ -14997,11 +14960,9 @@ m.bekel69.com
 m.betlike374.com
 m.betper61.com
 m.bion189.org
-m.bj8837.com
 m.email-cffex.cloud
 m.fafa097khmer.com
 m.gam99.org
-m.idx68.org
 m.jasminbet706.com
 m.jot4d.org
 m.kl018.com
@@ -16498,7 +16459,6 @@ mzrln.run
 mztech.net
 mzzetrvqf.jadoou.space
 n.alexsi4d.org
-n.babeh181.org
 n.bandar699.org
 n.batu777login.org
 n.bekel69.com
@@ -17995,7 +17955,6 @@ owqkoqoqoqoqoqqoqoo.info
 owsauuecoeckiuwk.xyz
 owuymoaeegmemqku.xyz
 owwgcmucysswyuky.xyz
-owxoxg4v.jetbetkade.com
 owxqk8og.dantilock.com
 owyiewwkgqcaugkm.xyz
 owyisimcwuikgwss.xyz
@@ -18037,7 +17996,6 @@ oznret.sbs
 oznubofc.backlinkbet.com
 ozswcwq.earnmoneyfx.com
 ozxc.stagneswv.org
-ozymtyh.tahgigbazargan.xyz
 p.2137gang.net
 p.2137gang.pl
 p.2137gang.shop
@@ -18855,7 +18813,6 @@ popupsure.com
 por1u5qs.killsect.co.uk
 porchfestdc.org
 porel.store
-porkitao08.duckdns.org
 porky94124.icu
 porrt.ddns.net
 portablessd.site
@@ -18970,7 +18927,6 @@ prb02wy1.bingobet.bingo
 prc.10001toto.org
 prc.sm188daftar.com
 prco100.click
-prd.harussm188.top
 prd.rzrrent.com
 pre.hifive.net.au
 pre.sequareeus.online
@@ -19039,6 +18995,7 @@ privateautomation.com
 privatehos.casacam.net
 privatehos.dns.army
 privatehos.noip.at
+privatehub.icu
 privatel11ayer.com
 privatetoken.cc
 privetbelvedere.net
@@ -19761,7 +19718,6 @@ qvibova.com
 qvmmaxk.en-us--sightfresh.com
 qvmobjz.nextbahis.org
 qvzuvdx.hypatoburn.com
-qw.badai776.org
 qw.bali998.org
 qw.conhoosst.com
 qw.execsvct.com
@@ -19959,7 +19915,6 @@ raquelasensi.com
 raquellecorazza.com
 raranoodles.com
 rareevo-mvp-core.vercel.app
-rasmfani.xyz
 rasompsicologa.it
 raster-80.com
 raster-87.com
@@ -19970,7 +19925,6 @@ rate-limited-proxy-74-125-151-102.google.com
 rateclue.com
 ratedbronzecrafts.com
 ratsales.duckdns.org
-rattc2jn.asibshenasiyahya.shop
 ratze.eu
 ravanshenasibartar.com
 ravenstonekeep.top
@@ -20433,7 +20387,6 @@ rivex.lol
 riviere.sbs
 rivlet.pro
 rivuk.com
-riyazishahkilid.xyz
 rj9fhzwl.antava.store
 rjdg.bambatagear.com
 rjh4yjp2.shop-lipogummy.com
@@ -20734,7 +20687,6 @@ rumsontrading.co.zw
 run.sm188cuan.top
 run.trb88resmi.top
 runbattle.space
-runebet.net
 runelight.net
 runelite.cc
 runelite.ch
@@ -20847,7 +20799,6 @@ s.betslot2.org
 s.bettambak.org
 s.blackrockzhon.top
 s.goliath.st
-s.idn46.org
 s.jot4d.org
 s.jp113.net
 s.ll303.org
@@ -20862,7 +20813,6 @@ s1710.novel-layer.com
 s1726.byte-buff.com
 s1726.star-layer.com
 s1728.house-spirit.com
-s18b1z48.tarahisystem.xyz
 s1gcs1l1.dishubtemanggung.com
 s1m5xdj6.edebiyatkonulari.com
 s1txlndg.forbiddenpantsshop.com
@@ -21314,7 +21264,6 @@ sep.beras1.com
 sep.sm188auto.top
 sepehrbar.com
 sephionecraft.site
-sepolia.gateway.tenderly.co
 seqwokskwyiiikgc.xyz
 ser-spireal.sylov2en.in.net
 ser0xen.com
@@ -21341,7 +21290,6 @@ serve0.omega-fabric41.lol
 server-victory5.vercel.app
 server.fbsecurity.net
 server.tocher33.online
-server.vietnam852.com
 serverlinux24.org
 serverloginapi.duckdns.org
 servers.opik.net
@@ -21688,7 +21636,6 @@ sisterleveling.com
 sit-or.com
 site-shartbandi-takhtenard.com
 site-shartbandi.christmas
-site.cliudbet.com
 site.dev.hutechweb.com
 siteaimecool.org
 siteamnsserv.beer
@@ -21707,7 +21654,6 @@ sjgejs29.itsport.ir
 sjhofpgpz.rahmagrill.com
 sjidt.dk
 sjkol.cc
-sjn9cbzs.betvarzeshkade.online
 sjnszmy.hi-lo.bet
 sjpwlsr.mbperformanceonline.com
 sjtvc604.mancomunidadbajoandarax.org
@@ -21893,7 +21839,6 @@ smoothoutlawcoffee.com
 smp1pilangkenceng.sch.id
 smpnegeri8mimika.sch.id
 smqemscyoimqmmuc.xyz
-smqqrbvjf7kfcikigbq5hxzq5y6n2as7oy4bmb6dsrb4keyn3korxcid.onion
 smrtmall.com
 smtnscerver.beer
 smtp.briskgrab.cc
@@ -22757,7 +22702,6 @@ syqmn.calirayalake.com
 syqmwocqesawmycs.xyz
 syqseimsowywgskg.xyz
 syqwmkmwuyemakiu.xyz
-syqxxqi.riyaziyattajrobi.xyz
 syracusefertilitycenter.com
 syrna.cc
 sys.systemworld.info
@@ -22905,9 +22849,7 @@ tape-exposure.com
 tapkita.com
 taqueriadonamariaky.com
 taraba123.duckdns.org
-tarahisystem.xyz
 tarax.store
-tarbiyateslami.xyz
 taretool.pw
 targetstore.cc
 tarikhcheravanshenasi.xyz
@@ -22920,7 +22862,6 @@ task.pantryly83.one
 task.press-reef.work
 task.valley-north.lol
 taskironland.qivornodeunit.garden
-tasknew35630.duckdns.org
 tasksettingsnew.vercel.app
 tasma.store
 tastebudspopcorncanton.com
@@ -22997,7 +22938,6 @@ tdyx2uq8.jadoobet.info
 tdyyhcqa.hi-lo.bet
 tdzfnvda.plinko-1xbet.games
 te.bengbengtogel.net
-te36cac78.task.t1.ghost-relay.net
 teachark.com
 teak.elizabethbuckleyschool.com
 teakbasilica.org
@@ -23131,7 +23071,6 @@ test.omegafic.com
 test.scuolainfanziatravettore.it
 test.txtensatorxgyt.xyz
 test.visa-center.nyc
-test3012.duckdns.org
 testdelivrsys31523.com
 teste.clarasampaio.com.br
 teste.ghostnfc.site
@@ -23444,6 +23383,7 @@ tne.benkel69.com
 tnfoh.skygatewholesale.net
 tngbqcwl.22betkade.online
 tniukh64.bitbet.download
+tntdigital.com.mx
 toad.ampwin123.com
 toast.genddos.st
 tobascopixxx24.xyz
@@ -24156,7 +24096,6 @@ undh.ofoghchat.ir
 undisruptedai.com
 undo.ssybd.workers.dev
 unhiddenfilm.cc
-unibokosion.cc
 uniedpureevenywjk.shop
 unim.uz
 unimedpl.com.br
@@ -24967,7 +24906,6 @@ vmi3767928.contaboserver.net
 vmi3767938.contaboserver.net
 vmi3818699.contaboserver.net
 vmi3822601.contaboserver.net
-vmi3834255.contaboserver.net
 vmidxev.troythebrickmason.com
 vmiyjlp.brain--defender.com
 vmjkew.thelibertytoken.net
@@ -25204,7 +25142,6 @@ vzxzmkr.eachway-multiplier.com
 w.apigacor889.org
 w.bakso180.org
 w.ibt44.net
-w.idn46.org
 w.jsv88.org
 w.jul88.org
 w.kb200.org
@@ -25755,7 +25692,6 @@ wn0nofms.dsmlabs.io
 wn6vonooq6fggjdgyocp7bioykmfjket7sbp47cwhgubvowwd7ws5pyd.onion
 wn82o2i1.en-usa-bpzone.com
 wnbl.divanailsachse.com
-wnfo1c8w.tanasobmafhumi.xyz
 wnhypy.get--ignitra.com
 wninxnvywnwkijlyypj.heavenlybeautysupplyca.com
 wnplhn.enus-thyrafemmebalance.com
@@ -26802,7 +26738,6 @@ wxtencent.com
 wxxlppea.onjabet1.com
 wy.146slot.org
 wy.334v.org
-wy.badai776.org
 wy.barselona88.org
 wy.og55.org
 wyban.run
@@ -26832,7 +26767,6 @@ x.bilik4dlogin.org
 x.btwpayme.top
 x.eltofeq.com
 x.gam99.org
-x.idn46.org
 x.jul88.org
 x.kda77.org
 x.ko155.net
@@ -26840,7 +26774,6 @@ x.lurus.net
 x.mc108.cc
 x.ssssoo.top
 x.telemetry-edge.net
-x.trustx.cc
 x0.banteng79.com
 x089w0f5.btyek.boats
 x0ih2pfd.scottpwilliamslaw.com
@@ -26856,7 +26789,6 @@ x2uegexhalau7yn5aa6pkmq6vxx54p7hpda5fie66lhz2vlul65sjzyd.onion
 x3.atlas198.net
 x35w4q0s.varzeshlife.ir
 x3lwqigl.kadec.store
-x4.badai776.org
 x41eexzh.1xcart.net
 x4227u7g.ewagajewskamd.com
 x46oo826.memap.me
@@ -26871,7 +26803,6 @@ x53ini6v.winnerbaz.bet
 x6.badar99.org
 x6.kn666.org
 x656wum4.us-us-us-zensulin.com
-x69rs3qk.rasmfani.xyz
 x6ho2kp5.1xcart.pro
 x7.aksara87.org
 x7.bayangbola.org
@@ -26943,7 +26874,6 @@ xelw.run
 xen--burn.com
 xenburn.us
 xeno-plus.com
-xeno.getslax.com
 xenonclient.com
 xenoware.lol
 xenzhao.sbs
@@ -27161,7 +27091,6 @@ xursod.com
 xuucwi.rya-yorkshire.org
 xuun.net
 xuxk.cancunbayfiesta.com
-xv.babeh181.org
 xv5.aksara87.org
 xvaqhrg.tinyzonetv.im
 xvbndr.shop
@@ -27207,7 +27136,6 @@ xxklt.gamehazarat.bet
 xxltkb.slim-sounds.us
 xxnoyhngfg.cn
 xxquzmb.leschatroom.com
-xxs3dmkoflcfrkon7a2guje2ojsyv63z7eyxpctjota7xil646v4byyd.onion
 xxx.sytes.net
 xxziiqx.realmanpath.com
 xy08z5pm.shop-aizenpower.us
