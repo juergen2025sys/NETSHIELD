@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-21 04:59 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-21 05:01 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,8 +7,8 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,278,001** |
-| Neu (heute) | **+3,532** |
+| Gesamt IPs | **1,278,027** |
+| Neu (heute) | **+3,558** |
 | Entfernt | **-5,530** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
@@ -29,8 +29,8 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 108 |
 | ✅ `openprx_prx_sd_signatures` | 154,125 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,778 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,829 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,918 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,506 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,609 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
 | ✅ `vpslabcloud_vpslab_free_proxy_list` | 889 |
 | ✅ `tuanminpay_live_proxy` | 16,287 |
@@ -49,7 +49,7 @@
 | ✅ `mrmarble_proxy_list` | 1,111 |
 | ✅ `mrmarble_proxy_list_http` | 326 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 780 |
-| ✅ `zenmorro_scanner_list` | 3,283 |
+| ✅ `zenmorro_scanner_list` | 3,316 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 481 |
 | ✅ `telekom_security_listbot` | 566 |
 | ✅ `nasiadkamaciej_web_abusers` | 7,562 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-21 04:59 CET (Europe/Berlin)*
+*Generiert: 2026-12-21 05:01 CET (Europe/Berlin)*
