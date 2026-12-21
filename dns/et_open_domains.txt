@@ -1,7 +1,7 @@
 # Title: Emerging Threats Open - Domains aus DNS-Regeln (MALWARE, PHISHING, MOBILE_MALWARE, EXPLOIT_KIT, CURRENT_EVENTS)
 # Quelle: https://rules.emergingthreats.net/open/suricata-8.0/emerging.rules.tar.gz
-# Aktualisiert: 2026-12-17 23:25 CET
-# Eintraege: 8779
+# Aktualisiert: 2026-12-21 23:01 CET
+# Eintraege: 8783
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 00704ae865ee.ngrok.app
@@ -5204,6 +5204,7 @@ mziep.pw
 mzjc.is
 mzp-gov.cloud
 mzv-gov.cloud
+n.alox.one
 n3.wf
 n3tc4t.hopto.com
 n5.ms
@@ -5745,6 +5746,7 @@ palpableafs.live
 palsmedq.run
 paltyr.tk
 pam-beesly.site
+pamelafa.fun
 pan.tenire.com
 panahaziso.ru
 pancakedipyps.click
@@ -7369,6 +7371,7 @@ support.myfirstdealplaybook.com
 support.traininghub.world
 supportset.net
 supportteam.lingrevelat.com
+suprafox.fun
 surelytheme.org
 surmisehotte.click
 surprisemakedjukenw.shop
@@ -8066,6 +8069,7 @@ v8.f1122.org
 vacationtogotravels.net
 vaganetka.ru
 vahlallha.duckdns.org
+valleydod.fun
 valorecuiting.online
 valuablestraigwhi.shop
 valuidge.cyou
