@@ -1,5 +1,5 @@
 name: Auto Feed Discovery
-# Der Laufname kennzeichnet Regel-Laeufe: der Idempotenz-Guard und der Oeffner am PC erkennen sie daran.
+# Der Laufname kennzeichnet Regel-Laeufe: der Idempotenz-Guard erkennt sie daran.
 run-name: ${{ inputs.suchmodus == 'Wazuh-5-Regeln' && 'Auto Feed Discovery (Wazuh-5-Regeln)' || 'Auto Feed Discovery' }}
 
 on:
@@ -18,7 +18,7 @@ on:
         required: false
         default: ""
       suchmodus:
-        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report, 'Angreifer-IPs' = sucht auf GitHub nach Dateien, in denen bekannte Angreifer-IPs stehen, 'Wazuh-5-Regeln' = sucht keine Feeds, sondern Regeln fuer Wazuh 5 (Bericht verschluesselt)"
+        description: "Was soll gesucht werden? 'alles' = normaler Lauf, 'nur Honigtöpfe' = nur Honigtopf-/SSH-/Brute-Force-/Sensor-Feeds, 'HQ-Kandidaten' = nur frische, täglich gepflegte Angreifer-Feeds, die HQ-Prüfung steht im Report, 'Angreifer-IPs' = sucht auf GitHub nach Dateien, in denen bekannte Angreifer-IPs stehen, 'Wazuh-5-Regeln' = sucht keine Feeds, sondern Regeln fuer Wazuh 5 (Bericht als Entwurf unter Releases)"
         required: false
         type: choice
         options:
@@ -42,7 +42,9 @@ permissions:
   security-events: none
 
 concurrency:
-  group: netshield-auto-feed-discovery
+  # Regel-Laeufe haben eine eigene Gruppe: ein neuer Lauf verdraengt einen wartenden derselben Gruppe, und so
+  # koennte eine von Hand gestartete Regel-Suche den wartenden Sonntagslauf der Feed-Suche verwerfen.
+  group: ${{ inputs.suchmodus == 'Wazuh-5-Regeln' && 'netshield-wazuh5-regeln' || 'netshield-auto-feed-discovery' }}
   cancel-in-progress: false
   # FIX BUG-QUEUE-STARVE (2026-07-24): siehe score_decay_monitor.yml.
   # Die 3 Backup-Slots hier mildern GitHub-Schedule-Skips, schuetzen aber
@@ -7362,44 +7364,32 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
-  # Suchmodus "Wazuh-5-Regeln" (21.12.2026, Nutzerwunsch): nur von Hand, eigener Job ohne Schreibrechte.
-  # Die Funde soll nur der Nutzer sehen, Protokoll und Artefakte sind hier aber oeffentlich. Deshalb wird der
-  # Bericht mit dem oeffentlichen Schluessel unten verschluesselt; der private liegt nur auf dem PC des Nutzers.
+  # Suchmodus "Wazuh-5-Regeln" (21.12.2026, Nutzerwunsch): nur von Hand, eigener Job.
+  # Die Funde soll nur der Nutzer sehen, Protokoll und Artefakte sind hier aber oeffentlich. Deshalb legt der Job
+  # den Bericht als Release-Entwurf ab (sichtbar nur mit Schreibrecht im Repo). Nur dafuer braucht er contents: write.
   wazuh5_regeln:
     if: github.event_name == 'workflow_dispatch' && inputs.suchmodus == 'Wazuh-5-Regeln'
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     permissions:
-      contents: read
+      contents: write
     steps:
       - name: Pakete installieren
         run: |
           python3 -m venv "$RUNNER_TEMP/regeln"
-          "$RUNNER_TEMP/regeln/bin/pip" install --quiet --disable-pip-version-check --only-binary=:all: PyYAML==6.0.3 cryptography==51.0.1
+          "$RUNNER_TEMP/regeln/bin/pip" install --quiet --disable-pip-version-check --only-binary=:all: PyYAML==6.0.3
 
-      - name: Regeln suchen und Bericht verschluesseln
+      - name: Regeln suchen und Bericht als Entwurf ablegen
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AFD_SEARCH_TOKEN: ${{ secrets.AFD_SEARCH_TOKEN }}
-          REGEL_SCHLUESSEL: |
-            -----BEGIN PUBLIC KEY-----
-            MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtHNQbigLPL51n56k/BXg
-            eZ1LfPyQ5nj9DV3GbkgirpK2k3ThMyMalLnqfCuZacP9PEkq4l/alwNJf3LN9C5b
-            XkuvphSpk3zqkjmTgjUxENKcHGQPXnEGmK1+NBUh1tRMhA2O7ArGJwWfgDKWunXn
-            4QlAeTlcztPYc9xs+k0D8oxjvqROJ9hDMOiv1GhNv4t/B3uMbXqnu25obcxmJ5CX
-            cCIfu5BvaPseZ7g9AIEjivjSIFNjQ+bzn0HBQ/UvZyO9gYjmY77hAHJngpAvLFj4
-            DMbDLqWNdvi2baF8rOgoyP8HY9YT4cyKH5FWje3rKRowj33stSbz9aar7OijeYyS
-            WxKz5j44ncjwn22Oq/OJxB5tirC9qkak3Xl7e/d1SG0hBahFez1qye3xC2hQYQml
-            VJ1cSEVusjdWgIuimpt+k/Rop5iufeFEe6JJP3cBiGgg2B14cbhiipN68NmT/2nK
-            kLOTtx31eO9K0teZpyVYgrZTE8yOjqp8H2txRBsiJ8E/AgMBAAE=
-            -----END PUBLIC KEY-----
         run: |
           "$RUNNER_TEMP/regeln/bin/python" -u - << 'EOF'
           # Suchmodus "Wazuh-5-Regeln" (21.12.2026, Nutzerwunsch): sucht auf GitHub oeffentliche Regeln und Decoder im Format
-          # von Wazuh 5. Nur von Hand startbar. Der Bericht wird mit dem oeffentlichen Schluessel verschluesselt, lesbar ist er
-          # nur mit dem privaten Schluessel auf dem PC des Nutzers. Deshalb gilt hier: NIE Namen, Links oder Zahlen ausgeben,
-          # das Protokoll dieses Repos ist oeffentlich. Es wird nichts Fremdes ausgefuehrt, nur gelesen.
-          import base64, concurrent.futures, datetime, gzip, hashlib, json, os, re, sys, threading, time
+          # von Wazuh 5. Nur von Hand startbar. Der Bericht landet als Release-ENTWURF in diesem Repo: Entwuerfe sieht nur, wer
+          # hier Schreibrecht hat. Das Protokoll dagegen ist oeffentlich, deshalb gilt: NIE Namen, Links oder Zahlen ausgeben.
+          # Es wird nichts Fremdes ausgefuehrt, nur gelesen.
+          import concurrent.futures, datetime, hashlib, http.client, json, os, re, sys, threading, time, unicodedata
           import urllib.error, urllib.parse, urllib.request
 
 
@@ -7409,14 +7399,11 @@ jobs:
 
           sys.excepthook = _still
           import yaml
-          from cryptography.fernet import Fernet
-          from cryptography.hazmat.primitives import hashes, serialization
-          from cryptography.hazmat.primitives.asymmetric import padding
 
           START = time.time()
           MAX_SEK = int(os.environ.get("REGEL_MAX_SEK") or 780)
-          OEFFENTLICH = os.environ["REGEL_SCHLUESSEL"]
-          ZIEL = os.environ.get("REGEL_ZIEL") or "wazuh5-regeln.bin"
+          REPO = os.environ["GITHUB_REPOSITORY"]
+          MARKE = "wazuh5-regeln-entwurf"     # daran erkennt der naechste Lauf seine eigenen alten Entwuerfe
           TOKENS = [t for t in (os.environ.get("AFD_SEARCH_TOKEN"), os.environ.get("GH_TOKEN")) if t]
           API = "https://api.github.com"
           ROH = "https://raw.githubusercontent.com"
@@ -7424,6 +7411,9 @@ jobs:
           MAX_DATEIEN = 300                  # je Repo
           MAX_BYTES = 400000                 # je Datei
           MAX_REGELN = 20000
+          MAX_TEXT = 90000                   # Zeichen je Entwurf, GitHub nimmt hoechstens 125000 an
+          MAX_TEILE = 8                      # so viele Entwuerfe hoechstens
+          MAX_ZEILEN = 200                   # so viele Regeln je Repo werden einzeln gezeigt
           SEIT = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=150)).strftime("%Y-%m-%d")
           CODE_SUCHEN = ['"wazuh.integration.name" extension:yml', '"wazuh.integration.name" extension:yaml', '"wazuh.integration.name" extension:json',
                          '"wazuh.integration.name" extension:ndjson', '"wazuh.integration.name" detection condition path:rules',
@@ -7434,16 +7424,16 @@ jobs:
                          'topic:wazuh pushed:>' + SEIT, 'topic:wazuh-rules pushed:>' + SEIT]
           PFAD = re.compile(r"(rule|detect|sigma|decoder|integration|wazuh|ruleset|content)", re.I)
           WEG = re.compile(r"(^|/)(\.github|node_modules|vendor|\.vscode|dist|locale|i18n)/|package(-lock)?\.json$|compose[^/]*\.ya?ml$", re.I)
-          hinweise, _schloss, _tot = [], threading.Lock(), set()
+          hinweise, _schloss, _tot = [], threading.Lock(), set()             # _tot: abgelehnte oder aufgebrauchte Token
 
 
           def zeit_um(puffer=0):
               return time.time() - START > MAX_SEK - puffer
 
 
-          def hinweis(text):
+          def hinweis(text, grenze=50):
               with _schloss:
-                  if text not in hinweise and len(hinweise) < 50:
+                  if text not in hinweise and len(hinweise) < grenze:
                       hinweise.append(text)
 
 
@@ -7458,11 +7448,19 @@ jobs:
           OEFFNER = urllib.request.build_opener(KeinUmweg)
 
 
+          def gebremst(e):
+              try:
+                  return b"rate limit" in e.read(5000).lower()
+              except (OSError, ValueError, http.client.HTTPException):
+                  return False
+
+
           def hole(url, api=True, grenze=20000000):
               if not url.startswith((API if api else ROH) + "/"):
                   raise ValueError("Adresse")
               for versuch in range(3):
                   if zeit_um():
+                      hinweis("Zeit um, nicht alles gelesen")
                       return None
                   kopf = {"User-Agent": "netshield-regel-finder"}
                   tok = next((t for t in TOKENS if t not in _tot), None) if api else None
@@ -7480,22 +7478,33 @@ jobs:
                               _tot.add(tok)
                           hinweis("Ein Such-Token wurde von GitHub abgelehnt (abgelaufen?)")
                           continue
-                      if e.code in (403, 429) and api:
+                      if e.code in (403, 429):
+                          leer = api and e.headers.get("X-RateLimit-Remaining") == "0"
+                          if e.code == 403 and not leer and not e.headers.get("Retry-After") and not gebremst(e):
+                              return None                               # dieses eine Repo ist gesperrt, Warten hilft nicht
                           try:
                               warten = int(e.headers.get("Retry-After") or 0) or (int(e.headers.get("X-RateLimit-Reset") or 0) - int(time.time()) + 1
-                                                                                 if e.headers.get("X-RateLimit-Remaining") == "0" else 20 * (versuch + 1))
+                                                                                 if leer else 20 * (versuch + 1))
                           except ValueError:
                               warten = 30
                           if warten > 70:
+                              if tok:
+                                  with _schloss:
+                                      _tot.add(tok)
+                                  if any(t not in _tot for t in TOKENS):
+                                      continue                          # mit dem naechsten Token weiter
                               hinweis("GitHub-Kontingent aufgebraucht, der Lauf ist unvollstaendig")
                               return None
-                          time.sleep(max(1, warten))
+                          if versuch < 2:
+                              time.sleep(max(1, warten))
                           continue
                       if e.code < 500:
                           return None
-                  except (OSError, ValueError):
+                  except (OSError, ValueError, http.client.HTTPException):
                       pass
-                  time.sleep(2 + 2 * versuch)
+                  if versuch < 2:
+                      time.sleep(2 + 2 * versuch)
+              hinweis("Einzelne Abrufe sind trotz Wiederholung gescheitert, es koennen Funde fehlen")
               return None
 
 
@@ -7539,7 +7548,7 @@ jobs:
                   if pfad.endswith(".json"):
                       return [json.loads(text)]
                   return list(yaml.load_all(text, Loader=OhneVerweise))
-              except (ValueError, yaml.YAMLError, RecursionError, TypeError, AttributeError, OverflowError):
+              except Exception:                                         # fremder Inhalt: YAML wirft hier auch KeyError oder IndexError
                   return []
 
 
@@ -7607,16 +7616,31 @@ jobs:
               if zeit_um(40):
                   hinweis("Zeit um, nicht alle Dateien gelesen")
                   return []
-              b = hole("%s/%s/%s/%s" % (ROH, repo, sha, urllib.parse.quote(pfad)), api=False, grenze=MAX_BYTES)
-              if not b or (b"detection" not in b and b"normalize" not in b):
-                  return []
               fund = []
-              for dok in lies(b.decode("utf-8", "replace"), pfad):
-                  for t in teile(dok):
-                      e = erkenne(t)
-                      if e:
-                          fund.append(dict(e, pfad=pfad))
+              try:
+                  b = hole("%s/%s/%s/%s" % (ROH, repo, sha, urllib.parse.quote(pfad)), api=False, grenze=MAX_BYTES)
+                  if not b or (b"detection" not in b and b"normalize" not in b):
+                      return []
+                  for dok in lies(b.decode("utf-8", "replace"), pfad):
+                      for t in teile(dok):
+                          try:
+                              e = erkenne(t)
+                          except Exception:                             # fremder Inhalt: diese eine Regel auslassen, nie den Lauf abbrechen
+                              hinweis("Einzelne Regeln waren nicht lesbar und wurden ausgelassen")
+                              continue
+                          if e:
+                              fund.append(dict(e, pfad=pfad))
+              except Exception:
+                  hinweis("Einzelne Dateien waren nicht lesbar und wurden ausgelassen")
               return fund
+
+
+          def repo_sicher(name, sicher):
+              try:
+                  return repo_lesen(name, sicher)
+              except Exception:
+                  hinweis("Repo nicht lesbar: " + name, 30)
+                  return None
 
 
           def repo_lesen(name, sicher):
@@ -7632,12 +7656,12 @@ jobs:
               if not isinstance(baum, dict) or not isinstance(baum.get("tree"), list):
                   return None
               if baum.get("truncated"):
-                  hinweis("Sehr grosses Repo nur teilweise gelesen: " + name)
+                  hinweis("Sehr grosses Repo nur teilweise gelesen: " + name, 30)
               pfade = [x["path"] for x in baum["tree"] if x.get("type") == "blob" and re.search(r"\.(ya?ml|json|ndjson)$", x.get("path", ""))
-                       and x.get("size", 0) <= MAX_BYTES and not WEG.search(x["path"]) and (PFAD.search(x["path"]) or PFAD.search(name))]
+                       and x.get("size", 0) <= MAX_BYTES and not {"", ".", ".."} & set(x["path"].split("/")) and not WEG.search(x["path"]) and (PFAD.search(x["path"]) or PFAD.search(name))]
               pfade.sort(key=lambda p: ("rule" not in p.lower(), "decoder" not in p.lower(), p))
               if len(pfade) > MAX_DATEIEN:
-                  hinweis("Mehr als %d Dateien, Rest nicht gelesen: %s" % (MAX_DATEIEN, name))
+                  hinweis("Mehr als %d Dateien, Rest nicht gelesen: %s" % (MAX_DATEIEN, name), 30)
               fund = []
               for n, p in enumerate(pfade[:MAX_DATEIEN]):
                   fund += datei(name, baum["sha"], p)
@@ -7651,8 +7675,106 @@ jobs:
                       "kopie": bool(info.get("fork")), "archiv": bool(info.get("archived")), "funde": fund}
 
 
+          def md(w, n=200):
+              """Fremder Text fuer Markdown: Satzzeichen als Zeichencode, damit weder HTML noch Links, Bilder, Tabellen oder
+              Formeln entstehen. Ein unsichtbarer Trenner verhindert Erwaehnungen (@name), Verweise (#1) und automatische Links."""
+              w = "".join(z for z in str(w)[:n] if unicodedata.category(z) not in ("Cc", "Cf", "Cs", "Zl", "Zp"))
+              aus = "".join(z if z.isalnum() or z == " " or ord(z) > 127 else "&#%d;%s" % (ord(z), "\u200b" if z in "@#:./" else "") for z in w)
+              return aus.strip() or "ohne Titel"
+
+
+          def adresse(r, pfad=None):
+              a = "https://github.com/" + urllib.parse.quote(r["repo"])
+              return a if pfad is None else "%s/blob/%s/%s" % (a, r["sha"], urllib.parse.quote(pfad, errors="replace"))
+
+
+          STUFEN = ["critical", "high", "medium", "low", "informational"]
+
+
+          def seiten(repos, geprueft):
+              """Der Bericht als Markdown, aufgeteilt auf so viele Texte wie noetig."""
+              bloecke = []
+              for r in repos:
+                  regeln = sorted((f for f in r["funde"] if f["art"] == "regel"),
+                                  key=lambda f: (STUFEN.index(f["stufe"].lower()) if f["stufe"].lower() in STUFEN else 9, f["titel"]))
+                  decoder = sorted((f for f in r["funde"] if f["art"] == "decoder"), key=lambda f: f["titel"])
+                  liz = md(r["lizenz"]) if r["lizenz"] not in ("", "NOASSERTION") else "keine erkennbare Lizenz"
+                  kopf = "## [%s](%s)\n%s\n\n%d Regeln, %d Decoder · Stand %s · %d Sterne · %s%s%s\n\n" % (
+                      md(r["repo"]), adresse(r), md(r["text"], 300) if r["text"] else "", len(regeln), len(decoder), r["stand"], int(r["sterne"]), liz,
+                      " · Abspaltung" if r["kopie"] else "", " · archiviert" if r["archiv"] else "")
+                  tab = "| Stufe | Regel | Für | MITRE |\n|---|---|---|---|\n"
+                  zeilen = ["| %s | [%s](%s) | %s | %s |\n" % (md(f["stufe"] or f["art"]) if f["stufe"] or f["art"] else "", md(f["titel"], 160), adresse(r, f["pfad"]),
+                                                                md(f["produkt"] or ", ".join(f["integration"]) or "-", 60), md(", ".join(f["mitre"]) or "-", 60))
+                            for f in (regeln + decoder)[:MAX_ZEILEN]]
+                  rest = len(r["funde"]) - len(zeilen)
+                  bloecke.append((kopf, tab, zeilen, "\n%d weitere stehen direkt im Repo.\n" % rest if rest > 0 else ""))
+              texte, jetzt = [], ""
+              for kopf, tab, zeilen, ende in bloecke:
+                  if jetzt and len(jetzt) + len(kopf) + len(tab) + sum(map(len, zeilen[:5])) > MAX_TEXT:
+                      texte.append(jetzt)
+                      jetzt = ""
+                  jetzt += kopf + tab
+                  for z in zeilen:
+                      if len(jetzt) + len(z) > MAX_TEXT:
+                          texte.append(jetzt)
+                          jetzt = kopf + tab
+                      jetzt += z
+                  jetzt += ende + "\n"
+              texte.append(jetzt)
+              if len(texte) > MAX_TEILE:
+                  hinweis("Zu viele Funde, nur die ersten %d Teile werden gezeigt" % MAX_TEILE)
+                  texte = texte[:MAX_TEILE]
+              zeit = datetime.datetime.now(datetime.timezone.utc).strftime("%d.%m.%Y %H:%M UTC")
+              summe = sum(len(r["funde"]) for r in repos)
+              fertig = []
+              for n, t in enumerate(texte):
+                  oben = "> [!CAUTION]\n> **Nicht auf \"Publish release\" klicken.** Solange das hier ein Entwurf ist, siehst nur du es.\n\n"
+                  if n == 0:
+                      oben += "%d Regeln und Decoder aus %d Repos, %d Repos durchgesehen, Lauf vom %s.\n\n" % (summe, len(repos), geprueft, zeit)
+                      oben += "Alles stammt von fremden Leuten und ist ungeprüft. Vor dem Einbauen erst testen.\n\n"
+                      if hinweise:
+                          oben += "**Hinweise zum Lauf**\n" + "".join("- %s\n" % md(h) for h in hinweise) + "\n"
+                      if not repos:
+                          oben += "Nichts gefunden.\n"
+                  fertig.append(("Wazuh-5-Regeln %s%s" % (zeit, " (Teil %d von %d)" % (n + 1, len(texte)) if len(texte) > 1 else ""), oben + t))
+              return fertig
+
+
+          def eigen_api(art, pfad, daten=None):
+              """Zugriff auf die Releases dieses Repos, nur mit dem Token des Laufs."""
+              for versuch in range(3):
+                  try:
+                      a = urllib.request.Request("%s/repos/%s/releases%s" % (API, REPO, pfad), method=art, data=None if daten is None else json.dumps(daten).encode(),
+                                                 headers={"User-Agent": "netshield-regel-finder", "Accept": "application/vnd.github+json", "Content-Type": "application/json",
+                                                          "X-GitHub-Api-Version": "2022-11-28", "Authorization": "Bearer " + os.environ["GH_TOKEN"]})
+                      with OEFFNER.open(a, timeout=30) as r:
+                          b = r.read()
+                      return json.loads(b) if b else None
+                  except (OSError, ValueError, http.client.HTTPException):
+                      if versuch == 2:
+                          raise
+                      time.sleep(5 + 10 * versuch)
+
+
+          def ablegen(texte):
+              """Erst die neuen Entwuerfe anlegen, dann die alten loeschen: geht etwas schief, bleibt der alte Bericht stehen."""
+              alte = []
+              for s in range(1, 6):
+                  liste = eigen_api("GET", "?per_page=100&page=%d" % s)
+                  alte += [x["id"] for x in liste if x.get("draft") is True and str(x.get("tag_name")).startswith(MARKE)]
+                  if len(liste) < 100:
+                      break
+              for n in range(len(texte), 0, -1):                        # rueckwaerts, damit Teil 1 in der Liste oben steht
+                  titel, text = texte[n - 1]
+                  neu = eigen_api("POST", "", {"tag_name": "%s-%d" % (MARKE, n), "name": titel, "body": text, "draft": True, "prerelease": True, "make_latest": "false"})
+                  if neu.get("draft") is not True:                      # darf nie vorkommen; lieber kein Bericht als ein oeffentlicher
+                      eigen_api("DELETE", "/%d" % neu["id"])
+                      raise RuntimeError("kein Entwurf")
+              for i in alte:
+                  eigen_api("DELETE", "/%d" % i)
+
+
           def main():
-              schluessel = serialization.load_pem_public_key(OEFFENTLICH.encode())
               kandidaten, eigen = {}, (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").lower()
               for f in CODE_SUCHEN:
                   for x in suche("code", f, 2):
@@ -7661,13 +7783,13 @@ jobs:
                   for x in suche("repositories", f, 2):
                       kandidaten.setdefault(x["full_name"], False)
               namen = [n for n in kandidaten if n.split("/")[0].lower() not in (eigen, "wazuh")]   # die offiziellen Regeln sind schon in Wazuh
-              if not namen:
-                  sys.exit("Suche ohne Ergebnis (Kontingent oder Token pruefen)")
+              if not namen:                                             # steht nur im verschluesselten Bericht, nicht im Protokoll
+                  hinweis("Die Suche hat gar nichts geliefert (Kontingent oder Such-Token pruefen)")
               namen.sort(key=lambda n: not kandidaten[n])
               if len(namen) > MAX_REPOS:
                   hinweis("%d Repos gefunden, %d durchgesehen" % (len(namen), MAX_REPOS))
               with concurrent.futures.ThreadPoolExecutor(12) as pool:
-                  repos = [r for r in pool.map(lambda n: repo_lesen(n, kandidaten[n]), namen[:MAX_REPOS]) if r]
+                  repos = [r for r in pool.map(lambda n: repo_sicher(n, kandidaten[n]), namen[:MAX_REPOS]) if r]
               # Kopien: dieselbe Erkennung zaehlt nur einmal, und zwar beim aeltesten Repo, das selbst keine Abspaltung ist
               repos.sort(key=lambda r: (r["kopie"], r["angelegt"]))
               gesehen, zahl = set(), 0
@@ -7679,24 +7801,11 @@ jobs:
                           neu.append(f)
                           zahl += 1
                   r["doppelt"], r["funde"] = len(r["funde"]) - len(neu), neu
-              bericht = {"fassung": 1, "zeit": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "geprueft": len(namen[:MAX_REPOS]),
-                         "hinweise": hinweise, "repos": [r for r in repos if r["funde"]]}
-              k = Fernet.generate_key()
-              huelle = {"fassung": 1, "k": base64.b64encode(schluessel.encrypt(k, padding.OAEP(padding.MGF1(hashes.SHA256()), hashes.SHA256(), None))).decode(),
-                        "d": Fernet(k).encrypt(gzip.compress(json.dumps(bericht).encode())).decode()}
-              with open(ZIEL + ".tmp", "w") as f:
-                  json.dump(huelle, f)
-              os.replace(ZIEL + ".tmp", ZIEL)
-              print("fertig, Bericht verschluesselt")
+              repos = sorted((r for r in repos if r["funde"]), key=lambda r: r["stand"], reverse=True)       # frisch gepflegte zuerst
+              repos.sort(key=lambda r: (r["kopie"], r["archiv"]))
+              ablegen(seiten(repos, len(namen[:MAX_REPOS])))
+              print("fertig, Bericht liegt als Entwurf unter Releases")
 
 
           main()
           EOF
-
-      - name: Verschluesselten Bericht ablegen
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: wazuh5-regeln
-          path: wazuh5-regeln.bin
-          if-no-files-found: error
-          retention-days: 30
