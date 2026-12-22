@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-22 16:58 CET
-# Eintraege: 234146
+# Aktualisiert: 2026-12-22 20:43 CET
+# Eintraege: 234148
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -69542,6 +69542,7 @@ dns.protocolroauf.icu
 dns.quickstepflow.lat
 dns.skrbt33.icu
 dns.startservicefounds.com
+dns.termius.net
 dns.testing-dns.com
 dns.therippleeffectcollc.com
 dns.timesyncserver-312453.com
@@ -200262,6 +200263,7 @@ terminalobserver.in.net
 terminalrope.site
 terminalvariable.in.net
 termination-str-north-cool.trycloudflare.com
+termius.net
 termlifelearned.us
 termocenter.in.net
 termorina.com
