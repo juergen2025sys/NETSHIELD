@@ -1,7 +1,7 @@
 # Title: Emerging Threats Open - Domains aus DNS-Regeln (MALWARE, PHISHING, MOBILE_MALWARE, EXPLOIT_KIT, CURRENT_EVENTS)
 # Quelle: https://rules.emergingthreats.net/open/suricata-8.0/emerging.rules.tar.gz
-# Aktualisiert: 2026-12-21 23:01 CET
-# Eintraege: 8783
+# Aktualisiert: 2026-12-22 23:06 CET
+# Eintraege: 8787
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 00704ae865ee.ngrok.app
@@ -1489,6 +1489,7 @@ cdn-mediahub.com
 cdn-mozilla-sn45.com
 cdn-pak.net
 cdn-src.net
+cdn-store.workers.dev
 cdn-top.net
 cdn-upload-files.buzz
 cdn.cloudfiare.workers.dev
@@ -2431,6 +2432,7 @@ downloadfile.b-cdn.net
 downloadlog.linkpc.net
 downloadmyhost.zapto.org
 downloadsecurity.info
+downloadsfiles.app
 downloadtesting.com
 downwarding.com
 doxxela.ink
@@ -5881,6 +5883,7 @@ pic-st.championboerboel.com
 pickofiles.com
 pickuchu.com
 pics.huidetrading.com
+picture-cdn.workers.dev
 picture.jeaniescottmedia.com
 picture.ourfaithunfiltered.com
 pictureiol.top
@@ -8300,6 +8303,7 @@ weardawwerz.shop
 weareriu.cyou
 weaselplacerif.fun
 weathersite.online
+web-server-downloads.workers.dev
 web-statistics.info
 web-trackers.com
 web-traffic.info
