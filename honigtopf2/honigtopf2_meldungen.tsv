@@ -1,142 +1,330 @@
 meldung	einreicher	begriff	seiten	eintraege	ipv4	sek	anfragen	wdh	fehler	fertig	titel_ip
-M-7d7920	E-3c36ce	honeypot	13	11004	11004	61.1	13	0		1	0
-M-4b073b	E-ea0b7a	honeypot	14	12932	11853	13.1	14	0		1	0
-M-dc85fd	E-26a606	honeypot	5	4582	4579	4.7	5	0		1	0
-M-641150	E-aa4ea6	honeypot	5	3915	3915	2.8	5	0		1	0
-M-faf84f	E-ea0b7a	honeypot	7	6309	5988	2.1	7	0		1	0
-M-595d0b	E-ab4b7c	honeypot	5	4005	4005	1.2	5	0		1	0
-M-e36f58	E-ea0b7a	honeypot	5	4078	4078	1.2	5	0		1	0
-M-d5396c	E-6bd39f	honeypot	2	1611	1220	1.1	2	0		1	0
-M-681537	E-d7af14	exploit	1	1	1	0.9	1	0		1	1
-M-bfb878	E-26a606	honeypot	3	2090	2090	0.9	3	0		1	0
-M-15e0ec	E-ea0b7a	honeypot	3	2083	2083	0.7	3	0		1	0
-M-760b03	E-ea0b7a	honeypot	4	3536	3536	0.7	4	0		1	0
-M-9299df	E-ea0b7a	honeypot	3	2749	2749	0.6	3	0		1	0
-M-50a052	E-041ca4	honeypot	2	1105	1097	0.5	2	0		1	0
-M-34506d	E-ea0b7a	honeypot	2	1242	1242	0.5	2	0		1	0
-M-2f27cc	E-26a606	honeypot	2	1402	1402	0.5	2	0		1	0
-M-8082fe	E-e0eb33	ssh brute force	2	1461	1231	0.5	2	0		1	0
-M-832f24	E-d8d93c	botnet	2	1885	1885	0.4	2	0		1	0
-M-04250c	E-8b6438	scanner	2	1053	1037	0.4	2	0		1	0
-M-6030b1	E-e61940	honeypot	3	2788	2788	0.4	3	0		1	0
-M-76e8e7	E-577c56	c2	2	1000	0	0.4	2	0		1	0
-M-53013b	E-19bdd9	sensor	2	1000	0	0.4	2	0		1	0
-M-45f74e	E-19bdd9	mirai	2	1000	0	0.4	2	0		1	0
+M-7d7920	E-3c36ce	honeypot	15	13011	13011	64.7	15	0		1	0
+M-4b073b	E-ea0b7a	honeypot	14	12702	11628	11.1	14	0		1	0
+M-641150	E-aa4ea6	t-pot	5	3899	3899	2.4	5	0		1	0
+M-e36f58	E-ea0b7a	honeypot	5	4085	4085	2.4	5	0		1	0
+M-98ad2d	E-68e551	scanning	1	0	0	1.4	1	0		1	0
+M-9a13e3	E-68e551	honeypot	6	5678	5678	1.4	6	0		1	0
+M-53d355	E-68e551	honeypot	6	5865	5865	1.3	6	0		1	0
+M-b8a00c	E-68e551	honeypot	6	5835	5835	1.2	6	0		1	0
+M-dc85fd	E-26a606	honeypot	5	4583	4580	1.2	5	0		1	0
+M-e0666d	E-68e551	honeypot	6	5712	5712	1.1	6	0		1	0
+M-d8781d	E-68e551	honeypot	6	5625	5625	1.0	6	0		1	0
+M-0418cb	E-68e551	honeypot	6	5790	5790	1.0	6	0		1	0
+M-67e9bd	E-68e551	honeypot	6	5692	5692	1.0	6	0		1	0
+M-179b8c	E-68e551	honeypot	6	5933	5933	1.0	6	0		1	0
+M-faf84f	E-ea0b7a	honeypot	7	6495	6161	1.0	7	0		1	0
+M-6030b1	E-e61940	t-pot	3	2787	2787	0.7	3	0		1	0
+M-760b03	E-ea0b7a	honeypot	4	3547	3547	0.7	4	0		1	0
+M-276f98	E-01e925	honeypot	4	3528	3489	0.7	4	0		1	0
+M-bfb878	E-26a606	honeypot	3	2090	2090	0.7	3	0		1	0
+M-1d8229	E-c2164e	c2	1	98	23	0.5	1	0		1	0
+M-15e0ec	E-ea0b7a	honeypot	3	2078	2078	0.5	3	0		1	0
+M-9299df	E-ea0b7a	honeypot	3	2751	2751	0.5	3	0		1	0
+M-595d0b	E-ab4b7c	honeypot	5	4013	4013	0.5	5	0		1	0
+M-fe381a	E-ea0b7a	honeypot	2	1354	1354	0.4	2	0		1	0
+M-28afc3	E-68e551	honeypot	3	2913	2913	0.4	3	0		1	0
+M-5c3ca9	E-68e551	honeypot	3	2971	2971	0.4	3	0		1	0
 M-0e0061	E-19bdd9	mirai	2	1000	0	0.4	2	0		1	0
-M-968bbe	E-abf826	ssh brute force	2	1076	1076	0.3	2	0		1	0
-M-8d041b	E-d8d93c	botnet	1	1	1	0.3	1	0		1	0
-M-6fcd14	E-4599eb	honeypot	1	891	500	0.3	1	0		1	0
-M-fa0dd2	E-656f0e	abuse	2	1443	28	0.3	2	0		1	0
+M-34506d	E-ea0b7a	t-pot	2	1242	1242	0.3	2	0		1	0
+M-832f24	E-d8d93c	botnet	2	1885	1885	0.3	2	0		1	0
+M-76e8e7	E-577c56	c2	2	1000	0	0.3	2	0		1	0
 M-35b29a	E-577c56	exploit	2	1000	0	0.3	2	0		1	0
-M-5a3add	E-ea0b7a	honeypot	1	431	431	0.3	1	0		1	0
-M-f91595	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-3a119c	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-537575	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-e1db30	E-a7d3e7	c2	1	121	0	0.2	1	0		1	0
-M-12a95d	E-d8d93c	botnet	1	682	682	0.2	1	0		1	0
-M-3dcc21	E-d8d93c	botnet	1	177	177	0.2	1	0		1	0
-M-d0ddb6	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-551e68	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-0bd436	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
-M-45d8d1	E-234d67	botnet	1	500	497	0.2	1	0		1	0
-M-3f05a8	E-234d67	botnet	1	380	377	0.2	1	0		1	0
+M-e2308e	E-169f6e	botnet	2	1504	1164	0.3	2	0		1	0
+M-0c4c59	E-68e551	brute force	1	0	0	0.3	1	0		1	0
+M-8b2a96	E-656f0e	ip list	2	1000	0	0.3	2	0		1	0
+M-9f7a89	E-d8d93c	botnet	2	1953	1953	0.3	2	0		1	0
+M-8082fe	E-e0eb33	ssh brute force	2	1460	1230	0.3	2	0		1	0
+M-45f74e	E-19bdd9	mirai	2	1000	0	0.3	2	0		1	0
 M-928f7b	E-234d67	botnet	1	500	500	0.2	1	0		1	0
-M-60989b	E-234d67	botnet	1	500	498	0.2	1	0		1	0
-M-c6acd8	E-234d67	botnet	1	500	500	0.2	1	0		1	0
-M-17a509	E-26a606	honeypot	1	861	861	0.2	1	0		1	0
-M-8ef957	E-ea0b7a	honeypot	1	607	607	0.2	1	0		1	0
-M-ad7256	E-73be11	brute force	1	199	199	0.2	1	0		1	0
-M-1b4490	E-ea0b7a	honeypot	1	844	832	0.2	1	0		1	0
-M-1b7e1f	E-d47b79	scanning	1	14	14	0.2	1	0		1	0
-M-925ee2	E-aa4ea6	honeypot	1	202	202	0.2	1	0		1	0
-M-6f9ba3	E-ea0b7a	honeypot	1	419	398	0.2	1	0		1	0
-M-fe381a	E-ea0b7a	honeypot	2	1359	1359	0.2	2	0		1	0
-M-3455e6	E-d7af14	scanner	1	1	1	0.1	1	0		1	0
-M-e68586	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-62ff3a	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-07bd19	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-9ddf50	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-b6cd7f	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-286f81	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-29d35d	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-58c31d	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-68709c	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-c1db2a	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-60bb0e	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-d06a65	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-734fe9	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-f7fbb5	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-908556	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-82c996	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-1e89a3	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-c34a46	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-be813e	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-40cb89	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-285b2e	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-932b9f	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-c6f44f	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-65a72f	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-6ee853	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-1286ce	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-b6c772	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
-M-3f0fb6	E-d8d93c	botnet	1	5	5	0.1	1	0		1	0
-M-641798	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
-M-dd762d	E-d8d93c	botnet	1	7	7	0.1	1	0		1	0
-M-6fe1eb	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
-M-688f86	E-d8d93c	botnet	1	9	9	0.1	1	0		1	0
-M-4c5601	E-d8d93c	telnet	1	6	6	0.1	1	0		1	0
-M-3e0871	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-906273	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-a51e08	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
-M-ff1c2b	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
-M-2e16bb	E-aa4ea6	honeypot	1	193	193	0.1	1	0		1	0
-M-3a6d50	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-6829d1	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-ae0db5	E-d8d93c	botnet	1	5	5	0.1	1	0		1	0
-M-240180	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-ab20e4	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-d2ce0d	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-6cfc3f	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-d8a379	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-5895b7	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-968bbe	E-abf826	ssh brute force	2	1076	1076	0.2	2	0		1	0
+M-6fcd14	E-4599eb	t-pot	1	891	500	0.2	1	0		1	0
+M-fa0dd2	E-656f0e	abuse	2	1443	28	0.2	2	0		1	0
+M-5a3add	E-ea0b7a	t-pot	1	431	431	0.2	1	0		1	0
+M-39029f	E-68e551	brute force	1	0	0	0.2	1	0		1	0
+M-7b9a31	E-68e551	brute force	1	0	0	0.2	1	0		1	0
+M-539d74	E-a6047d	propolis	1	1	1	0.2	1	0		1	0
+M-ff72f2	E-68e551	honeypot	1	71	71	0.2	1	0		1	0
+M-5c1059	E-68e551	honeypot	1	3	3	0.2	1	0		1	0
+M-d5396c	E-6bd39f	honeypot	2	1622	1231	0.2	2	0		1	0
+M-2f27cc	E-26a606	honeypot	2	1404	1404	0.2	2	0		1	0
+M-53013b	E-19bdd9	sensor	2	1000	0	0.2	2	0		1	0
+M-04250c	E-8b6438	scanner	2	1351	1333	0.2	2	0		1	0
 M-f39795	E-d7af14	exploit	1	1	1	0.1	1	0		1	0
+M-5895b7	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-b2d876	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-48f912	E-234d67	c2	1	3	0	0.1	1	0		1	0
 M-adac9b	E-234d67	c2	1	102	0	0.1	1	0		1	0
+M-45d8d1	E-234d67	botnet	1	500	497	0.1	1	0		1	0
+M-60989b	E-234d67	botnet	1	500	498	0.1	1	0		1	0
+M-c6acd8	E-234d67	botnet	1	500	500	0.1	1	0		1	0
 M-f79a12	E-879030	scanning	1	82	82	0.1	1	0		1	0
-M-11846e	E-4599eb	honeypot	1	46	0	0.1	1	0		1	0
-M-7ad367	E-aa4ea6	honeypot	1	193	193	0.1	1	0		1	0
+M-3f05a8	E-234d67	botnet	1	380	377	0.1	1	0		1	0
+M-11846e	E-4599eb	t-pot	1	46	0	0.1	1	0		1	0
+M-7ad367	E-aa4ea6	t-pot	1	193	193	0.1	1	0		1	0
 M-4ce2cf	E-1f1a22	c2	1	33	0	0.1	1	0		1	0
 M-df3ff4	E-abf826	scanning	1	20	20	0.1	1	0		1	0
 M-611db5	E-d8d93c	botnet	1	6	6	0.1	1	0		1	0
+M-3a0914	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
 M-972fb8	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
 M-0e054a	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-3a0914	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
-M-f9943b	E-d8d93c	botnet	1	5	5	0.1	1	0		1	0
+M-8d041b	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
 M-af3f7a	E-d8d93c	botnet	1	4	4	0.1	1	0		1	0
+M-f9943b	E-d8d93c	botnet	1	5	5	0.1	1	0		1	0
 M-62b150	E-d8d93c	telnet	1	5	5	0.1	1	0		1	0
 M-c73118	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-d8819c	E-d8d93c	botnet	1	9	9	0.1	1	0		1	0
 M-63f3bf	E-d8d93c	botnet	1	4	4	0.1	1	0		1	0
 M-02e05d	E-d8d93c	botnet	1	78	78	0.1	1	0		1	0
-M-84b2c3	E-ef1f39	abuse	1	9	0	0.1	1	0		1	0
-M-7525a5	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-43ce41	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-37c7fa	E-1f1a22	c2	1	98	49	0.1	1	0		1	0
-M-d171ef	E-c2c76b	honeypot	1	9	9	0.1	1	0		1	0
-M-ae1914	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
 M-f19fae	E-d52674	ssh brute force	1	2	2	0.1	1	0		1	0
-M-678120	E-c2c76b	honeypot	1	11	11	0.1	1	0		1	0
-M-ec40e1	E-d47b79	scanning	1	0	0	0.1	1	0		1	0
+M-7525a5	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-ae1914	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-37c7fa	E-1f1a22	c2	1	98	49	0.1	1	0		1	0
+M-1b7e1f	E-d47b79	scanning	1	14	14	0.1	1	0		1	0
 M-eba634	E-d52674	ssh brute force	1	0	0	0.1	1	0		1	0
-M-02dc92	E-577c56	botnet	1	198	0	0.1	1	0		1	0
+M-925ee2	E-aa4ea6	t-pot	1	202	202	0.1	1	0		1	0
+M-ec40e1	E-d47b79	scanning	1	0	0	0.1	1	0		1	0
+M-1b4490	E-ea0b7a	t-pot	1	844	832	0.1	1	0		1	0
 M-63d241	E-577c56	botnet	1	341	5	0.1	1	0		1	0
-M-bf8264	E-577c56	botnet	1	330	0	0.1	1	0		1	0
+M-02dc92	E-577c56	botnet	1	198	0	0.1	1	0		1	0
 M-cde209	E-577c56	botnet	1	676	0	0.1	1	0		1	0
 M-b77bc2	E-577c56	botnet	1	223	0	0.1	1	0		1	0
+M-bf8264	E-577c56	botnet	1	330	0	0.1	1	0		1	0
 M-dfa28a	E-d7af14	exploit	1	1	1	0.1	1	0		1	0
 M-5c3170	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
-M-7b16e8	E-ea0b7a	honeypot	1	36	36	0.1	1	0		1	0
-M-552f09	E-ef1f39	brute force	1	37	37	0.1	1	0		1	0
-M-82f374	E-ca0a6a	ssh brute force	1	15	14	0.1	1	0		1	0
-M-192bfd	E-1b683a	honeypot	1	28	0	0.1	1	0		1	0
+M-32c027	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-c5a62b	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-f30a11	E-d8d93c	botnet	1	11	11	0.1	1	0		1	0
+M-e17189	E-aa4ea6	t-pot	1	224	224	0.1	1	0		1	0
+M-a53a77	E-656f0e	ip list	1	0	0	0.1	1	0		1	0
+M-fb5622	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-795576	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-a19020	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-35a34a	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-4a73e7	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-1a85e2	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-58b9ab	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-17f111	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-3ab47b	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-10b452	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-0eea74	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-0c3866	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-2d66c0	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-3904eb	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-f7c207	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-d0e87b	E-68e551	honeypot	1	0	0	0.1	1	0		1	0
+M-6f9ba3	E-ea0b7a	t-pot	1	414	393	0.1	1	0		1	0
+M-98545c	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-8bd350	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-53e059	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-38c134	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-dad8b5	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-9dac9e	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-f1be19	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-7e4201	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-41adda	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-627fee	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-f3315b	E-68e551	ssh brute force	1	0	0	0.1	1	0		1	0
+M-a3201b	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-63f042	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-a89cf9	E-d8d93c	brute force	1	0	0	0.1	1	0		1	0
+M-f72318	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-5a7b9e	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-f3fe9f	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-c97204	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-8f010a	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-c7460a	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-09182c	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-c9219b	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-8fa710	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-197b39	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-b26480	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-7d497b	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-f695dd	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-c0fb67	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-80deb1	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-d4f696	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-a7e6ec	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-508777	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-2c8e62	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-d2e15c	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-2b92f7	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-7b2ac9	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-89d363	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-6ced13	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-ed9a6f	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-e96cac	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-b9f78f	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-3e8af8	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-f10790	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-4d643f	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-c739db	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-e7f560	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-ebcb77	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-394d79	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-75bd0b	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-b6efbf	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-8922f2	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-bc3d50	E-d8d93c	telnet	1	0	0	0.1	1	0		1	0
+M-1b9da2	E-68e551	brute force	1	0	0	0.1	1	0		1	0
+M-8abbff	E-68e551	telnet	1	0	0	0.1	1	0		1	0
+M-a7e94b	E-68e551	telnet	1	0	0	0.1	1	0		1	0
+M-b37f4c	E-68e551	telnet	1	0	0	0.1	1	0		1	0
+M-1565bf	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-17a509	E-26a606	attacker ips	1	860	860	0.1	1	0		1	0
+M-abc87f	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-a45019	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-713007	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-d7da48	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-269276	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-f265c2	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-27255c	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-02b0c8	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-90e5b1	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-67d51f	E-577c56	botnet	1	0	0	0.1	1	0		1	0
+M-590923	E-d8d93c	botnet	1	0	0	0.1	1	0		1	0
+M-986a47	E-68e551	redis honeypot	1	0	0	0.1	1	0		1	0
+M-32a91b	E-68e551	redis honeypot	1	0	0	0.1	1	0		1	0
+M-10705c	E-68e551	redis honeypot	1	0	0	0.1	1	0		1	0
+M-678120	E-c2c76b	web honeypot	1	10	10	0.1	1	0		1	0
+M-e6ce08	E-68e551	redis honeypot	1	0	0	0.1	1	0		1	0
+M-eeab85	E-d7af14	exploit	1	1	1	0.1	1	0		1	1
+M-b9d14d	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-9d52cb	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-e51405	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-10c0a1	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-956ea6	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-5aa4e6	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-6de38d	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-d75ed4	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-e1cd9c	E-68e551	scanning	1	0	0	0.1	1	0		1	0
+M-e8f9fb	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-144de0	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-9351ba	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-ae7115	E-d8d93c	botnet	1	5	5	0.1	1	0		1	0
+M-1eec36	E-d8d93c	botnet	1	2	2	0.1	1	0		1	0
+M-dc79e5	E-d8d93c	telnet	1	6	6	0.1	1	0		1	0
+M-324405	E-d8d93c	botnet	1	4	4	0.1	1	0		1	0
+M-8d9d2b	E-ea0b7a	honeypot	1	101	101	0.1	1	0		1	0
+M-0574da	E-d8d93c	botnet	1	1	1	0.1	1	0		1	0
+M-be6fef	E-d8d93c	botnet	1	30	30	0.1	1	0		1	0
+M-7b16e8	E-ea0b7a	honeypot	1	35	35	0.1	1	0		1	0
+M-e43aa1	E-d7af14	exploit	1	1	1	0.1	1	0		1	0
+M-88f007	E-68e551	honeypot	1	4	4	0.1	1	0		1	0
+M-70e504	E-68e551	honeypot	1	91	91	0.1	1	0		1	0
+M-b9d539	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-fcb4f4	E-68e551	honeypot	1	24	24	0.1	1	0		1	0
+M-765269	E-68e551	honeypot	1	14	14	0.1	1	0		1	0
+M-39c9a9	E-68e551	honeypot	1	37	37	0.1	1	0		1	0
+M-26bfb0	E-68e551	honeypot	1	23	23	0.1	1	0		1	0
+M-bfe53c	E-68e551	honeypot	1	24	24	0.1	1	0		1	0
+M-6592af	E-68e551	honeypot	1	7	7	0.1	1	0		1	0
+M-5fc3e2	E-68e551	honeypot	1	116	116	0.1	1	0		1	0
+M-ac29d3	E-68e551	honeypot	1	5	5	0.1	1	0		1	0
+M-33805d	E-68e551	honeypot	1	30	30	0.1	1	0		1	0
+M-897fae	E-68e551	honeypot	1	37	37	0.1	1	0		1	0
+M-8ebddd	E-68e551	honeypot	1	25	25	0.1	1	0		1	0
+M-5b2ad7	E-68e551	honeypot	1	10	10	0.1	1	0		1	0
+M-635cf2	E-68e551	honeypot	1	22	22	0.1	1	0		1	0
+M-fa0fc7	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-9152fd	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-7344dd	E-68e551	honeypot	1	82	82	0.1	1	0		1	0
+M-a553ef	E-68e551	honeypot	1	29	29	0.1	1	0		1	0
+M-4a634f	E-68e551	honeypot	1	15	15	0.1	1	0		1	0
+M-817b32	E-68e551	honeypot	1	28	28	0.1	1	0		1	0
+M-9ba74b	E-68e551	honeypot	1	22	22	0.1	1	0		1	0
+M-a14076	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-99039a	E-68e551	honeypot	1	22	22	0.1	1	0		1	0
+M-76a644	E-68e551	honeypot	1	26	26	0.1	1	0		1	0
+M-506f92	E-68e551	honeypot	1	14	14	0.1	1	0		1	0
+M-ca914e	E-68e551	honeypot	1	31	31	0.1	1	0		1	0
+M-5f790f	E-68e551	honeypot	1	3	3	0.1	1	0		1	0
+M-af119c	E-68e551	honeypot	1	24	24	0.1	1	0		1	0
+M-8d4001	E-68e551	honeypot	1	26	26	0.1	1	0		1	0
+M-192bfd	E-1b683a	honeypot	1	29	0	0.1	1	0		1	0
+M-75e1f7	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-82284a	E-68e551	honeypot	1	65	65	0.1	1	0		1	0
+M-266786	E-68e551	honeypot	1	25	25	0.1	1	0		1	0
+M-28e92e	E-68e551	honeypot	1	10	10	0.1	1	0		1	0
+M-2ce903	E-68e551	honeypot	1	33	33	0.1	1	0		1	0
+M-8d2bb9	E-68e551	honeypot	1	23	23	0.1	1	0		1	0
+M-4f51e3	E-68e551	honeypot	1	30	30	0.1	1	0		1	0
+M-bf47eb	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-d8c3c9	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-a9c35d	E-68e551	honeypot	1	86	86	0.1	1	0		1	0
+M-61e31a	E-68e551	honeypot	1	33	33	0.1	1	0		1	0
+M-7a03d6	E-68e551	honeypot	1	13	13	0.1	1	0		1	0
+M-90b322	E-68e551	honeypot	1	10	10	0.1	1	0		1	0
+M-1a8d06	E-68e551	honeypot	1	24	24	0.1	1	0		1	0
+M-05a8cf	E-68e551	honeypot	1	9	9	0.1	1	0		1	0
+M-c6b75f	E-68e551	honeypot	1	157	157	0.1	1	0		1	0
+M-80492a	E-68e551	honeypot	1	78	78	0.1	1	0		1	0
+M-e5beab	E-68e551	honeypot	1	2	2	0.1	1	0		1	0
+M-bd5e54	E-68e551	honeypot	1	26	26	0.1	1	0		1	0
+M-58efe3	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-8acc1f	E-68e551	honeypot	1	21	21	0.1	1	0		1	0
+M-7fdf17	E-68e551	honeypot	1	23	23	0.1	1	0		1	0
+M-c5f9cd	E-68e551	honeypot	1	19	19	0.1	1	0		1	0
+M-1d3631	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-7c5a8a	E-68e551	honeypot	1	2	2	0.1	1	0		1	0
+M-8bbb0c	E-68e551	honeypot	1	81	81	0.1	1	0		1	0
+M-a93dd1	E-68e551	honeypot	1	23	23	0.1	1	0		1	0
+M-aebf98	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-926546	E-68e551	honeypot	1	11	11	0.1	1	0		1	0
+M-8dbcf0	E-68e551	honeypot	1	25	25	0.1	1	0		1	0
+M-ba3bef	E-68e551	honeypot	1	13	13	0.1	1	0		1	0
+M-9b6043	E-68e551	honeypot	1	57	57	0.1	1	0		1	0
+M-1a00c4	E-68e551	honeypot	1	4	4	0.1	1	0		1	0
+M-af2263	E-68e551	honeypot	1	29	29	0.1	1	0		1	0
+M-b1f23e	E-68e551	honeypot	1	18	18	0.1	1	0		1	0
+M-cfc7b1	E-68e551	honeypot	1	11	11	0.1	1	0		1	0
+M-1b5161	E-68e551	honeypot	1	28	28	0.1	1	0		1	0
+M-930f28	E-68e551	honeypot	1	31	31	0.1	1	0		1	0
+M-d7cdba	E-68e551	honeypot	1	44	44	0.1	1	0		1	0
+M-ca6247	E-68e551	honeypot	1	7	7	0.1	1	0		1	0
+M-6db928	E-68e551	honeypot	1	32	32	0.1	1	0		1	0
+M-5dc28b	E-68e551	honeypot	1	2	2	0.1	1	0		1	0
+M-e18431	E-68e551	honeypot	1	5	5	0.1	1	0		1	0
+M-ccd386	E-68e551	honeypot	1	2	2	0.1	1	0		1	0
+M-94b9e0	E-68e551	honeypot	1	13	13	0.1	1	0		1	0
+M-2fb797	E-68e551	honeypot	1	9	9	0.1	1	0		1	0
+M-42a0ba	E-68e551	honeypot	1	3	3	0.1	1	0		1	0
+M-e3e498	E-68e551	honeypot	1	60	60	0.1	1	0		1	0
+M-2391c3	E-68e551	honeypot	1	5	5	0.1	1	0		1	0
+M-2b837c	E-68e551	honeypot	1	26	26	0.1	1	0		1	0
+M-d171ef	E-c2c76b	honeypot	1	14	14	0.1	1	0		1	0
+M-d74d4f	E-68e551	honeypot	1	13	13	0.1	1	0		1	0
+M-4097e3	E-68e551	honeypot	1	15	15	0.1	1	0		1	0
+M-4ce54b	E-68e551	honeypot	1	23	23	0.1	1	0		1	0
+M-dae43f	E-68e551	honeypot	1	29	29	0.1	1	0		1	0
+M-40f911	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-9c83c1	E-68e551	honeypot	1	8	8	0.1	1	0		1	0
+M-37d774	E-68e551	honeypot	1	11	11	0.1	1	0		1	0
+M-512cac	E-68e551	honeypot	1	29	29	0.1	1	0		1	0
+M-a438fe	E-68e551	honeypot	1	622	622	0.1	1	0		1	0
+M-dd625a	E-68e551	honeypot	1	358	358	0.1	1	0		1	0
+M-d8da24	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-b4ed48	E-68e551	honeypot	1	3	3	0.1	1	0		1	0
+M-fd5952	E-68e551	honeypot	1	4	4	0.1	1	0		1	0
+M-df3eb5	E-68e551	honeypot	1	6	6	0.1	1	0		1	0
+M-3c5849	E-68e551	honeypot	1	245	245	0.1	1	0		1	0
+M-2457ee	E-68e551	honeypot	1	32	32	0.1	1	0		1	0
+M-38b29e	E-68e551	honeypot	1	29	29	0.1	1	0		1	0
+M-fc4ff0	E-68e551	honeypot	1	130	130	0.1	1	0		1	0
+M-b8db6e	E-68e551	honeypot	1	19	19	0.1	1	0		1	0
+M-e5d234	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-1500fe	E-d7af14	exploit	1	1	1	0.1	1	0		1	0
+M-a878f5	E-a6047d	propolis	1	1	1	0.1	1	0		1	0
+M-8ef957	E-ea0b7a	honeypot	1	605	605	0.1	1	0		1	0
+M-021531	E-7a1f74	honeypot	1	84	83	0.1	1	0		1	0
+M-552f09	E-ef1f39	brute force	1	43	43	0.1	1	0		1	0
+M-84b2c3	E-ef1f39	abuse	1	11	0	0.1	1	0		1	0
+M-82f374	E-ca0a6a	ssh brute force	1	17	16	0.1	1	0		1	0
+M-43ce41	E-a6047d	propolis	1	1	1	0.0	1	0		1	0
+M-c8cf02	E-68e551	brute force	1	0	0	0.0	1	0		1	0
+M-312a98	E-68e551	brute force	1	0	0	0.0	1	0		1	0
+M-249284	E-68e551	brute force	1	0	0	0.0	1	0		1	0
+M-32ad0f	E-68e551	brute force	1	0	0	0.0	1	0		1	0
+M-cd1b27	E-68e551	telnet	1	0	0	0.0	1	0		1	0
+M-88086c	E-68e551	honeypot	1	6	6	0.0	1	0		1	0
+M-49bfae	E-68e551	honeypot	1	1	1	0.0	1	0		1	0
