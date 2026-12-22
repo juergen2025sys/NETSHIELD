@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2026-12-22 02:08 CET (Europe/Berlin)
+Lauf: 2026-12-22 07:31 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -8,8 +8,8 @@ Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WAT
 
 | Liste | Anzahl |
 |---|---:|
-| Watchlist (30-Tage-Pfad) | 1221330 |
-| Active (180-Tage-Pfad) | 5160965 |
+| Watchlist (30-Tage-Pfad) | 1172894 |
+| Active (180-Tage-Pfad) | 5184658 |
 
 ## Live-Fortschritt (heute + nächste Tage)
 
@@ -19,7 +19,7 @@ Zwischenstand, aktualisiert bei JEDEM Lauf (alle 3h) - nicht erst wenn der Tag v
 
 | Datum | Vorhergesagt | Bisher eingefroren | Fortschritt |
 |---|---:|---:|---:|
-| 2026-12-22 (heute) | 100,000 | 0 | 0% |
+| 2026-12-22 (heute) | 100,000 | 100,000 | 100% |
 | 2026-12-23 | 100,000 | 0 | 0% |
 | 2026-12-24 | 100,000 | 0 | 0% |
 | 2026-12-25 | 100,000 | 0 | 0% |
@@ -30,12 +30,12 @@ Beim Active-Pfad ist die Prognose die regulaer fuer diesen Tag erwartete Faellig
 
 | Datum | Prognose regulaer faellig | Heute eindeutig neu eingefroren | Letzter Combined-Cleanup | Einordnung |
 |---|---:|---:|---:|---|
-| 2026-12-22 (heute) | 23,879 | 0 | – | regulaerer Tagesstand |
-| 2026-12-23 | 20,933 | 0 | – | noch nicht faellig |
-| 2026-12-24 | 20,248 | 0 | – | noch nicht faellig |
-| 2026-12-25 | 21,458 | 0 | – | noch nicht faellig |
+| 2026-12-22 (heute) | 23,879 | 23,877 | 0 | regulaerer Tagesstand |
+| 2026-12-23 | 20,932 | 0 | – | noch nicht faellig |
+| 2026-12-24 | 20,245 | 0 | – | noch nicht faellig |
+| 2026-12-25 | 21,455 | 0 | – | noch nicht faellig |
 
-**Active heute:** 0 eindeutige IPs neu im 180T-Ledger eingefroren; letzter Combined-Lauf: 0 Active-IP(s) als Ablauf entfernt.
+**Active heute:** 23,877 eindeutige IPs neu im 180T-Ledger eingefroren; letzter Combined-Lauf: 0 Active-IP(s) als Ablauf entfernt.
 
 ## Diagnose-Status
 
@@ -43,9 +43,9 @@ Beim Active-Pfad ist die Prognose die regulaer fuer diesen Tag erwartete Faellig
 
 ## Wiederauftauch-Prüfung
 
-ℹ️ **62,187 Treffer sind ein legitimer Watchlist-Tages-Cap-Backlog und kein Anti-Churn-Rückfall.** Der aktuelle Combined-State meldet 1,471,218 noch wartende 30-Tage-Kandidaten (State-Tag: 2026-12-21). Diese IPs stehen im Watchlist-Ledger, aber nicht in `active_blacklist_ipv4.txt`; sie duerfen bis zu einem spaeteren 2.000er-Tages-Slot voruebergehend im Output bleiben.
+ℹ️ **62,728 Treffer sind ein legitimer Watchlist-Tages-Cap-Backlog und kein Anti-Churn-Rückfall.** Der aktuelle Combined-State meldet 1,454,441 noch wartende 30-Tage-Kandidaten (State-Tag: 2026-12-22). Diese IPs stehen im Watchlist-Ledger, aber nicht in `active_blacklist_ipv4.txt`; sie duerfen bis zu einem spaeteren 2.000er-Tages-Slot voruebergehend im Output bleiben.
 
-✅ 0 echte Rückfälle nach Bereinigung - 62,187 erklaerte Watchlist-Cap-Backlog-Treffer. Sonst keine Auffaelligkeit. Der Fix haelt.
+✅ 0 echte Rückfälle nach Bereinigung - 62,728 erklaerte Watchlist-Cap-Backlog-Treffer. Sonst keine Auffaelligkeit. Der Fix haelt.
 
 ## Prognose-Genauigkeit (Vorhersage vs. Realität)
 
@@ -70,7 +70,7 @@ Gleicht die Tages-Vorhersagen aus reports/ip_ablauf.md (Job "prognose") gegen di
 | 2026-12-20 | 100,000 | 99,961 | – (Tagesdeckel) | – |
 | 2026-12-21 | 100,000 | 100,000 | – (Tagesdeckel) | – |
 
-_30 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
+_31 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 **Active (180-Tage-Pfad):**
 
@@ -91,19 +91,19 @@ _30 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-20 | 14,173 | 14,172 | 1 | 0.0% |
 | 2026-12-21 | 27,111 | 27,107 | 4 | 0.0% |
 
-_60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
+_61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: ➡️ unverändert (jetzt 11,539,880 IPs)
-- Seit Zyklus-Start (2026-12-21): 📈 +26,017 (Anstieg)
-- Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 2,296,898 neue IPs hinzugekommen (davon 2,581,287 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 7,541 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 1 geschützt entfernt, 108,853 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 11,396,946 (Summe 5 verschiedene Combined-Läufe in den letzten 6 Prüfläufen / 6 Lauf(e), noch keine 24h Historie seit Zyklus-Start; vor dem Aufnahme-Filter gezählt)
-- Entfernte IPs (abgelaufen): heute 0 | gestern 127,107 (Kalendertag, aus Ablauf-Ledgern)
-  - davon Watchlist/30 Tage: heute 0 | gestern 100,000
-  - davon Active/180 Tage: heute 0 | gestern 27,107
-- Netto-Wachstum (6 Lauf(e), noch keine 24h Historie seit Zyklus-Start): 📈 +26,017 (6 Lauf(e), noch keine 24h Historie seit Zyklus-Start)
-- Erfolgsquote letzte 16 combined-Läufe: 15/15 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt) | 1 sonstige, Zeitraum 2026-12-21T12:14 bis 2026-12-22T01:01 UTC
+- Seit letztem Lauf: 📉 -17,776 (Rückgang) (jetzt 11,522,104 IPs)
+- Seit Zyklus-Start (2026-12-21): 📈 +8,241 (Anstieg)
+- Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 2,342,095 neue IPs hinzugekommen (davon 2,591,468 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 24,576 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 1 geschützt entfernt, 111,244 CIDR-Aggregate)
+- Neue IPs (Summe letzter Läufe): 13,739,041 (Summe 6 verschiedene Combined-Läufe in den letzten 7 Prüfläufen / 7 Lauf(e), noch keine 24h Historie seit Zyklus-Start; vor dem Aufnahme-Filter gezählt)
+- Entfernte IPs (abgelaufen): heute 123,877 | gestern 127,106 (Kalendertag, aus Ablauf-Ledgern)
+  - davon Watchlist/30 Tage: heute 100,000 | gestern 100,000
+  - davon Active/180 Tage: heute 23,877 | gestern 27,106
+- Netto-Wachstum (7 Lauf(e), noch keine 24h Historie seit Zyklus-Start): 📈 +8,241 (7 Lauf(e), noch keine 24h Historie seit Zyklus-Start)
+- Erfolgsquote letzte 16 combined-Läufe: 15/15 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt) | 1 sonstige, Zeitraum 2026-12-21T15:03 bis 2026-12-22T06:31 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
@@ -115,3 +115,4 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-21 17:29 CET (Europe/Berlin) | 11,512,136 | 1221352 | 5161074 | 0 |
 | 2026-12-22 00:51 CET (Europe/Berlin) | 11,539,880 | 1221330 | 5160965 | 0 |
 | 2026-12-22 02:08 CET (Europe/Berlin) | 11,539,880 | 1221330 | 5160965 | 0 |
+| 2026-12-22 07:31 CET (Europe/Berlin) | 11,522,104 | 1172894 | 5184658 | 0 |
