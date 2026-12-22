@@ -4,7 +4,7 @@
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-22 13:58 UTC | ASNs: 3765 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3025 + ASN-Risiko 71, aktiv: 3430)
+# Aktualisiert: 2026-12-22 14:10 UTC | ASNs: 3765 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3025 + ASN-Risiko 71, aktiv: 3430)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.36%
@@ -45,19 +45,19 @@ AS8129	US	CAIWIRELESS	caiwireless.net
 AS8193		"Uzbektelekom" Joint Stock Company	NERD-Dichte 0.92%
 AS8636		MAXnet Systems Ltd.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS8649	DE	Webtraffic	zexotek.de
-AS8814		Aztelekom LLC	NERD-Dichte 1.12%
+AS8814		Aztelekom LLC	NERD-Dichte 1.09%
 AS8870		Overseas Technologies LLC	Dataplane-Dichte 0.60%
 AS8899		inexio Informationstechnologie und Telekommunikation Gmbh	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS9087		Rackdog, LLC	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS9123			Maltrail worst_asns
 AS9164	UA	R-TEL-AS	bignet.ua
 AS9312		xTom Hong Kong Limited	NERD-Dichte 0.29%
-AS9441		Next Online Ltd.	NERD-Dichte 0.26%
+AS9441		Next Online Ltd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS9465		AGOTOZ PTE. LTD.	Dataplane-Dichte 2.73%
 AS9504	NL	DARKNESS-REIGNS-AS1	darkness-reigns.net
 AS9541		Cyber Internet Services (Private) Limited	Dataplane-Dichte 1.37%
 AS9825		SDNP Bangladesh	FireHOL-Abusers-Dichte 0.43%
-AS9988		Myanma Post & Telecommunication	NERD-Dichte 0.30%
+AS9988		Myanma Post & Telecommunication	NERD-Dichte 0.31%
 AS10075		Fiber@Home Global Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS10439		CariNet, Inc.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS10489		Armour Cloud, LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -68,7 +68,7 @@ AS11878		tzulo, inc.	Bitwire-Outbound-Dichte 0.33%
 AS12662		FOP Petrushenko Sergiy Petrovich	Dataplane-Dichte 0.88%
 AS12764		AKNET Ltd.	Dataplane-Dichte 0.62%
 AS12958			ASN-Risiko 2026-11
-AS12989		Black HOST Ltd	NERD-Dichte 1.19%
+AS12989		Black HOST Ltd	NERD-Dichte 1.17%
 AS12993		Sabiedriba ar ierobezotu atbildibu DELSKA Latvia	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS13332		Hype Enterprises	FireHOL-Abusers-Dichte 0.34%
 AS13357		Ampernet Telecomunicacoes Ltda	NERD-Dichte 0.54%
@@ -108,7 +108,7 @@ AS20052		Arbor Networks, Inc.	Bitwire-Outbound-Dichte 6.25%
 AS20499		IP Connect LLC	Bitwire-Outbound-Dichte 2.73%
 AS20598		Autonomous System number for Cyber Space,	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS21228		VINASTERISK, PP	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
-AS21378		PJSC Rostelecom	Dataplane-Dichte 0.39%
+AS21378		PJSC Rostelecom	Dataplane-Dichte 0.38%
 AS22160		INIsmart Technology Ltd.	ThreatFox C2-Dichte 0.55%
 AS22295			Maltrail worst_asns
 AS23532		IOVZ NETWORKS INC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
@@ -130,7 +130,7 @@ AS24529		PT. Infotama Lintas Global	NERD-Dichte 0.55%
 AS24544	HK	LAWSCLOUDINFRASTRUCTURELIMITED-AS-HK	cloudie.hk
 AS24556		Bijoy Online Ltd	FireHOL-Abusers-Dichte 0.31%
 AS24567	JP	QTINC-AS-AP	qtcloud.co.jp
-AS24812		RPC HomeNet Ltd.	Dataplane-Dichte 0.67%
+AS24812		RPC HomeNet Ltd.	Dataplane-Dichte 0.69%
 AS25159		PJSC MegaFon	FireHOL-Abusers-Dichte 0.66%
 AS25198		INTERKVM HOST SRL	Honeypot-Feeds-Dichte 1.04%
 AS25211		"Euro Crypt" EOOD	Honeypot-Feeds-Dichte 1.11%
@@ -147,7 +147,7 @@ AS26833	US	ETCC	quarterhill.com
 AS27284		Fourplex Telecom LLC	NERD-Dichte 1.95%
 AS27712		Paulo Dias de Araujo Filho	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS27717		Corporacion Digitel C.A.	Dataplane-Dichte 0.28%
-AS27725		Empresa de Telecomunicaciones de Cuba, S.A.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
+AS27725		Empresa de Telecomunicaciones de Cuba, S.A.	Dataplane-Dichte 0.25%
 AS27800		Digicel Trinidad and Tobago Ltd.	FireHOL-Abusers-Dichte 0.43%
 AS27895		Nucleo S.A.	FireHOL-Abusers-Dichte 0.28%
 AS27901		Pacifico Cable SPA.	FireHOL-Abusers-Dichte 0.41%
@@ -172,14 +172,14 @@ AS28530		Mexico Red de Telecomunicaciones, S. de R.L. de C.V.	FireHOL-Abusers-Di
 AS28536		Mexico Red de Telecomunicaciones, S. de R.L. de C.V.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS28577		AZEVEDO E FLORIANI TELECOMUNICACOES LTDA.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS28587		RADNET SERVICOS EM TI LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
-AS28656		BTT TELECOMUNICACOES S.A.	NERD-Dichte 0.27%
+AS28656		BTT TELECOMUNICACOES S.A.	NERD-Dichte 0.28%
 AS28762		Citytelecom LLC	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS28787			ASN-Risiko 2026-11
 AS29027		CHAWICH GROUP LTD	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS29186		LLC Rivne Telecom	Dataplane-Dichte 0.78%
 AS29194			ASN-Risiko 2026-11
 AS29203		House Information Technology Ltd.	Dataplane-Dichte 1.86%
-AS29303		Perm Internet Company LLC	NERD-Dichte 0.37%
+AS29303		Perm Internet Company LLC	NERD-Dichte 0.35%
 AS29576		PP "Poisk-Lugansk"	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS29615		Associacao Porto Digital	Dataplane-Dichte 0.98%
 AS30490	US	ETHRN	ethr.net
@@ -204,7 +204,7 @@ AS33042	GB	NETIFACE-TORONTO	netiface.co.uk
 AS33368		Visual Trading Systems, LLC	FireHOL-Abusers-Dichte 1.51%
 AS33582		Digicel St.Lucia Ltd	FireHOL-Abusers-Dichte 0.28%
 AS33993	MD	UFO-AS	stark-industries.solutions
-AS34143		Freenet LTD	Dataplane-Dichte 0.38%
+AS34143		Freenet LTD	Dataplane-Dichte 0.39%
 AS34168			ASN-Risiko 2026-11
 AS34204		Michail Mandryk	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS34279		S.C. Teletrans S.A.	Dataplane-Dichte 0.25%
@@ -217,7 +217,7 @@ AS34534			Maltrail worst_asns
 AS34562	NL	PROIP-AS	darkness-reigns.net
 AS34665		PINSPB (Petersburg Internet Network Ltd)	BPH_Research T2-High Risk / flagged
 AS34985	JP	NETINNOVATIONLLC-AS-AP	netinnovation.net
-AS35004		Branch Enterprise "Netgroup-Service"	NERD-Dichte 0.39%
+AS35004		Branch Enterprise "Netgroup-Service"	NERD-Dichte 0.35%
 AS35029		AS35029	USOM-Dichte 2.73%
 AS35042		Layer7 Networks GmbH	USOM-Dichte 0.78%
 AS35048		Biterika Group LLC	FireHOL-Abusers-Dichte 2.32%
@@ -225,7 +225,7 @@ AS35091		Teledata, Ghana	NERD-Dichte 0.27%
 AS35125			ASN-Risiko 2026-11
 AS35166		PE Shtanhret Taras Orestovych	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS35196		First Server Limited	BPH_Research T2-High Risk / flagged
-AS35213		TOV "Kompjuternie Merezhi"	NERD-Dichte 0.27%
+AS35213		TOV "Kompjuternie Merezhi"	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS35251		Zhihua Lu	ThreatFox C2-Dichte 0.36%
 AS35293		E-Card Ltd.	USOM-Dichte 0.86%
 AS35298		PJSC MegaFon	Dataplane-Dichte 0.59%
@@ -242,7 +242,7 @@ AS36113		Netopia	FireHOL-Abusers-Dichte 0.39%
 AS36680	GB	NETIFACELLC	netiface.co.uk
 AS36849		1st Amendment Encrypted Openness LLC	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS36913		TELEKOM NETWORKS MALAWI LTD	NERD-Dichte 0.39%
-AS37004		Suburban Broadband Ltd	Dataplane-Dichte 1.38%
+AS37004		Suburban Broadband Ltd	Dataplane-Dichte 1.37%
 AS37094		Orange Liberia, INC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS37136		ETISALAT BENIN	FireHOL-Abusers-Dichte 0.45%
 AS37141		ETI SA	NERD-Dichte 0.54%
@@ -250,7 +250,7 @@ AS37148		Globacom Limited	Dataplane-Dichte 0.42%
 AS37190		Atlantique Telecom (Cote d'Ivoire)	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS37248		Phase3 Telecom Limited	Dataplane-Dichte 0.45%
 AS37292		Omnium des Telecom et de l'Internet (OTI Telecom)	NERD-Dichte 0.27%
-AS37323		Netpage Company Limited	NERD-Dichte 0.31%
+AS37323		Netpage Company Limited	NERD-Dichte 0.29%
 AS37371		Hormuud Telecom Somalia INC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS37429		SPIDERNET SPRL BURUNDI	NERD-Dichte 3.03%
 AS37451		CONGO TELECOM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -272,7 +272,7 @@ AS38946	UA	SMARTMEDIANETWORK-1-AS	bignet.ua
 AS39199		Private Enterprise RadioNet	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
 AS39201		WaveCom Informatikai Kft.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS39287			Maltrail worst_asns
-AS39297		Netgroup-Kalush Ltd.	NERD-Dichte 1.37%
+AS39297		Netgroup-Kalush Ltd.	NERD-Dichte 1.56%
 AS39351		31173 Services AB	FireHOL-Abusers-Dichte 0.47%
 AS39378		servinga GmbH	USOM-Dichte 0.36%
 AS39421		Sapinet SAS	USOM-Dichte 0.39%
@@ -298,7 +298,7 @@ AS40665	US	SPCTR	spectrenetworks.net
 AS40861		Paradise Networks LLC	feste eigene Liste
 AS40963	UA	PRAID-AS	bignet.ua
 AS41084		DIAVA ISP LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS41202		UNITEL LLC	NERD-Dichte 0.62%
+AS41202		UNITEL LLC	NERD-Dichte 0.60%
 AS41244		Zahidna Multyservisna Merezha, LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
 AS41275			ASN-Risiko 2026-11
 AS41281		KeFF Networks Ltd	Honeypot-Feeds-Dichte 0.39%
@@ -310,7 +310,7 @@ AS41608		NextGenWebs, S.L.	Honeypot-Feeds-Dichte 0.36%
 AS41704			ASN-Risiko 2026-11
 AS41794			ASN-Risiko 2026-11
 AS41820		New Information Systems PP	Dataplane-Dichte 0.58%
-AS42014		Chumachenko Dmytro Stepanovych	NERD-Dichte 2.34%
+AS42014		Chumachenko Dmytro Stepanovych	NERD-Dichte 2.54%
 AS42074		SVITONLINE-TOV	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS42082		JSC "Silknet"	FireHOL-Abusers-Dichte 1.41%
 AS42159		Zemlyaniy Dmitro Leonidovich	USOM-Dichte 0.27%
@@ -338,11 +338,11 @@ AS42960		VH-GLOBAL	Bitwire-Outbound-Dichte 0.30%
 AS42969		Alpha Strike Labs GmbH	NERD-Dichte 66.15%
 AS42991		BioNet LLC	threat.live-Dichte 1.68%
 AS43047		Stream-Network Ltd.	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
-AS43049		Multisystem Technologies Ltd.	Dataplane-Dichte 2.54%
+AS43049		Multisystem Technologies Ltd.	Dataplane-Dichte 2.34%
 AS43060		IPLUS LLC	Dataplane-Dichte 1.02%
 AS43149		Rocket Telecom Center LLC	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
-AS43175		LUX.NET, LLC	NERD-Dichte 1.46%
-AS43197		Closed Joint Stock Company TT mobile	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
+AS43175		LUX.NET, LLC	NERD-Dichte 1.37%
+AS43197		Closed Joint Stock Company TT mobile	Honigtopf-Dichte 0.30%
 AS43273		Optik Line LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS43330		Individual Entrepreneur Dmitriy Fokin	NERD-Dichte 0.28%
 AS43357		Owl Limited	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-09)
@@ -350,7 +350,7 @@ AS43444	RU	BNS-AS	fineproxy.org
 AS43463	LT	BST-LT	bst.lt
 AS43481	UA	PITLINE-AS	pitline.net
 AS43613	UA	SOWA	liptel.net.ua
-AS43633		Gigabit-Online LLC	Dataplane-Dichte 1.00%
+AS43633		Gigabit-Online LLC	Dataplane-Dichte 1.03%
 AS43641		SOLLUTIUM EU Sp z.o.o.	Bitwire-Outbound-Dichte 0.33%
 AS43668	UA	BIGNET-AS	bignet.ua
 AS43720			ASN-Risiko 2026-11
@@ -432,7 +432,7 @@ AS47876		Polskie Sieci Elektroenergetyczne Spolka Akcyjna	Honeypot-Feeds-Dichte 
 AS47890	RO	UNMANAGED-DEDICATED-SERVERS	bunea.eu
 AS47893	UA	R-TEL-AS	bignet.ua
 AS47895			ASN-Risiko 2026-11
-AS47898		RPC HomeNet Ltd.	Dataplane-Dichte 1.47%
+AS47898		RPC HomeNet Ltd.	Dataplane-Dichte 1.44%
 AS47913		Moshonkin Ilia Sergeevich	FireHOL-Abusers-Dichte 1.79%
 AS47926	UA	LIRUKRAINE	bignet.ua
 AS47945	UA	R-TEL-AS	bignet.ua
@@ -521,7 +521,7 @@ AS50814	NL	DE-KAT-AS	darkness-reigns.net
 AS50850		Altes-R Ltd	Dataplane-Dichte 2.73%
 AS50949			ASN-Risiko 2026-11
 AS50973		Vodafone Albania Sh.A.	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
-AS51020		Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
+AS51020		Al-Jazeera Al-Arabiya Company for Communication and Internet LTD	NERD-Dichte 0.25%
 AS51045	UA	DEMENIN-AS	bignet.ua
 AS51079		P.H.U. MOKADI Wieslawa Kazmierczak	NERD-Dichte 1.27%
 AS51124	UA	ITPLUS-UA-AS	bignet.ua
@@ -529,7 +529,7 @@ AS51173		Premier Data Networks LTD	NERD-Dichte (Haltezeit, zuletzt auffaellig 20
 AS51177		TIPZOR MEDIA SRL	USOM-Dichte 0.33%
 AS51247		Serverio technologijos MB	Bitwire-Outbound-Dichte 0.25%
 AS51346		Opened Joint Stock Company "Tojiktelecom"	NERD-Dichte 0.65%
-AS51357		LLC "SMARTCOM"	NERD-Dichte 0.56%
+AS51357		LLC "SMARTCOM"	NERD-Dichte 0.61%
 AS51362		OPERADORA GREDOS SL	NERD-Dichte 0.78%
 AS51381	SC	ELITETEAM-PEERING-AZ1	eliteteam.to
 AS51396	DE	PFCLOUD	pfcloud.io
@@ -592,7 +592,7 @@ AS52576		Zap Online Ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS52587		Ifibra Telecom	NERD-Dichte 0.29%
 AS52601		BIZZ INTERNET LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS52612		Alt Informatica Ltda	NERD-Dichte 0.33%
-AS52613		GIGA MAIS FIBRA TELECOMUNICACOES S.A.	Dataplane-Dichte 0.57%
+AS52613		GIGA MAIS FIBRA TELECOMUNICACOES S.A.	Dataplane-Dichte 0.59%
 AS52626		NovaNet Provedor e Web Ltda	NERD-Dichte 0.49%
 AS52639		MEGANET RJ INFORMATICA E TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS52673		WI-MAX INTERNET LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -667,10 +667,10 @@ AS56322			Maltrail worst_asns
 AS56362	UA	PITLINE-AS	pitline.net
 AS56380		''IT FRUIT'' S.R.L.	Bitwire-Outbound-Dichte 0.30%
 AS56385		Private Enterprise "Broadcasting Company "NTK"	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
-AS56400		SPD Chernega Aleksandr Anatolevich	NERD-Dichte 3.24%
+AS56400		SPD Chernega Aleksandr Anatolevich	NERD-Dichte 3.28%
 AS56446		PC Kherson Telecom	Honeypot-Feeds-Dichte 1.17%
 AS56487			ASN-Risiko 2026-11
-AS56526		PC Media Zmijov	Dataplane-Dichte 3.52%
+AS56526		PC Media Zmijov	Dataplane-Dichte 3.32%
 AS56584	NL	INTER-IX	serverion.com
 AS56587		Citadel Crimea Ltd.	NERD-Dichte 0.91%
 AS56701		LLC "AVANTA TELECOM"	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -690,7 +690,7 @@ AS57128			ASN-Risiko 2026-11
 AS57248		Wisper s.r.o.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS57250		Ru.Net Ltd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS57270		FOP Kushnir Aleksandr Andreevich	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
-AS57354		SYSTEMA Ltd	NERD-Dichte 0.51%
+AS57354		SYSTEMA Ltd	NERD-Dichte 0.59%
 AS57415	UA	R-TEL-AS	bignet.ua
 AS57509	BG	LL-Investment-Ltd	cloudbs.biz
 AS57518	NL	RBRS-AS2	darkness-reigns.net
@@ -723,12 +723,12 @@ AS58396		PT. DEWATA TELEMATIKA	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2
 AS58400		Universitas Negeri Semarang	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS58470		Mobilink GSM, Pakistan Mobile Communication Ltd.	Dataplane-Dichte 2.62%
 AS58485		WIFIAN ID	NERD-Dichte 0.85%
-AS58504		Techminds Network Pvt. Ltd.	NERD-Dichte 0.37%
+AS58504		Techminds Network Pvt. Ltd.	NERD-Dichte 0.39%
 AS58580		Managed Data Solutions	Bitwire-Outbound-Dichte 1.27%
 AS58597		M.S. Info Web Pvt. Ltd.	NERD-Dichte 0.33%
 AS58655		SkyTel Communications Limited	FireHOL-Abusers-Dichte 0.44%
 AS58656		bdHUB	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
-AS58682		LEVEL3 CARRIER LIMITED	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
+AS58682		LEVEL3 CARRIER LIMITED	NERD-Dichte 0.25%
 AS58689		ICC Communication	FireHOL-Abusers-Dichte 0.46%
 AS58717		Summit Communication Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS58762		Candor infosolution Pvt Ltd	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
@@ -751,7 +751,7 @@ AS59365		BD Networks	NERD-Dichte 0.29%
 AS59425	HK	HORIZONMSK-AS	changway.hk
 AS59497		Buknet LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS59573		Sari System Bandarabas Company	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-09)
-AS59577		LinkCom Networks LLC	Dataplane-Dichte 0.32%
+AS59577		LinkCom Networks LLC	Dataplane-Dichte 0.30%
 AS59580		Batterflyai Media ltd.	USOM-Dichte 0.91%
 AS59642		UAB Cherry Servers	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS59651	RU	AS-QualityNetwork	fineproxy.org
@@ -819,7 +819,7 @@ AS61708		INFOCAT INFORMATICA LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 202
 AS61755		TECSOFTNET SOLUCOES EM INFORMATICA LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS61761		AGATANGELO TELECOM E INFORMATICA LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS61764		Rio Grande Tecnologia e Comunic Multimidia Ltda	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
-AS61786		E. D. SERVICOS DE COMUNICACOES LTDA	Dataplane-Dichte 0.34%
+AS61786		E. D. SERVICOS DE COMUNICACOES LTDA	NERD-Dichte 0.34%
 AS61796		NS Internet Ltda ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS61822		EDNEY NUNES ZACARONE - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS61826		Nethouse Telecom	NERD-Dichte 0.29%
@@ -837,7 +837,7 @@ AS61940		Patrimonio Monitoramento Eletronico LTDA.	NERD-Dichte 0.26%
 AS61941		Enove Solucoes em Comunicacao Ltda	NERD-Dichte 0.34%
 AS62005			Maltrail worst_asns
 AS62033		CLOUDEUS SL	USOM-Dichte 0.31%
-AS62040		Innovative Telecommunications LLC	Dataplane-Dichte 0.52%
+AS62040		Innovative Telecommunications LLC	Dataplane-Dichte 0.56%
 AS62048		Avini cultural and Art Institute	NERD-Dichte 0.39%
 AS62068		SpectraIP B.V.	USOM-Dichte 0.26%
 AS62164		Heymman Servers Corporation	Bitwire-Outbound-Dichte 0.26%
@@ -883,7 +883,7 @@ AS64134		VISNETWORK SRL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS64249		Charles River Operation	FireHOL-Abusers-Dichte 0.29%
 AS64267		Sprious LLC	FireHOL-Abusers-Dichte 0.34%
 AS64429		DDS Service LLC	NERD-Dichte 0.28%
-AS64466		UNIVERSAL MOBILE SYSTEMS LCC	NERD-Dichte 1.32%
+AS64466		UNIVERSAL MOBILE SYSTEMS LCC	NERD-Dichte 1.27%
 AS131210		2713/4 lakshmi building adipampa road v.v.mohalla	Dataplane-Dichte 0.37%
 AS131243		F N S	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS131247		Infobd24 Systems	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -903,7 +903,7 @@ AS131831	KR	MNT-KRNIC-AP	nexon.co.kr
 AS132116		Anonet Network Private Limited	FireHOL-Abusers-Dichte 0.93%
 AS132148		HORIZON TELECOM INTERNATIONAL COMPANY LIMITED	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS132165		Connect Communication	FireHOL-Abusers-Dichte 0.45%
-AS132168		ESUN TECHNOLOGY INTERNATIONAL CO., LIMITED	Dataplane-Dichte 0.67%
+AS132168		ESUN TECHNOLOGY INTERNATIONAL CO., LIMITED	Dataplane-Dichte 0.64%
 AS132169		Kbz online	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS132295		Jahid Communication	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS132298		Antaranga Dot Com Ltd	FireHOL-Abusers-Dichte 0.52%
@@ -947,7 +947,7 @@ AS133398	HK	TELE-AS	tele-asia.net
 AS133443		Comilla Online	NERD-Dichte 0.39%
 AS133450		University Of Chittagong	Dataplane-Dichte 1.95%
 AS133488	HK	SERVICE-AS-AP	servicehk.net
-AS133605		Bright Technologies Limited	NERD-Dichte 0.52%
+AS133605		Bright Technologies Limited	FireHOL-Abusers-Dichte 0.46%
 AS133619		SRIYAAN TECHNOLOGIES	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS133648		MNR Broadband Services Pvt. Ltd.	FireHOL-Abusers-Dichte 0.26%
 AS133652		Zapbytes Technologies Pvt. Ltd.	FireHOL-Abusers-Dichte 0.48%
@@ -982,7 +982,7 @@ AS134204		Business Network	NERD-Dichte 0.54%
 AS134216		GLERCIMOR NETWORK AND DATA SOLUTION	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS134236		Tetrasoft	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS134259		Skynet	FireHOL-Abusers-Dichte 0.65%
-AS134300		vertigotechnologies pvt ltd	Dataplane-Dichte 5.08%
+AS134300		vertigotechnologies pvt ltd	Dataplane-Dichte 4.88%
 AS134319		Elyzium Technologies Pvt. Ltd.	NERD-Dichte 0.34%
 AS134345		Giga5 Fiber Network Private Limited	FireHOL-Abusers-Dichte 0.33%
 AS134353	BD	NetcoCloud-VirtuaIization-Technology	netcocloud.com
@@ -990,7 +990,7 @@ AS134365		Ansheng Network Technology Co., Limited	ThreatFox C2-Dichte 0.25%
 AS134371		CIRCLE NETWORK	NERD-Dichte 0.30%
 AS134375		Fusionnet Web Services Private Limited	FireHOL-Abusers-Dichte 1.13%
 AS134417		Nanjing	Dataplane-Dichte 0.56%
-AS134424		Orange Communication	NERD-Dichte 0.88%
+AS134424		Orange Communication	NERD-Dichte 1.17%
 AS134480		Sunlit Network	FireHOL-Abusers-Dichte 1.43%
 AS134488		CTJ's Global Network	FireHOL-Abusers-Dichte 0.31%
 AS134489		S. B Link Network	NERD-Dichte 0.80%
@@ -1024,15 +1024,15 @@ AS135046		TAIZTEL (PRIVATE) LIMITED	FireHOL-Abusers-Dichte (Haltezeit, zuletzt a
 AS135071		VIDEO ELEPHANT	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS135130		Anik Computer & Networking	FireHOL-Abusers-Dichte 0.39%
 AS135208		Megahertz Internet Network Pvt. Ltd.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
-AS135225		SMART NET INDIA PVT LTD	NERD-Dichte 0.88%
+AS135225		SMART NET INDIA PVT LTD	NERD-Dichte 0.85%
 AS135227		Foxcell Communication Pvt Ltd	FireHOL-Abusers-Dichte 0.70%
 AS135258		Sdh Network Pvt Ltd	FireHOL-Abusers-Dichte 1.17%
 AS135259		SKYLINE INFONET PRIVATE LIMITED	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
 AS135271	US	GLOBTELGROUP-AS-AP	globtelgroup.com
-AS135300		Myanmar Broadband Telecom Co., Ltd	Dataplane-Dichte 0.80%
+AS135300		Myanmar Broadband Telecom Co., Ltd	Dataplane-Dichte 0.82%
 AS135310		Inspire Broadband	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS135325		EWS DS Networks Inc	FireHOL-Abusers-Dichte 0.65%
-AS135341		Orange Communication	NERD-Dichte 0.51%
+AS135341		Orange Communication	NERD-Dichte 0.49%
 AS135346		Bismillah Telecom Service	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS135371		Fortune International Ltd.	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS135375		Today Communication Co.,Ltd	NERD-Dichte 0.55%
@@ -1109,7 +1109,7 @@ AS136563		Iranet Cyber Cafe	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-1
 AS136598		HN Telecom Limited	FireHOL-Abusers-Dichte 0.88%
 AS136664		D D Telecom Pvt. Ltd	FireHOL-Abusers-Dichte 0.33%
 AS136671		Osbnet Broadband Pvt Ltd	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
-AS136708		F2h Networks Pvt Ltd	Dataplane-Dichte 4.10%
+AS136708		F2h Networks Pvt Ltd	Dataplane-Dichte 4.20%
 AS136815		Jhenaidah Broadband & Cyber Point	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS136826	ID	IDNIC-ID	wilamarta.com
 AS136841		PT MITRA TELEMEDIA MANUNGGAL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -1148,13 +1148,13 @@ AS137409		GSL Networks Pty LTD	FireHOL-Abusers-Dichte 0.67%
 AS137424		Integral Solutions Myanmar Co.,Ltd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS137425		INCOMIT SOLUTION	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS137432		B.K.B Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS137449		SKYNET CHOWMUHANI	NERD-Dichte 0.91%
+AS137449		SKYNET CHOWMUHANI	NERD-Dichte 0.85%
 AS137453		Orange Communication	FireHOL-Abusers-Dichte 0.44%
 AS137508	GB	TOKO	imtigernet
 AS137515		F.R.Communication	FireHOL-Abusers-Dichte 0.88%
-AS137526		Plusnet inc.	NERD-Dichte 0.99%
+AS137526		Plusnet inc.	NERD-Dichte 0.96%
 AS137530		TRISHALNET	FireHOL-Abusers-Dichte 0.49%
-AS137532		Bhuiyan Telecom	NERD-Dichte 0.28%
+AS137532		Bhuiyan Telecom	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS137542		SAYEM ONLINE COMMUNICATION	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS137561		WayLink (Pvt.) Limited	FireHOL-Abusers-Dichte 0.27%
 AS137579		BOL System	NERD-Dichte 0.98%
@@ -1181,13 +1181,13 @@ AS138123		PT. ADEAKSA INDO JAYATAMA	NERD-Dichte 0.59%
 AS138130		PT PHATRIA INTI PERSADA	NERD-Dichte 0.49%
 AS138134		PT Tunas Link Indonesia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS138146		North Bengal Online	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
-AS138166		MASCOTS TECHNOLOGIES AND TELECOMMUNICATION COMPANY LIMITED	NERD-Dichte 1.56%
+AS138166		MASCOTS TECHNOLOGIES AND TELECOMMUNICATION COMPANY LIMITED	NERD-Dichte 1.17%
 AS138167		TrueNET Company Limited	NERD-Dichte 0.59%
 AS138183		Computer Mate	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS138192		Speed Net	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS138197		Wink Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS138199		Transatel	Bitwire-Outbound-Dichte 0.39%
-AS138212		SpaceNet Ltd.	Honigtopf-Dichte 0.47%
+AS138212		SpaceNet Ltd.	Honigtopf-Dichte 0.55%
 AS138245		Xpress Net Solution	threat.live-Dichte 0.39%
 AS138277		Radinet Info Solutions Private Limited	FireHOL-Abusers-Dichte 0.54%
 AS138311		Limerick Technologies Pvt Ltd	Dataplane-Dichte 1.10%
@@ -1202,17 +1202,17 @@ AS138423		CMPak Limited	FireHOL-Abusers-Dichte 0.45%
 AS138487		FNF NETWORK	NERD-Dichte 0.68%
 AS138509		RELATION CABLE NETWORK	FireHOL-Abusers-Dichte 0.65%
 AS138534		Matrix BD	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS138544		HK ONLINE	NERD-Dichte 0.59%
+AS138544		HK ONLINE	NERD-Dichte 0.49%
 AS138551		Skyinfo Online	FireHOL-Abusers-Dichte 0.98%
 AS138590		Prime Networks	FireHOL-Abusers-Dichte 2.42%
 AS138596		Valley International	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS138600		Achiever Broadband Internet	FireHOL-Abusers-Dichte 0.49%
-AS138608		Cloud Host Pte Ltd	NERD-Dichte 0.36%
+AS138608		Cloud Host Pte Ltd	NERD-Dichte 0.34%
 AS138612		AMR NET	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS138621		City Net Communication	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS138622		Unique Communication Service	FireHOL-Abusers-Dichte 0.59%
 AS138623		Winer Communication	NERD-Dichte 0.28%
-AS138640		HelloTech Limited	NERD-Dichte 0.71%
+AS138640		HelloTech Limited	NERD-Dichte 0.67%
 AS138655		Trans World Enterprise Services (Private) Limited	FireHOL-Abusers-Dichte 1.49%
 AS138667		Abu Technology	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS138687	HK	XDEER-AS-AP	xdeer.com
@@ -1242,7 +1242,7 @@ AS138953		Top Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS138958		Tandag Electric & Telephone Company Inc.	FireHOL-Abusers-Dichte 0.98%
 AS138961		Paradise Cable Television Network	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS138968	HK	RAINBOWIDC-AS-AP	itsidc.com
-AS138974		MESH NETWORK	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
+AS138974		MESH NETWORK	NERD-Dichte 1.95%
 AS138983		Round Network	NERD-Dichte 0.65%
 AS138985		CITS PVT (LTD)	FireHOL-Abusers-Dichte 0.29%
 AS138995	HK	ANTBOX1-AS-AP	antboxnetwork.com
@@ -1257,7 +1257,7 @@ AS139223		NTECH COMMUNICATION	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12
 AS139238		Infinity Broadband INC.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS139245		3Technology	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS139282		Novus Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
-AS139294		skynet broadband network	NERD-Dichte 1.37%
+AS139294		skynet broadband network	NERD-Dichte 1.17%
 AS139325		IQ-TEL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS139381		PT.CITRA BERDIKARI NUSANTARA	NERD-Dichte 1.17%
 AS139387		Pemerintah Kabupaten Gresik	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
@@ -1273,7 +1273,7 @@ AS139659		LUCIDACLOUD LIMITED	Bitwire-Outbound-Dichte 0.96%
 AS139667		Ether Technology Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS139742		PT Ryndo Jaringan Nusantara	NERD-Dichte 2.34%
 AS139762		Solution	CVE-Exploit-Dichte 1.56%
-AS139780		Brother's ICT Connectivity	NERD-Dichte 0.49%
+AS139780		Brother's ICT Connectivity	NERD-Dichte 0.59%
 AS139808		Sony Cyber Net	FireHOL-Abusers-Dichte 1.04%
 AS139809		Swift Net	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS139820		HG TELECOMMUNICATION PRIVATE LIMITED	FireHOL-Abusers-Dichte 0.30%
@@ -1292,7 +1292,7 @@ AS139994		PT XL Axiata Tbk	FireHOL-Abusers-Dichte 0.50%
 AS140007		PT. DANKOM MITRA ABADI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS140016		PT Trik Media Data	NERD-Dichte 2.34%
 AS140026		PT. KUPANG INTERMEDIA	Dataplane-Dichte 0.39%
-AS140040		SHILMANDI ONLINE	NERD-Dichte 0.98%
+AS140040		SHILMANDI ONLINE	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS140045		MultiCity Broad Band Pvt Ltd	FireHOL-Abusers-Dichte 0.49%
 AS140072		Fiberworld Communication Pvt.ltd	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS140077		C Net Broadband	FireHOL-Abusers-Dichte 0.68%
@@ -1339,7 +1339,7 @@ AS140941	PK	FULLTIMEHOSTING-AS-AP	fulltimehosting.net
 AS140947		SnTHostings	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS140952		Strong Technology, LLC	FireHOL-Abusers-Dichte 0.60%
 AS140957		Universal Multimedia Center	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS140962		IDEA TEC LTD	NERD-Dichte 0.55%
+AS140962		IDEA TEC LTD	NERD-Dichte 0.47%
 AS140989		Broad Band Nepal Pvt. Ltd.	Dataplane-Dichte 4.49%
 AS140992		GEO NET	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS141031		Connect Communication	FireHOL-Abusers-Dichte 1.10%
@@ -1399,7 +1399,7 @@ AS141673		PT Mamura Inter Media	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-
 AS141674		PT Data Arta Sedaya	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS141711		Fiber Beam Pvt Limited	FireHOL-Abusers-Dichte 0.27%
 AS141726		Star Online	FireHOL-Abusers-Dichte 1.17%
-AS141731		Max Hub Limited	NERD-Dichte 0.29%
+AS141731		Max Hub Limited	NERD-Dichte 0.34%
 AS141737		Rapid Network	NERD-Dichte 0.98%
 AS141738	BD	NOORHOSTCOMBD-AS-AP	noorhost.com.bd
 AS141767		C G Communications Ltd	FireHOL-Abusers-Dichte 0.59%
@@ -1510,7 +1510,7 @@ AS149368		PT Bentang Johar Awal	Dataplane-Dichte 2.73%
 AS149374		PT Alam Media Data	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS149404		PT Cepat Multi Data	NERD-Dichte 0.98%
 AS149409		PT Core Digital Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS149419		A.A Networks PVT Ltd	NERD-Dichte 0.70%
+AS149419		A.A Networks PVT Ltd	FireHOL-Abusers-Dichte 0.62%
 AS149440			Maltrail worst_asns
 AS149445		Patriot Technologies	FireHOL-Abusers-Dichte 1.56%
 AS149451		Unique Online	FireHOL-Abusers-Dichte 1.37%
@@ -1555,7 +1555,7 @@ AS150245		PT Sakti Media Telekomunikasi	NERD-Dichte 0.98%
 AS150279		PT Lintas Network Solusi	NERD-Dichte 0.39%
 AS150303	IN	SOLORDP-AS-AP	solordp.com
 AS150324		DOTSIS NETWORK	FireHOL-Abusers-Dichte 1.76%
-AS150371		Pace Telecom and Brodcasting Private Limited	NERD-Dichte 0.43%
+AS150371		Pace Telecom and Brodcasting Private Limited	NERD-Dichte 0.46%
 AS150423		Server Galactic Private Limited	FireHOL-Abusers-Dichte 0.26%
 AS150462		PT Air Lintas Komunikasi	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS150493		PT Gunung Sedayu Sentosa	Honeypot-Feeds-Dichte 2.73%
@@ -1572,7 +1572,7 @@ AS150696		Ms Online	FireHOL-Abusers-Dichte 0.65%
 AS150697		S N FIBER	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS150735		Kurigram I.S.P	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS150748		Gmax	NERD-Dichte 0.33%
-AS150750		IN CABLE INTERNET (PRIVATE) LIMITED	NERD-Dichte 0.62%
+AS150750		IN CABLE INTERNET (PRIVATE) LIMITED	NERD-Dichte 0.63%
 AS150774		Exabyte ltd	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS150790		Nu Internet (Private) Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS150813	VN	MINHTHOIPC-VN	thoimmo.com
@@ -1603,7 +1603,7 @@ AS151600		PT Inti Data Guna	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-1
 AS151604	PK	WEBWIRESOLUTIONS-AS-AP	webwiresolutions.com
 AS151614		Green Link Networks	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS151620		AVEVA RESOURCE	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS151629		Aalok IT Limited	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
+AS151629		Aalok IT Limited	NERD-Dichte 0.65%
 AS151648		ALPINES INTERNET (PRIVATE) LIMITED	FireHOL-Abusers-Dichte 2.25%
 AS151650		Switch Fiber	Dataplane-Dichte 1.37%
 AS151707		Ethen Teleinfra Private Limited	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
@@ -1612,7 +1612,7 @@ AS151796			Maltrail worst_asns
 AS151797		CTCSCI TECH LIMITED	NERD-Dichte 0.98%
 AS151858		INTERDIGI JOINT STOCK COMPANY	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS151917		Jupiter Media Joint Stock Company	Honeypot-Feeds-Dichte 0.98%
-AS151965		Hepta Alliance Technology Group	NERD-Dichte 0.49%
+AS151965		Hepta Alliance Technology Group	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS151983		Orbit Internet Service Provider Pvt Ltd	FireHOL-Abusers-Dichte 1.78%
 AS152003		PT Citra Angkasa Lintas Media	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS152014		PT. Mitra Kita Brilian	NERD-Dichte 2.34%
@@ -1653,10 +1653,10 @@ AS152775		PT Taska Sarana Nusantara	NERD-Dichte 1.56%
 AS152800		PT Giga Media Internet	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS152810		PT GALAXY SINERGI NETWORK	NERD-Dichte 0.98%
 AS152825		PT Teradata Bintang Selaras	NERD-Dichte 1.17%
-AS152857		Karim Hosting Services	NERD-Dichte 3.12%
+AS152857		Karim Hosting Services	NERD-Dichte 2.93%
 AS152886		Green Network	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS152900		Onidel Pty Ltd	ThreatFox C2-Dichte 0.25%
-AS153038		Business Zone Limited	NERD-Dichte 0.50%
+AS153038		Business Zone Limited	NERD-Dichte 0.48%
 AS153092		PT Redi Revolusi Digital Solusi	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS153098		PT Mms Digital Communication	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS153105		PT Nada Freedom Indonesia	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
@@ -1676,7 +1676,7 @@ AS153596		SWIS	FireHOL-Abusers-Dichte 1.82%
 AS153600		PT VESAKHA SECEPAT KILAT	threat.live-Dichte 1.95%
 AS153622	BD	MADINAIT-AS-AP	newdhaka.net
 AS153656		OWGELS INTERNATIONAL CO., LIMITED	ThreatFox C2-Dichte 0.95%
-AS153664		PT NAOMI AURORA TEKNOLOGI	NERD-Dichte 2.15%
+AS153664		PT NAOMI AURORA TEKNOLOGI	NERD-Dichte 1.95%
 AS153680		Non Stop Network	NERD-Dichte 2.34%
 AS153685		S.I.S.P Broadband	FireHOL-Abusers-Dichte 3.32%
 AS153706		Stack Network Sdn. Bhd.	ThreatFox C2-Dichte 0.71%
@@ -1713,7 +1713,7 @@ AS196906		PE Brunarsky Andrey Romanovich	Dataplane-Dichte 0.78%
 AS196977		Private Entrepreneur Bubley Igor Yurievich	Dataplane-Dichte 0.59%
 AS197015		Individual Entrepreneur Antipov Andrey Vyacheslavovich	Dataplane-Dichte 0.56%
 AS197125		Skorobahatko Anatoliy Dmytrovych	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
-AS197131		Ketnet Telecom Ltd	NERD-Dichte 0.52%
+AS197131		Ketnet Telecom Ltd	NERD-Dichte 0.48%
 AS197152		Comfort XXI Century Ltd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS197159			ASN-Risiko 2026-11
 AS197170	DE	TECHTIES-AS	hostslick.de
@@ -1746,8 +1746,8 @@ AS198154		Pars Abr Toseeh Ertebatat LTD	Honeypot-Feeds-Dichte (Haltezeit, zuletz
 AS198178		365.partners INC	USOM-Dichte 0.33%
 AS198189	GB	STEALTHVM	stealthvm.net
 AS198263		K2 Media Janusz Kaczmarczyk	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
-AS198279		Albanian Telecommunications Union SH. P.K.	NERD-Dichte 0.54%
-AS198356		FOP Kondratyuk Evgeniy Vladimirovich	NERD-Dichte 2.83%
+AS198279		Albanian Telecommunications Union SH. P.K.	NERD-Dichte 0.57%
+AS198356		FOP Kondratyuk Evgeniy Vladimirovich	NERD-Dichte 2.64%
 AS198364			Maltrail worst_asns
 AS198367		INKO-Telecom, LLC	Honigtopf-Dichte 0.49%
 AS198375			Maltrail worst_asns
@@ -1785,7 +1785,7 @@ AS199804	GB	TFES-AS	the-first-east-star
 AS199820		PE Dyatlov Sergey Vladimirovich	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
 AS199859		NOZEWNIK ANDRZEJ trading as NEXIM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS199951		K-NET, kabelski sistemi, d.o.o.	Honeypot-Feeds-Dichte 0.49%
-AS199995		Omega Telecom LLC	NERD-Dichte 0.37%
+AS199995		Omega Telecom LLC	NERD-Dichte 0.39%
 AS200019			Maltrail worst_asns
 AS200038		Cloudzy / abrNOC	BPH_Research T2-High Risk / exposed
 AS200051	RU	VPSLab-Networks	kyonix.com
@@ -2059,7 +2059,7 @@ AS209121	UA	NOVYTSKA-AS	liptel.net.ua
 AS209132		Alviva Holding Limited	USOM-Dichte 1.37%
 AS209155		Onehostplanet s.r.o.	FireHOL-Abusers-Dichte 0.53%
 AS209160		Miti 2000 EOOD	Bitwire-Outbound-Dichte 2.34%
-AS209193		SUPER CELL NETWORK FOR INTERNET SERVICES LTD	NERD-Dichte 0.29%
+AS209193		SUPER CELL NETWORK FOR INTERNET SERVICES LTD	NERD-Dichte 0.31%
 AS209207			Maltrail worst_asns
 AS209272		Alviva Holding Limited	USOM-Dichte 0.91%
 AS209274	RS	Kraken-Network-ISP	mortalsoft.online
@@ -2067,7 +2067,7 @@ AS209290			Maltrail worst_asns
 AS209319	US	Spectriot	ipswat.com
 AS209334		Modat B.V.	Dataplane-Dichte 23.44%
 AS209353		Maurizio Giuseppe Fanari trading as LABEL SISTEMI TECNOLOGICI	NERD-Dichte 5.57%
-AS209360		Bulud Telecom LLC	NERD-Dichte 0.39%
+AS209360		Bulud Telecom LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS209366		SEMrush CY LTD	AbuseIPDB-Dichte 0.78%
 AS209373	IR	SWISSNET-AS	swissnetwork.io
 AS209375	MD	Contrust-Solutions	kontrast.md
@@ -2100,7 +2100,7 @@ AS209950		Voltaks-Aliance LLC	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12
 AS209961	MD	Contrust-Solutions	kontrast.md
 AS209963	MD	Contrust-Solutions	kontrast.md
 AS209982	MD	Contrust-Solutions	kontrast.md
-AS210003		SKY ELBASAN sh.p.k	NERD-Dichte 0.59%
+AS210003		SKY ELBASAN sh.p.k	NERD-Dichte 0.68%
 AS210006	KZ	ASKZ	shereverov.marat
 AS210016		Tarik Al-thuraya Company For Communications Service Ltd.	NERD-Dichte 0.28%
 AS210022		Trade Link Logistics General Trading & Contracting Company W.L.L., L.L.C.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -2192,7 +2192,7 @@ AS212617		Lynnyk Olexii	NERD-Dichte 2.73%
 AS212621		INTERNET YOTA-NET LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS212622	UA	LIVECOMM-AS	livecomm
 AS212641		Incom Net Ltd	Dataplane-Dichte 0.98%
-AS212645		GLOBALSAT DOOEL	NERD-Dichte 1.95%
+AS212645		GLOBALSAT DOOEL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS212651	UA	D-CONECT-AS	d-conect
 AS212666	TR	ipv4-net	eksenbilisim.com.tr
 AS212825		Novitni Informaciini Merezhi Ltd	Dataplane-Dichte 9.38%
@@ -2211,7 +2211,7 @@ AS213200	DE	FZink	tube-hosting.de
 AS213228		OPANKI.NET Ltd.	Dataplane-Dichte 0.78%
 AS213229	RU	MITELIS	play2go.cloud
 AS213250		Dominic Scholz trading as ITP-Solutions GmbH & Co. KG	Bitwire-Outbound-Dichte 0.32%
-AS213348		PE Andrey Slesarev	NERD-Dichte 0.39%
+AS213348		PE Andrey Slesarev	Dataplane-Dichte 0.33%
 AS213355			Maltrail worst_asns
 AS213373	SC	IPCONNECT	ipconnect.services
 AS213382	FR	PEERYX	cubixserv.com
@@ -2469,7 +2469,7 @@ AS263492		VIPMAX INTERNET LTDA	NERD-Dichte 0.49%
 AS263508		SIMNET TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS263513		SIGNAL PROVEDOR DE ACESSO A INTERNET LTDA	NERD-Dichte 0.98%
 AS263514		Link Web	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
-AS263522		LGNET SERVICOS DE TELECOMUNICACOES LTDA	NERD-Dichte 0.30%
+AS263522		LGNET SERVICOS DE TELECOMUNICACOES LTDA	NERD-Dichte 0.33%
 AS263530		MICROSOL INFORMATICA LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS263553		GIGANET INTERNET E INFORMATICA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS263573		HYPER NET TELECOMUNICACOES LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
@@ -2601,7 +2601,7 @@ AS264500		SoulTelecom - Provedor de Acesso a Internet	Dataplane-Dichte 0.88%
 AS264514		DESCALNET PROVEDOR LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS264517		GM NETWORK TELECOMUNICACOES LTDA - ME	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-10)
 AS264527		LRF CONECTIONS SERVICOS LTDA ME	NERD-Dichte 0.34%
-AS264528		KASATECH PROVEDOR DE INTERNET LTDA	NERD-Dichte 0.39%
+AS264528		KASATECH PROVEDOR DE INTERNET LTDA	NERD-Dichte 0.35%
 AS264547		DATAZOOM TELECOM	NERD-Dichte 0.28%
 AS264549		ADVANX INFORMATICA LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS264550		M H SAT SERVICOS EM TELECOMUNICACOES	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -2615,9 +2615,9 @@ AS264589		AGRESTE LINK	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-2
 AS264592		ENLACE TELECOM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS264603		TOKFIBRA Provedor de Internet	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS264619		Wireless Provider	NERD-Dichte 1.09%
-AS264628		CORPORACION FIBEX TELECOM, C.A.	NERD-Dichte 0.95%
+AS264628		CORPORACION FIBEX TELECOM, C.A.	NERD-Dichte 0.97%
 AS264631		RED PARAGUAYA DE TELECOMUNICACIONES SA	NERD-Dichte 2.49%
-AS264634		Coop de Prov.Serv.Telef.Obras y Serv Pub y Soc Virrey del Pino Ltda	NERD-Dichte 0.88%
+AS264634		Coop de Prov.Serv.Telef.Obras y Serv Pub y Soc Virrey del Pino Ltda	NERD-Dichte 0.78%
 AS264641		LanProject SPA	Dataplane-Dichte 0.98%
 AS264685		REDES DEL OESTE S.A	FireHOL-Abusers-Dichte 0.65%
 AS264696		CABLEMAR	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -2710,7 +2710,7 @@ AS265435		E.W de Aguiar Lima e Comercio EPP	NERD-Dichte (Haltezeit, zuletzt auff
 AS265495		RR SERVICOS LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS265525		TV CABLE DEL GUADIANA S.A DE C.V.	NERD-Dichte 0.36%
 AS265545		OPSICOME SA DE CV	NERD-Dichte 0.68%
-AS265547		GigNet, S.A. de C.V.	Dataplane-Dichte 0.49%
+AS265547		GigNet, S.A. de C.V.	Dataplane-Dichte 0.46%
 AS265569		QUANTATEL SA DE CV	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS265574		IPTVTEL COMUNICACIONES S DE RL DE CV	NERD-Dichte 0.49%
 AS265579		TELECOMUNICACIONES OTOMIES	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
@@ -2841,14 +2841,14 @@ AS266633		Novumnet Acesso a Internet Ltda.	NERD-Dichte (Haltezeit, zuletzt auffa
 AS266635		SOFIA NET	Dataplane-Dichte 0.68%
 AS266636		REDE WORKS TELECOM	Dataplane-Dichte 0.39%
 AS266646		MEYER TELECOM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
-AS266651		R. M. TELECOM LTDA ME	NERD-Dichte 0.49%
+AS266651		R. M. TELECOM LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS266673		FLYTEC TELECOM SOCIEDAD ANONIMA	NERD-Dichte 0.68%
 AS266702	AR	MEGALINK_S.R.L.	nodonorte.net.ar
 AS266703		ALEJO TV SRL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS266704		TELEVISION ORIENTADA S.A.	NERD-Dichte 1.76%
 AS266710		Gimenez Pedro Santiago (Clorindaconectada)	NERD-Dichte 0.88%
 AS266724	CL	MYRIAM_PILAR_ESCOBAR_VEGA_(DON_SERVER)	donserver.cl
-AS266725		SOLUTION LAN S.A	NERD-Dichte 2.02%
+AS266725		SOLUTION LAN S.A	NERD-Dichte 1.95%
 AS266732		FIBERTEL PERU S.A.	Dataplane-Dichte 0.69%
 AS266735		MARTIN MAXIMILIANO SINTURION (STATIONET)	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS266742		SOLUCIONES DCN NETWORK C.A	NERD-Dichte 1.27%
@@ -2872,7 +2872,7 @@ AS266860		CONEXION DIGITAL EXPRESS S.A.S.	NERD-Dichte 2.44%
 AS266870		SERVICIO DE TELECOMUNICACIONES VEMOS MAS LTDA.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS266877		COLOMBIATEL TELECOMUNICACIONES	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS266880		BENALCAZAR ROMERO LEONARDO ISRAEL (MAXXNET)	FireHOL-Abusers-Dichte 0.59%
-AS266887		SOCIEDAD GAMACON LIMITADA	NERD-Dichte 0.49%
+AS266887		SOCIEDAD GAMACON LIMITADA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS266914		Lary Net	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
 AS266934		G5 TELECOM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS266938		LT SOLUCOES	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
@@ -2908,7 +2908,7 @@ AS267232		Good Net Provedor de Internet Ltda - EPP	NERD-Dichte 0.49%
 AS267235		MR NETWORKS - INTERNET BANDA LARGA LTDA	Dataplane-Dichte 0.68%
 AS267251		TELEFONARNET TELECOMUNICACOES	Bitwire-Outbound-Dichte 0.78%
 AS267261		PROXER TELECOMUNICACOES LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
-AS267263		VIVA TELECOM	NERD-Dichte 0.88%
+AS267263		VIVA TELECOM	NERD-Dichte 0.78%
 AS267270		MV COMUNICACOES LTDA - ME	Dataplane-Dichte 0.49%
 AS267281		GIGANET TELECOM LTDA-ME	NERD-Dichte 0.49%
 AS267291		satynet telecom ltda -me	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -2928,7 +2928,7 @@ AS267427		NETBITS BRASIL	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS267428		LEX TELECOM LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS267429		GRAFNET TELECOM	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS267450		oliveira & sousa comunicacoes Ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS267463		ALL CONECTA INTERNET LTDA - ME	NERD-Dichte 2.83%
+AS267463		ALL CONECTA INTERNET LTDA - ME	NERD-Dichte 2.73%
 AS267473		TEC NET SERVICOS DE COMU MULTIMIDIA SCM LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS267537		NETFLESH TELECOM E COM DE PROD DE INFORMAT LTDA-ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS267540		ITACELL TELECOM LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
@@ -2945,7 +2945,7 @@ AS267593		B.B.S COMUNICACOES LTDA ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 
 AS267597		VIRTUALNET SERVICOS DE INFORMATICA LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS267602		M2 ONLINE	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS267612		UNIAO DIGITAL TELECOMUNICACOES	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
-AS267619		AGRESTE TELECOMUNICACOES EIRELI-ME	NERD-Dichte 0.62%
+AS267619		AGRESTE TELECOMUNICACOES EIRELI-ME	NERD-Dichte 0.55%
 AS267627		LINK DIRECT OPTIC LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS267648		SPEEDNETMAIS TELECOMUNICACOES LTDA - ME	Dataplane-Dichte 0.49%
 AS267658		Dalvenisa Elisa de Sousa ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
@@ -2966,7 +2966,7 @@ AS267788		IP TECHNOLOGIES S.A.S.	threat.live-Dichte (Haltezeit, zuletzt auffaell
 AS267807		PSI TELECOMUNICACIONES DE COLOMBIA LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS267810		INTERMEGAMUNDO PARTNERS S.A.S.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS267812		COMWAY SRL	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-09)
-AS267820		NEUTICS S.A.P.E.M.	NERD-Dichte 1.30%
+AS267820		NEUTICS S.A.P.E.M.	NERD-Dichte 1.43%
 AS267823		ATENEA TELECOMUNICACIONES S.A.S	FireHOL-Abusers-Dichte 0.49%
 AS267829		CABLE VIDEO IMAGEN CANAL 5 S.R.L	NERD-Dichte 0.88%
 AS267831		INVERSIONES EN TELECOMUNICACIONES DIGITALES S.A.C	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -2975,7 +2975,7 @@ AS267834		SERVYCOM COLOMBIA S.A.S	NERD-Dichte (Haltezeit, zuletzt auffaellig 202
 AS267843		TCA SERVICES C.A.	NERD-Dichte 0.98%
 AS267847		COPESNA LTDA.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS267853		Silver Lake Investments (Silver Cable)	Dataplane-Dichte 0.27%
-AS267869		CABLE Y TELECOMUNICACIONES DE COLOMBIA S.A.S (CABLETELCO)	NERD-Dichte 2.15%
+AS267869		CABLE Y TELECOMUNICACIONES DE COLOMBIA S.A.S (CABLETELCO)	NERD-Dichte 1.95%
 AS267882		AGENCIA DE CIENCIA, TECNOLOGIA Y SOCIEDAD SAN LUIS	FireHOL-Abusers-Dichte 0.78%
 AS267883		RODRIGUEZ PAEZ HUGO HERNAN (TELNET PARAGUAY)	NERD-Dichte 0.59%
 AS267895		SICSATEL S.R.L.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
@@ -2983,7 +2983,7 @@ AS267897		WABCOM S.A.S.	NERD-Dichte 0.68%
 AS267900		ESTABLECIMIENTO CASCADA BLANCA S.A	NERD-Dichte 0.29%
 AS267934		HENRIQUE & SANTOS SERVICOS - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS267938		UNIC SERVICOS DE TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
-AS267942		PRIMELINE LATAM LTDA	NERD-Dichte 0.68%
+AS267942		PRIMELINE LATAM LTDA	NERD-Dichte 0.59%
 AS267955		OP TELECOM	NERD-Dichte 0.59%
 AS267961		FRAGA COMUNICACAO E MANUTENCAO DE EQUIPAMENTOS	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS267963		MARIA CREUZA DA SILVA CATENDE ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -3012,7 +3012,7 @@ AS268125		Jequie Telecom Servicos Ltda.	NERD-Dichte 0.68%
 AS268134		Topetex Telecom LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS268138		Thiago aparecido scaramuzza santana	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS268142		BYTE SHOP CONVENIENCIA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
-AS268144		IMPLANTAR TELECOM SOCIEDADE LIMITADA	NERD-Dichte 1.95%
+AS268144		IMPLANTAR TELECOM SOCIEDADE LIMITADA	NERD-Dichte 1.86%
 AS268145		IPV7 SERVICOS DE TELECOMUNICACOES BRASIL LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS268151		3R INTERNET SOLUCOES EM INFORMATICA LTDA	NERD-Dichte 0.34%
 AS268154		ERIKA MONTEIRO GUERRA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
@@ -3027,7 +3027,7 @@ AS268182		JNET TELECOM EIRELI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12
 AS268183		VENTURA TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS268193		BRASIL TECPAR | AMIGO | AVATO	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS268197		Fibervision Tecnologia Ltda	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
-AS268201		IGP FIBRA	Dataplane-Dichte 0.49%
+AS268201		IGP FIBRA	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS268205		Rede Brasil Networks	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS268214		schossler e silva ltda - me	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS268229		VIA ONDAS TELECOMUNICACOES LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
@@ -3054,7 +3054,7 @@ AS268383		RCSANTOS SERVICOS DE TELECOMINICACOES E	NERD-Dichte (Haltezeit, zuletz
 AS268390		ALISSON HENRIQUE DUARTE SERVICOS - ME	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS268401		NETSTART MULTIMIDIA E COMUNICACAO LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
 AS268404		DIGITAL VIRTUAL LTDA - ME	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-12)
-AS268424		GIGA MAIS FIBRA TELECOMUNICACOES S.A.	NERD-Dichte 0.84%
+AS268424		GIGA MAIS FIBRA TELECOMUNICACOES S.A.	NERD-Dichte 0.78%
 AS268430		L&R Solucoes em Telecomunicacoes e Servicos Ltda	Dataplane-Dichte 0.49%
 AS268431		netX TI LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS268432		DIGITAL COMUNICACAO VIRTUAL EIRELI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
@@ -3136,7 +3136,7 @@ AS268985		VEM PRA UNO PROVEDOR DE INTERNET LTDA	NERD-Dichte 0.78%
 AS268997		FALCON INTERNET LTDA	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS268999		Fronteira Internet	NERD-Dichte 0.49%
 AS269002		ISOUL SOLUCOES CORPORATIVAS E TELECOMUNICACOES LTD	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
-AS269004		MORE SPEED FIBRA	NERD-Dichte 0.59%
+AS269004		MORE SPEED FIBRA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS269015		Ping Provedor	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS269030		TOPSAPP SOLUCOES EM TELECOMUNICACOES E REDES AVANC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-11)
 AS269039		DENISE DE OLIVEIRA SILVA	NERD-Dichte 0.49%
@@ -3255,12 +3255,12 @@ AS269788		DISTRIBUIDORA OFIC TECH DE VENEZUELA C.A.	NERD-Dichte 0.55%
 AS269795		MLV SA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS269797		LOCH TEL SRL (GOLOCHTEL)	NERD-Dichte 1.17%
 AS269800		NTERCONEXION HN S.A	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
-AS269802		COOPERATIVA DE SERVICIOS TELEFONICOS Y OTROS SERVICIOS PUBLICOS DE CATRIEL LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
+AS269802		COOPERATIVA DE SERVICIOS TELEFONICOS Y OTROS SERVICIOS PUBLICOS DE CATRIEL LTDA	NERD-Dichte 0.49%
 AS269804		SEPCOM COMUNICACIONES SAS	NERD-Dichte 0.61%
 AS269831		SERVICIO DE TELECOMUNICACIONES OROBLA S. A	NERD-Dichte 0.49%
 AS269843		BANTEL SAC	Dataplane-Dichte 2.81%
 AS269846		T.V ZAMORA, C.A.	NERD-Dichte 0.59%
-AS269849		KWEB SRL	NERD-Dichte 2.73%
+AS269849		KWEB SRL	NERD-Dichte 2.34%
 AS269853		CBVISION S.A.	FireHOL-Abusers-Dichte 0.65%
 AS269854		LILA SUSANA FERREYRA(LA CUMBRE TV)	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS269870		Giza S.A.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
@@ -3290,7 +3290,7 @@ AS270094		CONEXIONES REDES Y TELECOMUNICACIONES SPA	NERD-Dichte (Haltezeit, zule
 AS270158		Wantelco SAS de CV	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS270176		WIFIMAX CONNECTION S.A.S DE C.V	NERD-Dichte 0.59%
 AS270186		Jorge Luis Torres Fernandez	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
-AS270207		MULTICARRIER JE S. DE R.L. DE C.V.	NERD-Dichte 2.34%
+AS270207		MULTICARRIER JE S. DE R.L. DE C.V.	NERD-Dichte 2.32%
 AS270214		EXTRAVISION COMUNICACION SAPI DE CV	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS270237		Mult3 Telecom	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-16)
 AS270253		SICONECT TELECOMUNICACOES EIRELI	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -3367,7 +3367,7 @@ AS270757		VIP NET PROVEDOR DE SERVICOS DE INTERNET LTDA	threat.live-Dichte 4.84%
 AS270782		L2K Informatica LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-19)
 AS270791		icaro oliveira neder informatica	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS270796		ENZEN TELECOM LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
-AS270815		ISP PROVERNET INFORMATICA LTDA - ME	NERD-Dichte 1.27%
+AS270815		ISP PROVERNET INFORMATICA LTDA - ME	NERD-Dichte 1.37%
 AS270817		Gigante Net Group Inf Ltda	NERD-Dichte 0.59%
 AS270819		SOS Internet	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-20)
 AS270820		COMPUNET DO BRASIL TELECOM LTDA	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
@@ -3502,7 +3502,7 @@ AS272011		TELEMARCH S.R.L	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-22)
 AS272025		NETV SPA	FireHOL-Abusers-Dichte 1.37%
 AS272026		HERNAN GALEANO KIM (HERKIM - SOLUCIONES TECNOLOGICAS)	FireHOL-Abusers-Dichte 0.49%
 AS272027		LAUAM MEGARED TELECOM, S.R.L.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
-AS272030		SMARTNET S.R.L.	NERD-Dichte 0.61%
+AS272030		SMARTNET S.R.L.	NERD-Dichte 0.65%
 AS272053		ANTUNES FLORES SERGIO OMAR (NUEVA NET)	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS272066		FIBRAZUL INTERNET S.R.L.	NERD-Dichte 0.70%
 AS272073		SILKGLOBAL DOMINICANA SRL	NERD-Dichte 0.65%
@@ -3677,7 +3677,7 @@ AS395747		Cloudflare, Inc.	Honeypot-Feeds-Dichte 0.28%
 AS395839		HOSTKEY	Bitwire-Outbound-Dichte (Haltezeit, zuletzt auffaellig 2026-12-08)
 AS395904		Servury	ThreatFox C2-Dichte 2.73%
 AS396073		Majestic Hosting Solutions, LLC	Bitwire-Outbound-Dichte 0.58%
-AS396082		COSOTNET INC	Honigtopf-Dichte 0.33%
+AS396082		COSOTNET INC	Honigtopf-Dichte 0.28%
 AS396120		DonutSMP	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-18)
 AS396190		Leaseweb USA, Inc.	NERD-Dichte 1.56%
 AS396319		Oxylabs	FireHOL-Abusers-Dichte 0.37%
