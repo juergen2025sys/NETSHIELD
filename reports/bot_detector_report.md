@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-22 14:56 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-22 16:03 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,272,921** |
-| Neu (heute) | **+2,253** |
-| Entfernt | **-1,371** |
+| Gesamt IPs | **1,269,275** |
+| Neu (heute) | **+9,762** |
+| Entfernt | **-13,408** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -27,12 +27,12 @@
 | Quelle | IPs |
 |---|---|
 | ✅ `turntuptechnologies_iocs_scanner` | 111 |
-| ✅ `openprx_prx_sd_signatures` | 155,242 |
+| ✅ `openprx_prx_sd_signatures` | 157,130 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,787 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,313 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,132 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 3,468 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,640 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,110 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,104 |
 | ✅ `tuanminpay_live_proxy` | 15,408 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 242,791 |
 | ✅ `noctiro_getproxy` | 4,296 |
@@ -46,8 +46,8 @@
 | ✅ `hookzof_socks5_list` | 6,591 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 4,499 |
 | ✅ `lula73_bot_detector` | 238,877 |
-| ✅ `mrmarble_proxy_list` | 1,079 |
-| ✅ `mrmarble_proxy_list_http` | 272 |
+| ✅ `mrmarble_proxy_list` | 1,075 |
+| ✅ `mrmarble_proxy_list_http` | 309 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 785 |
 | ✅ `zenmorro_scanner_list` | 3,370 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 497 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-22 14:56 CET (Europe/Berlin)*
+*Generiert: 2026-12-22 16:03 CET (Europe/Berlin)*
