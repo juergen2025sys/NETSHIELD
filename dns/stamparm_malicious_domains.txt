@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-22 20:43 CET
-# Eintraege: 234148
+# Aktualisiert: 2026-12-22 22:36 CET
+# Eintraege: 234151
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -177177,6 +177177,9 @@ russian-cvv-shop-online-shopping-no-cvv-required.ru
 russian-cvv-shop.ru
 russiancarders.su
 russiancarderscc.ru
+russianmarket.cloud
+russianmarket.markets
+russianmarket.work
 russmodule.xyz
 rustam.conso.icu
 rustam.depannage.icu
