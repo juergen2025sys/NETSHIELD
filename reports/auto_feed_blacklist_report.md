@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-22 08:29 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-22 09:54 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 12 |
 | Proxy/Bot/Scanner ausgeschlossen | 33 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,269,667 |
-| Eindeutige IP/CIDR-Eintraege | 4,662,078 |
-| Neu ggü. vorherigem Snapshot | 935 |
-| Entfernt ggü. vorherigem Snapshot | 81,967 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,268,245 |
+| Eindeutige IP/CIDR-Eintraege | 4,661,156 |
+| Neu ggü. vorherigem Snapshot | 483 |
+| Entfernt ggü. vorherigem Snapshot | 1,405 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -35,8 +35,8 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `raven_gt_ai_agent_attack_signatures` | 18 | 1,156 |
 | `runtechx_dns_runtech_ao` | 17 | 21,372 |
 | `kotivahdit_blocklist_ipv4_high_7d` | 17 | 9,072 |
+| `configserverapps_service_blocklists_blocklist_full` | 16 | 174,798 |
 | `codingwithitrik_itrik_ip_reputation_checking` | 16 | 73 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 16 | 63 |
-| `configserverapps_service_blocklists_blocklist_full` | 15 | 174,798 |
 | `zabbixsti_ips` | 14 | 124 |
 | `chawkr_iocs` | 14 | 378 |
