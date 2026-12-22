@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2026-12-22 00:51 CET (Europe/Berlin)
+Lauf: 2026-12-22 02:08 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -95,15 +95,15 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: 📈 +27,744 (Anstieg) (jetzt 11,539,880 IPs)
+- Seit letztem Lauf: ➡️ unverändert (jetzt 11,539,880 IPs)
 - Seit Zyklus-Start (2026-12-21): 📈 +26,017 (Anstieg)
 - Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 2,296,898 neue IPs hinzugekommen (davon 2,581,287 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 7,541 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 1 geschützt entfernt, 108,853 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 11,396,946 (Summe 5 verschiedene Combined-Läufe in den letzten 5 Prüfläufen / 5 Lauf(e), noch keine 24h Historie seit Zyklus-Start; vor dem Aufnahme-Filter gezählt)
+- Neue IPs (Summe letzter Läufe): 11,396,946 (Summe 5 verschiedene Combined-Läufe in den letzten 6 Prüfläufen / 6 Lauf(e), noch keine 24h Historie seit Zyklus-Start; vor dem Aufnahme-Filter gezählt)
 - Entfernte IPs (abgelaufen): heute 0 | gestern 127,107 (Kalendertag, aus Ablauf-Ledgern)
   - davon Watchlist/30 Tage: heute 0 | gestern 100,000
   - davon Active/180 Tage: heute 0 | gestern 27,107
-- Netto-Wachstum (5 Lauf(e), noch keine 24h Historie seit Zyklus-Start): 📈 +26,017 (5 Lauf(e), noch keine 24h Historie seit Zyklus-Start)
-- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2026-12-21T10:58 bis 2026-12-21T23:06 UTC
+- Netto-Wachstum (6 Lauf(e), noch keine 24h Historie seit Zyklus-Start): 📈 +26,017 (6 Lauf(e), noch keine 24h Historie seit Zyklus-Start)
+- Erfolgsquote letzte 16 combined-Läufe: 15/15 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt) | 1 sonstige, Zeitraum 2026-12-21T12:14 bis 2026-12-22T01:01 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
@@ -114,3 +114,4 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-21 07:46 CET (Europe/Berlin) | 11,489,722 | 1221375 | 5161254 | 0 |
 | 2026-12-21 17:29 CET (Europe/Berlin) | 11,512,136 | 1221352 | 5161074 | 0 |
 | 2026-12-22 00:51 CET (Europe/Berlin) | 11,539,880 | 1221330 | 5160965 | 0 |
+| 2026-12-22 02:08 CET (Europe/Berlin) | 11,539,880 | 1221330 | 5160965 | 0 |
