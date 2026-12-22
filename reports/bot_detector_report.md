@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-22 09:55 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-22 11:11 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,255,278** |
-| Neu (heute) | **+1,325** |
-| Entfernt | **-219** |
+| Gesamt IPs | **1,255,246** |
+| Neu (heute) | **+18** |
+| Entfernt | **-50** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,10 +29,10 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 111 |
 | ✅ `openprx_prx_sd_signatures` | 155,242 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,787 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,569 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,721 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,504 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 2,923 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 957 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,063 |
 | ✅ `tuanminpay_live_proxy` | 17,678 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 226,903 |
 | ✅ `noctiro_getproxy` | 4,445 |
@@ -46,15 +46,15 @@
 | ✅ `hookzof_socks5_list` | 6,591 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 4,258 |
 | ✅ `lula73_bot_detector` | 238,877 |
-| ✅ `mrmarble_proxy_list` | 1,203 |
-| ✅ `mrmarble_proxy_list_http` | 354 |
+| ✅ `mrmarble_proxy_list` | 1,164 |
+| ✅ `mrmarble_proxy_list_http` | 285 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 785 |
 | ✅ `zenmorro_scanner_list` | 3,370 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 482 |
 | ✅ `telekom_security_listbot` | 570 |
 | ✅ `nasiadkamaciej_web_abusers` | 7,525 |
-| ✅ `mehdi_hexing_http_proxy` | 12,859 |
-| ✅ `mehdi_hexing_http_proxy_raw_http_tls` | 8,423 |
+| ✅ `mehdi_hexing_http_proxy` | 12,848 |
+| ✅ `mehdi_hexing_http_proxy_raw_http_tls` | 8,436 |
 | ✅ `openprx_prx_sd_signatures_url_blocklist` | 649 |
 | ✅ `error7_ip_lists` | 73,763 |
 | ✅ `kraloveckey_ipsets_blocklist_r2_drop2_scanners` | 79,330 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-22 09:55 CET (Europe/Berlin)*
+*Generiert: 2026-12-22 11:11 CET (Europe/Berlin)*
