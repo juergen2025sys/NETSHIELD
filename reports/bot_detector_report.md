@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-23 20:08 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-23 21:17 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,266,804** |
-| Neu (heute) | **+362** |
-| Entfernt | **-106** |
+| Gesamt IPs | **1,267,026** |
+| Neu (heute) | **+268** |
+| Entfernt | **-46** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,10 +29,10 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 120 |
 | ✅ `openprx_prx_sd_signatures` | 156,132 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,816 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 2,785 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,079 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,037 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,452 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,146 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,795 |
 | ✅ `tuanminpay_live_proxy` | 14,936 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 243,158 |
 | ✅ `noctiro_getproxy` | 4,363 |
@@ -46,8 +46,8 @@
 | ✅ `hookzof_socks5_list` | 6,652 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 4,879 |
 | ✅ `lula73_bot_detector` | 239,614 |
-| ✅ `mrmarble_proxy_list` | 1,138 |
-| ✅ `mrmarble_proxy_list_http` | 276 |
+| ✅ `mrmarble_proxy_list` | 1,103 |
+| ✅ `mrmarble_proxy_list_http` | 286 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 787 |
 | ✅ `zenmorro_scanner_list` | 3,390 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 511 |
@@ -56,7 +56,7 @@
 | ✅ `mehdi_hexing_http_proxy` | 12,799 |
 | ✅ `mehdi_hexing_http_proxy_raw_http_tls` | 8,456 |
 | ✅ `openprx_prx_sd_signatures_url_blocklist` | 658 |
-| ✅ `error7_ip_lists` | 74,896 |
+| ✅ `error7_ip_lists` | 74,725 |
 | ✅ `kraloveckey_ipsets_blocklist_r2_drop2_scanners` | 79,330 |
 | ✅ `darzanebor_mikroblack` | 44,211 |
 | ✅ `td_commits_botnets` | 17,239 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-23 20:08 CET (Europe/Berlin)*
+*Generiert: 2026-12-23 21:17 CET (Europe/Berlin)*
