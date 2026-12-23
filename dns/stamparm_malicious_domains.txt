@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-22 23:06 CET
-# Eintraege: 234173
+# Aktualisiert: 2026-12-23 15:11 CET
+# Eintraege: 234175
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -133767,6 +133767,8 @@ malza.top
 mamahdannirwana.com
 mamajekisrecording.com
 mamalea.jp
+mamann-static.s3.amazonaws.com
+mamann.northbridgeads.com
 mamaspagetti.store
 mamathai.forgastro.pl
 mamatmavali.ru
