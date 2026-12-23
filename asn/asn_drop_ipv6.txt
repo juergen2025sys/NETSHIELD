@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797982004)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1797989204)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-23 00:04 UTC | ASNs: 3771 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3032 + ASN-Risiko 70, aktiv: 3436)
-# IPv6-Netze: 7196
+# Aktualisiert: 2026-12-23 01:55 UTC | ASNs: 3777 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3038 + ASN-Risiko 70, aktiv: 3442)
+# IPv6-Netze: 7204
 
 2001:470:491::/48
 2001:470:526::/48
@@ -2584,6 +2584,9 @@
 2803:4de0:2::/47
 2803:4de0:4::/48
 2803:4f10::/32
+2803:4f40:1000::/36
+2803:4f40:2000::/35
+2803:4f40:8000::/36
 2803:5060::/32
 2803:5120:c000::/36
 2803:51a0:10::/44
@@ -2701,6 +2704,7 @@
 2803:7950::/32
 2803:7a10::/32
 2803:7a50::/32
+2803:7ac0::/32
 2803:7c40::/32
 2803:7e40::/32
 2803:8040::/32
@@ -3076,6 +3080,7 @@
 2804:1978::/32
 2804:19d8::/32
 2804:19e8::/32
+2804:19f4::/32
 2804:19f8::/32
 2804:1a2c::/32
 2804:1a44:ff00::/40
@@ -3772,6 +3777,7 @@
 2804:65a0::/32
 2804:65c0::/32
 2804:65d0::/32
+2804:65d4::/32
 2804:65d8::/32
 2804:65f0::/32
 2804:6600::/32
@@ -4084,7 +4090,9 @@
 2804:94e8::/32
 2804:96e4::/32
 2804:9720::/32
+2806:206::/32
 2806:214::/32
+2806:2ed::/32
 2806:2f0:11::/48
 2806:2f0:12::/47
 2806:2f0:22::/48
