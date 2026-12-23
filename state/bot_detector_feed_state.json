@@ -4,8 +4,8 @@
   "since": "2026-12-23"
  },
  "assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet": {
-  "fp": "b2b8d0691685990e70ccd31752872ffbd6b01de2",
-  "since": "2026-12-22"
+  "fp": "88805d8d701c0e70a4502bf43afc1ba26312895a",
+  "since": "2026-12-23"
  },
  "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
   "fp": "4602c368aefea33182fbc9e795b10c4a27b2de0d",
@@ -16,15 +16,15 @@
   "since": "2026-11-30"
  },
  "configserverapps_service_blocklists_botscout_30d": {
-  "fp": "1a6ff2916c16d03ebb7705aa81b48ad0f78e5492",
-  "since": "2026-12-22"
+  "fp": "1c05cbca0e96c7401fbefd9efad677300fa6f8a4",
+  "since": "2026-12-23"
  },
  "darzanebor_mikroblack": {
   "fp": "107f3f748ac811098308b02fa0d2332210708193",
   "since": "2026-12-20"
  },
  "error7_ip_lists": {
-  "fp": "ce9b582e2935ff7f286ee9aede61e6c56c6a8c7c",
+  "fp": "7358cae603a4b3c98aa919b1241b5f5a744763bb",
   "since": "2026-12-23"
  },
  "gitrecon1455_fresh_proxy_list": {
@@ -44,8 +44,8 @@
   "since": "2026-12-22"
  },
  "lula73_bot_detector": {
-  "fp": "1131902216bd6918867aabf8e6cd9b0ff7404d0f",
-  "since": "2026-12-22"
+  "fp": "4c4dbffe4ef915de77298ec3dbe0597c0a37d353",
+  "since": "2026-12-23"
  },
  "mehdi_hexing_http_proxy": {
   "fp": "933fa39578815d9a707636b51f265a1643f7f777",
@@ -60,23 +60,23 @@
   "since": "2026-12-22"
  },
  "mohammedcha_proxripper_http": {
-  "fp": "5ba94bcc0607c2f69a4591268f5208175207cb43",
+  "fp": "91d298d67941756f9d38820757d765a70b0e991d",
   "since": "2026-12-23"
  },
  "mohammedcha_proxripper_socks4": {
-  "fp": "eb951c2be0c98bafc45e970fa48756dba9163c46",
+  "fp": "cd50d953e4d7f38c232933b139b7b80c0b56b946",
   "since": "2026-12-23"
  },
  "mohammedcha_proxripper_socks5": {
-  "fp": "fa072141ed17e8991399471c1bf8e23a6fffaec7",
+  "fp": "84c0017a4598da9dd223c6f672d676611ae7c7de",
   "since": "2026-12-23"
  },
  "mrmarble_proxy_list": {
-  "fp": "1f31723eed2cce34f1c30d5db9a064bb8365db80",
+  "fp": "7e15e6a67aaee767c9ea20d77f9546b979871694",
   "since": "2026-12-23"
  },
  "mrmarble_proxy_list_http": {
-  "fp": "5d7263e8739ed4928435d9f512b1634c89941b00",
+  "fp": "90afdeed2d205e8cd6c5a2228f7cafc6b44a8de6",
   "since": "2026-12-23"
  },
  "nasiadkamaciej_web_abusers": {
@@ -84,16 +84,16 @@
   "since": "2026-12-22"
  },
  "noctiro_getproxy": {
-  "fp": "a9e6f9757a8e212cc37adedd5e23da9e6c19fd50",
-  "since": "2026-12-22"
+  "fp": "522fead2aa88f2d2d0da5fac77a94ebbe2a272a6",
+  "since": "2026-12-23"
  },
  "noctiro_getproxy_socks5": {
-  "fp": "d3ac3146df98bee3371fc0372d26b2881a9469d4",
-  "since": "2026-12-22"
+  "fp": "98d791a2dd92b2f546a5ad1c3bb60a5b3df16e88",
+  "since": "2026-12-23"
  },
  "openprx_prx_sd_signatures": {
-  "fp": "3d81ec5bcea4c13ce159ca3cb688dc313a59bed1",
-  "since": "2026-12-22"
+  "fp": "d528693cd6a3fd92446b1297b8d2f95ba8590352",
+  "since": "2026-12-23"
  },
  "openprx_prx_sd_signatures_url_blocklist": {
   "fp": "7db3b6f8fdaf41a0ca36c52ba2466e5ea0f2a3b0",
@@ -120,19 +120,19 @@
   "since": "2026-12-23"
  },
  "vmheaven_vmheaven_io_free_proxy_list": {
-  "fp": "3a3a9c188eb76aa2ed0a07366088a843cdf9588d",
+  "fp": "d272c6ce0b06ed44a1f2fe0acc8d30b6399f24ad",
   "since": "2026-12-23"
  },
  "vmheaven_vmheaven_io_free_proxy_list_https": {
-  "fp": "57da1ae2d59f096f03f0559d1195dc89bc407738",
+  "fp": "e205ccd484ef2f391491c5e15be67f55084513b3",
   "since": "2026-12-23"
  },
  "vpslabcloud_vpslab_free_proxy_list": {
-  "fp": "7647988e5fbfab301e5ef663dca3308fc62fcb3e",
+  "fp": "01ae615ee3189b8df770d4d06bc6eb29c36f5e64",
   "since": "2026-12-23"
  },
  "zenmorro_scanner_list": {
-  "fp": "ab23cd7923280325ceca0631e5af6e76fb3b8012",
-  "since": "2026-12-22"
+  "fp": "75df4ec64235259e9251e46c2404e5be8670fb09",
+  "since": "2026-12-23"
  }
 }
