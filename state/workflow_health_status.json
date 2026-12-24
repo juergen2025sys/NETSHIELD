@@ -1,14 +1,19 @@
 {
-  "updated": "2026-12-24 15:50 CET (Europe/Berlin)",
+  "updated": "2026-12-24 20:30 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 2,
-  "error": 1,
+  "error": 2,
   "errors": [
     {
       "file": "auto_feed_discovery.yml",
       "check": "Dict-Mutation in Schleife",
       "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    },
+    {
+      "file": "Production Health",
+      "check": "Drift: honeypot_ips.txt",
+      "detail": "honeypot_ips.txt: 2,151,806 \u2192 1,201,988 (-44%) \u2013 starker R\u00fcckgang seit letztem Check"
     }
   ],
   "warnings": [
@@ -30,7 +35,7 @@
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "c09537867473a790ecdd6b2852104b8ff1559a93",
+    "sha": "e4dbcf1c2d5001ab6d9f526db9d83d914ab8d24d",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +47,23 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5967782,
-    "active_blacklist_ipv4.txt": 577894,
-    "blacklist_confidence40_ipv4_part1.txt": 3999474,
+    "combined_threat_blacklist_ipv4_part1.txt": 5972976,
+    "active_blacklist_ipv4.txt": 586106,
+    "blacklist_confidence40_ipv4_part1.txt": 4002423,
     "cve_exploit_ips.txt": 56471,
-    "honeypot_ips.txt": 2151806,
-    "bot_detector_blacklist_ipv4.txt": 1262972
+    "honeypot_ips.txt": 1201988,
+    "bot_detector_blacklist_ipv4.txt": 1263780
   },
   "production_health": {
-    "critical": 0,
+    "critical": 1,
     "warn": 0,
-    "checks": []
+    "checks": [
+      {
+        "level": "CRITICAL",
+        "check": "Drift: honeypot_ips.txt",
+        "detail": "honeypot_ips.txt: 2,151,806 \u2192 1,201,988 (-44%) \u2013 starker R\u00fcckgang seit letztem Check"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [

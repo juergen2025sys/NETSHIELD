@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-24 15:50 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-24 20:30 CET (Europe/Berlin)
 
-**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
+**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 2 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `c09537867473a790ecdd6b2852104b8ff1559a93`
+✅ Commit: `e4dbcf1c2d5001ab6d9f526db9d83d914ab8d24d`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -17,6 +17,7 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | Datei | Check | Detail |
 |---|---|---|
 | `auto_feed_discovery.yml` | Dict-Mutation in Schleife | Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) – RuntimeError bei Dict-Größenänderung |
+| `Production Health` | Drift: honeypot_ips.txt | honeypot_ips.txt: 2,151,806 → 1,201,988 (-44%) – starker Rückgang seit letztem Check |
 
 ## ⚠️ Warnungen
 
@@ -28,9 +29,11 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 
 ## 🏥 Production Health
 
-**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
+**Status:** 🔴 1 CRITICAL | 🟡 0 WARN
 
-*Alle Production Health Checks bestanden.*
+| Level | Check | Detail |
+|---|---|---|
+| 🔴 CRITICAL | Drift: honeypot_ips.txt | honeypot_ips.txt: 2,151,806 → 1,201,988 (-44%) – starker Rückgang seit letztem Check |
 
 ## Übersicht
 
@@ -75,4 +78,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-24 15:50 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-24 20:30 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
