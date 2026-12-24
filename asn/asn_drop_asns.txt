@@ -1,10 +1,10 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1798117004)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1798118804)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-24 13:47 UTC | ASNs: 4000 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3260 + ASN-Risiko 71, aktiv: 3663)
+# Aktualisiert: 2026-12-24 13:59 UTC | ASNs: 4000 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3260 + ASN-Risiko 71, aktiv: 3663)
 
 AS245	US	PRC-AS	planningresearchcorp.com
 AS932		XNNET LLC	CVE-Exploit-Dichte 0.36%
@@ -349,7 +349,7 @@ AS43060		IPLUS LLC	Dataplane-Dichte 0.99%
 AS43149		Rocket Telecom Center LLC	Honeypot-Feeds-Dichte (Haltezeit, zuletzt auffaellig 2026-12-13)
 AS43175		LUX.NET, LLC	NERD-Dichte 1.46%
 AS43180		Trunk Networks LTD	Bitwire-Outbound-Dichte 0.28%
-AS43197		Closed Joint Stock Company TT mobile	Honigtopf-Dichte 0.26%
+AS43197		Closed Joint Stock Company TT mobile	Honigtopf-Dichte 0.32%
 AS43273		Optik Line LLC	Dataplane-Dichte (Haltezeit, zuletzt auffaellig 2026-12-21)
 AS43330		Individual Entrepreneur Dmitriy Fokin	NERD-Dichte 0.28%
 AS43357			ASN-Risiko 2026-11
@@ -676,7 +676,7 @@ AS55748	JP	MORSE-JP	morsejp.com
 AS55828		Drik ICT Ltd	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-24)
 AS55933	HK	CLOUDIE-AS-AP	cloudie.hk
 AS55953		XIMBO Internet Limited	ThreatFox C2-Dichte 0.65%
-AS56150		Viet Solutions Services Trading Company Limited	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-15)
+AS56150		Viet Solutions Services Trading Company Limited	Honigtopf-Dichte 34.62%
 AS56153		Digital Storage Company Limited	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-17)
 AS56231		MEASAT Broadcast Network Systems Sdn. Bhd.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-24)
 AS56264	BD	TOMATOWEB-BD	tomatoweb.com.bd
@@ -1929,7 +1929,7 @@ AS203168			Maltrail worst_asns
 AS203183		ARNOLD CALLE TELECOM, S.L.	NERD-Dichte (Haltezeit, zuletzt auffaellig 2026-12-24)
 AS203273	RU	NetCraftersOU	aeza.net
 AS203319	RU	GIR-AS-1	gir.network
-AS203451		K-telekom LLC	Honigtopf-Dichte 1.69%
+AS203451		K-telekom LLC	Honigtopf-Dichte 1.78%
 AS203485		Noinet Societa Cooperativa	threat.live-Dichte (Haltezeit, zuletzt auffaellig 2026-12-14)
 AS203493		Egor Timoshenko	USOM-Dichte 0.33%
 AS203557		SIA RixHost	feste eigene Liste
@@ -2388,7 +2388,7 @@ AS216071		SERVERS TECH FZCO	FireHOL-Abusers-Dichte (Haltezeit, zuletzt auffaelli
 AS216078	GB	KREMER-AS	snowcore.io
 AS216127			Maltrail worst_asns
 AS216139		IRONHOST	Bulletproof Hosting Watch 2026-12-14
-AS216151		S.S NETSHOP INTERNET SERVICES LTD	Honigtopf-Dichte 0.51%
+AS216151		S.S NETSHOP INTERNET SERVICES LTD	Honigtopf-Dichte (Haltezeit, zuletzt auffaellig 2026-12-24)
 AS216188		Bieber IT GmbH	USOM-Dichte 0.28%
 AS216234			Maltrail worst_asns
 AS216240		MortalSoft	Maltrail worst_asns
