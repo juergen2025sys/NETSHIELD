@@ -1,7 +1,7 @@
 # NETSHIELD Bot-Detector Blacklist (Proxy-Feeds)
-# Aktualisiert: 2026-12-24 21:14 CET (Europe/Berlin)
+# Aktualisiert: 2026-12-24 21:16 CET (Europe/Berlin)
 # Quellen: 34 Proxy-Feeds
-# Gesamt: 1264462 | +714 neu | -32 entfernt
+# Gesamt: 1264464 | +715 neu | -31 entfernt
 
 1.0.0.4
 1.0.0.13
@@ -485081,6 +485081,7 @@
 95.9.43.124
 95.9.44.148
 95.9.47.205
+95.9.47.222
 95.9.48.142
 95.9.61.203
 95.9.63.122
