@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2026-12-24 02:51 CET (Europe/Berlin)
+Lauf: 2026-12-24 03:06 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -95,15 +95,15 @@ _61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: 📉 -1,898 (Rückgang) (jetzt 11,475,338 IPs)
+- Seit letztem Lauf: ➡️ unverändert (jetzt 11,475,338 IPs)
 - Seit Zyklus-Start (2026-12-21): 📉 -38,525 (Rückgang)
 - Letzter combined-Cleanup-Pass: 120,241 IPs durch Ablauf entfernt (davon 100,000 Watchlist/30T, 20,241 Active/180T), 2,303,152 neue IPs hinzugekommen (davon 2,568,893 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 561 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 1 geschützt entfernt, 104,362 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 18,381,012 (Summe 8 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
+- Neue IPs (Summe letzter Läufe): 16,070,430 (Summe 7 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
 - Entfernte IPs (abgelaufen): heute 120,241 | gestern 120,928 (Kalendertag, aus Ablauf-Ledgern)
   - davon Watchlist/30 Tage: heute 100,000 | gestern 100,000
   - davon Active/180 Tage: heute 20,241 | gestern 20,928
-- Netto-Wachstum (~24h): 📉 -77,657 (~24h) ⚠️ **schrumpft aktuell netto** - mehr entfernt als neu aufgenommen
-- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2026-12-23T13:33 bis 2026-12-24T01:37 UTC
+- Netto-Wachstum (~24h): 📉 -86,537 (~24h) ⚠️ **schrumpft aktuell netto** - mehr entfernt als neu aufgenommen
+- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2026-12-23T13:36 bis 2026-12-24T01:56 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
@@ -126,3 +126,4 @@ _61 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2026-12-23 16:46 CET (Europe/Berlin) | 11,572,430 | 1120042 | 5204826 | 0 |
 | 2026-12-23 20:25 CET (Europe/Berlin) | 11,477,236 | 1120037 | 5204757 | 0 |
 | 2026-12-24 02:51 CET (Europe/Berlin) | 11,475,338 | 1068142 | 5224801 | 0 |
+| 2026-12-24 03:06 CET (Europe/Berlin) | 11,475,338 | 1068142 | 5224801 | 0 |
