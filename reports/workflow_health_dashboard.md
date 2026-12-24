@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-23 23:50 CET (Europe/Berlin)
+**Stand:** 2026-12-24 06:55 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -10,33 +10,28 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 - **Echte Combined-Runs:** 8 / 8 erwartet
 - **Skip-Runs (Idempotenz-Guard):** 16
-- **Lucken (>210min zwischen echten Runs):** 1
-  - 2026-12-23 02:43 CET (Europe/Berlin) -> 2026-12-23 06:48 CET (Europe/Berlin) (244 min)
+- **Lucken (>210min zwischen echten Runs):** 0
 
 ## Letzte 7 Tage
 
-- **Echte Combined-Runs:** 72
+- **Echte Combined-Runs:** 71
 - **Skip-Runs:** 126
-- **Fehlgeschlagene Runs:** 1
-- **Lucken >210min:** 6
+- **Fehlgeschlagene Runs:** 0
+- **Lucken >210min:** 5
 - **Groesste Lucke:** 2026-12-18 01:08 CET (Europe/Berlin) -> 2026-12-18 05:30 CET (Europe/Berlin) (262 min = 4h 22min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 478
+- **Watchdog-Laeufe insgesamt:** 480
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 127
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 126
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-23 16:40 CET (Europe/Berlin) (Run #51371595998, Laufzeit 22m 23s)
-- 2026-12-23 17:16 CET (Europe/Berlin) (Run #51379291058, Laufzeit 36s)
-- 2026-12-23 19:06 CET (Europe/Berlin) (Run #51402483334, Laufzeit 16s)
-- 2026-12-23 20:05 CET (Europe/Berlin) (Run #51414481440, Laufzeit 29m 16s)
 - 2026-12-23 22:15 CET (Europe/Berlin) (Run #51439905320, Laufzeit 2m 2s)
-
-## Fehlgeschlagene Combined-Runs (7d)
-
-- 2026-12-17 00:56 CET (Europe/Berlin) - cancelled - Run #49936406175 (40s)
+- 2026-12-23 23:54 CET (Europe/Berlin) (Run #51457931462, Laufzeit 18m 24s)
+- 2026-12-24 01:28 CET (Europe/Berlin) (Run #51473217029, Laufzeit 14s)
+- 2026-12-24 01:44 CET (Europe/Berlin) (Run #51475817999, Laufzeit 25m 41s)
+- 2026-12-24 03:14 CET (Europe/Berlin) (Run #51489547224, Laufzeit 12s)
 
 ---
 
