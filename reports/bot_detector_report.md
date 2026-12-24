@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-24 06:57 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-24 06:58 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -8,8 +8,8 @@
 | Metrik | Wert |
 |---|---|
 | Gesamt IPs | **1,269,543** |
-| Neu (heute) | **+1,528** |
-| Entfernt | **-281** |
+| Neu (heute) | **+0** |
+| Entfernt | **-0** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-24 06:57 CET (Europe/Berlin)*
+*Generiert: 2026-12-24 06:58 CET (Europe/Berlin)*
