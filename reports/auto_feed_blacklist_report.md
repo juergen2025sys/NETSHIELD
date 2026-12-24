@@ -1,20 +1,20 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-24 19:41 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-24 21:18 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 143 |
-| Erfolgreich frisch geladen | 128 |
+| Erfolgreich frisch geladen | 127 |
 | Aus vorherigem Snapshot erhalten | 0 |
 | Ohne Daten/Fallback | 2 |
-| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 13 |
+| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 33 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,403,596 |
-| Eindeutige IP/CIDR-Eintraege | 4,721,782 |
-| Neu ggü. vorherigem Snapshot | 1,171 |
-| Entfernt ggü. vorherigem Snapshot | 991 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,406,929 |
+| Eindeutige IP/CIDR-Eintraege | 4,722,220 |
+| Neu ggü. vorherigem Snapshot | 3,439 |
+| Entfernt ggü. vorherigem Snapshot | 3,001 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -41,3 +41,4 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `zabbixsti_ips` | 17 | 124 |
 | `chawkr_iocs` | 17 | 378 |
 | `malwareontap_malwareontap_iocs` | 15 | 3,160 |
+| `globus_intr_lists` | 14 | 4,589 |
