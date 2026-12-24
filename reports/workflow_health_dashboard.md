@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-24 14:42 CET (Europe/Berlin)
+**Stand:** 2026-12-24 23:46 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -8,31 +8,31 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 ## Letzte 24h
 
-- **Echte Combined-Runs:** 9 / 8 erwartet
-- **Skip-Runs (Idempotenz-Guard):** 15
+- **Echte Combined-Runs:** 11 / 8 erwartet
+- **Skip-Runs (Idempotenz-Guard):** 13
 - **Lucken (>210min zwischen echten Runs):** 1
   - 2026-12-24 02:10 CET (Europe/Berlin) -> 2026-12-24 07:00 CET (Europe/Berlin) (290 min)
 
 ## Letzte 7 Tage
 
-- **Echte Combined-Runs:** 71
-- **Skip-Runs:** 123
+- **Echte Combined-Runs:** 73
+- **Skip-Runs:** 117
 - **Fehlgeschlagene Runs:** 0
 - **Lucken >210min:** 6
 - **Groesste Lucke:** 2026-12-24 02:10 CET (Europe/Berlin) -> 2026-12-24 07:00 CET (Europe/Berlin) (290 min = 4h 50min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 478
+- **Watchdog-Laeufe insgesamt:** 472
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 123
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 121
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-24 07:00 CET (Europe/Berlin) (Run #51522561752, Laufzeit 27m 30s)
-- 2026-12-24 09:03 CET (Europe/Berlin) (Run #51541646522, Laufzeit 3m 5s)
-- 2026-12-24 09:59 CET (Europe/Berlin) (Run #51550757989, Laufzeit 22m 39s)
-- 2026-12-24 12:02 CET (Europe/Berlin) (Run #51571255994, Laufzeit 14s)
-- 2026-12-24 12:53 CET (Europe/Berlin) (Run #51579507402, Laufzeit 22m 52s)
+- 2026-12-24 17:03 CET (Europe/Berlin) (Run #51620764375, Laufzeit 21m 58s)
+- 2026-12-24 18:21 CET (Europe/Berlin) (Run #51633433483, Laufzeit 19s)
+- 2026-12-24 20:09 CET (Europe/Berlin) (Run #51650077132, Laufzeit 29s)
+- 2026-12-24 21:18 CET (Europe/Berlin) (Run #51660181599, Laufzeit 1m 11s)
+- 2026-12-24 22:30 CET (Europe/Berlin) (Run #51670395432, Laufzeit 25m 1s)
 
 ---
 
