@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-25 06:50 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-25 06:52 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -26,7 +26,7 @@
 
 | Quelle | IPs |
 |---|---|
-| ❌ `turntuptechnologies_iocs_scanner` | 0 |
+| ✅ `turntuptechnologies_iocs_scanner` | 88 |
 | ✅ `openprx_prx_sd_signatures` | 149,931 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,798 |
 | ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,155 |
@@ -36,7 +36,7 @@
 | ✅ `tuanminpay_live_proxy` | 16,268 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 243,853 |
 | ✅ `noctiro_getproxy` | 5,312 |
-| ❌ `noctiro_getproxy_socks5` | 0 |
+| ✅ `noctiro_getproxy_socks5` | 8,856 |
 | ✅ `mohammedcha_proxripper_socks4` | 113,114 |
 | ✅ `mohammedcha_proxripper_http` | 118,858 |
 | ✅ `mohammedcha_proxripper_socks5` | 115,506 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-25 06:50 CET (Europe/Berlin)*
+*Generiert: 2026-12-25 06:52 CET (Europe/Berlin)*
