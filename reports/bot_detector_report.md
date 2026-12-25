@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-25 13:49 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-25 13:52 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,217,488** |
-| Neu (heute) | **+58** |
-| Entfernt | **-37** |
+| Gesamt IPs | **1,217,482** |
+| Neu (heute) | **+54** |
+| Entfernt | **-39** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,8 +29,8 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 88 |
 | ✅ `openprx_prx_sd_signatures` | 149,931 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,798 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,899 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,262 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,328 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 3,682 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
 | ✅ `vpslabcloud_vpslab_free_proxy_list` | 955 |
 | ✅ `tuanminpay_live_proxy` | 16,134 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-25 13:49 CET (Europe/Berlin)*
+*Generiert: 2026-12-25 13:52 CET (Europe/Berlin)*
