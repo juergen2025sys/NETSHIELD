@@ -1,7 +1,7 @@
 # Title: Stamparm Maltrail Trails - malicious (DNS-only)
 # Quelle: https://github.com/stamparm/trails/tree/main/malicious
-# Aktualisiert: 2026-12-26 00:13 CET
-# Eintraege: 195306
+# Aktualisiert: 2026-12-26 00:43 CET
+# Eintraege: 195312
 # Erzeugt von NETSHIELD (scripts/dns_list_mirror.py) fuer OPNsense Unbound DNSBL
 
 0-4.top
@@ -36271,6 +36271,7 @@ cdn-static-3.altamontagna.in.net
 cdn-static-4.grossesystem.in.net
 cdn-static-cloud.net
 cdn-static-v5.petitnuage.in.net
+cdn-static.ink
 cdn-static.structuralgridhub.in.net
 cdn-statics.net
 cdn-staticsv.com
@@ -38308,6 +38309,7 @@ cdnimagerequests.com
 cdnions.com
 cdnj.site
 cdnj.space
+cdnjquery.net
 cdnjs-cloud.com
 cdnjs-cloudflare.com
 cdnjs-storage.com
@@ -38315,7 +38317,9 @@ cdnjs.bootstrapcdn.cfd
 cdnjs.bootstrapscdn.com
 cdnjs.cloudflire.com
 cdnjs.cloudflire.net
+cdnjs.ink
 cdnjs.pw
+cdnjs.shop
 cdnjs.st
 cdnjs.us
 cdnjs.ws
@@ -94166,6 +94170,7 @@ jquerycdnlib.at
 jquerycdnlibrary.com
 jquerycloud.com
 jquerycloud.host
+jquerycloud.ink
 jquerycodemagento.com
 jquerycss.online
 jquerycss.space
@@ -94479,6 +94484,7 @@ jsdeliddvr.net
 jsdelijsm.com
 jsdelive.com
 jsdeliver.info
+jsdeliver.site
 jsdelivr.at
 jsdelivr.autos
 jsdelivr.biz
