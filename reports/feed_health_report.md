@@ -1,7 +1,7 @@
 # Feed Health Monitor – Report
-**Aktualisiert:** 2026-12-24 07:56 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-25 08:15 CET (Europe/Berlin)
 
-**Feeds gesamt:** 118 | ✅ 115 OK | ⚠️ 2 leer | ❌ 1 Fehler
+**Feeds gesamt:** 118 | ✅ 116 OK | ⚠️ 1 leer | ❌ 1 Fehler
 
 ---
 ## ✅ DataPlane-Feeds (Phase 1)
@@ -10,159 +10,158 @@ Alle 17 DataPlane-Feeds erreichbar und liefern IPs.
 
 | Feed | Status | HTTP | IPs (Sample) | Reaktionszeit |
 |---|---|---|---|---|
-| `dataplane_dnsrd` | ✅ | 200 | ~11083 | 2120ms |
-| `dataplane_dnsrdany` | ✅ | 200 | ~400 | 360ms |
-| `dataplane_dnstcp` | ✅ | 200 | ~1428 | 620ms |
-| `dataplane_dnsversion` | ✅ | 200 | ~10220 | 2240ms |
-| `dataplane_ntpmode3` | ✅ | 200 | ~5002 | 2130ms |
-| `dataplane_ntpmode6` | ✅ | 200 | ~599 | 670ms |
-| `dataplane_ntpmode7` | ✅ | 200 | ~734 | 690ms |
-| `dataplane_proto41` | ✅ | 200 | ~50208 | 19500ms |
-| `dataplane_sipinvitation` | ✅ | 200 | ~89 | 420ms |
-| `dataplane_sipquery` | ✅ | 200 | ~7308 | 2000ms |
-| `dataplane_sipregistration` | ✅ | 200 | ~372 | 220ms |
-| `dataplane_smtpdata` | ✅ | 200 | ~373 | 260ms |
-| `dataplane_smtpgreet` | ✅ | 200 | ~12449 | 3550ms |
-| `dataplane_sshclient` | ✅ | 200 | ~27013 | 6390ms |
-| `dataplane_sshpwauth` | ✅ | 200 | ~14261 | 2890ms |
-| `dataplane_telnetlogin` | ✅ | 200 | ~38355 | 8420ms |
-| `dataplane_vncrfb` | ✅ | 200 | ~3075 | 750ms |
+| `dataplane_dnsrd` | ✅ | 200 | ~10615 | 2500ms |
+| `dataplane_dnsrdany` | ✅ | 200 | ~464 | 600ms |
+| `dataplane_dnstcp` | ✅ | 200 | ~1426 | 640ms |
+| `dataplane_dnsversion` | ✅ | 200 | ~9724 | 3490ms |
+| `dataplane_ntpmode3` | ✅ | 200 | ~5651 | 1870ms |
+| `dataplane_ntpmode6` | ✅ | 200 | ~593 | 530ms |
+| `dataplane_ntpmode7` | ✅ | 200 | ~723 | 560ms |
+| `dataplane_proto41` | ✅ | 200 | ~50462 | 19510ms |
+| `dataplane_sipinvitation` | ✅ | 200 | ~79 | 210ms |
+| `dataplane_sipquery` | ✅ | 200 | ~6927 | 2520ms |
+| `dataplane_sipregistration` | ✅ | 200 | ~361 | 370ms |
+| `dataplane_smtpdata` | ✅ | 200 | ~359 | 580ms |
+| `dataplane_smtpgreet` | ✅ | 200 | ~12714 | 5430ms |
+| `dataplane_sshclient` | ✅ | 200 | ~26993 | 8760ms |
+| `dataplane_sshpwauth` | ✅ | 200 | ~14320 | 3560ms |
+| `dataplane_telnetlogin` | ✅ | 200 | ~37251 | 11040ms |
+| `dataplane_vncrfb` | ✅ | 200 | ~3320 | 1380ms |
 
 ## ❌ Fehlerhafte Feeds
 
 | Feed | HTTP | Fehler | Reaktionszeit |
 |---|---|---|---|
-| `tn3w_opendata` | 404 | HTTP 404 | 156ms |
+| `tn3w_opendata` | 404 | HTTP 404 | 201ms |
 
 ## ⚠️ Feeds ohne IPs (möglicherweise leer oder falsches Format)
 
 | Feed | HTTP | Reaktionszeit |
 |---|---|---|
-| `greedybear_recur` | 200 | 560ms |
-| `isc_webscanner` | 200 | 930ms |
+| `greedybear_recur` | 200 | 700ms |
 
 ## ✅ Alle Feeds – Übersicht
 
 | Feed | Status | HTTP | IPs (Sample) | Reaktionszeit |
 |---|---|---|---|---|
-| `1birdo_lyrebird_intel` | ✅ | 200 | ~6125 | 230ms |
-| `4ip_high_security` | ✅ | 200 | ~76437 | 1110ms |
-| `abuseipdb_axllent` | ✅ | 200 | ~85911 | 1900ms |
-| `abuseipdb_s100_30d` | ✅ | 200 | ~194670 | 16990ms |
-| `abuseipdb_s100_7d` | ✅ | 200 | ~130257 | 9840ms |
-| `abuseipdb_score100` | ✅ | 200 | ~9194 | 540ms |
-| `binary_defense` | ✅ | 200 | ~3793 | 680ms |
-| `bitwire_ipblocklist` | ✅ | 200 | ~1796342 | 40510ms |
-| `bitwire_outbound` | ✅ | 200 | ~121721 | 8160ms |
-| `blocklist_de_all` | ✅ | 200 | ~26322 | 1770ms |
-| `blocklist_de_export` | ✅ | 200 | ~26322 | 1530ms |
-| `blocklist_de_ssh` | ✅ | 200 | ~5204 | 1280ms |
-| `blocklist_de_strongips` | ✅ | 200 | ~291 | 470ms |
-| `blocklist_net_ua` | ✅ | 200 | ~203522 | 4980ms |
-| `bsdly_bruteforcers` | ✅ | 200 | ~140801 | 7460ms |
-| `bsdly_pop3` | ✅ | 200 | ~5298 | 1730ms |
-| `bsdly_traplist` | ✅ | 200 | ~1528 | 1340ms |
-| `c2_iplist` | ✅ | 200 | ~117 | 400ms |
-| `c2intel_unverified_30d` | ✅ | 200 | ~23088 | 710ms |
-| `cinsarmy` | ✅ | 200 | ~15000 | 1000ms |
-| `cinsscore` | ✅ | 200 | ~15000 | 660ms |
-| `crowdsec_ssh` | ✅ | 200 | ~8867 | 560ms |
-| `cypher139_ipblacklist` | ✅ | 200 | ~32579 | 840ms |
-| `danger_bruteforce` | ✅ | 200 | ~1897 | 2370ms |
-| `data_shield_full` | ✅ | 200 | ~113170 | 1760ms |
-| `dataplane_dnsrd` | ✅ | 200 | ~11083 | 2120ms |
-| `dataplane_dnsrdany` | ✅ | 200 | ~400 | 360ms |
-| `dataplane_dnstcp` | ✅ | 200 | ~1428 | 620ms |
-| `dataplane_dnsversion` | ✅ | 200 | ~10220 | 2240ms |
-| `dataplane_ntpmode3` | ✅ | 200 | ~5002 | 2130ms |
-| `dataplane_ntpmode6` | ✅ | 200 | ~599 | 670ms |
-| `dataplane_ntpmode7` | ✅ | 200 | ~734 | 690ms |
-| `dataplane_proto41` | ✅ | 200 | ~50208 | 19500ms |
-| `dataplane_sipinvitation` | ✅ | 200 | ~89 | 420ms |
-| `dataplane_sipquery` | ✅ | 200 | ~7308 | 2000ms |
-| `dataplane_sipregistration` | ✅ | 200 | ~372 | 220ms |
-| `dataplane_smtpdata` | ✅ | 200 | ~373 | 260ms |
-| `dataplane_smtpgreet` | ✅ | 200 | ~12449 | 3550ms |
-| `dataplane_sshclient` | ✅ | 200 | ~27013 | 6390ms |
-| `dataplane_sshpwauth` | ✅ | 200 | ~14261 | 2890ms |
-| `dataplane_telnetlogin` | ✅ | 200 | ~38355 | 8420ms |
-| `dataplane_vncrfb` | ✅ | 200 | ~3075 | 750ms |
-| `ddrimus_http_threats` | ✅ | 200 | ~350 | 480ms |
-| `dshield_daily_sources` | ✅ | 200 | ~41672 | 33510ms |
-| `emth361h_honeypot_iocs_blocklist_high` | ✅ | 200 | ~6418 | 170ms |
-| `et_compromised` | ✅ | 200 | ~1884 | 720ms |
-| `f3csystems` | ✅ | 200 | ~3202 | 570ms |
-| `fadouse_botnet` | ✅ | 200 | ~19234 | 1530ms |
-| `fadouse_c2` | ✅ | 200 | ~20661 | 1650ms |
-| `fadouse_loader` | ✅ | 200 | ~1731 | 2960ms |
-| `fadouse_malware` | ✅ | 200 | ~79348 | 7890ms |
-| `fadouse_ransomware` | ✅ | 200 | ~365 | 660ms |
-| `fadouse_rat` | ✅ | 200 | ~5259 | 770ms |
-| `fadouse_stealer` | ✅ | 200 | ~2054 | 1260ms |
-| `fadouse_worm` | ✅ | 200 | ~207 | 660ms |
-| `firehol_abusers_1d` | ✅ | 200 | ~3237 | 1410ms |
-| `firehol_anonymous` | ✅ | 200 | ~1747281 | 32409ms |
-| `firehol_level2` | ✅ | 200 | ~18886 | 1900ms |
-| `firehol_level3` | ✅ | 200 | ~13714 | 1710ms |
-| `firehol_level4` | ✅ | 200 | ~164734 | 4019ms |
-| `fontaine_cloud` | ✅ | 200 | ~8800 | 340ms |
-| `freakuency_threatfeed` | ✅ | 200 | ~27474 | 3330ms |
-| `greedybear_recur` | ⚠️ | 200 | ~0 | 560ms |
-| `greensnow` | ✅ | 200 | ~2622 | 1220ms |
-| `hagezi_tif_cdn` | ✅ | 200 | ~37772 | 1680ms |
-| `herrbischoff_ipbl` | ✅ | 200 | ~11356 | 2009ms |
-| `hezhidong_scanguard` | ✅ | 200 | ~323 | 390ms |
-| `honigtopf_2` | ✅ | 200 | ~467362 | 7260ms |
-| `interserver` | ✅ | 200 | ~31109 | 1900ms |
-| `ipsum_level5` | ✅ | 200 | ~4087 | 790ms |
-| `ipsum_level7` | ✅ | 200 | ~451 | 330ms |
-| `ipsum_master` | ✅ | 200 | ~150285 | 3080ms |
-| `isc_webscanner` | ⚠️ | 200 | ~0 | 930ms |
-| `jotaqc_fail2ban_ip_observations` | ✅ | 200 | ~2590 | 210ms |
-| `knock_knock_month` | ✅ | 200 | ~37969 | 840ms |
-| `kotivahdit_blocklist` | ✅ | 200 | ~12899 | 420ms |
-| `lelabtechnique_listes` | ✅ | 200 | ~636 | 280ms |
-| `magicteamc_bad_ips` | ✅ | 200 | ~1649208 | 34990ms |
-| `nawabs11_terrarium` | ✅ | 200 | ~22814 | 870ms |
-| `nawabs11_terrarium_ssh_bruteforce` | ✅ | 200 | ~9918 | 570ms |
-| `nerd_bad_ips_med_conf` | ✅ | 200 | ~164131 | 5440ms |
-| `nerd_bl_login` | ✅ | 200 | ~152339 | 4760ms |
-| `nerd_bl_scan` | ✅ | 200 | ~387860 | 11590ms |
-| `netapi_compromised` | ✅ | 200 | ~212891 | 2730ms |
-| `netmountains_blocklist` | ✅ | 200 | ~69435 | 4160ms |
-| `nuug_pop3gropers` | ✅ | 200 | ~157904 | 5710ms |
-| `pgl_yoyo_adservers` | ✅ | 200 | ~8664 | 1580ms |
-| `romain_marcoux` | ✅ | 200 | ~40000 | 1040ms |
-| `romainmarcoux_aa` | ✅ | 200 | ~300000 | 4930ms |
-| `romainmarcoux_ab` | ✅ | 200 | ~300000 | 7310ms |
-| `romainmarcoux_outgoing_aa` | ✅ | 200 | ~131072 | 2880ms |
-| `rtbh_com_tr` | ✅ | 200 | ~49900 | 3520ms |
-| `rutgers_drop` | ✅ | 200 | ~2132 | 540ms |
-| `sefinek_malicious` | ✅ | 200 | ~232855 | 9190ms |
-| `serp07_dude_blacklist` | ✅ | 200 | ~8660 | 2200ms |
-| `shadowwhisperer_probes` | ✅ | 200 | ~36186 | 3220ms |
-| `shadowwhisperer_scanners` | ✅ | 200 | ~70558 | 4940ms |
-| `shadowwhisperer_threats` | ✅ | 200 | ~19320 | 2500ms |
-| `shadowwhisperer_threats_uncl` | ✅ | 200 | ~100297 | 5000ms |
-| `sky_poppy_recent` | ✅ | 200 | ~80415 | 1280ms |
-| `stamparm_c2_ips` | ✅ | 200 | ~201614 | 530ms |
-| `threat_live` | ✅ | 200 | ~31864 | 4220ms |
-| `threathive_blocklist` | ✅ | 200 | ~306367 | 6320ms |
-| `threatslist_paloalto_edl` | ✅ | 200 | ~45137 | 1220ms |
-| `threatview_high_conf` | ✅ | 200 | ~19529 | 1700ms |
-| `toxyl_ossh_swarm_wordlists` | ✅ | 200 | ~30614 | 1030ms |
-| `trontech_inc_cyberspf_blocklists` | ✅ | 200 | ~661 | 210ms |
-| `ufukart_blacklist` | ✅ | 200 | ~270104 | 2280ms |
-| `ultimate_hosts_ips0` | ✅ | 200 | ~144538 | 5770ms |
-| `urlhaus_agh` | ✅ | 200 | ~18503 | 1850ms |
-| `usom_ips` | ✅ | 200 | ~19354 | 370ms |
-| `ustc_blacklist` | ✅ | 200 | ~10653 | 250ms |
-| `viriback_c2` | ✅ | 200 | ~8135 | 3050ms |
-| `voipbl` | ✅ | 200 | ~118988 | 1790ms |
-| `yuexuan_hfish` | ✅ | 200 | ~187 | 360ms |
-| `zerof_ipextractor` | ✅ | 200 | ~34603 | 1460ms |
-| `zikmadol_trapline_ioc` | ✅ | 200 | ~9311 | 600ms |
-| `tn3w_opendata` | ❌ | 404 | ~0 | 156ms |
+| `1birdo_lyrebird_intel` | ✅ | 200 | ~6094 | 770ms |
+| `4ip_high_security` | ✅ | 200 | ~73786 | 3740ms |
+| `abuseipdb_axllent` | ✅ | 200 | ~86547 | 2830ms |
+| `abuseipdb_s100_30d` | ✅ | 200 | ~196502 | 16020ms |
+| `abuseipdb_s100_7d` | ✅ | 200 | ~131168 | 10910ms |
+| `abuseipdb_score100` | ✅ | 200 | ~9334 | 1020ms |
+| `binary_defense` | ✅ | 200 | ~4097 | 540ms |
+| `bitwire_ipblocklist` | ✅ | 200 | ~1795908 | 43390ms |
+| `bitwire_outbound` | ✅ | 200 | ~122431 | 5120ms |
+| `blocklist_de_all` | ✅ | 200 | ~25831 | 2340ms |
+| `blocklist_de_export` | ✅ | 200 | ~25831 | 2230ms |
+| `blocklist_de_ssh` | ✅ | 200 | ~5333 | 830ms |
+| `blocklist_de_strongips` | ✅ | 200 | ~292 | 300ms |
+| `blocklist_net_ua` | ✅ | 200 | ~207402 | 5020ms |
+| `bsdly_bruteforcers` | ✅ | 200 | ~141117 | 5090ms |
+| `bsdly_pop3` | ✅ | 200 | ~5256 | 1700ms |
+| `bsdly_traplist` | ✅ | 200 | ~777 | 810ms |
+| `c2_iplist` | ✅ | 200 | ~113 | 680ms |
+| `c2intel_unverified_30d` | ✅ | 200 | ~22781 | 1130ms |
+| `cinsarmy` | ✅ | 200 | ~15000 | 440ms |
+| `cinsscore` | ✅ | 200 | ~15000 | 510ms |
+| `crowdsec_ssh` | ✅ | 200 | ~8981 | 620ms |
+| `cypher139_ipblacklist` | ✅ | 200 | ~32693 | 1990ms |
+| `danger_bruteforce` | ✅ | 200 | ~1895 | 2290ms |
+| `data_shield_full` | ✅ | 200 | ~114479 | 2420ms |
+| `dataplane_dnsrd` | ✅ | 200 | ~10615 | 2500ms |
+| `dataplane_dnsrdany` | ✅ | 200 | ~464 | 600ms |
+| `dataplane_dnstcp` | ✅ | 200 | ~1426 | 640ms |
+| `dataplane_dnsversion` | ✅ | 200 | ~9724 | 3490ms |
+| `dataplane_ntpmode3` | ✅ | 200 | ~5651 | 1870ms |
+| `dataplane_ntpmode6` | ✅ | 200 | ~593 | 530ms |
+| `dataplane_ntpmode7` | ✅ | 200 | ~723 | 560ms |
+| `dataplane_proto41` | ✅ | 200 | ~50462 | 19510ms |
+| `dataplane_sipinvitation` | ✅ | 200 | ~79 | 210ms |
+| `dataplane_sipquery` | ✅ | 200 | ~6927 | 2520ms |
+| `dataplane_sipregistration` | ✅ | 200 | ~361 | 370ms |
+| `dataplane_smtpdata` | ✅ | 200 | ~359 | 580ms |
+| `dataplane_smtpgreet` | ✅ | 200 | ~12714 | 5430ms |
+| `dataplane_sshclient` | ✅ | 200 | ~26993 | 8760ms |
+| `dataplane_sshpwauth` | ✅ | 200 | ~14320 | 3560ms |
+| `dataplane_telnetlogin` | ✅ | 200 | ~37251 | 11040ms |
+| `dataplane_vncrfb` | ✅ | 200 | ~3320 | 1380ms |
+| `ddrimus_http_threats` | ✅ | 200 | ~345 | 540ms |
+| `dshield_daily_sources` | ✅ | 200 | ~38771 | 31000ms |
+| `emth361h_honeypot_iocs_blocklist_high` | ✅ | 200 | ~6418 | 440ms |
+| `et_compromised` | ✅ | 200 | ~1884 | 790ms |
+| `f3csystems` | ✅ | 200 | ~3203 | 770ms |
+| `fadouse_botnet` | ✅ | 200 | ~19268 | 2200ms |
+| `fadouse_c2` | ✅ | 200 | ~20692 | 3150ms |
+| `fadouse_loader` | ✅ | 200 | ~1745 | 3980ms |
+| `fadouse_malware` | ✅ | 200 | ~79411 | 11200ms |
+| `fadouse_ransomware` | ✅ | 200 | ~366 | 900ms |
+| `fadouse_rat` | ✅ | 200 | ~5266 | 970ms |
+| `fadouse_stealer` | ✅ | 200 | ~2057 | 2290ms |
+| `fadouse_worm` | ✅ | 200 | ~208 | 1020ms |
+| `firehol_abusers_1d` | ✅ | 200 | ~3679 | 1490ms |
+| `firehol_anonymous` | ✅ | 200 | ~1747283 | 36780ms |
+| `firehol_level2` | ✅ | 200 | ~18278 | 1670ms |
+| `firehol_level3` | ✅ | 200 | ~13943 | 990ms |
+| `firehol_level4` | ✅ | 200 | ~164359 | 4250ms |
+| `fontaine_cloud` | ✅ | 200 | ~8800 | 510ms |
+| `freakuency_threatfeed` | ✅ | 200 | ~27607 | 3060ms |
+| `greedybear_recur` | ⚠️ | 200 | ~0 | 700ms |
+| `greensnow` | ✅ | 200 | ~2460 | 940ms |
+| `hagezi_tif_cdn` | ✅ | 200 | ~37959 | 1220ms |
+| `herrbischoff_ipbl` | ✅ | 200 | ~11408 | 1630ms |
+| `hezhidong_scanguard` | ✅ | 200 | ~323 | 430ms |
+| `honigtopf_2` | ✅ | 200 | ~440080 | 10530ms |
+| `interserver` | ✅ | 200 | ~39965 | 1810ms |
+| `ipsum_level5` | ✅ | 200 | ~3906 | 1150ms |
+| `ipsum_level7` | ✅ | 200 | ~453 | 540ms |
+| `ipsum_master` | ✅ | 200 | ~149931 | 3460ms |
+| `isc_webscanner` | ✅ | 200 | ~441757 | 40320ms |
+| `jotaqc_fail2ban_ip_observations` | ✅ | 200 | ~2627 | 230ms |
+| `knock_knock_month` | ✅ | 200 | ~37772 | 650ms |
+| `kotivahdit_blocklist` | ✅ | 200 | ~12899 | 500ms |
+| `lelabtechnique_listes` | ✅ | 200 | ~633 | 340ms |
+| `magicteamc_bad_ips` | ✅ | 200 | ~1653823 | 39930ms |
+| `nawabs11_terrarium` | ✅ | 200 | ~22814 | 1520ms |
+| `nawabs11_terrarium_ssh_bruteforce` | ✅ | 200 | ~9918 | 390ms |
+| `nerd_bad_ips_med_conf` | ✅ | 200 | ~169675 | 4580ms |
+| `nerd_bl_login` | ✅ | 200 | ~149615 | 3980ms |
+| `nerd_bl_scan` | ✅ | 200 | ~390621 | 7610ms |
+| `netapi_compromised` | ✅ | 200 | ~210282 | 1960ms |
+| `netmountains_blocklist` | ✅ | 200 | ~69133 | 4750ms |
+| `nuug_pop3gropers` | ✅ | 200 | ~157915 | 2760ms |
+| `pgl_yoyo_adservers` | ✅ | 200 | ~8664 | 1430ms |
+| `romain_marcoux` | ✅ | 200 | ~40000 | 1800ms |
+| `romainmarcoux_aa` | ✅ | 200 | ~300000 | 8250ms |
+| `romainmarcoux_ab` | ✅ | 200 | ~300000 | 10790ms |
+| `romainmarcoux_outgoing_aa` | ✅ | 200 | ~131072 | 2510ms |
+| `rtbh_com_tr` | ✅ | 200 | ~50938 | 3750ms |
+| `rutgers_drop` | ✅ | 200 | ~2360 | 510ms |
+| `sefinek_malicious` | ✅ | 200 | ~232949 | 7230ms |
+| `serp07_dude_blacklist` | ✅ | 200 | ~8697 | 2510ms |
+| `shadowwhisperer_probes` | ✅ | 200 | ~36166 | 2310ms |
+| `shadowwhisperer_scanners` | ✅ | 200 | ~70576 | 3600ms |
+| `shadowwhisperer_threats` | ✅ | 200 | ~19587 | 1260ms |
+| `shadowwhisperer_threats_uncl` | ✅ | 200 | ~101313 | 3540ms |
+| `sky_poppy_recent` | ✅ | 200 | ~79954 | 1250ms |
+| `stamparm_c2_ips` | ✅ | 200 | ~201443 | 1940ms |
+| `threat_live` | ✅ | 200 | ~32006 | 3820ms |
+| `threathive_blocklist` | ✅ | 200 | ~315201 | 7730ms |
+| `threatslist_paloalto_edl` | ✅ | 200 | ~43851 | 1230ms |
+| `threatview_high_conf` | ✅ | 200 | ~16837 | 1640ms |
+| `toxyl_ossh_swarm_wordlists` | ✅ | 200 | ~30614 | 1350ms |
+| `trontech_inc_cyberspf_blocklists` | ✅ | 200 | ~816 | 300ms |
+| `ufukart_blacklist` | ✅ | 200 | ~271798 | 4660ms |
+| `ultimate_hosts_ips0` | ✅ | 200 | ~144539 | 4640ms |
+| `urlhaus_agh` | ✅ | 200 | ~18476 | 1360ms |
+| `usom_ips` | ✅ | 200 | ~19493 | 740ms |
+| `ustc_blacklist` | ✅ | 200 | ~10556 | 520ms |
+| `viriback_c2` | ✅ | 200 | ~8135 | 3010ms |
+| `voipbl` | ✅ | 200 | ~119291 | 1580ms |
+| `yuexuan_hfish` | ✅ | 200 | ~282 | 330ms |
+| `zerof_ipextractor` | ✅ | 200 | ~33634 | 1080ms |
+| `zikmadol_trapline_ioc` | ✅ | 200 | ~9440 | 820ms |
+| `tn3w_opendata` | ❌ | 404 | ~0 | 201ms |
 
 ---
-*Generiert: 2026-12-24 07:56 CET (Europe/Berlin) | 118 Feeds geprüft*
+*Generiert: 2026-12-25 08:15 CET (Europe/Berlin) | 118 Feeds geprüft*
