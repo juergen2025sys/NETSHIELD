@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2026-12-25 06:48 CET (Europe/Berlin)
+**Stand:** 2026-12-25 14:34 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -9,29 +9,30 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 ## Letzte 24h
 
 - **Echte Combined-Runs:** 10 / 8 erwartet
-- **Skip-Runs (Idempotenz-Guard):** 14
-- **Lucken (>210min zwischen echten Runs):** 0
+- **Skip-Runs (Idempotenz-Guard):** 16
+- **Lucken (>210min zwischen echten Runs):** 1
+  - 2026-12-25 02:39 CET (Europe/Berlin) -> 2026-12-25 06:51 CET (Europe/Berlin) (252 min)
 
 ## Letzte 7 Tage
 
-- **Echte Combined-Runs:** 72
-- **Skip-Runs:** 119
+- **Echte Combined-Runs:** 73
+- **Skip-Runs:** 118
 - **Fehlgeschlagene Runs:** 0
-- **Lucken >210min:** 5
+- **Lucken >210min:** 6
 - **Groesste Lucke:** 2026-12-24 02:10 CET (Europe/Berlin) -> 2026-12-24 07:00 CET (Europe/Berlin) (290 min = 4h 50min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 469
+- **Watchdog-Laeufe insgesamt:** 465
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 121
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 122
 
 Letzte Watchdog-Eingriffe:
-- 2026-12-24 22:30 CET (Europe/Berlin) (Run #51670395432, Laufzeit 25m 1s)
-- 2026-12-25 00:01 CET (Europe/Berlin) (Run #51682762148, Laufzeit 16s)
-- 2026-12-25 00:57 CET (Europe/Berlin) (Run #51690078455, Laufzeit 39s)
-- 2026-12-25 02:44 CET (Europe/Berlin) (Run #51703990540, Laufzeit 26s)
-- 2026-12-25 04:00 CET (Europe/Berlin) (Run #51713528531, Laufzeit 59s)
+- 2026-12-25 09:16 CET (Europe/Berlin) (Run #51753777791, Laufzeit 57s)
+- 2026-12-25 09:51 CET (Europe/Berlin) (Run #51758285560, Laufzeit 24m 34s)
+- 2026-12-25 10:08 CET (Europe/Berlin) (Run #51760446654, Laufzeit 14s)
+- 2026-12-25 12:13 CET (Europe/Berlin) (Run #51776023260, Laufzeit 13s)
+- 2026-12-25 13:53 CET (Europe/Berlin) (Run #51788090430, Laufzeit 3m 1s)
 
 ---
 
