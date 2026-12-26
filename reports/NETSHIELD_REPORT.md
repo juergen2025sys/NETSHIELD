@@ -1,5 +1,5 @@
 # 🛡 NETSHIELD Report
-**Aktualisiert:** 2026-12-26 07:22 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-26 07:56 CET (Europe/Berlin)
 
 ---
 ## 📊 Listen-Übersicht
@@ -22,11 +22,11 @@
 
 **⚠️ Leer:** `greedybear_recur`
 
-**🧊 Eingefroren (3):** `hezhidong_scanguard` 23T, `kotivahdit_blocklist` 19T, `toxyl_ossh_swarm_wordlists` 16T
+**🧊 Eingefroren (3):** `hezhidong_scanguard` 24T, `kotivahdit_blocklist` 20T, `toxyl_ossh_swarm_wordlists` 17T
 
 *1 davon ≥21 Tage → im Combined automatisch in Quarantäne (eingefrorene HQ-Feeds zählen nicht mehr als frische Bestätigung, betroffene IPs altern normal aus). Details: [reports/stale_feed_report.md](reports/stale_feed_report.md)*
 
-*Letzter Check: 2026-12-25 08:15 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
+*Letzter Check: 2026-12-26 07:53 CET (Europe/Berlin) – Details: [reports/feed_health_report.md](reports/feed_health_report.md)*
 
 ---
 ## ⚙️ Workflow Health
@@ -34,4 +34,4 @@
 *Details: [reports/workflow_health_report.md](reports/workflow_health_report.md)*
 
 ---
-*Automatisch generiert von NETSHIELD Report Generator · 2026-12-26 07:22 CET (Europe/Berlin)*
+*Automatisch generiert von NETSHIELD Report Generator · 2026-12-26 07:56 CET (Europe/Berlin)*
