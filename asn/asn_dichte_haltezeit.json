@@ -48,7 +48,7 @@
 "why": "Dataplane-Dichte"
 },
 "12486": {
-"density": 1.49,
+"density": 1.89,
 "last_seen": "2026-12-26",
 "name": "TeleYemen",
 "why": "Honigtopf-Dichte"
@@ -2661,7 +2661,7 @@
 "density": 0.7,
 "last_seen": "2026-12-26",
 "name": "PT Warna Data Multimedia",
-"why": "AbuseIPDB-Dichte"
+"why": "Honeypot-Feeds-Dichte"
 },
 "141123": {
 "density": 0.98,
@@ -5388,7 +5388,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "203451": {
-"density": 1.51,
+"density": 1.42,
 "last_seen": "2026-12-26",
 "name": "K-telekom LLC",
 "why": "Honigtopf-Dichte"
@@ -5466,7 +5466,7 @@
 "why": "NERD-Dichte"
 },
 "204106": {
-"density": 0.59,
+"density": 0.68,
 "last_seen": "2026-12-26",
 "name": "CJSC Babilon-Mobile",
 "why": "Honigtopf-Dichte"
@@ -5520,7 +5520,7 @@
 "why": "NERD-Dichte"
 },
 "204829": {
-"density": 3.12,
+"density": 2.73,
 "last_seen": "2026-12-26",
 "name": "Onet Group Ltd.",
 "why": "Honigtopf-Dichte"
@@ -6180,10 +6180,10 @@
 "why": "NERD-Dichte"
 },
 "209366": {
-"density": 0.62,
+"density": 0.55,
 "last_seen": "2026-12-26",
 "name": "SEMrush CY LTD",
-"why": "AbuseIPDB-Dichte"
+"why": "NERD-Dichte"
 },
 "209373": {
 "density": 17.38,
@@ -18129,7 +18129,7 @@
 "density": 1.69,
 "last_seen": "2026-12-26",
 "name": "JSC \"E-Publish\"",
-"why": "NERD-Dichte"
+"why": "ThreatFox C2-Dichte"
 },
 "34385": {
 "density": 0.29,
@@ -18804,7 +18804,7 @@
 "why": "FireHOL-Abusers-Dichte"
 },
 "400619": {
-"density": 9.64,
+"density": 9.62,
 "last_seen": "2026-12-26",
 "name": "AROSSCLOUD INC.",
 "why": "Honeypot-Feeds-Dichte"
@@ -19170,7 +19170,7 @@
 "why": "Bitwire-Outbound-Dichte"
 },
 "43197": {
-"density": 0.32,
+"density": 0.28,
 "last_seen": "2026-12-26",
 "name": "Closed Joint Stock Company TT mobile",
 "why": "Honigtopf-Dichte"
