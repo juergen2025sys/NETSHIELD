@@ -1,11 +1,11 @@
 # NETSHIELD - Spamhaus ASN-DROP + BPH_Research + Maltrail (Bulletproof-/Kriminellen-Netzbetreiber)
-# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1798311404)
+# Quelle ASNs: https://www.spamhaus.org/drop/asndrop.json (Stand Spamhaus: 1798322204)
 # Zusatz-ASNs: https://raw.githubusercontent.com/crimsonvector/BPH_Research/main/BPH_Master.csv (MIT; T1/T2, ohne Upstream/aufgeloest)
 # Zusatz-ASNs: https://raw.githubusercontent.com/stamparm/maltrail/master/data/worst_asns.txt (nur Teil 2, ohne grosse Hoster)
 # Zusatz-ASNs: https://ai.rud.is/posts/ (Bulletproof Hosting Watch, Bericht 2026-12-14)
 # Quelle Netze: github.com/ipverse/as-ip-blocks (CC0)
-# Aktualisiert: 2026-12-26 19:52 UTC | ASNs: 4293 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3553 + ASN-Risiko 71, aktiv: 3955)
-# IPv6-Netze: 7784
+# Aktualisiert: 2026-12-26 22:23 UTC | ASNs: 4300 (Spamhaus 507 + BPH 37 + Maltrail 99 + BPH-Watch 8 + eigene 18 + Dichte ThreatFox/AbuseIPDB/threat.live/Dataplane/Honeypot-Feeds/Honigtopf/FireHOL/CVE-Exploit/Bitwire 3560 + ASN-Risiko 71, aktiv: 3962)
+# IPv6-Netze: 7791
 
 2001:470:491::/48
 2001:470:526::/48
@@ -3089,6 +3089,7 @@
 2804:cf0::/32
 2804:d1c::/32
 2804:d20::/32
+2804:d34::/32
 2804:d3c::/32
 2804:d70::/32
 2804:d74::/32
@@ -3257,6 +3258,7 @@
 2804:1bd0::/32
 2804:1bdc::/32
 2804:1be4::/32
+2804:1c18::/32
 2804:1c1c::/32
 2804:1c4c::/32
 2804:1c90::/32
@@ -3648,6 +3650,7 @@
 2804:3aa0::/32
 2804:3aac::/32
 2804:3ac0::/32
+2804:3acc::/32
 2804:3ad8::/32
 2804:3af8::/32
 2804:3b04::/32
@@ -3816,6 +3819,7 @@
 2804:470c::/32
 2804:4718::/32
 2804:4720::/32
+2804:4738::/32
 2804:4760::/33
 2804:4760:8000::/34
 2804:47c4::/32
@@ -3860,6 +3864,7 @@
 2804:4b10::/37
 2804:4b38::/32
 2804:4b4c::/32
+2804:4b70::/32
 2804:4bb0::/32
 2804:4bd8::/37
 2804:4bd8:8000::/33
@@ -4468,6 +4473,7 @@
 2804:767c:3000::/38
 2804:767c:4000::/34
 2804:767c:8000::/33
+2804:76a4::/32
 2804:76a8::/32
 2804:76b4::/32
 2804:76bc::/32
@@ -4487,6 +4493,7 @@
 2804:777c::/32
 2804:7780:8000::/33
 2804:7790::/32
+2804:7794::/32
 2804:77ac:8000::/33
 2804:77dc::/34
 2804:77e4::/32
