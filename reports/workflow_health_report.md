@@ -1,12 +1,12 @@
 # Workflow Health Checker – Report
-**Aktualisiert:** 2026-12-26 00:25 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-26 08:13 CET (Europe/Berlin)
 
-**Workflows:** 37 | ✅ 35 OK | ⚠️ 2 Warnung | ❌ 1 Fehler
+**Workflows:** 37 | ✅ 35 OK | ⚠️ 3 Warnung | ❌ 1 Fehler
 
 ---
 ## Regressionstests
 
-✅ Commit: `40dea8f09937e6d02f9eab99136f00d45ba1b44c`
+✅ Commit: `5c8f3ee15a5d0daa6a906a2bef0ceac4fc8620c2`
 
 507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden.
 
@@ -25,12 +25,17 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `auto_feed_discovery.yml` | Doppelter Import | Block 0: Doppelte Imports: random as _random(3x), threading as _threading(2x), Counter as _Counter(2x) – moeglicherweise Copy-Paste-Artefakt |
 | `update_combined_blacklist.yml` | Untrusted Feed hq=True | 10 Feed(s) mit hq=True ohne bekannten Betreiber – IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: "nawabs11_terrarium" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); "1birdo_lyrebird_intel" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); "jotaqc_fail2ban_ip_observations" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); "kotivahdit_blocklist" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); "tn3w_opendata" (https://github.com/tn3w/opendata/releases/download/data/abus); "trontech_inc_cyberspf_blocklists" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc) |
 | `Cross-Workflow` | Doppelte Feed-URLs | 1 URL(s) in mehreren Workflows – today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml |
+| `Production Health` | Drift: active_blacklist_ipv4.txt | active_blacklist_ipv4.txt: 593,167 → 479,098 (-19%) – deutlicher Rückgang |
+| `Production Health` | Drift: bot_detector_blacklist_ipv4.txt | bot_detector_blacklist_ipv4.txt: 1,264,450 → 1,028,875 (-19%) – deutlicher Rückgang |
 
 ## 🏥 Production Health
 
-**Status:** 🔴 0 CRITICAL | 🟡 0 WARN
+**Status:** 🔴 0 CRITICAL | 🟡 2 WARN
 
-*Alle Production Health Checks bestanden.*
+| Level | Check | Detail |
+|---|---|---|
+| 🟡 WARN | Drift: active_blacklist_ipv4.txt | active_blacklist_ipv4.txt: 593,167 → 479,098 (-19%) – deutlicher Rückgang |
+| 🟡 WARN | Drift: bot_detector_blacklist_ipv4.txt | bot_detector_blacklist_ipv4.txt: 1,264,450 → 1,028,875 (-19%) – deutlicher Rückgang |
 
 ## Übersicht
 
@@ -75,4 +80,4 @@ Diese Pruefung meldet nur Warnungen. Sie prueft bekannte Fehlerfaelle; sie garan
 | `workflow_health_dashboard.yml` | ✅ OK | 0 | 0 | `5 */6 * * *` |
 
 ---
-*Generiert: 2026-12-26 00:25 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*
+*Generiert: 2026-12-26 08:13 CET (Europe/Berlin) | 37 Workflow-Dateien geprüft*

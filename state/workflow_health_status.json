@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-26 00:25 CET (Europe/Berlin)",
+  "updated": "2026-12-26 08:13 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
-  "warn": 2,
+  "warn": 3,
   "error": 1,
   "errors": [
     {
@@ -26,11 +26,21 @@
       "file": "Cross-Workflow",
       "check": "Doppelte Feed-URLs",
       "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
+    },
+    {
+      "file": "Production Health",
+      "check": "Drift: active_blacklist_ipv4.txt",
+      "detail": "active_blacklist_ipv4.txt: 593,167 \u2192 479,098 (-19%) \u2013 deutlicher R\u00fcckgang"
+    },
+    {
+      "file": "Production Health",
+      "check": "Drift: bot_detector_blacklist_ipv4.txt",
+      "detail": "bot_detector_blacklist_ipv4.txt: 1,264,450 \u2192 1,028,875 (-19%) \u2013 deutlicher R\u00fcckgang"
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "40dea8f09937e6d02f9eab99136f00d45ba1b44c",
+    "sha": "5c8f3ee15a5d0daa6a906a2bef0ceac4fc8620c2",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -42,17 +52,28 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 5987154,
-    "active_blacklist_ipv4.txt": 593167,
-    "blacklist_confidence40_ipv4_part1.txt": 4008726,
-    "cve_exploit_ips.txt": 57101,
-    "honeypot_ips.txt": 2144318,
-    "bot_detector_blacklist_ipv4.txt": 1264450
+    "combined_threat_blacklist_ipv4_part1.txt": 5968664,
+    "active_blacklist_ipv4.txt": 479098,
+    "blacklist_confidence40_ipv4_part1.txt": 4004481,
+    "cve_exploit_ips.txt": 57616,
+    "honeypot_ips.txt": 2138298,
+    "bot_detector_blacklist_ipv4.txt": 1028875
   },
   "production_health": {
     "critical": 0,
-    "warn": 0,
-    "checks": []
+    "warn": 2,
+    "checks": [
+      {
+        "level": "WARN",
+        "check": "Drift: active_blacklist_ipv4.txt",
+        "detail": "active_blacklist_ipv4.txt: 593,167 \u2192 479,098 (-19%) \u2013 deutlicher R\u00fcckgang"
+      },
+      {
+        "level": "WARN",
+        "check": "Drift: bot_detector_blacklist_ipv4.txt",
+        "detail": "bot_detector_blacklist_ipv4.txt: 1,264,450 \u2192 1,028,875 (-19%) \u2013 deutlicher R\u00fcckgang"
+      }
+    ]
   },
   "parts_history": {
     "combined_threat_blacklist_ipv4.txt": [
