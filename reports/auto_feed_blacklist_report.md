@@ -1,26 +1,26 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-26 16:06 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-26 17:01 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 143 |
-| Erfolgreich frisch geladen | 126 |
+| Erfolgreich frisch geladen | 127 |
 | Aus vorherigem Snapshot erhalten | 0 |
-| Ohne Daten/Fallback | 3 |
+| Ohne Daten/Fallback | 2 |
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 33 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 6,896,457 |
-| Eindeutige IP/CIDR-Eintraege | 4,517,745 |
-| Neu ggü. vorherigem Snapshot | 569 |
-| Entfernt ggü. vorherigem Snapshot | 15 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,305,253 |
+| Eindeutige IP/CIDR-Eintraege | 4,706,815 |
+| Neu ggü. vorherigem Snapshot | 189,851 |
+| Entfernt ggü. vorherigem Snapshot | 781 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
 ## Feeds ohne aktuelle oder vorherige Daten
 
-`gazpitchy92_ip_blocklist`, `inversetangent_honeypot_lab`, `lokadns_tik`
+`inversetangent_honeypot_lab`, `lokadns_tik`
 
 ## ⚠️ Eingefrorene Auto-Feeds (≥14 Tage identischer Inhalt)
 
@@ -32,9 +32,9 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `configserverapps_service_blocklists_highrisk` | 27 | 5,631 |
 | `mannan_adnan_c2_honeypot` | 25 | 152 |
 | `beartester34_bearbuilds_honeynet` | 24 | 22,129 |
+| `kotivahdit_blocklist_ipv4_high_7d` | 22 | 9,072 |
 | `raven_gt_ai_agent_attack_signatures` | 22 | 1,156 |
 | `runtechx_dns_runtech_ao` | 21 | 21,372 |
-| `kotivahdit_blocklist_ipv4_high_7d` | 21 | 9,072 |
 | `configserverapps_service_blocklists_blocklist_full` | 20 | 174,798 |
 | `codingwithitrik_itrik_ip_reputation_checking` | 20 | 73 |
 | `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 20 | 63 |
