@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-26 18:50 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-26 19:59 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,031,406** |
-| Neu (heute) | **+49** |
-| Entfernt | **-46** |
+| Gesamt IPs | **1,031,408** |
+| Neu (heute) | **+10** |
+| Entfernt | **-8** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,11 +29,11 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 85 |
 | ✅ `openprx_prx_sd_signatures` | 152,564 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,807 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,281 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,891 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,655 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,289 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,144 |
-| ✅ `tuanminpay_live_proxy` | 16,252 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,405 |
+| ✅ `tuanminpay_live_proxy` | 16,246 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 244,318 |
 | ✅ `noctiro_getproxy` | 4,932 |
 | ✅ `noctiro_getproxy_socks5` | 8,950 |
@@ -46,8 +46,8 @@
 | ✅ `hookzof_socks5_list` | 6,778 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 5,316 |
 | ❌ `lula73_bot_detector` | 0 |
-| ✅ `mrmarble_proxy_list` | 1,038 |
-| ✅ `mrmarble_proxy_list_http` | 376 |
+| ✅ `mrmarble_proxy_list` | 1,052 |
+| ✅ `mrmarble_proxy_list_http` | 444 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 787 |
 | ✅ `zenmorro_scanner_list` | 3,470 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 512 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-26 18:50 CET (Europe/Berlin)*
+*Generiert: 2026-12-26 19:59 CET (Europe/Berlin)*
