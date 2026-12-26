@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2026-12-26 17:47 CET (Europe/Berlin)  
+**Aktualisiert:** 2026-12-26 18:50 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,031,403** |
-| Neu (heute) | **+543** |
-| Entfernt | **-104** |
+| Gesamt IPs | **1,031,406** |
+| Neu (heute) | **+49** |
+| Entfernt | **-46** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 34 |
@@ -29,25 +29,25 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 85 |
 | ✅ `openprx_prx_sd_signatures` | 152,564 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,807 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,074 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,952 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,281 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,891 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,118 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,144 |
 | ✅ `tuanminpay_live_proxy` | 16,252 |
-| ✅ `gitrecon1455_fresh_proxy_list` | 244,281 |
+| ✅ `gitrecon1455_fresh_proxy_list` | 244,318 |
 | ✅ `noctiro_getproxy` | 4,932 |
 | ✅ `noctiro_getproxy_socks5` | 8,950 |
 | ✅ `mohammedcha_proxripper_socks4` | 112,187 |
 | ✅ `mohammedcha_proxripper_http` | 118,227 |
 | ✅ `mohammedcha_proxripper_socks5` | 114,554 |
 | ✅ `ian_lusule_proxies` | 2,659 |
-| ✅ `configserverapps_service_blocklists_botscout_30d` | 2,672 |
+| ✅ `configserverapps_service_blocklists_botscout_30d` | 2,675 |
 | ✅ `mitchellkrogza_nginx_ultimate_bad_bot_blocker` | 10,642 |
 | ✅ `hookzof_socks5_list` | 6,778 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 5,316 |
 | ❌ `lula73_bot_detector` | 0 |
-| ✅ `mrmarble_proxy_list` | 1,074 |
-| ✅ `mrmarble_proxy_list_http` | 446 |
+| ✅ `mrmarble_proxy_list` | 1,038 |
+| ✅ `mrmarble_proxy_list_http` | 376 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 787 |
 | ✅ `zenmorro_scanner_list` | 3,470 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 512 |
@@ -66,4 +66,4 @@
 > Diese 34 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2026-12-26 17:47 CET (Europe/Berlin)*
+*Generiert: 2026-12-26 18:50 CET (Europe/Berlin)*
