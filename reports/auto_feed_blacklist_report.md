@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2026-12-26 17:01 CET (Europe/Berlin)
+**Aktualisiert:** 2026-12-26 18:55 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 33 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 7,305,253 |
-| Eindeutige IP/CIDR-Eintraege | 4,706,815 |
-| Neu ggü. vorherigem Snapshot | 189,851 |
-| Entfernt ggü. vorherigem Snapshot | 781 |
+| Feed-Treffer (IP/CIDR × Feed) | 7,307,655 |
+| Eindeutige IP/CIDR-Eintraege | 4,707,966 |
+| Neu ggü. vorherigem Snapshot | 1,323 |
+| Entfernt ggü. vorherigem Snapshot | 172 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -30,15 +30,15 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 |---|---:|---:|
 | `cbuijs_accomplist_adblock_ip_v3` | 27 | 113 |
 | `configserverapps_service_blocklists_highrisk` | 27 | 5,631 |
-| `mannan_adnan_c2_honeypot` | 25 | 152 |
-| `beartester34_bearbuilds_honeynet` | 24 | 22,129 |
+| `mannan_adnan_c2_honeypot` | 26 | 152 |
+| `beartester34_bearbuilds_honeynet` | 25 | 22,129 |
 | `kotivahdit_blocklist_ipv4_high_7d` | 22 | 9,072 |
 | `raven_gt_ai_agent_attack_signatures` | 22 | 1,156 |
 | `runtechx_dns_runtech_ao` | 21 | 21,372 |
+| `codingwithitrik_itrik_ip_reputation_checking` | 21 | 73 |
+| `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 21 | 63 |
 | `configserverapps_service_blocklists_blocklist_full` | 20 | 174,798 |
-| `codingwithitrik_itrik_ip_reputation_checking` | 20 | 73 |
-| `codingwithitrik_itrik_ip_reputation_checking_ip_report_20261203_123929` | 20 | 63 |
-| `zabbixsti_ips` | 18 | 124 |
-| `chawkr_iocs` | 18 | 378 |
+| `zabbixsti_ips` | 19 | 124 |
+| `chawkr_iocs` | 19 | 378 |
 | `malwareontap_malwareontap_iocs` | 17 | 3,160 |
 | `globus_intr_lists` | 15 | 4,589 |
