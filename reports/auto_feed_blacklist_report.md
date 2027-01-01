@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2027-01-01 17:56 CET (Europe/Berlin)
+**Aktualisiert:** 2027-01-01 20:48 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 34 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,587,818 |
-| Eindeutige IP/CIDR-Eintraege | 5,902,968 |
-| Neu ggü. vorherigem Snapshot | 1 |
-| Entfernt ggü. vorherigem Snapshot | 0 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,611,473 |
+| Eindeutige IP/CIDR-Eintraege | 5,906,529 |
+| Neu ggü. vorherigem Snapshot | 3,834 |
+| Entfernt ggü. vorherigem Snapshot | 273 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -31,13 +31,13 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `cbuijs_accomplist_adblock_ip_v3` | 33 | 113 |
 | `configserverapps_service_blocklists_highrisk` | 33 | 5,631 |
 | `configserverapps_service_blocklists_blocklist_full` | 26 | 174,798 |
-| `zabbixsti_ips` | 24 | 124 |
+| `zabbixsti_ips` | 25 | 124 |
 | `itsecops_groms_external_blocklist_feeds` | 18 | 5,061 |
 | `liderredcro_ip_black_list` | 18 | 46,950 |
 | `liderredcro_ip_black_list_argus_ips_threat` | 18 | 43,484 |
 | `felixforsman_honeynet_threat_hunting` | 18 | 7,334 |
 | `cybersecuritymsip_threat_intelligence` | 18 | 9,767 |
-| `universalsewingsupply_ip_blocklist` | 16 | 182 |
+| `universalsewingsupply_ip_blocklist` | 17 | 182 |
 | `facialwash_repot` | 16 | 733 |
 | `bnlktm_ipblock` | 16 | 1 |
 | `ps1985sw_blocklists` | 16 | 215 |
