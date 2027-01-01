@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2027-01-01 20:46 CET (Europe/Berlin)  
+**Aktualisiert:** 2027-01-01 20:47 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -32,7 +32,7 @@
 | ✅ `vmheaven_vmheaven_io_free_proxy_list` | 4,479 |
 | ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,015 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,024 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 953 |
 | ✅ `tuanminpay_live_proxy` | 17,291 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 245,624 |
 | ✅ `noctiro_getproxy` | 4,886 |
@@ -58,7 +58,7 @@
 | ✅ `error7_ip_lists` | 63,452 |
 | ✅ `kraloveckey_ipsets_blocklist_r2_drop2_scanners` | 80,815 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 2,572 |
-| ✅ `cmahmud_proxies` | 524 |
+| ✅ `cmahmud_proxies` | 523 |
 | ✅ `battleace12_collab_free_proxy_list` | 95 |
 | ✅ `td_commits_botnets` | 17,278 |
 
@@ -67,4 +67,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2027-01-01 20:46 CET (Europe/Berlin)*
+*Generiert: 2027-01-01 20:47 CET (Europe/Berlin)*
