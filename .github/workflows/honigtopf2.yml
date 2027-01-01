@@ -1,0 +1,132 @@
+name: Honigtopf 2
+
+# NEU 2026-12-05 (Nutzerwunsch): Angreifer-IPs aus Community-Honigtopf-
+# Meldungen. Statt Abos (lieferten zu wenig) werden die Meldungen ueber die
+# Suche nach Honigtopf-/Scanner-/Brute-Force-/C2-Begriffen gefunden - neue
+# Einreicher kommen automatisch dazu. Sammelspeicher
+# honigtopf2/honigtopf2_state.tsv, IPs bleiben 7 Tage nach der letzten Meldung.
+# Ergebnis: honigtopf2/honigtopf2_ips.txt (Combined-Quelle "honigtopf_2"),
+# Bericht honigtopf2/honigtopf2_report.md - alles im Ordner honigtopf2/.
+# Diagnose (05.12.2026 abends): Livestand im Log, Experten-Urteil (Router
+# wie bei Mixture-of-Experts), Kurzbericht in der Step Summary,
+# honigtopf2_meldungen.tsv (jede Meldung des letzten Laufs) und
+# honigtopf2_lauf.jsonl (eine JSON-Zeile je Lauf, letzte 60).
+# Benoetigt die Secrets HONIGTOPF2_API_KEY und HONIGTOPF2_ZUGANG (Adresse,
+# Header und Pfade der Quelle - stehen bewusst nicht im Code).
+#
+# Hauptausloeser ist der NETSHIELD Report Generator (stuendlich, Step
+# "Trigger Honigtopf 2" mit von_report=true). Der Gate unten laesst dann nur
+# durch, wenn das letzte echte Sammeln (Commit der state.tsv) >= 45 min her
+# ist -> etwa jede Stunde (05.12.2026 Nutzerwunsch "1h erneuert", vorher
+# 170 min). 45 statt 60, weil der Commit erst am Laufende entsteht (~6 min)
+# und die Report-Anstoesse nicht exakt stuendlich kommen. Von Hand: 12 min.
+# Der Cron ist nur Fallback (jetzt stuendlich, gleiche 45-min-Bremse).
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      von_report:
+        description: "Vom Report Generator angestossen: nur laufen, wenn das letzte echte Sammeln >= 45 min her ist."
+        type: boolean
+        default: false
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+permissions:
+  contents: write
+  actions: read
+  issues: none
+  packages: none
+  pull-requests: none
+  security-events: none
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  honigtopf2:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Skip if Honigtopf 2 ran recently
+        id: recent
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VON_REPORT: ${{ github.event.inputs.von_report }}
+        run: |
+          # 05.12.2026: stuendlich statt alle 3 h (Report-Anstoss und Cron)
+          if [ "${VON_REPORT}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            FENSTER_MIN=45
+          else
+            FENSTER_MIN=12
+          fi
+          # FIX BREMSE (05.12.2026): Frueher zaehlte jeder "erfolgreiche" Lauf -
+          # auch die uebersprungenen. Jeder stuendliche Skip setzte das
+          # 170-min-Fenster neu, echte Laeufe kamen nur noch per Cron.
+          # Jetzt zaehlt nur, wann ein Lauf WIRKLICH gesammelt hat: der letzte
+          # Commit von honigtopf2/honigtopf2_state.tsv (Skips und Abstuerze
+          # schreiben diese Datei nie).
+          letzter=$(gh api "repos/${{ github.repository }}/commits?path=honigtopf2/honigtopf2_state.tsv&per_page=1" \
+            --jq '.[0].commit.committer.date // empty' 2>/dev/null || true)
+          if [ -z "$letzter" ]; then
+            echo "Letzter Sammel-Lauf unbekannt - fuehre aus"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          alter_min=$(( ( $(date -u +%s) - $(date -u -d "$letzter" +%s) ) / 60 ))
+          bis=$(TZ=Europe/Berlin date -d "$letzter" '+%d.%m.%Y %H:%M')
+          if [ "$alter_min" -lt "$FENSTER_MIN" ]; then
+            echo "Honigtopf 2 hat vor ${alter_min} min gesammelt (${bis} Uhr) - Bremse ${FENSTER_MIN} min - skip"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Letzter Sammel-Lauf vor ${alter_min} min (${bis} Uhr) - Bremse ${FENSTER_MIN} min - fuehre aus"
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout Repository
+        if: steps.recent.outputs.skip != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+
+      - name: Meldungen suchen und IPs sammeln
+        if: steps.recent.outputs.skip != 'true'
+        env:
+          HONIGTOPF2_API_KEY: ${{ secrets.HONIGTOPF2_API_KEY }}
+          HONIGTOPF2_ZUGANG: ${{ secrets.HONIGTOPF2_ZUGANG }}
+        run: python3 -u honigtopf2/honigtopf2_build.py
+
+      # Commit auch nach einem Fehler im Sammel-Schritt (nicht bei Abbruch):
+      # dann landet wenigstens das Lauf-Protokoll mit dem Absturzgrund im Repo.
+      # IP-Liste und Speicher werden bei einem Absturz nicht neu geschrieben.
+      - name: Commit
+        if: steps.recent.outputs.skip != 'true' && !cancelled()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in honigtopf2/honigtopf2_ips.txt honigtopf2/honigtopf2_state.tsv honigtopf2/honigtopf2_report.md \
+                   honigtopf2/honigtopf2_meldungen.tsv honigtopf2/honigtopf2_lauf.jsonl \
+                   honigtopf2/honigtopf2_neu.txt; do
+            # Eine einzelne Datei (z. B. durch .gitignore gesperrt) darf den
+            # Commit der IP-Liste nie mehr verhindern (Fehler 05.12.2026:
+            # *.log stand in .gitignore -> Lauf-Protokoll heisst jetzt .jsonl).
+            if [ -f "$f" ]; then
+              git add -- "$f" || echo "::warning ::$f konnte nicht hinzugefuegt werden - uebersprungen"
+            fi
+          done
+          if git diff --staged --quiet; then
+            echo "Keine Aenderungen"
+            exit 0
+          fi
+          git commit -m "Honigtopf 2: $(TZ=Europe/Berlin date '+%Y-%m-%d %H:%M %Z')"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "${GITHUB_REF_NAME}" && git rebase -X theirs "origin/${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && { echo "Push erfolgreich (Versuch $attempt)"; exit 0; }
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 3))
+          done
+          echo "FEHLER: Push nach 5 Versuchen fehlgeschlagen"
+          exit 1

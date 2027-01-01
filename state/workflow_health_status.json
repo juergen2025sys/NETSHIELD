@@ -1,0 +1,99 @@
+{
+  "updated": "2027-01-01 16:49 CET (Europe/Berlin)",
+  "total": 37,
+  "ok": 35,
+  "warn": 3,
+  "error": 1,
+  "errors": [
+    {
+      "file": "auto_feed_discovery.yml",
+      "check": "Dict-Mutation in Schleife",
+      "detail": "Block 0: 'del' in for-Schleife ohne list()-Kopie (approved_feeds) \u2013 RuntimeError bei Dict-Gr\u00f6\u00dfen\u00e4nderung"
+    }
+  ],
+  "warnings": [
+    {
+      "file": "auto_feed_discovery.yml",
+      "check": "Doppelter Import",
+      "detail": "Block 0: Doppelte Imports: random as _random(3x), threading as _threading(2x), Counter as _Counter(2x) \u2013 moeglicherweise Copy-Paste-Artefakt"
+    },
+    {
+      "file": "update_combined_blacklist.yml",
+      "check": "Untrusted Feed hq=True",
+      "detail": "10 Feed(s) mit hq=True ohne bekannten Betreiber \u2013 IPs bleiben dauerhaft in active_blacklist ohne Score-Altern: \"nawabs11_terrarium\" (https://raw.githubusercontent.com/nawabs11/terrarium/HEAD/to); \"1birdo_lyrebird_intel\" (https://raw.githubusercontent.com/1Birdo/lyrebird-intel/HEAD); \"jotaqc_fail2ban_ip_observations\" (https://raw.githubusercontent.com/JotaQC/fail2ban-ip-observa); \"kotivahdit_blocklist\" (https://raw.githubusercontent.com/kotivahdit/blocklist/HEAD/); \"tn3w_opendata\" (https://github.com/tn3w/opendata/releases/download/data/abus); \"trontech_inc_cyberspf_blocklists\" (https://raw.githubusercontent.com/Trontech-Inc/cyberspf-bloc)"
+    },
+    {
+      "file": "Cross-Workflow",
+      "check": "Doppelte Feed-URLs",
+      "detail": "1 URL(s) in mehreren Workflows \u2013 today_count Aufblaehung moeglich: ip-blocklist-month.txt in honeypot_monitor.yml+update_combined_blacklist.yml"
+    },
+    {
+      "file": "Production Health",
+      "check": "Push-Limit Naehe",
+      "detail": "auto_feed_blacklist_ipv4.txt: 80.1 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+    },
+    {
+      "file": "Production Health",
+      "check": "Push-Limit Naehe",
+      "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+    },
+    {
+      "file": "Production Health",
+      "check": "Push-Limit Naehe",
+      "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+    }
+  ],
+  "regression_tests": {
+    "schema": 1,
+    "sha": "b323bda3a8e3a187543371805d09ae77807ac025",
+    "status": "passed",
+    "tests_run": 507,
+    "failures": [],
+    "errors": [],
+    "skipped": [],
+    "unexpected_successes": [],
+    "missing_required": [],
+    "required_not_passed": [],
+    "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
+  },
+  "ip_counts": {
+    "combined_threat_blacklist_ipv4_part1.txt": 6274693,
+    "active_blacklist_ipv4.txt": 526598,
+    "blacklist_confidence40_ipv4_part1.txt": 4031903,
+    "cve_exploit_ips.txt": 60852,
+    "honeypot_ips.txt": 2170112,
+    "bot_detector_blacklist_ipv4.txt": 1022205
+  },
+  "production_health": {
+    "critical": 0,
+    "warn": 3,
+    "checks": [
+      {
+        "level": "WARN",
+        "check": "Push-Limit Naehe",
+        "detail": "auto_feed_blacklist_ipv4.txt: 80.1 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      },
+      {
+        "level": "WARN",
+        "check": "Push-Limit Naehe",
+        "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      },
+      {
+        "level": "WARN",
+        "check": "Push-Limit Naehe",
+        "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      }
+    ]
+  },
+  "parts_history": {
+    "combined_threat_blacklist_ipv4.txt": [
+      "combined_threat_blacklist_ipv4_part1.txt",
+      "combined_threat_blacklist_ipv4_part2.txt"
+    ],
+    "blacklist_confidence40_ipv4.txt": [
+      "blacklist_confidence40_ipv4_part1.txt",
+      "blacklist_confidence40_ipv4_part2.txt"
+    ],
+    "geo_enriched/blacklist_geo_enriched.json": []
+  }
+}

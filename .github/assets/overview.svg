@@ -1,0 +1,49 @@
+<svg viewBox="0 0 1280 860" xmlns="http://www.w3.org/2000/svg" role="img" font-family="'Segoe UI',Helvetica,Arial,sans-serif" aria-label="NETSHIELD: 308 Quellen, 528.484 aktive Bedrohungen, letztes Update 01.01.2027, 18:34 Uhr">
+<defs>
+<linearGradient id="akzent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+<linearGradient id="worm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset=".55" stop-color="#22c55e"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<radialGradient id="schein" cx=".12" cy="0" r=".75"><stop offset="0" stop-color="#99f6e4" stop-opacity=".6"/><stop offset="1" stop-color="#f8fafc" stop-opacity="0"/></radialGradient>
+<clipPath id="rahmen"><rect width="1280" height="860" rx="22"/></clipPath></defs>
+<g clip-path="url(#rahmen)"><rect width="1280" height="860" fill="#f8fafc"/><rect width="1280" height="860" fill="url(#schein)"/><rect width="1280" height="6" fill="url(#akzent)"/>
+<g transform="translate(60 52) scale(1.18)"><polygon points="52,0 0,30 0,90 52,120 104,90 104,30" fill="#ecfdf5" stroke="#0d9488" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 30 L76 41 L76 66 Q76 90 52 101 Q28 90 28 66 L28 41 Z" fill="#ffffff" stroke="#16a34a" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 64 L49 75 L66 50" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="216" y="132" font-size="82" fill="#0f172a" font-weight="800" text-anchor="start">NETSHIELD</text>
+<text x="220" y="178" font-size="27" fill="#0f766e" font-weight="400" text-anchor="start">Sperrlisten gegen Angreifer, gesammelt, bewertet, aufgeräumt</text>
+<g transform="translate(22 -48)"><g stroke="#14532d" stroke-width="1.5"><circle cx="956" cy="176" r="7" fill="url(#worm)"/><circle cx="982" cy="183" r="9" fill="url(#worm)"/><circle cx="1008" cy="188" r="10" fill="url(#worm)"/><circle cx="1034" cy="187" r="11" fill="url(#worm)"/><circle cx="1060" cy="182" r="12" fill="url(#worm)"/><circle cx="1086" cy="175" r="13" fill="url(#worm)"/><circle cx="1112" cy="168" r="13.5" fill="url(#worm)"/><circle cx="1138" cy="164" r="14" fill="url(#worm)"/><circle cx="1162" cy="165" r="15" fill="url(#worm)"/></g><g stroke="#22c55e" stroke-width="2" fill="#86efac"><line x1="1184" y1="154" x2="1179" y2="144"/><line x1="1194" y1="153" x2="1200" y2="143"/><circle cx="1179" cy="144" r="2.6" stroke="none"/><circle cx="1200" cy="143" r="2.6" stroke="none"/></g><circle cx="1188" cy="170" r="17" fill="url(#worm)" stroke="#14532d" stroke-width="1.5"/><circle cx="1190" cy="164" r="4" fill="#fff"/><circle cx="1199" cy="168" r="4" fill="#fff"/><circle cx="1191.5" cy="164" r="1.8" fill="#0a0f1a"/><circle cx="1200.5" cy="168" r="1.8" fill="#0a0f1a"/><path d="M1191 179 Q1197 183 1202 178" fill="none" stroke="#14532d" stroke-width="1.6" stroke-linecap="round"/></g>
+<rect x="60" y="236" width="275" height="138" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="84" y="304" font-size="46" fill="#0f172a" font-weight="700" text-anchor="start">308</text>
+<text x="84" y="346" font-size="23" fill="#475569" font-weight="400" text-anchor="start">Quellen</text>
+<rect x="355" y="236" width="275" height="138" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="379" y="304" font-size="46" fill="#0f172a" font-weight="700" text-anchor="start">528.484</text>
+<text x="379" y="346" font-size="23" fill="#475569" font-weight="400" text-anchor="start">aktive Bedrohungen</text>
+<rect x="650" y="236" width="275" height="138" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="674" y="304" font-size="46" fill="#0f172a" font-weight="700" text-anchor="start">2.170.561</text>
+<text x="674" y="346" font-size="23" fill="#475569" font-weight="400" text-anchor="start">aus Honeypots</text>
+<rect x="945" y="236" width="275" height="138" rx="16" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="969" y="304" font-size="46" fill="#0f172a" font-weight="700" text-anchor="start">60.852</text>
+<text x="969" y="346" font-size="23" fill="#475569" font-weight="400" text-anchor="start">Exploit- und C2-Server</text>
+<text x="60" y="434" font-size="29" fill="#0f172a" font-weight="700" text-anchor="start">Jede Adresse bekommt 0 bis 100 Punkte</text>
+<text x="1220" y="434" font-size="22" fill="#475569" font-weight="400" text-anchor="end">Je mehr Punkte, desto sicherer ist sie bösartig</text>
+<rect x="60" y="460" width="1160" height="64" rx="14" fill="#ffffff" stroke="#cbd5e1"/><rect x="60" y="472" width="8" height="40" rx="4" fill="#be123c"/>
+<text x="92" y="501" font-size="25" fill="#be123c" font-weight="700" text-anchor="start">ab 65</text>
+<text x="268" y="501" font-size="25" fill="#0f172a" font-weight="400" text-anchor="start" font-family="Consolas,Menlo,monospace">active_blacklist</text>
+<text x="820" y="501" font-size="27" fill="#0f172a" font-weight="700" text-anchor="end">528.484</text>
+<text x="880" y="501" font-size="24" fill="#475569" font-weight="400" text-anchor="start">direkt sperren</text>
+<rect x="60" y="536" width="1160" height="64" rx="14" fill="#ffffff" stroke="#cbd5e1"/><rect x="60" y="548" width="8" height="40" rx="4" fill="#c2410c"/>
+<text x="92" y="577" font-size="25" fill="#c2410c" font-weight="700" text-anchor="start">ab 40</text>
+<text x="268" y="577" font-size="25" fill="#0f172a" font-weight="400" text-anchor="start" font-family="Consolas,Menlo,monospace">confidence40</text>
+<text x="820" y="577" font-size="27" fill="#0f172a" font-weight="700" text-anchor="end">8.065.449</text>
+<text x="880" y="577" font-size="24" fill="#475569" font-weight="400" text-anchor="start">strengere Regeln</text>
+<rect x="60" y="612" width="1160" height="64" rx="14" fill="#ffffff" stroke="#cbd5e1"/><rect x="60" y="624" width="8" height="40" rx="4" fill="#a16207"/>
+<text x="92" y="653" font-size="25" fill="#a16207" font-weight="700" text-anchor="start">25 bis 39</text>
+<text x="268" y="653" font-size="25" fill="#0f172a" font-weight="400" text-anchor="start" font-family="Consolas,Menlo,monospace">watchlist</text>
+<text x="820" y="653" font-size="27" fill="#0f172a" font-weight="700" text-anchor="end">4.113.150</text>
+<text x="880" y="653" font-size="24" fill="#475569" font-weight="400" text-anchor="start">nur beobachten</text>
+<rect x="60" y="688" width="1160" height="64" rx="14" fill="#ffffff" stroke="#cbd5e1"/><rect x="60" y="700" width="8" height="40" rx="4" fill="#475569"/>
+<text x="92" y="729" font-size="25" fill="#475569" font-weight="700" text-anchor="start">alle</text>
+<text x="268" y="729" font-size="25" fill="#0f172a" font-weight="400" text-anchor="start" font-family="Consolas,Menlo,monospace">combined</text>
+<text x="820" y="729" font-size="27" fill="#0f172a" font-weight="700" text-anchor="end">12.178.599</text>
+<text x="880" y="729" font-size="24" fill="#475569" font-weight="400" text-anchor="start">Auswertung</text>
+<circle cx="70" cy="806" r="7" fill="#16a34a"/>
+<text x="90" y="814" font-size="24" fill="#0f172a" font-weight="600" text-anchor="start">Letztes Update: 01.01.2027, 18:34 Uhr</text>
+<text x="1220" y="814" font-size="22" fill="#475569" font-weight="400" text-anchor="end">8× täglich neu · 180 Tage Gedächtnis · 250+ Länder</text>
+<rect x="1" y="1" width="1278" height="858" rx="21" fill="none" stroke="#cbd5e1" stroke-width="2"/></g></svg>

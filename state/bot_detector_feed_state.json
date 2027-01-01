@@ -1,0 +1,142 @@
+{
+ "antoinevastel_avastel_bot_ips_lists": {
+  "fp": "8f12bd648c7e3ac0a8f60b914f6c7051972ec39b",
+  "since": "2027-01-01"
+ },
+ "assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet": {
+  "fp": "202e03c7cadb99a7161763192ca47dc2c8e7bb77",
+  "since": "2027-01-01"
+ },
+ "battleace12_collab_free_proxy_list": {
+  "fp": "f172267bf288efa1f194531c21ba3d8085dc1b64",
+  "since": "2027-01-01"
+ },
+ "claudiusdecimius_ioc_ipsets_botscout_30d": {
+  "fp": "3d8d2dd29f22a924c96657b8a946c6940fe52189",
+  "since": "2027-01-01"
+ },
+ "claudiusdecimius_ioc_ipsets_socks_proxy_30d": {
+  "fp": "9d5f2d6f99757647cc747121a948104220103e56",
+  "since": "2027-01-01"
+ },
+ "cmahmud_proxies": {
+  "fp": "158d588346e437b8d5b862863fbf032b4e6cc58b",
+  "since": "2027-01-01"
+ },
+ "configserverapps_service_blocklists_blocklist_webcrawlers": {
+  "fp": "eb00be22c4c730a099da893fcf942a7214e42cd6",
+  "since": "2026-11-30"
+ },
+ "configserverapps_service_blocklists_botscout_30d": {
+  "fp": "3d8d2dd29f22a924c96657b8a946c6940fe52189",
+  "since": "2027-01-01"
+ },
+ "error7_ip_lists": {
+  "fp": "edda9b77cb1050276f9b8f8823c6d43412648fd2",
+  "since": "2027-01-01"
+ },
+ "gitrecon1455_fresh_proxy_list": {
+  "fp": "464ad65fb50114007d8b57b6e6ca814b8b3cd775",
+  "since": "2027-01-01"
+ },
+ "hookzof_socks5_list": {
+  "fp": "1534a840be362b0ea002c56d560d1a038d08b249",
+  "since": "2027-01-01"
+ },
+ "ian_lusule_proxies": {
+  "fp": "1229f72d1160d31c0357a403105891eb602134fe",
+  "since": "2027-01-01"
+ },
+ "kraloveckey_ipsets_blocklist_r2_drop2_scanners": {
+  "fp": "531d69c69cc2fe90ed0bfa1e03c6813a48583f4c",
+  "since": "2026-12-29"
+ },
+ "lula73_bot_detector": {
+  "fp": "bb127b3812069535f2b65cf27a4a9141fce980a2",
+  "since": "2026-12-25"
+ },
+ "mehdi_hexing_http_proxy": {
+  "fp": "f83af2b7e13a09d7704e5678fc7ea54b10761a23",
+  "since": "2027-01-01"
+ },
+ "mehdi_hexing_http_proxy_raw_http_tls": {
+  "fp": "d5e258333614a5279a2424942ba7e6f9a935d605",
+  "since": "2027-01-01"
+ },
+ "mitchellkrogza_nginx_ultimate_bad_bot_blocker": {
+  "fp": "2f5153c50600b81ba0a96b60dd5da1781444dcfb",
+  "since": "2027-01-01"
+ },
+ "mohammedcha_proxripper_http": {
+  "fp": "3f6ce5af343d4e2959aa1210318d7a557ab5921d",
+  "since": "2027-01-01"
+ },
+ "mohammedcha_proxripper_socks4": {
+  "fp": "ac71c1a119c9da0154e61c00d90800d4d50b7940",
+  "since": "2027-01-01"
+ },
+ "mohammedcha_proxripper_socks5": {
+  "fp": "5fdb029ee14f8f3065467d75f02e1c81cd7c8b81",
+  "since": "2027-01-01"
+ },
+ "mrmarble_proxy_list": {
+  "fp": "fded42b0ccbbbd6eb1b9fe72ebc298d85e4a19dc",
+  "since": "2027-01-01"
+ },
+ "mrmarble_proxy_list_http": {
+  "fp": "8897b5946cc12461d906ebb2ac93af97f9d2b40b",
+  "since": "2027-01-01"
+ },
+ "noctiro_getproxy": {
+  "fp": "733ae571901891b918984be7c28cb0b2c971934a",
+  "since": "2027-01-01"
+ },
+ "noctiro_getproxy_socks5": {
+  "fp": "f3df88cc4edba8a0a4c6d945118a20ee180a45f1",
+  "since": "2027-01-01"
+ },
+ "openprx_prx_sd_signatures": {
+  "fp": "74896f246668d869c9ec9daffebc83e3ebb0d22b",
+  "since": "2027-01-01"
+ },
+ "openprx_prx_sd_signatures_url_blocklist": {
+  "fp": "8acb99ec8e881fc63ac21bf02d106ff7e0e3dc8d",
+  "since": "2026-12-27"
+ },
+ "sky_poppy_fwfeed_hosts_vulnerability_scanners_list": {
+  "fp": "1fddc0fa14ddc919ec9a1d727f736c9ee8ac72d4",
+  "since": "2026-12-30"
+ },
+ "td_commits_botnets": {
+  "fp": "c3cc52077823d673d7c75a319deba15435f8c83e",
+  "since": "2026-12-31"
+ },
+ "telekom_security_listbot": {
+  "fp": "a3e700a11698049b9ad63c4293d43c5019b64710",
+  "since": "2026-12-31"
+ },
+ "tuanminpay_live_proxy": {
+  "fp": "70d085fab330af6cc97bf50439ddb9a22a8f55c5",
+  "since": "2027-01-01"
+ },
+ "turntuptechnologies_iocs_scanner": {
+  "fp": "378a8170e10725099d32f161809daa5f36f677b9",
+  "since": "2027-01-01"
+ },
+ "vmheaven_vmheaven_io_free_proxy_list": {
+  "fp": "2bbed38d4bb52d87daeb682546810154489ab928",
+  "since": "2027-01-01"
+ },
+ "vmheaven_vmheaven_io_free_proxy_list_https": {
+  "fp": "c88303525c33946df3e5a55f7a3c53b0ce464747",
+  "since": "2027-01-01"
+ },
+ "vpslabcloud_vpslab_free_proxy_list": {
+  "fp": "7ebea25ed4db2087e2908ef13b0b5db59c0e23b0",
+  "since": "2027-01-01"
+ },
+ "zenmorro_scanner_list": {
+  "fp": "1f8fa19cfa8a71bd895aef92b87ce88b5f34f97e",
+  "since": "2027-01-01"
+ }
+}
