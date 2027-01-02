@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 19:57 CET (Europe/Berlin)",
+  "updated": "2027-01-03 00:01 CET (Europe/Berlin)",
   "total": 38,
   "ok": 36,
   "warn": 3,
@@ -30,17 +30,22 @@
     {
       "file": "Production Health",
       "check": "Push-Limit Naehe",
-      "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.2 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
     },
     {
       "file": "Production Health",
       "check": "Push-Limit Naehe",
-      "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      "detail": "auto_feed_blacklist_ipv4.txt: 80.1 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+    },
+    {
+      "file": "Production Health",
+      "check": "Push-Limit Naehe",
+      "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.2 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "f5fed42547bf96d95c7cc153c3ae547b1b7d9169",
+    "sha": "d883603434d228898c009d0831d5278bd7f5176d",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -52,26 +57,31 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 6292376,
-    "active_blacklist_ipv4.txt": 514553,
-    "blacklist_confidence40_ipv4_part1.txt": 4027709,
+    "combined_threat_blacklist_ipv4_part1.txt": 6236820,
+    "active_blacklist_ipv4.txt": 522114,
+    "blacklist_confidence40_ipv4_part1.txt": 4031251,
     "cve_exploit_ips.txt": 61101,
-    "honeypot_ips.txt": 2176103,
-    "bot_detector_blacklist_ipv4.txt": 1025234
+    "honeypot_ips.txt": 2180529,
+    "bot_detector_blacklist_ipv4.txt": 1026284
   },
   "production_health": {
     "critical": 0,
-    "warn": 2,
+    "warn": 3,
     "checks": [
       {
         "level": "WARN",
         "check": "Push-Limit Naehe",
-        "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+        "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.2 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
       },
       {
         "level": "WARN",
         "check": "Push-Limit Naehe",
-        "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+        "detail": "auto_feed_blacklist_ipv4.txt: 80.1 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      },
+      {
+        "level": "WARN",
+        "check": "Push-Limit Naehe",
+        "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.2 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
       }
     ]
   },
