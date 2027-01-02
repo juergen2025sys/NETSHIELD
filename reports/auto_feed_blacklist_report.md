@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2027-01-02 12:00 CET (Europe/Berlin)
+**Aktualisiert:** 2027-01-02 14:29 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 34 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,482,646 |
-| Eindeutige IP/CIDR-Eintraege | 5,838,245 |
-| Neu ggü. vorherigem Snapshot | 243 |
-| Entfernt ggü. vorherigem Snapshot | 73 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,629,393 |
+| Eindeutige IP/CIDR-Eintraege | 5,917,195 |
+| Neu ggü. vorherigem Snapshot | 79,896 |
+| Entfernt ggü. vorherigem Snapshot | 946 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -28,8 +28,8 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 
 | Feed | Tage unveraendert | Eintraege |
 |---|---:|---:|
-| `cbuijs_accomplist_adblock_ip_v3` | 33 | 113 |
-| `configserverapps_service_blocklists_highrisk` | 33 | 5,631 |
+| `cbuijs_accomplist_adblock_ip_v3` | 34 | 113 |
+| `configserverapps_service_blocklists_highrisk` | 34 | 5,631 |
 | `configserverapps_service_blocklists_blocklist_full` | 27 | 174,798 |
 | `zabbixsti_ips` | 25 | 124 |
 | `itsecops_groms_external_blocklist_feeds` | 19 | 5,061 |
@@ -38,7 +38,7 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `felixforsman_honeynet_threat_hunting` | 19 | 7,334 |
 | `cybersecuritymsip_threat_intelligence` | 19 | 9,767 |
 | `universalsewingsupply_ip_blocklist` | 17 | 182 |
+| `facialwash_repot` | 17 | 733 |
 | `bnlktm_ipblock` | 17 | 1 |
-| `facialwash_repot` | 16 | 733 |
-| `ps1985sw_blocklists` | 16 | 215 |
+| `ps1985sw_blocklists` | 17 | 215 |
 | `mutebefehl_honeypot_blocklist` | 15 | 9,025 |
