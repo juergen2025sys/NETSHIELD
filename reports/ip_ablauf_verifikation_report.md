@@ -1,6 +1,6 @@
 # IP-Ablauf-Verifikationsbericht
 
-Lauf: 2027-01-02 01:06 CET (Europe/Berlin)
+Lauf: 2027-01-02 01:24 CET (Europe/Berlin)
 
 Prueft, ob IPs, die einmal ohne Zweitbestaetigung abgelaufen sind (FIX CHURN-WATCHLIST / FIX CHURN-ACTIVE), tatsaechlich dauerhaft draussen bleiben statt Stunden spaeter mit zurueckgesetzter Uhr wieder aufzutauchen.
 
@@ -95,21 +95,20 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 
 ## seen_db-Trend
 
-- Seit letztem Lauf: 📈 +11,710 (Anstieg) (jetzt 12,190,309 IPs)
+- Seit letztem Lauf: ➡️ unverändert (jetzt 12,190,309 IPs)
 - Seit Zyklus-Start (2026-12-21): 📈 +676,446 (Anstieg)
 - Letzter combined-Cleanup-Pass: 0 IPs durch Ablauf entfernt (davon 0 Watchlist/30T, 0 Active/180T), 2,750,968 neue IPs hinzugekommen (davon 2,804,910 direkt wieder durch Aufnahme-Filter entfernt: <2 Feeds & kein HQ) | 2,397 IPs heute per Kreuzbestätigung (2. Feed innerhalb 7 Tage) doch aufgenommen (zusätzlich: 101,046 CIDR-Aggregate)
-- Neue IPs (Summe letzter Läufe): 21,499,208 (Summe 8 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
+- Neue IPs (Summe letzter Läufe): 18,964,387 (Summe 7 verschiedene Combined-Läufe in den letzten 8 Prüfläufen / ~24h; vor dem Aufnahme-Filter gezählt)
 - Entfernte IPs (abgelaufen): heute 0 | gestern 118,340 (Kalendertag, aus Ablauf-Ledgern)
   - davon Watchlist/30 Tage: heute 0 | gestern 99,986
   - davon Active/180 Tage: heute 0 | gestern 18,354
-- Netto-Wachstum (~24h): 📈 +205,588 (~24h)
-- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2027-01-01T08:17 bis 2027-01-01T23:55 UTC
+- Netto-Wachstum (~24h): 📈 +169,781 (~24h)
+- Erfolgsquote letzte 16 combined-Läufe: 16/16 erfolgreich (100%, nur echte Erfolge/Fehlschläge gezählt), Zeitraum 2027-01-01T09:49 bis 2027-01-02T00:12 UTC
 
 ## Verlauf (letzte 20 Läufe)
 
 | Zeitpunkt | seen_db gesamt | Watchlist-Liste | Active-Liste | Rückfälle |
 |---|---:|---:|---:|---:|
-| 2026-12-29 13:22 CET (Europe/Berlin) | 11,709,466 | 812442 | 5329032 | 0 |
 | 2026-12-29 18:39 CET (Europe/Berlin) | 11,738,643 | 812374 | 5328904 | 0 |
 | 2026-12-29 21:28 CET (Europe/Berlin) | 11,741,325 | 812373 | 5328900 | 0 |
 | 2026-12-30 01:02 CET (Europe/Berlin) | 11,753,282 | 812349 | 5328788 | 0 |
@@ -129,3 +128,4 @@ _60 Tag(e) noch ausstehend (Ablaufdatum liegt noch in der Zukunft)._
 | 2027-01-01 08:48 CET (Europe/Berlin) | 12,012,475 | 662325 | 5392104 | 0 |
 | 2027-01-01 18:51 CET (Europe/Berlin) | 12,178,599 | 662259 | 5391907 | 0 |
 | 2027-01-02 01:06 CET (Europe/Berlin) | 12,190,309 | 662231 | 5391818 | 0 |
+| 2027-01-02 01:24 CET (Europe/Berlin) | 12,190,309 | 662231 | 5391818 | 0 |
