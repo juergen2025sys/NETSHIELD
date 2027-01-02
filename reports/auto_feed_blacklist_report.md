@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2027-01-02 10:10 CET (Europe/Berlin)
+**Aktualisiert:** 2027-01-02 12:00 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 34 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,482,105 |
-| Eindeutige IP/CIDR-Eintraege | 5,838,075 |
-| Neu ggü. vorherigem Snapshot | 55 |
-| Entfernt ggü. vorherigem Snapshot | 77,540 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,482,646 |
+| Eindeutige IP/CIDR-Eintraege | 5,838,245 |
+| Neu ggü. vorherigem Snapshot | 243 |
+| Entfernt ggü. vorherigem Snapshot | 73 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -38,7 +38,7 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `felixforsman_honeynet_threat_hunting` | 19 | 7,334 |
 | `cybersecuritymsip_threat_intelligence` | 19 | 9,767 |
 | `universalsewingsupply_ip_blocklist` | 17 | 182 |
+| `bnlktm_ipblock` | 17 | 1 |
 | `facialwash_repot` | 16 | 733 |
-| `bnlktm_ipblock` | 16 | 1 |
 | `ps1985sw_blocklists` | 16 | 215 |
-| `mutebefehl_honeypot_blocklist` | 14 | 9,025 |
+| `mutebefehl_honeypot_blocklist` | 15 | 9,025 |
