@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2027-01-02 23:17 CET (Europe/Berlin)  
+**Aktualisiert:** 2027-01-03 00:05 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,026,284** |
-| Neu (heute) | **+1,203** |
-| Entfernt | **-287** |
+| Gesamt IPs | **1,026,300** |
+| Neu (heute) | **+22** |
+| Entfernt | **-6** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -29,10 +29,10 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 106 |
 | ✅ `openprx_prx_sd_signatures` | 173,164 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,765 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,176 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,050 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,218 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,116 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,398 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,441 |
 | ✅ `tuanminpay_live_proxy` | 17,291 |
 | ✅ `gitrecon1455_fresh_proxy_list` | 245,925 |
 | ✅ `noctiro_getproxy` | 5,636 |
@@ -46,8 +46,8 @@
 | ✅ `hookzof_socks5_list` | 7,164 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 6,083 |
 | ❌ `lula73_bot_detector` | 0 |
-| ✅ `mrmarble_proxy_list` | 1,088 |
-| ✅ `mrmarble_proxy_list_http` | 398 |
+| ✅ `mrmarble_proxy_list` | 1,105 |
+| ✅ `mrmarble_proxy_list_http` | 395 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 794 |
 | ✅ `zenmorro_scanner_list` | 3,722 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 541 |
@@ -58,7 +58,7 @@
 | ✅ `error7_ip_lists` | 65,025 |
 | ✅ `kraloveckey_ipsets_blocklist_r2_drop2_scanners` | 83,736 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 2,595 |
-| ✅ `cmahmud_proxies` | 598 |
+| ✅ `cmahmud_proxies` | 605 |
 | ✅ `battleace12_collab_free_proxy_list` | 92 |
 | ✅ `td_commits_botnets` | 17,278 |
 
@@ -67,4 +67,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2027-01-02 23:17 CET (Europe/Berlin)*
+*Generiert: 2027-01-03 00:05 CET (Europe/Berlin)*
