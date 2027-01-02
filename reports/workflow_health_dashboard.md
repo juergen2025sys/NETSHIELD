@@ -1,6 +1,6 @@
 # Workflow Health Dashboard
 
-**Stand:** 2027-01-01 20:44 CET (Europe/Berlin)
+**Stand:** 2027-01-02 06:56 CET (Europe/Berlin)
 **Betrachtungszeitraum:** 7 Tage
 
 Generiert von `.github/workflows/workflow_health_dashboard.yml` alle 6h.
@@ -8,30 +8,30 @@ Klassifizierung: Echter Run = Laufzeit > 60s, Skip-Run = kurzer Idempotenz-Guard
 
 ## Letzte 24h
 
-- **Echte Combined-Runs:** 11 / 8 erwartet
-- **Skip-Runs (Idempotenz-Guard):** 13
+- **Echte Combined-Runs:** 9 / 8 erwartet
+- **Skip-Runs (Idempotenz-Guard):** 16
 - **Lucken (>210min zwischen echten Runs):** 0
 
 ## Letzte 7 Tage
 
 - **Echte Combined-Runs:** 71
-- **Skip-Runs:** 122
+- **Skip-Runs:** 119
 - **Fehlgeschlagene Runs:** 0
-- **Lucken >210min:** 3
+- **Lucken >210min:** 2
 - **Groesste Lucke:** 2026-12-30 02:22 CET (Europe/Berlin) -> 2026-12-30 06:58 CET (Europe/Berlin) (276 min = 4h 36min)
 
 ## Watchdog (letzte 7 Tage)
 
-- **Watchdog-Laeufe insgesamt:** 429
+- **Watchdog-Laeufe insgesamt:** 428
 - **Watchdog-Fehler:** 0
-- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 130
+- **Combined-Runs via workflow_dispatch (Watchdog-Eingriff):** 127
 
 Letzte Watchdog-Eingriffe:
-- 2027-01-01 12:42 CET (Europe/Berlin) (Run #53133555569, Laufzeit 32s)
-- 2027-01-01 14:03 CET (Europe/Berlin) (Run #53142359584, Laufzeit 26m 14s)
-- 2027-01-01 14:30 CET (Europe/Berlin) (Run #53145299026, Laufzeit 25m 6s)
-- 2027-01-01 16:20 CET (Europe/Berlin) (Run #53157895256, Laufzeit 2m 37s)
-- 2027-01-01 17:48 CET (Europe/Berlin) (Run #53168454490, Laufzeit 35m 56s)
+- 2027-01-01 23:45 CET (Europe/Berlin) (Run #53211463921, Laufzeit 24m 27s)
+- 2027-01-02 00:45 CET (Europe/Berlin) (Run #53218257976, Laufzeit 12s)
+- 2027-01-02 01:41 CET (Europe/Berlin) (Run #53224493683, Laufzeit 20m 17s)
+- 2027-01-02 02:17 CET (Europe/Berlin) (Run #53228360564, Laufzeit 33s)
+- 2027-01-02 03:57 CET (Europe/Berlin) (Run #53238893435, Laufzeit 11s)
 
 ---
 
