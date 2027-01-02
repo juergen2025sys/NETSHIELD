@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 21:50 CET (Europe/Berlin)",
+  "updated": "2027-01-02 01:40 CET (Europe/Berlin)",
   "total": 37,
   "ok": 35,
   "warn": 3,
@@ -30,7 +30,7 @@
     {
       "file": "Production Health",
       "check": "Push-Limit Naehe",
-      "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.8 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
     },
     {
       "file": "Production Health",
@@ -40,12 +40,12 @@
     {
       "file": "Production Health",
       "check": "Push-Limit Naehe",
-      "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+      "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.8 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "51058b6b3354b5a851710d7e6d6aad00010ada2b",
+    "sha": "f210b7caf2a6c27ed9b289153b35b9fb1ee672d9",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -57,12 +57,12 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 6277368,
-    "active_blacklist_ipv4.txt": 529994,
-    "blacklist_confidence40_ipv4_part1.txt": 4033370,
+    "combined_threat_blacklist_ipv4_part1.txt": 6281787,
+    "active_blacklist_ipv4.txt": 532197,
+    "blacklist_confidence40_ipv4_part1.txt": 4034387,
     "cve_exploit_ips.txt": 60853,
-    "honeypot_ips.txt": 2172391,
-    "bot_detector_blacklist_ipv4.txt": 1023102
+    "honeypot_ips.txt": 2174220,
+    "bot_detector_blacklist_ipv4.txt": 1024036
   },
   "production_health": {
     "critical": 0,
@@ -71,7 +71,7 @@
       {
         "level": "WARN",
         "check": "Push-Limit Naehe",
-        "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+        "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.8 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
       },
       {
         "level": "WARN",
@@ -81,7 +81,7 @@
       {
         "level": "WARN",
         "check": "Push-Limit Naehe",
-        "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.7 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
+        "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.8 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
       }
     ]
   },
