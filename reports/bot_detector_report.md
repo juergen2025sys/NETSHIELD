@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2027-01-02 21:15 CET (Europe/Berlin)  
+**Aktualisiert:** 2027-01-02 22:28 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -7,9 +7,9 @@
 
 | Metrik | Wert |
 |---|---|
-| Gesamt IPs | **1,025,600** |
-| Neu (heute) | **+527** |
-| Entfernt | **-176** |
+| Gesamt IPs | **1,025,368** |
+| Neu (heute) | **+50** |
+| Entfernt | **-282** |
 | FP-Filter entfernt | 0 |
 | Whitelist-Filter entfernt | 0 |
 | Quellen gesamt | 35 |
@@ -29,12 +29,12 @@
 | ✅ `turntuptechnologies_iocs_scanner` | 106 |
 | ✅ `openprx_prx_sd_signatures` | 173,164 |
 | ✅ `antoinevastel_avastel_bot_ips_lists` | 499,765 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,016 |
-| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 4,862 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list` | 5,419 |
+| ✅ `vmheaven_vmheaven_io_free_proxy_list_https` | 5,303 |
 | ⚠️ `configserverapps_service_blocklists_blocklist_webcrawlers` | 0 |
-| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,240 |
+| ✅ `vpslabcloud_vpslab_free_proxy_list` | 1,306 |
 | ✅ `tuanminpay_live_proxy` | 17,291 |
-| ✅ `gitrecon1455_fresh_proxy_list` | 246,106 |
+| ✅ `gitrecon1455_fresh_proxy_list` | 245,925 |
 | ✅ `noctiro_getproxy` | 5,195 |
 | ✅ `noctiro_getproxy_socks5` | 9,633 |
 | ✅ `mohammedcha_proxripper_socks4` | 133,096 |
@@ -46,8 +46,8 @@
 | ✅ `hookzof_socks5_list` | 7,142 |
 | ✅ `claudiusdecimius_ioc_ipsets_socks_proxy_30d` | 6,083 |
 | ❌ `lula73_bot_detector` | 0 |
-| ✅ `mrmarble_proxy_list` | 1,090 |
-| ✅ `mrmarble_proxy_list_http` | 395 |
+| ✅ `mrmarble_proxy_list` | 1,064 |
+| ✅ `mrmarble_proxy_list_http` | 424 |
 | ✅ `sky_poppy_fwfeed_hosts_vulnerability_scanners_list` | 794 |
 | ✅ `zenmorro_scanner_list` | 3,722 |
 | ✅ `assisnet_solucoes_ips_suspeitos_assisnet_botnet_list_assisnet` | 541 |
@@ -58,7 +58,7 @@
 | ✅ `error7_ip_lists` | 64,677 |
 | ✅ `kraloveckey_ipsets_blocklist_r2_drop2_scanners` | 83,736 |
 | ✅ `claudiusdecimius_ioc_ipsets_botscout_30d` | 2,595 |
-| ✅ `cmahmud_proxies` | 575 |
+| ✅ `cmahmud_proxies` | 604 |
 | ✅ `battleace12_collab_free_proxy_list` | 92 |
 | ✅ `td_commits_botnets` | 17,278 |
 
@@ -67,4 +67,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2027-01-02 21:15 CET (Europe/Berlin)*
+*Generiert: 2027-01-02 22:28 CET (Europe/Berlin)*
