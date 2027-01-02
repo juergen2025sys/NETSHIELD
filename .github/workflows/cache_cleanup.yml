@@ -1,0 +1,52 @@
+name: Cache Cleanup
+
+# Loescht jeden Tag alte GitHub-Actions-Caches.
+# WICHTIG: Von jeder Cache-Familie bleiben die 2 neuesten stehen. In den Caches
+# liegt auch die seen_db (Gedaechtnis der Sperrliste) - niemals alle loeschen.
+# Familie = Name ohne die Lauf-Nummer am Ende. Caches ohne Lauf-Nummer am Ende
+# werden nie angefasst.
+
+on:
+  schedule:
+    - cron: '41 3 * * *'   # taeglich 03:41 UTC
+  workflow_dispatch:
+    inputs:
+      nur_anzeigen:
+        description: 'Nur anzeigen, nichts loeschen'
+        type: boolean
+        default: false
+
+permissions:
+  actions: write   # noetig fuer 'gh cache delete'
+
+concurrency:
+  group: cache-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Alte Caches loeschen (2 neueste je Familie bleiben)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUR_ANZEIGEN: ${{ inputs.nur_anzeigen || false }}
+        run: |
+          set -euo pipefail
+          alte=$(gh cache list --limit 1000 --json id,key,ref,createdAt,sizeInBytes --jq '
+            map(select(.key | test("-[0-9]{6,}$")))
+            | group_by([.ref, (.key | sub("[0-9]+$"; ""))])
+            | map(sort_by(.createdAt) | reverse | .[2:])
+            | add // []
+            | .[] | "\(.id) \(.sizeInBytes) \(.key)"')
+          if [ -z "$alte" ]; then echo "Nichts zu loeschen."; exit 0; fi
+          anzahl=0; bytes=0; fehler=0
+          while read -r id groesse name; do
+            if [ "$NUR_ANZEIGEN" = "true" ]; then echo "wuerde loeschen: $name"
+            elif gh cache delete "$id" >/dev/null 2>&1; then echo "geloescht: $name"
+            else echo "::warning::konnte nicht geloescht werden: $name"; fehler=$((fehler + 1)); continue; fi
+            anzahl=$((anzahl + 1)); bytes=$((bytes + groesse))
+          done <<< "$alte"
+          echo "$anzahl Caches, $((bytes / 1048576)) MB, $fehler Fehler" | tee -a "$GITHUB_STEP_SUMMARY"
