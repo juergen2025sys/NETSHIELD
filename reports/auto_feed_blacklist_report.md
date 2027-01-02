@@ -1,20 +1,20 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2027-01-02 23:00 CET (Europe/Berlin)
+**Aktualisiert:** 2027-01-03 00:07 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
 | Registry-Feeds ausgewaehlt | 145 |
-| Erfolgreich frisch geladen | 128 |
+| Erfolgreich frisch geladen | 127 |
 | Aus vorherigem Snapshot erhalten | 0 |
 | Ohne Daten/Fallback | 1 |
-| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 16 |
+| Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 17 |
 | Proxy/Bot/Scanner ausgeschlossen | 34 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,593,344 |
-| Eindeutige IP/CIDR-Eintraege | 5,902,300 |
-| Neu ggü. vorherigem Snapshot | 77,083 |
-| Entfernt ggü. vorherigem Snapshot | 37 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,442,390 |
+| Eindeutige IP/CIDR-Eintraege | 5,823,432 |
+| Neu ggü. vorherigem Snapshot | 182 |
+| Entfernt ggü. vorherigem Snapshot | 79,050 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -42,5 +42,6 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `bnlktm_ipblock` | 17 | 1 |
 | `ps1985sw_blocklists` | 17 | 215 |
 | `mutebefehl_honeypot_blocklist` | 15 | 9,025 |
+| `redinheaven_ssh_tarpit_blocklist` | 14 | 11,567 |
 | `nethub_tech_10_nor_malicious_blockips` | 14 | 2,128 |
 | `s3nm_block_list` | 14 | 4,078 |
