@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 15:27 CET (Europe/Berlin)",
+  "updated": "2027-01-02 19:57 CET (Europe/Berlin)",
   "total": 38,
   "ok": 36,
   "warn": 3,
@@ -35,17 +35,12 @@
     {
       "file": "Production Health",
       "check": "Push-Limit Naehe",
-      "detail": "auto_feed_blacklist_ipv4.txt: 80.3 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
-    },
-    {
-      "file": "Production Health",
-      "check": "Push-Limit Naehe",
       "detail": "combined_threat_blacklist_ipv4_part1.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
     }
   ],
   "regression_tests": {
     "schema": 1,
-    "sha": "0058cf4053e74dfa88ac3315cd69bff63d6d11d1",
+    "sha": "f5fed42547bf96d95c7cc153c3ae547b1b7d9169",
     "status": "passed",
     "tests_run": 507,
     "failures": [],
@@ -57,26 +52,21 @@
     "detail": "507 Tests; 0 Fehlschlaege, 0 Ausfuehrungsfehler, 0 uebersprungen, 0 unerwartete Testerfolge, 0 fehlende Pflichtpruefungen, 0 Pflichtpruefungen nicht bestanden."
   },
   "ip_counts": {
-    "combined_threat_blacklist_ipv4_part1.txt": 6291405,
-    "active_blacklist_ipv4.txt": 513181,
-    "blacklist_confidence40_ipv4_part1.txt": 4027087,
-    "cve_exploit_ips.txt": 61094,
-    "honeypot_ips.txt": 2175503,
-    "bot_detector_blacklist_ipv4.txt": 1024274
+    "combined_threat_blacklist_ipv4_part1.txt": 6292376,
+    "active_blacklist_ipv4.txt": 514553,
+    "blacklist_confidence40_ipv4_part1.txt": 4027709,
+    "cve_exploit_ips.txt": 61101,
+    "honeypot_ips.txt": 2176103,
+    "bot_detector_blacklist_ipv4.txt": 1025234
   },
   "production_health": {
     "critical": 0,
-    "warn": 3,
+    "warn": 2,
     "checks": [
       {
         "level": "WARN",
         "check": "Push-Limit Naehe",
         "detail": "combined_threat_blacklist_ipv4_part2.txt: 82.9 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
-      },
-      {
-        "level": "WARN",
-        "check": "Push-Limit Naehe",
-        "detail": "auto_feed_blacklist_ipv4.txt: 80.3 MB (>= 80 MB) \u2013 Push-Limit-Reserve schrumpft, Splitting-Strategie pruefen."
       },
       {
         "level": "WARN",
