@@ -1,5 +1,5 @@
 # Bot-Detector Blacklist – Report
-**Aktualisiert:** 2027-01-02 14:27 CET (Europe/Berlin)  
+**Aktualisiert:** 2027-01-02 14:28 CET (Europe/Berlin)  
 **Quelle:** Proxy-Feeds aus auto_feed_discovery (dynamisch ausgewaehlt via is_bot_detector_feed_name())
 
 ---
@@ -67,4 +67,4 @@
 > Diese 35 Quellen sind dort aus dem Auto-Feed-Loop ausgeschlossen (Doppelzaehlungs-Schutz).
 
 ---
-*Generiert: 2027-01-02 14:27 CET (Europe/Berlin)*
+*Generiert: 2027-01-02 14:28 CET (Europe/Berlin)*
