@@ -1,6 +1,6 @@
 # Auto-Feed Live Refresh – Report
 
-**Aktualisiert:** 2027-01-02 02:16 CET (Europe/Berlin)
+**Aktualisiert:** 2027-01-02 04:08 CET (Europe/Berlin)
 
 | Metrik | Wert |
 |---|---:|
@@ -11,10 +11,10 @@
 | Eingefroren (≥14 Tage unveraendert, nicht uebernommen) | 14 |
 | Proxy/Bot/Scanner ausgeschlossen | 34 |
 | I-BlockList ausgeschlossen | 5 |
-| Feed-Treffer (IP/CIDR × Feed) | 8,618,760 |
-| Eindeutige IP/CIDR-Eintraege | 5,911,269 |
-| Neu ggü. vorherigem Snapshot | 2,238 |
-| Entfernt ggü. vorherigem Snapshot | 1,635 |
+| Feed-Treffer (IP/CIDR × Feed) | 8,619,545 |
+| Eindeutige IP/CIDR-Eintraege | 5,911,610 |
+| Neu ggü. vorherigem Snapshot | 446 |
+| Entfernt ggü. vorherigem Snapshot | 105 |
 
 **Semantik:** Der Snapshot behaelt jeden originalen Feed-Namen. Eine IP in fünf Auto-Feeds wird in Combined weiterhin als fünf Feed-Treffer verarbeitet.
 
@@ -36,7 +36,7 @@ Diese Feeds antworten noch, liefern aber seit langem exakt dieselben IPs. Ihre T
 | `liderredcro_ip_black_list` | 19 | 46,950 |
 | `liderredcro_ip_black_list_argus_ips_threat` | 19 | 43,484 |
 | `felixforsman_honeynet_threat_hunting` | 19 | 7,334 |
-| `cybersecuritymsip_threat_intelligence` | 18 | 9,767 |
+| `cybersecuritymsip_threat_intelligence` | 19 | 9,767 |
 | `universalsewingsupply_ip_blocklist` | 17 | 182 |
 | `facialwash_repot` | 16 | 733 |
 | `bnlktm_ipblock` | 16 | 1 |
