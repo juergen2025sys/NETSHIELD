@@ -1,5 +1,5 @@
 # Honigtopf – Report
-**Aktualisiert:** 2027-01-02 06:55 CET (Berlin)  
+**Aktualisiert:** 2027-01-02 07:28 CET (Berlin)  
 **Modus:** `VOLL` (voll: /services + /bad-hosts + alle Service-Endpunkte)
 
 ---
@@ -17,102 +17,102 @@
 ---
 ## Freshness (liefert die API wirklich neue Daten?)
 
-🟢 Aktiv – letzte Änderung im Roh-Abruf: 2027-01-02 06:55 CET (Berlin) (0 unveränderte Läufe seither).
+🟢 Aktiv – letzte Änderung im Roh-Abruf: 2027-01-02 07:28 CET (Berlin) (0 unveränderte Läufe seither).
 
 ---
 ## Endpunkte & Ergebnisse
 
 | Endpunkt | Treffer |
 |---|---:|
-| Bad Hosts (24h, alle Dienste) | **18,813** |
-| Bad Hosts – Telnet | **2,984** |
-| Bad Hosts – SIP | **503** |
-| Bad Hosts – Telnet.IoT | **344** |
-| Bad Hosts – VNC | **271** |
-| Bad Hosts – SSH | **4,851** |
-| Bad Hosts – RDP | **733** |
-| Bad Hosts – HTTP | **4,223** |
-| Bad Hosts – MSSQL | **655** |
+| Bad Hosts (24h, alle Dienste) | **18,395** |
+| Bad Hosts – Telnet | **2,990** |
+| Bad Hosts – SIP | **499** |
+| Bad Hosts – Telnet.IoT | **342** |
+| Bad Hosts – VNC | **270** |
+| Bad Hosts – SSH | **4,865** |
+| Bad Hosts – RDP | **732** |
+| Bad Hosts – MSSQL | **652** |
+| Bad Hosts – HTTP | **4,209** |
 | Bad Hosts – LND | **203** |
-| Bad Hosts – SNMP | **211** |
-| Bad Hosts – ProConOs | **98** |
-| Bad Hosts – TFTP | **137** |
-| Bad Hosts – FTP | **375** |
-| Bad Hosts – Kubernetes | **487** |
-| Bad Hosts – Redis | **717** |
-| Bad Hosts – MySQL | **295** |
-| Bad Hosts – PostgreSQL | **332** |
-| Bad Hosts – FridgeController.tls | **1,542** |
-| Bad Hosts – Docker | **155** |
-| Bad Hosts – Elasticsearch | **609** |
-| Bad Hosts – Oracle | **198** |
+| Bad Hosts – SNMP | **212** |
+| Bad Hosts – TFTP | **138** |
+| Bad Hosts – ProConOs | **82** |
+| Bad Hosts – FTP | **372** |
+| Bad Hosts – Kubernetes | **485** |
+| Bad Hosts – Redis | **712** |
+| Bad Hosts – MySQL | **297** |
+| Bad Hosts – PostgreSQL | **335** |
+| Bad Hosts – Docker | **154** |
+| Bad Hosts – FridgeController.tls | **1,529** |
+| Bad Hosts – Elasticsearch | **628** |
+| Bad Hosts – Oracle | **191** |
 | Bad Hosts – MCP.Ollama | **147** |
-| Bad Hosts – MCP | **526** |
-| Bad Hosts – CouchDB | **268** |
-| Bad Hosts – MoneroRPC.wallet | **8** |
-| Bad Hosts – ClickhouseHTTP | **337** |
-| Bad Hosts – Modbus | **150** |
-| Bad Hosts – BACnet | **119** |
-| Bad Hosts – EVMRPC | **32** |
-| Bad Hosts – FridgeController | **494** |
+| Bad Hosts – MCP | **522** |
+| Bad Hosts – CouchDB | **256** |
+| Bad Hosts – MoneroRPC.wallet | **6** |
+| Bad Hosts – ClickhouseHTTP | **341** |
+| Bad Hosts – BACnet | **118** |
+| Bad Hosts – Modbus | **143** |
+| Bad Hosts – EVMRPC | **31** |
+| Bad Hosts – FridgeController | **498** |
 | Bad Hosts – Memcached | **201** |
-| Bad Hosts – RemoteAnything | **141** |
-| Bad Hosts – Gas | **179** |
-| Bad Hosts – MQTT | **202** |
+| Bad Hosts – RemoteAnything | **149** |
+| Bad Hosts – MQTT | **207** |
+| Bad Hosts – Gas | **182** |
+| Bad Hosts – IPFS | **194** |
 | Bad Hosts – LDAP | **152** |
-| Bad Hosts – IPFS | **200** |
-| Bad Hosts – IEC104 | **117** |
+| Bad Hosts – IEC104 | **115** |
+| Bad Hosts – RAW | **72** |
 | Bad Hosts – Echo | **166** |
-| Bad Hosts – RAW | **70** |
-| Bad Hosts – IPP | **102** |
-| Bad Hosts – ENIP | **62** |
+| Bad Hosts – IPP | **99** |
+| Bad Hosts – ENIP | **63** |
 | Bad Hosts – iKettle | **42** |
-| Bad Hosts – HashCountRandom | **61** |
-| Bad Hosts – BeaconAPI.web3signer | **80** |
-| Bad Hosts – ENIPUDP | **60** |
-| Bad Hosts – Electrum | **22** |
+| Bad Hosts – HashCountRandom | **60** |
+| Bad Hosts – BeaconAPI.web3signer | **77** |
+| Bad Hosts – ENIPUDP | **59** |
+| Bad Hosts – Electrum | **24** |
 | Bad Hosts – MOTD | **30** |
-| Bad Hosts – Random | **49** |
-| Bad Hosts – ClaymoreAPI | **33** |
+| Bad Hosts – Random | **50** |
 | Bad Hosts – LPD | **47** |
-| Bad Hosts – MoneroRPC | **14** |
-| Bad Hosts – SolanaRPC | **18** |
+| Bad Hosts – ClaymoreAPI | **32** |
+| Bad Hosts – MoneroRPC | **13** |
+| Bad Hosts – SolanaRPC | **16** |
 | Bad Hosts – XMRigAPI | **20** |
 | Bad Hosts – SubstrateRPC | **6** |
 | Bad Hosts – BitcoinP2P | **9** |
+| Bad Hosts – MoneroRPC.restricted | **11** |
+| Bad Hosts – BeaconAPI.engine | **12** |
 | Bad Hosts – BitcoinRPC | **5** |
-| Bad Hosts – BeaconAPI.engine | **13** |
-| Bad Hosts – MoneroRPC.restricted | **12** |
-| Bad Hosts – BeaconAPI.keymanager | **5** |
-| Bad Hosts – BeaconAPI | **3** |
+| Bad Hosts – BeaconAPI.keymanager | **4** |
 | Bad Hosts – Electrum.tls | **2** |
+| Bad Hosts – BeaconAPI | **3** |
 | Bad Hosts – SubstrateRPC.legacy | **1** |
 | Bad Hosts – CgminerAPI | **2** |
 | Bad Hosts – WebLogic | **1** |
-| Bad Hosts – SolanaRPC.ws | **1** |
+| Bad Hosts – SolanaRPC.ws | **0** |
 | Bad Hosts – DNS.udp | **0** |
 
 ---
 ## Feed-Frische – /bad-hosts (last_seen)
 
-Davon **heute (2027-01-02)**: **7,024** IPs
+Davon **heute (2027-01-02)**: **7,391** IPs
 
 | last_seen | IPs |
 |---|---:|
-| 2027-01-02 | **7,024** |
-| 2027-01-01 | **11,789** |
+| 2027-01-02 | **7,391** |
+| 2027-01-01 | **11,004** |
 
 ---
 | Metrik | Wert |
 |---|---|
-| Gesamt Honigtopf-IPs | **18,903** |
-| Kandidaten dieses Abrufs | **18,903** |
+| Gesamt Honigtopf-IPs | **18,499** |
+| Kandidaten dieses Abrufs | **18,499** |
 | Veroeffentlichung | Veröffentlicht |
-| Neu | **+1,755** |
-| Entfernt | **-2,026** |
+| Neu | **+261** |
+| Entfernt | **-665** |
 
 ---
 > ℹ️ Die IPs werden automatisch vom **update_combined_blacklist**-Workflow eingelesen.
 
 ---
-*Generiert: 2027-01-02 06:55 CET (Berlin)*
+*Generiert: 2027-01-02 07:28 CET (Berlin)*
